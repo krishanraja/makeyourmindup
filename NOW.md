@@ -111,6 +111,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- The phone edition leads with the wordmark and motto again, in DM Mono labels on grained ink, under a frosted bar; Brain Food on a phone is a dark panel from the top that never grabs focus or moves the page; the section pages are on ink with the wordmark, and Creative 24 shows its last stored prices with their date until an edition publishes. (2026-12-01)
 - On a phone makeyourmindup.ai is now the card edition: today's three as picture cards, every story a row with its thumbnail, a card per story with Next story, an industries menu with pictures, and a Brain Food button; desktop keeps the calm layout. (2026-12-01)
 - The site sets nothing in italic, the splash included: emphasis, quotes and asides stay upright, the italic font is no longer loaded, and the share cards' strapline is upright. (2026-12-01)
 - The Saturday email is called Brain Food and the site leads with today in three; the media kit, the repo brief, AGENTS.md, the cover README and panel/PANEL.md (the Edition's curation gate: an idea, another angle, a question, and a prosecutor for plain news) say so. (2026-12-01)
@@ -129,6 +130,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
 ## What changed recently
 
+- 2026-12-01 Brand, top bar and Brain Food sign-up fixed on phones (2026-12-01).
 - 2026-12-01 The phone layout is the card edition (2026-12-01).
 - 2026-12-01 No italics anywhere on makeyourmindup.ai (2026-12-01).
 - 2026-12-01 Docs now name the Saturday email Brain Food and record the Edition's permanent curation judge in the canon (2026-12-01).
@@ -138,7 +140,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 ## What is next and what is waiting on Krish
 
 
-- Next (2026-12-01): Check the card edition on a real iPhone and Android phone once the first live edition publishes.
+- Next (2026-12-01): Check the site on a real phone after the 06:00 UTC edition publishes.
 Waiting on Krish, none of which a tool should answer:
 
 - **Change Substack's byline, author, copyright, footer, sender and second
