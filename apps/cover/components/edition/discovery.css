@@ -39,3 +39,26 @@
   .desk-columns { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
   .market-data th, .market-data td { font-size: .78rem; }
 }
+
+/* Section pages on ink, under the same quiet bar as the phone edition (1 Dec 2026) */
+.section-page.evening { background: #0c1512; color: #f4efe4; }
+.sp-head { position: sticky; top: 0; z-index: 20; background: rgba(7, 13, 11, 0.82); -webkit-backdrop-filter: saturate(140%) blur(18px);
+  backdrop-filter: saturate(140%) blur(18px); border-bottom: 1px solid rgba(244, 239, 228, 0.09); }
+.sp-bar { max-width: 1120px; margin: 0 auto; height: 60px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; }
+.sp-home { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none !important; color: #f4efe4;
+  font: 450 17px/1 var(--font-fraunces), serif; }
+.sp-back { width: 16px; height: 16px; opacity: 0.7; }
+.sp-word { width: min(207px, 52vw); height: auto; display: block; }
+.sp-sub { height: 40px; padding: 0 18px; border-radius: 999px; display: inline-flex; align-items: center; background: #7ef0c0; color: #0c1512 !important;
+  font: 600 15px/1 var(--font-sans), sans-serif; text-decoration: none !important; }
+.section-page .section-body h1 { font-weight: 420; letter-spacing: -0.03em; }
+.section-page .market-date, .section-page .market-data small { color: rgba(244, 239, 228, 0.6); }
+.section-empty { margin-top: 1.5rem; padding: 1.25rem 1.4rem; border-radius: 14px; background: #17241f; color: rgba(244, 239, 228, 0.8); max-width: 60ch; }
+.section-empty a { color: #7ef0c0; }
+
+/* the narrowest phones: the market table keeps inside the screen at any text size */
+@media (max-width: 400px) {
+  .market-data table { table-layout: fixed; }
+  .market-data th:first-child { width: 34%; }
+  .market-data th, .market-data td { padding: .55rem .1rem; font-size: .7rem; overflow-wrap: anywhere; }
+}

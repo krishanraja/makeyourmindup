@@ -16,7 +16,8 @@ export default async function Page() {
     months.get(month)!.push(date)
   }
   return <SectionPage title="Edition archive" crumb={{ name: 'Edition archive', path: '/editions' }}>
-    {!dates ? <p>The archive is currently unavailable.</p> : !dates.length && <p>No editions have been published.</p>}
+    {!dates ? <p className="section-empty">The archive is unavailable right now. <a href="/">Read today's edition</a>.</p>
+      : !dates.length && <p className="section-empty">Each morning's edition is filed here as it publishes. None is filed yet. <a href="/">Read the latest edition</a>.</p>}
     {[...months].map(([month, days]) => <section key={month} className="archive-month">
       <h2>{new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(days[0]))}</h2>
       <ul>{days.map(day => <li key={day}><a href={editionPath(day)}><time dateTime={day}>{fullDate(day)}</time></a></li>)}</ul>

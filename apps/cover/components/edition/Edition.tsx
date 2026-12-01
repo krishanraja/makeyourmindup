@@ -137,10 +137,8 @@ export default function Edition({
           <header className="c-head">
             <div className="c-bar">
               <a className="c-home" href="/" aria-label="Make Your Mind Up, home">
-                <svg viewBox="12 17 88 86" width="30" height="30" aria-hidden="true">
-                  <path d="M50 17a38 38 0 0 0 0 76z" fill="#F4EFE4" />
-                  <path d="M62 27a38 38 0 0 1 0 76z" fill="#7EF0C0" />
-                </svg>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/hub/wordmark.svg" alt="Make Your Mind Up" width={238} height={23} />
               </a>
               <span className="c-when">
                 <span className="lg">{dayLabel(snapshot.edition_date)} · Morning edition</span>
