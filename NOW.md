@@ -18,8 +18,9 @@ never_publish: [the Supabase project ids, any credential or secret name, the cro
 ## What it is
 
 makeyourmindup is AI news for the creative industries, every morning: a daily
-Edition at makeyourmindup.ai, pieces built as 5 Whys (since 24 Nov 2026), and
-one Saturday email to every subscriber.
+Edition at makeyourmindup.ai (today in three, each with a question to sit with,
+since 1 Dec 2026), pieces built as 5 Whys (since 24 Nov 2026), and one Saturday
+email, Brain Food, to every subscriber.
 
 Positioning (approved by Krish, 27 Nov 2026):
 

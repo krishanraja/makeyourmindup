@@ -3,7 +3,7 @@ kill_list_scope: canon
 ---
 # Media kit v1.0
 
-**v5 (25 to 27 Nov 2026) overrides this kit where they differ:** the promise is "AI news for the creative industries, every morning." and the motto "Creativity, AI and money, simplified."; every piece is a 5 Whys ladder (content-engine `docs/FIVE-WHYS.md`), with no predictions, calls, odds or scores; the reader is in `docs/NORTH_STAR.md`; follow.the.money, under.the.hood and mind.the.gap stay internal routing and never appear on a new public surface; one email a week, every Saturday, goes to all subscribers; the one place Krish is named is the Saturday email's signed footnote and opener (growth `docs/V5-REBRAND.md`, section 3).
+**v5 (25 to 27 Nov 2026) overrides this kit where they differ:** the promise is "AI news for the creative industries, every morning." and the motto "Creativity, AI and money, simplified."; every piece is a 5 Whys ladder (content-engine `docs/FIVE-WHYS.md`), with no predictions, calls, odds or scores; the reader is in `docs/NORTH_STAR.md`; follow.the.money, under.the.hood and mind.the.gap stay internal routing and never appear on a new public surface; one email a week, every Saturday, goes to all subscribers, and it is called Brain Food, its subject line opening "Brain Food: " (Ruling, Krish, 2026-12-01: "Agreed with Brain Food"; never "AI Brain Food"); the site's front page leads with today in three, each story picked by the Edition's curation judge for an idea, another angle and a question to sit with, and its splash reads "Brain Food for visionaries and creatives" (Ruling, Krish, 2026-12-01: "Love it all"); the one place Krish is named is the Saturday email's signed footnote and opener (growth `docs/V5-REBRAND.md`, section 3).
 
 Positioning (approved by Krish, 27 Nov 2026):
 

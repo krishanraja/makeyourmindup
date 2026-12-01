@@ -88,6 +88,24 @@ judgement into popularity prediction.
 Deliberately the same shape as the website award panel, so one standard runs
 across the business. **A veto is never cleared by out-voting the judge.**
 
+## The Edition's curation gate (Ruling, Krish, 2026-12-01)
+
+The ten judges above clear signature pieces. The daily Edition's news stories pass a separate, permanent gate that
+content-engine runs (`apps/control-plane/api/_judges/roster.ts`, gate `curation`; `docs/HUB-PIPELINE.md`), because
+Krish asked that every story be "qualified for being helpful for creativity, neurodivergence, and critical thinking".
+Four judges score each story blind, after the fact gate:
+
+| Judge | Asks |
+|---|---|
+| An idea | Does it give a creative reader something to make or try? |
+| Another angle | Does it offer a lateral, non-obvious way to see it? |
+| A question | Does it leave an honest open question worth thinking through? |
+| The prosecutor | Is this just plain news, with nothing to think about? |
+
+A story passes when the prosecutor clears it and at least two lenses score 7 or more. The lenses it cleared ship with
+the story and show on the site. The writer, never a judge, adds one question to sit with; the kill list and the
+no-preaching check run on it, and a question that fails is dropped. The gate runs whole or not at all, like this panel.
+
 ## A judge never authors
 
 Naming the failure and its location is the job. Supplying the fix is not,
