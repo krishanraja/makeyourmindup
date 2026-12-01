@@ -44,11 +44,15 @@ Retired from logos: v4-ink, v9-ink, v10, v10-ink, v6, v6-ink: the on-light varia
 | File | Family | Use |
 |---|---|---|
 | `fonts/Anton-Regular.ttf` | Anton | Cover and video headlines, one face per headline |
-| `fonts/Archivo-Variable.ttf` | Archivo | Structure and video captions |
+| `fonts/Archivo-Variable.ttf` | Archivo | Structure and quoted answers |
 | `fonts/Fraunces-Upright-Variable.ttf` | Fraunces | Site and share-card headlines, the human line |
 | `fonts/Fraunces-Italic-Variable.ttf` | Fraunces Italic | The motto and asides |
 | `fonts/DMMono-Regular.ttf` | DM Mono | Labels, data, sources, timestamps |
 | `fonts/DMMono-Medium.ttf` | DM Mono Medium | Labels that need weight |
+
+Video captions and lock-ups are set in Outfit, one family a frame, emphasis by weight and slant (ruled 1 Dec
+2026). content-engine holds the font (`config/ve/fonts.json`, role `caption`); it is not in
+this zip.
 
 The licences are beside the fonts (SIL Open Font License). `colours/` holds every colour and its one job.
 
