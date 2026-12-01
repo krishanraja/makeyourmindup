@@ -1,0 +1,18 @@
+@property --pac-m { syntax: '<angle>'; inherits: false; initial-value: 30deg; }
+.pac { --pac: 20px; position: relative; display: inline-flex; align-items: center; width: calc(var(--pac) * 1.9); height: var(--pac); flex: none; color: inherit; }
+.pac-body { position: relative; z-index: 1; width: var(--pac); height: var(--pac); border-radius: 50%; flex: none;
+  background: conic-gradient(from calc(90deg + var(--pac-m)), currentColor 0 calc(360deg - 2 * var(--pac-m)), transparent 0);
+  animation: pac-chomp 0.34s ease-in-out infinite alternate; }
+.pac-dots { position: absolute; left: calc(var(--pac) * 0.5); right: 0; top: 50%; height: calc(var(--pac) * 0.24); transform: translateY(-50%); overflow: hidden; }
+.pac-dots b { position: absolute; top: 0; width: calc(var(--pac) * 0.22); height: calc(var(--pac) * 0.22); border-radius: 50%; background: currentColor;
+  animation: pac-eat 1.36s linear infinite; }
+.pac-dots b:nth-child(1) { animation-delay: 0s; }
+.pac-dots b:nth-child(2) { animation-delay: -0.34s; }
+.pac-dots b:nth-child(3) { animation-delay: -0.68s; }
+.pac-dots b:nth-child(4) { animation-delay: -1.02s; }
+@keyframes pac-chomp { from { --pac-m: 4deg; } to { --pac-m: 38deg; } }
+@keyframes pac-eat { from { left: 100%; opacity: 1; } 85% { opacity: 1; } to { left: 0%; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .pac-body, .pac-dots b { animation: none; }
+  .pac-dots b:nth-child(1) { left: 30%; } .pac-dots b:nth-child(2) { left: 60%; } .pac-dots b:nth-child(3) { left: 90%; } .pac-dots b:nth-child(4) { display: none; }
+}
