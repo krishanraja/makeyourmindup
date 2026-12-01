@@ -86,7 +86,12 @@ async function checkCards(width) {
     await page.locator('.k-menu .k-mrow').nth(1).click()
     assert.equal(await page.locator('.k-chip[aria-pressed="true"]').textContent().then((t) => t.trim() !== 'All six industries'), true, 'menu recuts the edition')
     await page.locator('.k-fab').click()
-    await page.locator('.bf-sheet input[type=email]').waitFor()
+    await page.locator('.k-top.on input[type=email]').waitFor()
+    assert.notEqual(await page.evaluate(() => document.activeElement?.type), 'email', 'Brain Food never grabs focus on its own')
+    const y = await page.evaluate(() => document.body.style.top)
+    await page.keyboard.press('Escape')
+    assert.equal(await page.evaluate(() => document.body.style.position), '', 'the page is unpinned on close')
+    void y
   } finally {
     await context.close()
   }
@@ -122,7 +127,7 @@ async function checkFront(width) {
   try {
     const p = await plain.newPage()
     await p.goto(url)
-    for (const selector of width <= 760 ? ['.k-big', '.k-tcard', '.k-row', '.k-fab'] : ['.c-open h1', '.c-story', '.c-done', '#subscribe']) {
+    for (const selector of width <= 760 ? ['.k-brand', '.k-tcard', '.k-row', '.k-fab'] : ['.c-open h1', '.c-story', '.c-done', '#subscribe']) {
       assert(await p.locator(selector).first().isVisible(), 'Server-rendered ' + selector)
     }
     assert.equal(await p.locator('.splash').isVisible(), false, 'no splash without scripts')

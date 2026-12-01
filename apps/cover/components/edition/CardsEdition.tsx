@@ -7,7 +7,7 @@ import { recut, story as toStory } from '@/lib/edition'
 import { storyPath } from '@/lib/desks'
 import { Listen } from './Reading'
 import { Picture } from './Story'
-import { openSubscribe } from './Subscribe'
+import { SubscribeForm } from './Subscribe'
 import './cards.css'
 
 /**
@@ -31,6 +31,7 @@ const day = (d: string, long = false) =>
   new Date(d.length === 7 ? d + '-01' : d)
     .toLocaleDateString('en-GB', long ? { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' } : { day: 'numeric', month: 'short', timeZone: 'UTC' })
     .replace(',', '')
+const THIS_WEEK = 'This week'
 
 const pictureOf = (s: Story) => s.art?.url || s.portrait?.url || null
 
@@ -58,7 +59,7 @@ function Thumb({ src, label, size = 64 }: { src: string | null; label: string; s
   )
 }
 
-type Open = { kind: 'story'; group: 'three' | 'rest'; i: number } | { kind: 'menu' } | null
+type Open = { kind: 'story'; group: 'three' | 'rest'; i: number } | { kind: 'menu' } | { kind: 'bf' } | null
 
 export function CardsEdition({
   snapshot,
@@ -93,18 +94,27 @@ export function CardsEdition({
   }, [])
 
   const close = useCallback(() => setOpen(null), [])
+  // Lock the page under an open card without moving it: pin the body where it is, put it back exactly on close.
+  const isOpen = open !== null
   useEffect(() => {
-    if (!open) return
-    const html = document.documentElement
-    const was = html.style.overflow
-    html.style.overflow = 'hidden'
+    if (!isOpen) return
+    const y = window.scrollY,
+      b = document.body.style
+    const was = { position: b.position, top: b.top, left: b.left, right: b.right, width: b.width }
+    Object.assign(b, { position: 'fixed', top: -y + 'px', left: '0', right: '0', width: '100%' })
     const key = (e: KeyboardEvent) => e.key === 'Escape' && close()
     document.addEventListener('keydown', key)
     return () => {
-      html.style.overflow = was
+      Object.assign(b, was)
+      window.scrollTo(0, y)
       document.removeEventListener('keydown', key)
     }
-  }, [open, close])
+  }, [isOpen, close])
+
+  // makeyourmindup.ai/?subscribe opens Brain Food straight away (other pages link here).
+  useEffect(() => {
+    if (new URLSearchParams(location.search).has('subscribe')) setOpen({ kind: 'bf' })
+  }, [])
 
   // Pull the sheet down at the top of the page and the mark splits open behind it.
   useEffect(() => {
@@ -161,20 +171,28 @@ export function CardsEdition({
       <header className="k-bar">
         <button className="k-round" type="button" aria-label="Industries and pages" onClick={() => setOpen({ kind: 'menu' })}>
           <svg viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M4 7h12M4 13h8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+            <path d="M4 7h12M4 13h8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
           </svg>
         </button>
-        <span className="k-bar-title" aria-hidden={!collapsed}>
-          Today
-        </span>
+        <a className="k-markbtn" href="/" aria-label="Make Your Mind Up, today">
+          <svg viewBox="12 17 88 86" aria-hidden="true">
+            <path d="M50 17a38 38 0 0 0 0 76z" fill="#F4EFE4" />
+            <path d="M62 27a38 38 0 0 1 0 76z" fill="#7EF0C0" />
+          </svg>
+          <span className="k-bar-title">Today</span>
+        </a>
         <span className="k-listen">
           <Listen key={desk} stories={three} edition="Morning edition" />
         </span>
       </header>
 
       <div className="k-band">
-        <h1 className="k-big">Today</h1>
-        <p className="k-date">{day(snapshot.edition_date, true)} · Morning edition</p>
+        <h1 className="k-brand">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/hub/wordmark.svg" alt="Make Your Mind Up" width={300} height={29} />
+        </h1>
+        <p className="k-motto">Creativity, AI and money, simplified.</p>
+        <p className="k-date">{day(snapshot.edition_date, true)}</p>
         <div className="k-mark" ref={mark} aria-hidden="true">
           <svg viewBox="12 17 88 86">
             <path className="l" d="M50 17a38 38 0 0 0 0 76z" fill="#F4EFE4" />
@@ -260,7 +278,7 @@ export function CardsEdition({
       </main>
 
       <div className="k-fade" aria-hidden="true" />
-      <button className="k-fab" type="button" onClick={openSubscribe}>
+      <button className="k-fab" type="button" onClick={() => setOpen({ kind: 'bf' })}>
         <svg viewBox="0 0 20 20" aria-hidden="true">
           <path d="M3 5.5h14v9H3z M3 6l7 5 7-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
         </svg>
@@ -324,10 +342,7 @@ export function CardsEdition({
                   onClick={() => {
                     if (open?.kind !== 'story') return
                     if (open.i < list.length - 1) setOpen({ ...open, i: open.i + 1 })
-                    else {
-                      close()
-                      setTimeout(openSubscribe, 350)
-                    }
+                    else setOpen({ kind: 'bf' })
                   }}
                 >
                   {open?.kind === 'story' && open.i < list.length - 1 ? 'Next story' : 'Done for today'}
@@ -340,6 +355,28 @@ export function CardsEdition({
             </div>
           </>
         )}
+      </section>
+
+      <section className={'k-top' + (open?.kind === 'bf' ? ' on' : '')} role="dialog" aria-modal="true" aria-labelledby="k-bf-h" aria-hidden={open?.kind !== 'bf'}>
+        <div className="k-top-bar">
+          <span className="k-top-k">The Saturday email</span>
+          <button type="button" className="k-x" aria-label="Close" onClick={close}>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
+        <h2 id="k-bf-h" className="k-bf-h">Brain Food</h2>
+        <p className="k-bf-p">The week's best, in one email every Saturday. Free, and nothing else lands in your inbox.</p>
+        {open?.kind === 'bf' && <SubscribeForm tone="dark" />}
+        <div className="k-bf-week" aria-label={THIS_WEEK + ' in Brain Food'}>
+          {three.map((s) => (
+            <span key={s.item.id} className="k-bf-q">
+              <Thumb src={pictureOf(s)} label={s.item.source} size={48} />
+              <span>{s.item.question || s.item.headline}</span>
+            </span>
+          ))}
+        </div>
       </section>
 
       <section className={'k-card k-menu' + (open?.kind === 'menu' ? ' on' : '')} role="dialog" aria-modal="true" aria-label="Industries and pages" aria-hidden={open?.kind !== 'menu'}>
