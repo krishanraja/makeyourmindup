@@ -5,7 +5,7 @@ import type { Desk, Item, Piece, Sector, Snapshot } from '@/lib/hub'
 import type { Story } from '@/lib/edition'
 import { recut, story as toStory } from '@/lib/edition'
 import { storyPath } from '@/lib/desks'
-import { Listen } from './Reading'
+import { Pac } from '../Pac'
 import { Picture } from './Story'
 import { SubscribeForm } from './Subscribe'
 import './cards.css'
@@ -127,6 +127,7 @@ export function CardsEdition({
       const y = Math.max(0, d) * 0.45
       el.style.transform = y ? `translateY(${y}px)` : ''
       m.style.setProperty('--open', String(Math.min(1, y / 90)))
+      m.dataset.ready = y >= 90 ? '1' : ''
     }
     const start = (e: TouchEvent) => {
       if (window.scrollY > 0 || reduced || (e.target as Element).closest('.k-chips')) return
@@ -144,6 +145,12 @@ export function CardsEdition({
       if (y0 === null) return
       y0 = null
       el.classList.add('spring')
+      if (m.dataset.ready) {
+        m.dataset.loading = '1'
+        el.style.transform = 'translateY(70px)'
+        location.reload()
+        return
+      }
       pull(0)
     }
     el.addEventListener('touchstart', start, { passive: true })
@@ -181,9 +188,7 @@ export function CardsEdition({
           </svg>
           <span className="k-bar-title">Today</span>
         </a>
-        <span className="k-listen">
-          <Listen key={desk} stories={three} edition="Morning edition" />
-        </span>
+        <span className="k-bar-gap" aria-hidden="true" />
       </header>
 
       <div className="k-band">
@@ -194,11 +199,10 @@ export function CardsEdition({
         <p className="k-motto">Creativity, AI and money, simplified.</p>
         <p className="k-date">{day(snapshot.edition_date, true)}</p>
         <div className="k-mark" ref={mark} aria-hidden="true">
-          <svg viewBox="12 17 88 86">
-            <path className="l" d="M50 17a38 38 0 0 0 0 76z" fill="#F4EFE4" />
-            <path className="r" d="M62 27a38 38 0 0 1 0 76z" fill="#7EF0C0" />
-          </svg>
-          <span>Make your mind up</span>
+          <i className="k-spin" />
+          <span className="k-pull">Pull to refresh</span>
+          <span className="k-release">Release to refresh</span>
+          <span className="k-loading">Refreshing</span>
         </div>
       </div>
 
@@ -279,10 +283,8 @@ export function CardsEdition({
 
       <div className="k-fade" aria-hidden="true" />
       <button className="k-fab" type="button" onClick={() => setOpen({ kind: 'bf' })}>
-        <svg viewBox="0 0 20 20" aria-hidden="true">
-          <path d="M3 5.5h14v9H3z M3 6l7 5 7-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-        </svg>
-        Brain Food
+        <Pac />
+        Brain Food: Weekly Digest
       </button>
 
       <div className={'k-scrim' + (open ? ' on' : '')} onClick={close} aria-hidden="true" />
@@ -359,17 +361,17 @@ export function CardsEdition({
 
       <section className={'k-top' + (open?.kind === 'bf' ? ' on' : '')} role="dialog" aria-modal="true" aria-labelledby="k-bf-h" aria-hidden={open?.kind !== 'bf'}>
         <div className="k-top-bar">
-          <span className="k-top-k">The Saturday email</span>
+          <span className="k-top-k"><Pac className="pac-sm" /> Every Saturday</span>
           <button type="button" className="k-x" aria-label="Close" onClick={close}>
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round" />
             </svg>
           </button>
         </div>
-        <h2 id="k-bf-h" className="k-bf-h">Brain Food</h2>
+        <h2 id="k-bf-h" className="k-bf-h">Brain Food: Weekly Digest</h2>
         <p className="k-bf-p">The week's best, in one email every Saturday. Free, and nothing else lands in your inbox.</p>
         {open?.kind === 'bf' && <SubscribeForm tone="dark" />}
-        <div className="k-bf-week" aria-label={THIS_WEEK + ' in Brain Food'}>
+        <div className="k-bf-week" aria-label={THIS_WEEK + ' in Brain Food: Weekly Digest'}>
           {three.map((s) => (
             <span key={s.item.id} className="k-bf-q">
               <Thumb src={pictureOf(s)} label={s.item.source} size={48} />

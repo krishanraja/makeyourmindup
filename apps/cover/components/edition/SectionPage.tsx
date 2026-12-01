@@ -3,6 +3,7 @@ import { type Crumb, breadcrumbs } from '@/lib/discovery'
 import { StructuredData } from '../StructuredData'
 import { EditionMotion } from './EditionMotion'
 import { EditionLinks } from './EditionLinks'
+import { Pac } from '../Pac'
 import './edition.css'
 import './discovery.css'
 
@@ -19,7 +20,7 @@ export function SectionPage({ title, crumb, children, ticker, nodes = [] }: {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="sp-word" src="/hub/wordmark.svg" alt="Make Your Mind Up" width={207} height={20} />
         </a>
-        <a className="sp-sub" href="/?subscribe">Brain Food</a>
+        <a className="sp-sub" href="/?subscribe" aria-label="Brain Food: Weekly Digest"><Pac /><span className="sp-sub-t">Brain Food: Weekly Digest</span></a>
       </div>
       {ticker}
     </header>

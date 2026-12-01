@@ -7,7 +7,8 @@ import { EditionLinks } from './EditionLinks'
 import { StoryList } from './StoryList'
 import { storyPath } from '@/lib/desks'
 import { recut } from '@/lib/edition'
-import { FullFeed, Listen } from './Reading'
+import { FullFeed } from './Reading'
+import { Pac } from '../Pac'
 import { Credit, Picture, Source } from './Story'
 import { SubscribeForm, SubscribeSheet, openSubscribe } from './Subscribe'
 import { CardsEdition } from './CardsEdition'
@@ -144,11 +145,9 @@ export default function Edition({
                 <span className="lg">{dayLabel(snapshot.edition_date)} · Morning edition</span>
                 <span className="sm">{dayLabel(snapshot.edition_date, true)}</span>
               </span>
-              <span className="c-listen">
-                <Listen key={desk} stories={three} edition="Morning edition" />
-              </span>
               <button className="c-sub" type="button" onClick={openSubscribe}>
-                Subscribe free
+                <Pac />
+                Brain Food: Weekly Digest
               </button>
             </div>
           </header>
@@ -180,7 +179,7 @@ export default function Edition({
               <div>
                 <h2 id="doneH">That's today. You're done.</h2>
                 <p>
-                  Get <b>Brain Food</b>, the week's best in one email every Saturday. Free.
+                  Get <b>Brain Food: Weekly Digest</b>, the week's best in one email every Saturday. Free.
                 </p>
               </div>
               <SubscribeForm />

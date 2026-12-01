@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react'
 import { subscribeUrl } from '@/lib/content'
+import { Pac } from '../Pac'
 
 /** Any element can open the sheet: dispatch this event (the header's Subscribe button does). */
 export const OPEN_SUBSCRIBE = 'mymu:subscribe'
@@ -39,7 +40,7 @@ export function SubscribeForm({ autoFocus = false, tone = 'light' }: { autoFocus
   if (status === 'done')
     return (
       <p className={'bf-done ' + tone} role="status">
-        You're in. The first Brain Food lands on Saturday.
+        You're in. Your first Brain Food: Weekly Digest lands on Saturday.
       </p>
     )
   return (
@@ -100,8 +101,8 @@ export function SubscribeSheet() {
             <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.6" fill="none" />
           </svg>
         </button>
-        <span className="bf-k">The Saturday email</span>
-        <h2 id="bf-h">Brain Food</h2>
+        <span className="bf-k"><Pac /> Every Saturday</span>
+        <h2 id="bf-h">Brain Food: Weekly Digest</h2>
         <p>The week's best, in one email every Saturday. Free, and nothing else lands in your inbox.</p>
         <SubscribeForm autoFocus />
       </section>
