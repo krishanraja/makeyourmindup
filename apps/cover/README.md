@@ -31,8 +31,10 @@ The production server listens on port 3100. For development, use `npm run dev`. 
 | `content/edition-notes.json` | The mock's editorial choices, attributed portraits, treatments and sourced answers for this fixture. Live editions use their own items. |
 | `lib/edition.ts` | Chooses the sector lead and order, reserves images and assigns treatments. Matches reader questions against stories in the selected room. |
 | `lib/rss.ts` | Reads Substack's archive and feed, joins video and series metadata by article URL and selects the latest three pieces. A failed loader uses pieces supplied with the published snapshot. |
-| `components/edition/` | The front page, rooms, markets, Listen control and full feed. Listen reads this cut aloud with the browser's speech synthesis when available. |
+| `components/edition/` | The calm front page (`Edition.tsx`, `calm.css`), the Brain Food subscribe sheet and form (`Subscribe.tsx`), the full feed, the desks' markets and the Listen control. Listen reads this cut aloud with the browser's speech synthesis when available. |
 | `public/hub/`, `app/fonts/` | Stills, credited Commons portraits, the wordmark and the self-hosted fonts served by next/font. |
+| `components/Splash.tsx`, `lib/square-mark.ts` | The first-visit splash and the v5 square mark it fills. |
+| `app/api/subscribe/` | One-step Brain Food sign-up through Substack's free sign-up, with the prefilled Substack page as fallback. |
 | `app/members/`, `members-files/` | The existing members gate and protected files. Files stay outside public. |
 
 The page revalidates every 900 seconds. The subscribe form sends only the email field with a GET to the publication's Substack. The publisher's structured data identifies the organisation. Legal pages, robots, sitemap and llms.txt retain their own routes.
