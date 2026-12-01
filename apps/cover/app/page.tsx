@@ -1,4 +1,5 @@
 import Edition from '@/components/edition/Edition'
+import { Splash } from '@/components/Splash'
 import { loadEdition, fixturePieces } from '@/lib/hub'
 import { latestPosts, postKey } from '@/lib/rss'
 
@@ -32,5 +33,10 @@ export default async function Page() {
     : edition.snapshot.pieces.length
       ? edition.snapshot.pieces
       : fixturePieces
-  return <Edition {...edition} pieces={pieces} />
+  return (
+    <>
+      <Splash />
+      <Edition {...edition} pieces={pieces} />
+    </>
+  )
 }

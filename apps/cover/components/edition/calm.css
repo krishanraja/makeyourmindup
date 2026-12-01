@@ -1,0 +1,130 @@
+/* The calm front page (approved by Krish, 1 Dec 2026): today in three, one question to sit with on each,
+   and Brain Food one step away on every screen. Scoped to .calm so the feed, desks and archive keep their own styles. */
+.calm {
+  --c-line: rgba(244, 239, 228, 0.12);
+  --c-soft: rgba(244, 239, 228, 0.74);
+  --c-faint: rgba(244, 239, 228, 0.56);
+  --c-raised: #111d19;
+  color: var(--cream);
+  font: 400 17px/1.6 var(--font-sans), system-ui, sans-serif;
+}
+.calm .c-head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--ink) 92%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--c-line); }
+.calm .c-bar { max-width: 1120px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 16px; }
+.calm .c-home { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; }
+.calm .c-when { flex: 1; min-width: 0; font: 400 12px/1.4 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--c-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.calm .c-when .sm { display: none; }
+.calm .c-sub { min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--mint); color: var(--ink);
+  font: 600 15px/1 var(--font-sans), sans-serif; cursor: pointer; white-space: nowrap; }
+.calm .c-sub:hover { filter: brightness(1.05); }
+
+.calm .c-wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+.calm .c-open { padding: 72px 0 8px; }
+.calm .c-open h1 { margin: 0; font: 400 clamp(44px, 7vw, 72px)/1.02 var(--font-fraunces), Georgia, serif; letter-spacing: -0.02em; }
+.calm .c-open h1 em { font-weight: 300; }
+.calm .c-open > p { margin: 18px 0 0; color: var(--c-soft); max-width: 52ch; }
+.calm .c-for { margin-top: 26px; display: inline-flex; align-items: center; gap: 10px;
+  font: 400 12px/1 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-faint); }
+.calm .c-for select { appearance: none; -webkit-appearance: none; min-height: 44px; padding: 0 38px 0 16px; border-radius: 999px;
+  border: 1px solid var(--c-line); color: var(--cream); font: inherit; letter-spacing: 0.1em; cursor: pointer;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23f4efe4' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 16px center; }
+.calm .c-for select option { color: #0c1512; }
+
+.calm .c-story { margin-top: 44px; padding-top: 52px; border-top: 1px solid var(--c-line); }
+.calm .c-fig { margin: 0 0 26px; }
+.calm .c-fig img { width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover; display: block; border-radius: 4px; }
+.calm .c-cap, .calm .c-fig .credit { margin-top: 8px; font: 400 11px/1.4 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-faint); }
+.calm .c-fig .credit { text-transform: none; letter-spacing: 0.02em; }
+.calm .c-kicker { display: flex; align-items: baseline; gap: 14px; font: 400 12px/1.4 var(--font-mono), monospace; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--c-faint); }
+.calm .c-n { font: italic 300 30px/1 var(--font-fraunces), serif; color: var(--cream); letter-spacing: 0; }
+.calm .c-story h2 { margin: 16px 0 0; font: 450 clamp(30px, 4.4vw, 42px)/1.1 var(--font-fraunces), Georgia, serif; letter-spacing: -0.015em; }
+.calm .c-story h2 a { color: inherit; text-decoration: none; }
+.calm .c-story h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.calm .c-dek { margin: 20px 0 0; font-size: 19px; line-height: 1.6; }
+.calm .c-why { margin: 14px 0 0; color: var(--c-soft); }
+.calm .c-why b { color: var(--cream); font-weight: 500; }
+.calm .c-sit { margin: 28px 0 0; padding: 26px 28px; background: var(--c-raised); border-radius: 6px; }
+.calm .c-sit-k { font: 400 12px/1.4 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mint); }
+.calm .c-q { margin: 12px 0 0; font: italic 350 clamp(21px, 2.6vw, 25px)/1.38 var(--font-fraunces), serif; }
+.calm .c-lens { margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.calm .c-lens li { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px; border: 1px solid var(--c-line);
+  border-radius: 999px; color: var(--c-soft); font: 400 11px/1 var(--font-mono), monospace; letter-spacing: 0.12em; text-transform: uppercase; }
+.calm .c-lens li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
+.calm .c-story .prov { margin-top: 18px; color: var(--c-faint); font: 400 12px/1.6 var(--font-mono), monospace; letter-spacing: 0.1em; }
+
+.calm .c-done { margin: 72px 0 0; padding: 44px 36px; border-radius: 8px; background: var(--cream); color: var(--ink); }
+.calm .c-done h2 { margin: 0; font: 400 clamp(30px, 4vw, 40px)/1.1 var(--font-fraunces), serif; letter-spacing: -0.015em; }
+.calm .c-done p { margin: 12px 0 0; color: rgba(12, 21, 18, 0.74); max-width: 46ch; }
+.calm .c-done p b { color: var(--ink); font-weight: 600; }
+
+.calm .c-rest { margin-top: 56px; }
+.calm .c-rest h2, .calm .c-pieces h2 { margin: 0 0 12px; font: 400 12px/1.4 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-faint); }
+.calm .c-more { margin: 56px 0 0; display: grid; }
+.calm .c-more a, .calm .c-more button { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; width: 100%;
+  padding: 0; border: 0; border-top: 1px solid var(--c-line); background: none; color: var(--cream); text-align: left; text-decoration: none;
+  font: 400 20px/1.3 var(--font-fraunces), serif; cursor: pointer; }
+.calm .c-more span { color: var(--c-faint); font: 400 12px/1 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
+.calm .c-more a:hover, .calm .c-more button:hover { color: var(--mint); }
+.calm .c-pieces { margin-top: 48px; }
+.calm .c-pieces ul { margin: 0; padding: 0; list-style: none; }
+.calm .c-pieces li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-top: 1px solid var(--c-line); }
+.calm .c-pieces li a { color: var(--cream); text-decoration: none; font: 400 18px/1.35 var(--font-fraunces), serif; }
+.calm .c-pieces li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.calm .c-pieces li span { flex: none; color: var(--c-faint); font: 400 11px/1.4 var(--font-mono), monospace; letter-spacing: 0.12em; text-transform: uppercase; }
+.calm .c-foot { margin-top: 64px; padding: 28px 0 80px; border-top: 1px solid var(--c-line); color: var(--c-faint); font-size: 14px; display: grid; gap: 14px; }
+.calm .c-foot .edition-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.calm .c-foot a { color: var(--c-soft); }
+
+/* Brain Food: the one-step form, used in the end-of-edition block and in the sheet */
+.bf-form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.bf-form input { flex: 1 1 240px; min-width: 0; min-height: 52px; padding: 0 18px; border-radius: 999px; border: 1.5px solid rgba(12, 21, 18, 0.25);
+  background: #fff; color: #0c1512; font: 400 17px/1 var(--font-sans), sans-serif; }
+.bf-form input[aria-invalid] { border-color: #b3261e; }
+.bf-form button { min-height: 52px; padding: 0 24px; border: 0; border-radius: 999px; background: #0c1512; color: #f4efe4;
+  font: 600 16px/1 var(--font-sans), sans-serif; cursor: pointer; }
+.bf-form button[disabled] { opacity: 0.7; cursor: progress; }
+.bf-note { flex-basis: 100%; margin: 2px 0 0; font: 400 11px/1.4 var(--font-mono), monospace; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(12, 21, 18, 0.64); }
+.bf-done { margin: 24px 0 0; font: 400 22px/1.3 var(--font-fraunces), serif; color: #0c1512; }
+.bf-layer { position: fixed; inset: 0; z-index: 60; }
+.bf-scrim { position: absolute; inset: 0; background: rgba(7, 13, 11, 0.62); }
+.bf-sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #f4efe4; color: #0c1512; border-radius: 20px 20px 0 0;
+  padding: 26px 22px calc(28px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.3); animation: bf-up 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
+.bf-sheet h2 { margin: 6px 0 0; font: 400 34px/1.1 var(--font-fraunces), serif; letter-spacing: -0.015em; }
+.bf-sheet > p { margin: 8px 0 0; color: rgba(12, 21, 18, 0.74); }
+.bf-k { font: 500 12px/1 var(--font-mono), monospace; letter-spacing: 0.16em; text-transform: uppercase; color: #2f7d5c; }
+.bf-close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 0; background: none; color: #0c1512; cursor: pointer; }
+@keyframes bf-up { from { transform: translateY(100%); } to { transform: none; } }
+@media (min-width: 641px) {
+  .bf-sheet { left: 50%; right: auto; bottom: auto; top: 50%; width: 520px; transform: translate(-50%, -50%); border-radius: 16px; padding: 40px 44px;
+    animation: bf-in 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes bf-in { from { opacity: 0; transform: translate(-50%, -46%); } to { opacity: 1; transform: translate(-50%, -50%); } }
+}
+@media (prefers-reduced-motion: reduce) { .bf-sheet { animation: none; } }
+
+@media (min-width: 1024px) {
+  .calm .c-wrap { max-width: 1120px; }
+  .calm .c-story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: start; }
+  .calm .c-story:not(:has(.c-fig)) { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+  .calm .c-fig { margin: 0; position: sticky; top: 96px; }
+  .calm .c-fig img { aspect-ratio: 4 / 3; }
+  .calm .c-done { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 48px; align-items: center; padding: 52px 56px; }
+  .calm .c-done .bf-form, .calm .c-done .bf-done { margin-top: 0; }
+  .calm .c-more, .calm .c-pieces, .calm .c-rest, .calm .c-foot { max-width: 760px; }
+}
+@media (max-width: 640px) {
+  .calm { font-size: 16px; }
+  .calm .c-bar { padding: 8px 16px; gap: 10px; }
+  .calm .c-listen { display: none; }
+  .calm .c-when .lg { display: none; }
+  .calm .c-when .sm { display: inline; }
+  .calm .c-wrap { padding: 0 16px; }
+  .calm .c-open { padding-top: 40px; }
+  .calm .c-story { padding-top: 40px; }
+  .calm .c-sit { padding: 22px 20px; }
+  .calm .c-done { padding: 32px 22px; }
+}
+@media (max-width: 640px) {
+  .calm .c-pieces li { flex-direction: column; gap: 6px; }
+}

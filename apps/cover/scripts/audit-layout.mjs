@@ -63,46 +63,30 @@ async function overflow(page) {
   })
 }
 
-async function checkMotion(width) {
+// The front page (the calm edition, 1 Dec 2026): it renders without scripts, the splash stays hidden for crawlers
+// and repeat visitors, the industry choice recuts today's three, and Subscribe opens the one-step Brain Food sheet.
+async function checkFront(width) {
   const context = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 800 } })
   const page = await context.newPage()
   try {
     await page.goto(url)
     await page.evaluate(() => document.fonts.ready)
-    const strip = page.locator('.movers')
-    const track = strip.locator('.tape-track')
-    await strip.locator('.tape-group[aria-hidden="true"]').first().waitFor()
-    const symbols = await strip.locator('.tape-group:first-child .sym').allTextContents()
-    await page.locator('#all24').click()
-    const board = await page.locator('#board .srow > :first-child').allTextContents()
-    assert.deepEqual(symbols.toSorted(), board.toSorted())
-    await page.locator('#all24').click()
-    await page.mouse.move(0, 0)
-    const start = await track.evaluate(el => getComputedStyle(el).transform)
-    await page.waitForTimeout(150)
-    assert.notEqual(await track.evaluate(el => getComputedStyle(el).transform), start)
-    for (const pause of [() => strip.hover(), () => strip.focus()]) {
-      await pause()
-      assert.equal(await track.evaluate(el => getComputedStyle(el).animationPlayState), 'paused')
-      await page.mouse.move(0, 0)
-    }
-    await page.keyboard.press('Tab')
-    assert.equal(await page.locator('#all24').evaluate(el => el === document.activeElement), true)
-    await page.getByRole('button', { name: 'Music', exact: true }).first().click()
-    const selected = await strip.locator('.tape-group:first-child .sym').allTextContents()
-    const drill = await page.locator('.cos button[data-t]').evaluateAll(els => els.map(el => el.dataset.t))
-    assert.deepEqual(selected.toSorted(), drill.toSorted())
-    const lastRoom = page.locator('.room').last()
-    await lastRoom.scrollIntoViewIfNeeded()
-    await page.locator('.room[data-entered]').last().waitFor()
-    await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.waitForFunction(() => !document.documentElement.classList.contains('motion'))
-    assert.equal(await track.evaluate(el => getComputedStyle(el).transform), 'none')
-    await page.goto(new URL('/music', url).href)
-    if (await page.locator('.market-data').count()) {
-      const list = await page.locator('.market-data tbody th small').allTextContents()
-      assert.deepEqual((await page.locator('.tape-group:first-child .sym').allTextContents()).toSorted(), list.toSorted())
-    }
+    assert.equal(await page.locator('.splash').isVisible(), false, 'splash hidden under automation')
+    const first = await page.locator('.c-story h2').first().textContent()
+    await page.locator('.c-for select').selectOption('music')
+    assert.equal(await page.locator('.c-story .c-kicker').first().textContent().then(t => /music/i.test(t)), true, 'music cut leads with music')
+    assert.notEqual(await page.locator('.c-story h2').first().textContent(), first)
+    await page.locator('.c-sub').click()
+    await page.locator('.bf-sheet input[type=email]').waitFor()
+    assert.equal(await page.locator('.bf-sheet input[type=email]').evaluate(el => el === document.activeElement), true, 'sheet focuses the email field')
+    await page.keyboard.press('Escape')
+    assert.equal(await page.locator('.bf-sheet').count(), 0, 'Escape closes the sheet')
+    await page.locator('.c-feed').click()
+    await page.locator('.flist').waitFor()
+    await page.goto(new URL('/?splash', url).href)
+    assert.equal(await page.locator('.splash').isVisible(), true, '?splash forces the splash')
+    await page.locator('.splash .sp-skip').click()
+    await page.waitForFunction(() => !document.documentElement.classList.contains('splash-on'), null, { timeout: 5000 })
   } finally {
     await context.close()
   }
@@ -110,11 +94,10 @@ async function checkMotion(width) {
   try {
     const p = await plain.newPage()
     await p.goto(url)
-    for (const selector of ['.lead h1', '.movers', '.room', '.thing', '.done', '#subscribe']) {
+    for (const selector of ['.c-open h1', '.c-story', '.c-done', '#subscribe']) {
       assert(await p.locator(selector).first().isVisible(), 'Server-rendered ' + selector)
     }
-    assert.equal(await p.locator('.movers').evaluate(el => getComputedStyle(el).overflowX), 'auto')
-    assert.equal(await p.locator('.tape-group[aria-hidden]').count(), 0)
+    assert.equal(await p.locator('.splash').isVisible(), false, 'no splash without scripts')
   } finally {
     await plain.close()
   }
@@ -122,12 +105,12 @@ async function checkMotion(width) {
 
 let failures = 0
 try {
-  for (const width of [390, 1280]) await checkMotion(width)
+  for (const width of [390, 1280]) await checkFront(width)
   for (const width of widths)
     for (const scale of scales) {
       const page = await pageAt(width, 844)
       await page.goto(url)
-      await page.locator('.movers').waitFor()
+      await page.locator('.c-story').first().waitFor()
       await page.evaluate(async (s) => {
         document.documentElement.style.fontSize = s * 100 + '%'
         await document.fonts.ready
@@ -147,16 +130,14 @@ try {
         ? await page.locator('.edition-links a[href^="/edition/"]').first().getAttribute('href') : null
       const routes = [...(editionLink ? [editionLink] : []), '/music', '/film-tv', '/gaming', '/sport', '/publishing-media', '/art-design', '/creative-24', '/editions']
       await check('front page')
-      await page.locator('#all24').click()
-      await check('all 24')
-      await page.locator('#all24').click()
-      for (const room of await page.locator('.room').all()) {
-        await room.click()
-        await check(await room.getAttribute('data-k'))
+      for (const option of await page.locator('.c-for select option').evaluateAll((els) => els.map((el) => el.value))) {
+        await page.locator('.c-for select').selectOption(option)
+        await check('for ' + option)
       }
-      await page.locator('.cos button').first().click()
-      await check('company detail')
-      await page.locator('.done .ghost').click()
+      await page.locator('.c-sub').click()
+      await check('subscribe sheet')
+      await page.keyboard.press('Escape')
+      await page.locator('.c-feed').click()
       await check('full feed')
       for (const route of routes) {
         const response = await page.goto(new URL(route, url).href)
