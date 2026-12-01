@@ -75,6 +75,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-GB" suppressHydrationWarning className={`${anton.variable} ${sans.variable} ${fraunces.variable} ${mono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "if(matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('motion')" }} />
+        {/* The splash plays on the homepage on a reader's first visit of the day (components/Splash.tsx). ?splash forces it. */}
+        <script dangerouslySetInnerHTML={{ __html: "try{var q=location.search,d=new Date().toISOString().slice(0,10),seen=localStorage.getItem('mymu-splash')==d;if(location.pathname=='/'&&(/[?&]splash\\b/.test(q)||(navigator.webdriver||seen?0:1)))document.documentElement.classList.add('splash-on')}catch(e){}" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, '\\u003c') }} />
         <link rel="alternate" type="application/rss+xml" title="The Edition" href="/edition/feed.xml" />
         <link rel="alternate" type="application/rss+xml" title="makeyourmindup" href={CONFIG.feedUrl} />

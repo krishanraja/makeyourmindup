@@ -3,7 +3,11 @@ kill_list_scope: canon
 ---
 # The Edition
 
-The front page at makeyourmindup.ai is a finite daily edition. Readers choose a sector to change the lead, today's three stories, their why-lines, the market board and the questions they can ask. The Creative 24 board opens inline. Everything today opens a full-page reading view and returns the reader to their place.
+The front page at makeyourmindup.ai is a calm daily edition (approved by Krish, 1 Dec 2026): today in three stories, each with its why-line and, when content-engine supplies one, a question to sit with and the curation lenses it cleared (an idea, another angle, a question). Readers choose their industry from one control. Everything else today opens a full-page reading view and returns the reader to their place. The Creative 24 board lives at `/creative-24`.
+
+On a reader's first visit of the day the splash plays: ink rises inside the square mark and "Brain Food, for visionaries and creatives" soaks in beneath it, then the sheet lifts (`components/Splash.tsx`). It is hidden without scripts, under automation and for repeat visitors that day; `/?splash` forces it.
+
+Subscribe is one step from every screen: the header button opens the Brain Food sheet and the end of the edition carries the same form. Both post to `/api/subscribe`, which sends the email to the Substack free sign-up and, if Substack refuses, falls back to Substack's own subscribe page with the email prefilled.
 
 ## Run locally
 
@@ -55,7 +59,7 @@ The route checks today's snapshot directly before submitting the edition, homepa
 
 The publication's kill list checks the existing copy and the Edition's fixture and interface text. Its number warnings still need editorial judgement. Tests cover the members gate, catalogue, snapshot validation, fallback, every sector cut, attribution, image reuse and cited retrieval.
 
-The layout audit checks 320, 360, 390 and 412 pixel widths at 100% and 130% text. It exercises each room, the company detail, the expanded ticker, the full feed and every public HTML route added for discovery. Run against a published or locally served fixture snapshot. The horizontal sector selector and feed filter bar scroll within their own bounds.
+The layout audit checks 320, 360, 390, 412 and 1280 pixel widths at 100% and 130% text. It exercises every industry cut, the subscribe sheet, the full feed, the splash and its skip, the page without scripts and every public HTML route added for discovery. Run against a published or locally served fixture snapshot. The horizontal sector selector and feed filter bar scroll within their own bounds.
 
 To save full-page fixture screenshots of the homepage, dated edition, six desks, index and archive at 390 and 1280 pixels, run `npm run shots -- http://localhost:3100 ../../.review/screenshots --discovery`.
 

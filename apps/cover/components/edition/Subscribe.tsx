@@ -1,0 +1,110 @@
+'use client'
+
+import { useEffect, useId, useRef, useState } from 'react'
+import { subscribeUrl } from '@/lib/content'
+
+/** Any element can open the sheet: dispatch this event (the header's Subscribe button does). */
+export const OPEN_SUBSCRIBE = 'mymu:subscribe'
+export const openSubscribe = () => window.dispatchEvent(new Event(OPEN_SUBSCRIBE))
+
+type Status = 'idle' | 'sending' | 'done' | 'error'
+
+/** The one-step form: email in, subscribed, without leaving the page. Falls back to Substack's own page if needed. */
+export function SubscribeForm({ autoFocus = false, tone = 'light' }: { autoFocus?: boolean; tone?: 'light' | 'dark' }) {
+  const id = useId()
+  const input = useRef<HTMLInputElement>(null)
+  const [status, setStatus] = useState<Status>('idle')
+  useEffect(() => {
+    if (autoFocus) input.current?.focus()
+  }, [autoFocus])
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const email = input.current?.value.trim() || ''
+    if (!email) return
+    setStatus('sending')
+    try {
+      const res = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email }),
+      })
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; fallback?: string; reason?: string }
+      if (data.ok) return setStatus('done')
+      if (data.reason === 'email') return setStatus('error')
+      window.location.href = data.fallback || subscribeUrl(email)
+    } catch {
+      window.location.href = subscribeUrl(email)
+    }
+  }
+  if (status === 'done')
+    return (
+      <p className={'bf-done ' + tone} role="status">
+        You're in. The first Brain Food lands on Saturday.
+      </p>
+    )
+  return (
+    <form className={'bf-form ' + tone} onSubmit={submit} noValidate={false}>
+      <label className="sr" htmlFor={id}>
+        Your email
+      </label>
+      <input
+        ref={input}
+        id={id}
+        name="email"
+        type="email"
+        inputMode="email"
+        autoComplete="email"
+        placeholder="you@work.com"
+        required
+        aria-invalid={status === 'error' || undefined}
+        aria-describedby={id + '-note'}
+      />
+      <button type="submit" disabled={status === 'sending'}>
+        {status === 'sending' ? 'Subscribing' : 'Subscribe'}
+      </button>
+      <p className="bf-note" id={id + '-note'}>
+        {status === 'error' ? 'That email does not look right. Try again?' : 'Free · One email a week · Unsubscribe in one tap'}
+      </p>
+    </form>
+  )
+}
+
+/** The sheet the header button opens, on any screen: a bottom sheet on a phone, a centred card on wider screens. */
+export function SubscribeSheet() {
+  const [open, setOpen] = useState(false)
+  const opener = useRef<Element | null>(null)
+  useEffect(() => {
+    const show = () => {
+      opener.current = document.activeElement
+      setOpen(true)
+    }
+    window.addEventListener(OPEN_SUBSCRIBE, show)
+    return () => window.removeEventListener(OPEN_SUBSCRIBE, show)
+  }, [])
+  useEffect(() => {
+    if (!open) return
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    document.addEventListener('keydown', key)
+    return () => {
+      document.removeEventListener('keydown', key)
+      ;(opener.current as HTMLElement | null)?.focus?.()
+    }
+  }, [open])
+  if (!open) return null
+  return (
+    <div className="bf-layer">
+      <div className="bf-scrim" onClick={() => setOpen(false)} aria-hidden="true" />
+      <section className="bf-sheet" role="dialog" aria-modal="true" aria-labelledby="bf-h">
+        <button className="bf-close" type="button" aria-label="Close" onClick={() => setOpen(false)}>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.6" fill="none" />
+          </svg>
+        </button>
+        <span className="bf-k">The Saturday email</span>
+        <h2 id="bf-h">Brain Food</h2>
+        <p>The week's best, in one email every Saturday. Free, and nothing else lands in your inbox.</p>
+        <SubscribeForm autoFocus />
+      </section>
+    </div>
+  )
+}

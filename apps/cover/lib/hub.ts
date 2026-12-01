@@ -26,7 +26,15 @@ export type Item = {
   tickers: string[]
   coverage: number
   image: HubImage | null
+  /** One open question to sit with, written by content-engine's writer, never by a judge. */
+  question?: string
+  /** The curation lenses this story cleared: an idea, another angle, a question. */
+  lenses?: Lens[]
+  /** The curation judges' mean lens score, 0 to 10. Higher leads. */
+  curation?: number
 }
+export const lensKeys = ['idea', 'angle', 'question'] as const
+export type Lens = (typeof lensKeys)[number]
 export type Index = { day_pct: number | null; month_pct: number | null; series: number[] }
 export type Room = { key: Sector; label: string; line: string; story_count: number; index: Index }
 export type Stock = Omit<Index, 'series'> & {
@@ -112,7 +120,15 @@ function item(x: unknown): Item {
     Number(x.coverage) < 1
   )
     throw Error('Invalid story')
-  return { ...x, series: string(x.series) ? x.series : undefined, image: image(x.image) } as Item
+  const lenses = Array.isArray(x.lenses) ? lensKeys.filter((k) => (x.lenses as unknown[]).includes(k)) : []
+  return {
+    ...x,
+    series: string(x.series) ? x.series : undefined,
+    image: image(x.image),
+    question: string(x.question) && x.question.trim().endsWith('?') && x.question.length <= 200 ? x.question.trim() : undefined,
+    lenses: lenses.length ? lenses : undefined,
+    curation: num(x.curation) && x.curation >= 0 && x.curation <= 10 ? x.curation : undefined,
+  } as Item
 }
 
 function piece(x: unknown): Piece[] {

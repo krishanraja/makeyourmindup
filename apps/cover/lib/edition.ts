@@ -74,7 +74,7 @@ export function recut(snapshot: Snapshot, desk: Desk, fixture = false) {
   const items = snapshot.items,
     scoped = room ? items.filter((n) => n.subsector === desk) : items
   const ranked = (list: Item[]) =>
-    [...list].sort((a, b) => b.coverage - a.coverage || b.date.localeCompare(a.date))
+    [...list].sort((a, b) => (b.curation ?? 0) - (a.curation ?? 0) || b.coverage - a.coverage || b.date.localeCompare(a.date))
   const ordered = ranked(scoped).concat(room ? ranked(items.filter((n) => n.subsector !== desk)) : [])
   const first = items.find((n) => n.id === cut?.lead.id) || ordered[0]
   const lead = story(first, fixture, cut?.lead.why)

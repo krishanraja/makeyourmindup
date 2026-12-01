@@ -230,7 +230,13 @@
       },
       "why": "The first big streamer to choose removal over labels. Watch whether Spotify follows or holds its line.",
       "tickers": [],
-      "coverage": 1
+      "coverage": 1,
+      "question": "If a listener cannot hear the difference, what exactly is Tidal removing: the sound, or the way it was made?",
+      "lenses": [
+        "idea",
+        "angle",
+        "question"
+      ]
     },
     {
       "id": "deezer",
@@ -319,7 +325,12 @@
         "url": "/hub/animation.jpg"
       },
       "why": "The studio that litigated against Midjourney is now shipping AI-rendered shows to its own subscribers.",
-      "coverage": 1
+      "coverage": 1,
+      "question": "What changed between suing and shipping: the tool, or who owns what it makes?",
+      "lenses": [
+        "angle",
+        "question"
+      ]
     },
     {
       "id": "netflix",
@@ -378,7 +389,12 @@
       },
       "why": "Consent from a family is not the same as consent from a performer, and voice unions are saying so.",
       "tickers": [],
-      "coverage": 1
+      "coverage": 1,
+      "question": "Whose permission would you want for your own voice, once you are no longer here to give it?",
+      "lenses": [
+        "idea",
+        "question"
+      ]
     },
     {
       "id": "finals",
