@@ -5,6 +5,8 @@ kill_list_scope: canon
 
 The front page at makeyourmindup.ai is a calm daily edition (approved by Krish, 1 Dec 2026): today in three stories, each with its why-line and, when content-engine supplies one, a question to sit with and the curation lenses it cleared (an idea, another angle, a question). Readers choose their industry from one control. Everything else today opens a full-page reading view and returns the reader to their place. The Creative 24 board lives at `/creative-24`.
 
+On a phone (up to 760px) the same edition is the card edition (`components/edition/CardsEdition.tsx`, `cards.css`; approved by Krish, 1 Dec 2026): a fixed bar with a title that folds into it, one sheet holding today's three as picture cards and every other story as a row with its thumbnail (a story with no picture shows its source as type), a card per story that slides up with Next story, a menu of the industries with their pictures and counts, a Brain Food button, and a pull-down that splits the mark open. Above 760px the calm layout below shows instead.
+
 On a reader's first visit of the day the splash plays: ink rises inside the square mark and "Brain Food, for visionaries and creatives" soaks in beneath it, then the sheet lifts (`components/Splash.tsx`). It is hidden without scripts, under automation and for repeat visitors that day; `/?splash` forces it.
 
 Subscribe is one step from every screen: the header button opens the Brain Food sheet and the end of the edition carries the same form. Both post to `/api/subscribe`, which sends the email to the Substack free sign-up and, if Substack refuses, falls back to Substack's own subscribe page with the email prefilled.

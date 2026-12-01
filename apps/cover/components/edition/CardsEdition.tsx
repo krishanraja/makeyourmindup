@@ -1,0 +1,427 @@
+'use client'
+
+import { useCallback, useEffect, useRef, useState } from 'react'
+import type { Desk, Item, Piece, Sector, Snapshot } from '@/lib/hub'
+import type { Story } from '@/lib/edition'
+import { recut, story as toStory } from '@/lib/edition'
+import { storyPath } from '@/lib/desks'
+import { Listen } from './Reading'
+import { Picture } from './Story'
+import { openSubscribe } from './Subscribe'
+import './cards.css'
+
+/**
+ * The phone edition (approved by Krish, 1 Dec 2026: "go, build it"): one sheet over a fixed bar, today's three as
+ * picture cards, every other story as a row with its thumbnail, a card per story that slides up over the page, the
+ * industries in a menu with their pictures, and Brain Food one tap away. Desktop keeps the calm layout in Edition.tsx.
+ */
+
+const ROOM_IMAGE: Record<Sector, string> = {
+  music: '/hub/headphones.jpg',
+  film_tv: '/hub/filmset.jpg',
+  gaming: '/hub/esports.jpg',
+  sport: '/hub/stadium.jpg',
+  publishing_media: '/hub/press.jpg',
+  art_design: '/hub/gallery.jpg',
+}
+const LENS = { idea: 'An idea', angle: 'Another angle', question: 'A question' } as const
+const LENS_KEYS = ['idea', 'angle', 'question'] as const
+
+const day = (d: string, long = false) =>
+  new Date(d.length === 7 ? d + '-01' : d)
+    .toLocaleDateString('en-GB', long ? { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' } : { day: 'numeric', month: 'short', timeZone: 'UTC' })
+    .replace(',', '')
+
+const pictureOf = (s: Story) => s.art?.url || s.portrait?.url || null
+
+function Dots({ item }: { item: Item }) {
+  const on = item.lenses || []
+  if (!on.length) return null
+  return (
+    <span className="k-dots" role="img" aria-label={`Cleared ${on.length} of 3 curation lenses`}>
+      {LENS_KEYS.map((k) => (
+        <b key={k} className={on.includes(k) ? 'on' : ''} />
+      ))}
+    </span>
+  )
+}
+
+function Thumb({ src, label, size = 64 }: { src: string | null; label: string; size?: number }) {
+  return src ? (
+    <span className="k-thumb" style={{ width: size, height: size }}>
+      <Picture src={src} />
+    </span>
+  ) : (
+    <span className="k-thumb k-type" style={{ width: size, height: size }} aria-hidden="true">
+      {label}
+    </span>
+  )
+}
+
+type Open = { kind: 'story'; group: 'three' | 'rest'; i: number } | { kind: 'menu' } | null
+
+export function CardsEdition({
+  snapshot,
+  isFixture,
+  pieces,
+  desk,
+  select,
+}: {
+  snapshot: Snapshot
+  isFixture: boolean
+  pieces: Piece[]
+  desk: Desk
+  select: (d: Desk) => void
+}) {
+  const [open, setOpen] = useState<Open>(null)
+  const [collapsed, setCollapsed] = useState(false)
+  const sheet = useRef<HTMLDivElement>(null)
+  const mark = useRef<HTMLDivElement>(null)
+
+  const cut = recut(snapshot, desk, isFixture)
+  const three = [cut.lead, ...cut.things].slice(0, 3)
+  const shown = new Set(three.map((s) => s.item.id))
+  const rest = cut.scoped.filter((n) => !shown.has(n.id)).map((n) => toStory(n, isFixture))
+  const href = (n: Item) => (isFixture ? n.url : storyPath(snapshot.edition_date, n.id))
+  const roomLabel = (k: string) => snapshot.subsectors.find((r) => r.key === k)?.label || ''
+
+  useEffect(() => {
+    const on = () => setCollapsed(window.scrollY > 60)
+    on()
+    addEventListener('scroll', on, { passive: true })
+    return () => removeEventListener('scroll', on)
+  }, [])
+
+  const close = useCallback(() => setOpen(null), [])
+  useEffect(() => {
+    if (!open) return
+    const html = document.documentElement
+    const was = html.style.overflow
+    html.style.overflow = 'hidden'
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && close()
+    document.addEventListener('keydown', key)
+    return () => {
+      html.style.overflow = was
+      document.removeEventListener('keydown', key)
+    }
+  }, [open, close])
+
+  // Pull the sheet down at the top of the page and the mark splits open behind it.
+  useEffect(() => {
+    const el = sheet.current,
+      m = mark.current
+    if (!el || !m) return
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+    let y0: number | null = null
+    const pull = (d: number) => {
+      const y = Math.max(0, d) * 0.45
+      el.style.transform = y ? `translateY(${y}px)` : ''
+      m.style.setProperty('--open', String(Math.min(1, y / 90)))
+    }
+    const start = (e: TouchEvent) => {
+      if (window.scrollY > 0 || reduced || (e.target as Element).closest('.k-chips')) return
+      y0 = e.touches[0].clientY
+      el.classList.remove('spring')
+    }
+    const move = (e: TouchEvent) => {
+      if (y0 === null) return
+      const d = e.touches[0].clientY - y0
+      if (window.scrollY > 0 || d <= 0) return pull(0)
+      e.preventDefault()
+      pull(d)
+    }
+    const end = () => {
+      if (y0 === null) return
+      y0 = null
+      el.classList.add('spring')
+      pull(0)
+    }
+    el.addEventListener('touchstart', start, { passive: true })
+    el.addEventListener('touchmove', move, { passive: false })
+    el.addEventListener('touchend', end)
+    el.addEventListener('touchcancel', end)
+    return () => {
+      el.removeEventListener('touchstart', start)
+      el.removeEventListener('touchmove', move)
+      el.removeEventListener('touchend', end)
+      el.removeEventListener('touchcancel', end)
+    }
+  }, [])
+
+  const list = open?.kind === 'story' ? (open.group === 'three' ? three : rest) : []
+  const current = open?.kind === 'story' ? list[open.i] ?? null : null
+  const inThree = open?.kind === 'story' && open.group === 'three'
+  const body = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    body.current?.scrollTo({ top: 0 })
+  }, [current])
+
+  return (
+    <div className={'k-root' + (collapsed ? ' collapsed' : '')}>
+      <header className="k-bar">
+        <button className="k-round" type="button" aria-label="Industries and pages" onClick={() => setOpen({ kind: 'menu' })}>
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M4 7h12M4 13h8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+          </svg>
+        </button>
+        <span className="k-bar-title" aria-hidden={!collapsed}>
+          Today
+        </span>
+        <span className="k-listen">
+          <Listen key={desk} stories={three} edition="Morning edition" />
+        </span>
+      </header>
+
+      <div className="k-band">
+        <h1 className="k-big">Today</h1>
+        <p className="k-date">{day(snapshot.edition_date, true)} · Morning edition</p>
+        <div className="k-mark" ref={mark} aria-hidden="true">
+          <svg viewBox="12 17 88 86">
+            <path className="l" d="M50 17a38 38 0 0 0 0 76z" fill="#F4EFE4" />
+            <path className="r" d="M62 27a38 38 0 0 1 0 76z" fill="#7EF0C0" />
+          </svg>
+          <span>Make your mind up</span>
+        </div>
+      </div>
+
+      <main className="k-sheet" ref={sheet} id="today-cards">
+        <h2 className="k-label">Reading for</h2>
+        <div className="k-chips" role="group" aria-label="Choose your industry">
+          {[{ key: 'all', label: 'All six industries' }, ...snapshot.subsectors].map((r) => (
+            <button key={r.key} type="button" className={'k-chip' + (desk === r.key ? '' : ' off')} aria-pressed={desk === r.key} onClick={() => select(r.key as Desk)}>
+              <i />
+              {r.label}
+            </button>
+          ))}
+        </div>
+
+        <h2 className="k-label">Today, in three</h2>
+        {three.map((s, i) => (
+          <button key={s.item.id} type="button" className="k-tcard" onClick={() => setOpen({ kind: 'story', group: 'three', i })}>
+            <span className="k-pic">
+              {pictureOf(s) && <Picture src={pictureOf(s)!} priority={i === 0} />}
+              <span className="k-n">
+                {i + 1} · {roomLabel(s.item.subsector)}
+              </span>
+            </span>
+            <span className="k-tx">
+              <span className="k-t">
+                <span className="k-h">{s.item.headline}</span>
+                <span className="k-p">{s.item.question || s.why}</span>
+              </span>
+              <Dots item={s.item} />
+            </span>
+          </button>
+        ))}
+
+        {rest.length > 0 && (
+          <>
+            <h2 className="k-label">Everything else today</h2>
+            {rest.map((s, i) => (
+              <button key={s.item.id} type="button" className="k-row" onClick={() => setOpen({ kind: 'story', group: 'rest', i })}>
+                <Thumb src={pictureOf(s)} label={s.item.source} />
+                <span className="k-t">
+                  <span className="k-h">{s.item.headline}</span>
+                  <span className="k-p">
+                    {roomLabel(s.item.subsector)} · {s.item.source} · {day(s.item.date)}
+                  </span>
+                </span>
+              </button>
+            ))}
+          </>
+        )}
+
+        {pieces.length > 0 && (
+          <>
+            <h2 className="k-label">This week's pieces</h2>
+            {pieces.slice(0, 3).map((p) => (
+              <a key={p.link} className="k-row" href={p.link}>
+                <Thumb src={p.image || null} label={p.series || 'Piece'} />
+                <span className="k-t">
+                  <span className="k-h">{p.title}</span>
+                  <span className="k-p">
+                    {p.series ? p.series + ' · ' : ''}
+                    {day(p.date)}
+                  </span>
+                </span>
+              </a>
+            ))}
+          </>
+        )}
+
+        <nav className="k-foot" aria-label="Publication">
+          <a href="/creative-24">Creative 24</a>
+          <a href="/editions">Archive</a>
+          <a href="/members">Members</a>
+          <a href="/terms">Terms</a>
+          <a href="/privacy">Privacy</a>
+        </nav>
+        <p className="k-note">The panel checks machine-written summaries of the linked sources, and some images are illustrative.</p>
+      </main>
+
+      <div className="k-fade" aria-hidden="true" />
+      <button className="k-fab" type="button" onClick={openSubscribe}>
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M3 5.5h14v9H3z M3 6l7 5 7-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+        </svg>
+        Brain Food
+      </button>
+
+      <div className={'k-scrim' + (open ? ' on' : '')} onClick={close} aria-hidden="true" />
+
+      <section className={'k-card' + (open?.kind === 'story' ? ' on' : '')} role="dialog" aria-modal="true" aria-label="Story" aria-hidden={open?.kind !== 'story'}>
+        <Grab onClose={close} />
+        {current && (
+          <>
+            <div className="k-card-body" ref={body}>
+              {pictureOf(current) && (
+                <span className="k-card-pic">
+                  <Picture src={pictureOf(current)!} large priority />
+                </span>
+              )}
+              <div className="k-kick">
+                <span>
+                  {inThree ? `${open!.kind === 'story' ? open!.i + 1 : 1} of 3 · ` : ''}
+                  {roomLabel(current.item.subsector)}
+                </span>
+                {current.art && current.art.kind === 'generated' && <span>Illustration</span>}
+              </div>
+              <h2 className="k-card-h">
+                <a href={href(current.item)}>{current.item.headline}</a>
+              </h2>
+              <p className="k-dek">{current.item.dek}</p>
+              <p className="k-why">
+                <b>Why it matters.</b> {current.why}
+              </p>
+              {current.item.question && (
+                <div className="k-sit">
+                  <span>A question to sit with</span>
+                  <p>{current.item.question}</p>
+                  {current.item.lenses && (
+                    <ul aria-label="Picked because it offers">
+                      {current.item.lenses.map((l) => (
+                        <li key={l}>{LENS[l]}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+              <p className="k-src">
+                <a href={current.item.url} target="_blank" rel="noopener">
+                  {current.item.source} ↗
+                </a>{' '}
+                · {day(current.item.date)}
+              </p>
+            </div>
+            <div className="k-card-foot">
+              <button type="button" className="ghost" onClick={close}>
+                Close
+              </button>
+              {inThree ? (
+                <button
+                  type="button"
+                  className="go"
+                  onClick={() => {
+                    if (open?.kind !== 'story') return
+                    if (open.i < list.length - 1) setOpen({ ...open, i: open.i + 1 })
+                    else {
+                      close()
+                      setTimeout(openSubscribe, 350)
+                    }
+                  }}
+                >
+                  {open?.kind === 'story' && open.i < list.length - 1 ? 'Next story' : 'Done for today'}
+                </button>
+              ) : (
+                <a className="go" href={current.item.url} target="_blank" rel="noopener">
+                  Read the source
+                </a>
+              )}
+            </div>
+          </>
+        )}
+      </section>
+
+      <section className={'k-card k-menu' + (open?.kind === 'menu' ? ' on' : '')} role="dialog" aria-modal="true" aria-label="Industries and pages" aria-hidden={open?.kind !== 'menu'}>
+        <Grab onClose={close} />
+        <div className="k-card-body">
+          <h2 className="k-label">Read the edition for</h2>
+          {[{ key: 'all', label: 'All six industries' }, ...snapshot.subsectors].map((r) => {
+            const n = r.key === 'all' ? snapshot.items.length : snapshot.items.filter((s) => s.subsector === r.key).length
+            return (
+              <button
+                key={r.key}
+                type="button"
+                className={'k-mrow' + (desk === r.key ? ' on' : '')}
+                onClick={() => {
+                  select(r.key as Desk)
+                  close()
+                  window.scrollTo({ top: 0 })
+                }}
+              >
+                {r.key === 'all' ? (
+                  <span className="k-thumb k-mosaic" style={{ width: 52, height: 52 }}>
+                    {Object.values(ROOM_IMAGE).map((src) => (
+                      <Picture key={src} src={src} />
+                    ))}
+                  </span>
+                ) : (
+                  <Thumb src={ROOM_IMAGE[r.key as Sector]} label={r.label} size={52} />
+                )}
+                <span className="k-nm">{r.label}</span>
+                <small>{desk === r.key ? 'Reading' : n + ' today'}</small>
+              </button>
+            )
+          })}
+          <h2 className="k-label">More</h2>
+          {[
+            { href: '/creative-24', label: 'The Creative 24', note: 'Delayed close', d: 'M3 19l5-6 4 3 6-8 3 3' },
+            { href: '/editions', label: 'The archive', note: 'Every edition', d: 'M4 7h16v12H4zM3 4h18v3H3zM9 11h6' },
+            { href: '/members', label: 'Members', note: 'Code needed', d: 'M12 12h9M18 12v3M21 12v2M4 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0' },
+          ].map((m) => (
+            <a key={m.href} className="k-mrow" href={m.href}>
+              <span className="k-thumb k-type k-icon" style={{ width: 52, height: 52 }} aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d={m.d} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <span className="k-nm">{m.label}</span>
+              <small>{m.note}</small>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  )
+}
+
+/** The handle on every card: drag it down to dismiss, or tap Close. */
+function Grab({ onClose }: { onClose: () => void }) {
+  const y0 = useRef<number | null>(null)
+  return (
+    <div
+      className="k-grab"
+      onPointerDown={(e) => {
+        y0.current = e.clientY
+        const card = e.currentTarget.parentElement!
+        card.style.transition = 'none'
+        e.currentTarget.setPointerCapture(e.pointerId)
+      }}
+      onPointerMove={(e) => {
+        if (y0.current === null) return
+        e.currentTarget.parentElement!.style.transform = `translateY(${Math.max(0, e.clientY - y0.current)}px)`
+      }}
+      onPointerUp={(e) => {
+        if (y0.current === null) return
+        const dy = e.clientY - y0.current
+        y0.current = null
+        const card = e.currentTarget.parentElement!
+        card.style.transition = ''
+        card.style.transform = ''
+        if (dy > 90) onClose()
+      }}
+    >
+      <i />
+    </div>
+  )
+}
