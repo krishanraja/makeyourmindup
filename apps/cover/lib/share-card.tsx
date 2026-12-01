@@ -11,7 +11,7 @@ const publicDir = path.join(process.cwd(), 'public')
 const fontDir = path.join(process.cwd(), 'app', 'fonts')
 const faces = {
   headline: ['Fraunces Black', 'Fraunces-Upright-Variable.ttf'],
-  italic: ['Fraunces Bold Italic', 'Fraunces-Italic-Variable.ttf'],
+  strap: ['Fraunces Bold', 'Fraunces-Upright-Variable.ttf'],
   label: ['DM Mono', 'DMMono-Regular.ttf'],
 } as const
 
@@ -79,7 +79,7 @@ export async function shareCard(card: Card | null, ttl = 900) {
   const [logo, photo, motto] = await Promise.all([
     sharp(path.join(publicDir, 'hub', 'wordmark.svg'), { density: 144 }).resize(486).png().toBuffer(),
     photoLayers(card?.photo),
-    lettering(strapline, 'italic', card ? 29 : 48, card ? 579 : 1100),
+    lettering(strapline, 'strap', card ? 29 : 48, card ? 579 : 1100),
   ])
   const layers: OverlayOptions[] = [
     { input: logo, left: 42, top: 27 },
