@@ -53,9 +53,15 @@ export async function POST(request: Request) {
         source: 'cover_site',
       }),
       signal: AbortSignal.timeout(8000),
+      redirect: 'manual',
     })
-    if (!res.ok) return Response.json({ ok: false, reason: 'upstream', fallback }, { status: 502 })
-    return Response.json({ ok: true })
+    // Substack's own answer, read as it gives it (checked 1 Dec 2026): a sign-up it accepts comes back as a redirect to
+    // the publication with showWelcome=true; a refusal is a 400 with its reasons. Anything else is not counted as a
+    // sign-up, and the reader goes to Substack's own page instead, so nobody is told they are in when they are not.
+    const location = res.headers.get('location') || ''
+    if (res.status >= 300 && res.status < 400 && /[?&]showWelcome=true\b/.test(location)) return Response.json({ ok: true })
+    if (res.status === 400) return Response.json({ ok: false, reason: 'email', fallback }, { status: 400 })
+    return Response.json({ ok: false, reason: 'upstream', fallback }, { status: 502 })
   } catch {
     return Response.json({ ok: false, reason: 'unavailable', fallback }, { status: 502 })
   }
