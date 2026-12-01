@@ -111,6 +111,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- the brand kit README names Outfit as the video caption face (content-engine holds the font) and no longer gives Archivo the captions. (2026-12-01)
 - The sign-up is called Brain Food: Weekly Digest everywhere on the site, with an animated chomping icon; the play button is gone from the bar; pulling the phone edition down now refreshes it, with no second mark behind it. (2026-12-01)
 - The phone edition leads with the wordmark and motto again, in DM Mono labels on grained ink, under a frosted bar; Brain Food on a phone is a dark panel from the top that never grabs focus or moves the page; the section pages are on ink with the wordmark, and Creative 24 shows its last stored prices with their date until an edition publishes. (2026-12-01)
 - On a phone makeyourmindup.ai is now the card edition: today's three as picture cards, every story a row with its thumbnail, a card per story with Next story, an industries menu with pictures, and a Brain Food button; desktop keeps the calm layout. (2026-12-01)
@@ -142,7 +143,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 ## What is next and what is waiting on Krish
 
 
-- Next (2026-12-01): Rename the Saturday email to Brain Food: Weekly Digest in content-engine and growth-makeyourmindup copy where readers see the name.
+- Next (2026-12-01): none for this change.
 Waiting on Krish, none of which a tool should answer:
 
 - **Change Substack's byline, author, copyright, footer, sender and second
