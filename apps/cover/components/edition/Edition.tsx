@@ -10,6 +10,7 @@ import { recut } from '@/lib/edition'
 import { FullFeed, Listen } from './Reading'
 import { Credit, Picture, Source } from './Story'
 import { SubscribeForm, SubscribeSheet, openSubscribe } from './Subscribe'
+import { CardsEdition } from './CardsEdition'
 import type { Story } from '@/lib/edition'
 import './edition.css'
 import './discovery.css'
@@ -119,8 +120,10 @@ export default function Edition({
   const whyIn = cut.room ? cut.whyIn : 'across the creative industries'
   const words = ['', 'one', 'two', 'three'][three.length] || 'brief'
   return (
-    <div className="edition-page calm evening">
-      <SubscribeSheet />
+    <>
+    <SubscribeSheet />
+    {!feed && <CardsEdition snapshot={snapshot} isFixture={isFixture} pieces={pieces} desk={desk} select={select} />}
+    <div className="edition-page calm evening calm-desktop">
       {feed ? (
         <>
           <EditionMotion key={desk} light />
@@ -230,5 +233,6 @@ export default function Edition({
         </>
       )}
     </div>
+    </>
   )
 }

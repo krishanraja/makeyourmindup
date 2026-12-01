@@ -25,7 +25,7 @@ async function overflow(page) {
     while (walker.nextNode()) {
       const node = walker.currentNode,
         parent = node.parentElement
-      if (!node.textContent.trim() || !parent || parent.closest('script,style,.sr,.skip,.seg,.chips,.movers,svg'))
+      if (!node.textContent.trim() || !parent || parent.closest('script,style,.sr,.skip,.seg,.chips,.k-chips,.movers,svg'))
         continue
       const range = document.createRange()
       range.selectNodeContents(node)
@@ -65,7 +65,35 @@ async function overflow(page) {
 
 // The front page (the calm edition, 1 Dec 2026): it renders without scripts, the splash stays hidden for crawlers
 // and repeat visitors, the industry choice recuts today's three, and Subscribe opens the one-step Brain Food sheet.
+// The phone edition (CardsEdition.tsx, up to 760px): today's three open as cards, Next story walks them, the menu
+// recuts the edition by industry, and the Brain Food button opens the one-step sheet.
+async function checkCards(width) {
+  const context = await browser.newContext({ viewport: { width, height: 844 }, hasTouch: true, isMobile: true })
+  const page = await context.newPage()
+  try {
+    await page.goto(url)
+    await page.evaluate(() => document.fonts.ready)
+    assert.equal(await page.locator('.calm-desktop').isVisible(), false, 'calm layout hidden on a phone')
+    assert.equal(await page.locator('.k-tcard').count() > 0, true, 'today in three as cards')
+    await page.locator('.k-tcard').first().click()
+    await page.locator('.k-card.on .k-card-h').waitFor()
+    assert.match(await page.locator('.k-card.on .k-kick').textContent(), /^1 of /, 'first card says 1 of n')
+    await page.locator('.k-card.on .go').click()
+    assert.match(await page.locator('.k-card.on .k-kick').textContent(), /^2 of /, 'Next story moves on')
+    await page.keyboard.press('Escape')
+    await page.locator('.k-bar .k-round').click()
+    await page.locator('.k-menu.on').waitFor()
+    await page.locator('.k-menu .k-mrow').nth(1).click()
+    assert.equal(await page.locator('.k-chip[aria-pressed="true"]').textContent().then((t) => t.trim() !== 'All six industries'), true, 'menu recuts the edition')
+    await page.locator('.k-fab').click()
+    await page.locator('.bf-sheet input[type=email]').waitFor()
+  } finally {
+    await context.close()
+  }
+}
+
 async function checkFront(width) {
+  if (width <= 760) return checkCards(width)
   const context = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 800 } })
   const page = await context.newPage()
   try {
@@ -94,7 +122,7 @@ async function checkFront(width) {
   try {
     const p = await plain.newPage()
     await p.goto(url)
-    for (const selector of ['.c-open h1', '.c-story', '.c-done', '#subscribe']) {
+    for (const selector of width <= 760 ? ['.k-big', '.k-tcard', '.k-row', '.k-fab'] : ['.c-open h1', '.c-story', '.c-done', '#subscribe']) {
       assert(await p.locator(selector).first().isVisible(), 'Server-rendered ' + selector)
     }
     assert.equal(await p.locator('.splash').isVisible(), false, 'no splash without scripts')
@@ -110,7 +138,8 @@ try {
     for (const scale of scales) {
       const page = await pageAt(width, 844)
       await page.goto(url)
-      await page.locator('.c-story').first().waitFor()
+      const phone = width <= 760
+      await page.locator(phone ? '.k-tcard' : '.c-story').first().waitFor()
       await page.evaluate(async (s) => {
         document.documentElement.style.fontSize = s * 100 + '%'
         await document.fonts.ready
@@ -130,15 +159,31 @@ try {
         ? await page.locator('.edition-links a[href^="/edition/"]').first().getAttribute('href') : null
       const routes = [...(editionLink ? [editionLink] : []), '/music', '/film-tv', '/gaming', '/sport', '/publishing-media', '/art-design', '/creative-24', '/editions']
       await check('front page')
-      for (const option of await page.locator('.c-for select option').evaluateAll((els) => els.map((el) => el.value))) {
-        await page.locator('.c-for select').selectOption(option)
-        await check('for ' + option)
+      if (phone) {
+        for (const chip of await page.locator('.k-chip').all()) {
+          await chip.click()
+          await check('for ' + (await chip.textContent()))
+        }
+        await page.locator('.k-tcard').first().click()
+        await check('story card')
+        await page.keyboard.press('Escape')
+        await page.locator('.k-bar .k-round').click()
+        await check('menu')
+        await page.keyboard.press('Escape')
+        await page.locator('.k-fab').click()
+        await check('subscribe sheet')
+        await page.keyboard.press('Escape')
+      } else {
+        for (const option of await page.locator('.c-for select option').evaluateAll((els) => els.map((el) => el.value))) {
+          await page.locator('.c-for select').selectOption(option)
+          await check('for ' + option)
+        }
+        await page.locator('.c-sub').click()
+        await check('subscribe sheet')
+        await page.keyboard.press('Escape')
+        await page.locator('.c-feed').click()
+        await check('full feed')
       }
-      await page.locator('.c-sub').click()
-      await check('subscribe sheet')
-      await page.keyboard.press('Escape')
-      await page.locator('.c-feed').click()
-      await check('full feed')
       for (const route of routes) {
         const response = await page.goto(new URL(route, url).href)
         if (response.status() !== 200) throw Error('Failed to render ' + route)

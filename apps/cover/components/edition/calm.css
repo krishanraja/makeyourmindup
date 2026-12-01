@@ -128,3 +128,6 @@
 @media (max-width: 640px) {
   .calm .c-pieces li { flex-direction: column; gap: 6px; }
 }
+
+/* the sheet lives outside the page wrapper, so it carries its own screen-reader-only label */
+.bf-form .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
