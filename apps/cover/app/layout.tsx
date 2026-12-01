@@ -5,7 +5,6 @@ import './globals.css'
 
 const fraunces = localFont({ src: [
   { path: './fonts/Fraunces-Upright-Variable.ttf', style: 'normal', weight: '100 900' },
-  { path: './fonts/Fraunces-Italic-Variable.ttf', style: 'italic', weight: '100 900' },
 ], variable: '--font-fraunces', display: 'swap', adjustFontFallback: false })
 const mono = localFont({ src: [
   { path: './fonts/DMMono-Regular.ttf', weight: '400' },

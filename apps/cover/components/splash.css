@@ -22,7 +22,6 @@ html.splash-on .splash {
   -webkit-mask-image: linear-gradient(100deg, #000 var(--sp-reveal), transparent calc(var(--sp-reveal) + 28%));
           mask-image: linear-gradient(100deg, #000 var(--sp-reveal), transparent calc(var(--sp-reveal) + 28%)); }
 .splash .sp-bf .w + .w { margin-left: .12em; }
-.splash .sp-bf .w.it { font-style: italic; font-weight: 320; }
 .splash .sp-bf .w:nth-child(1) { filter: url(#sp-soak0) blur(var(--sp-blur)); }
 .splash .sp-bf .w:nth-child(2) { filter: url(#sp-soak1) blur(var(--sp-blur)); }
 .splash .sp-stroke { position: absolute; left: 2%; bottom: -.12em; width: 96%; height: .22em; overflow: visible; }
@@ -31,7 +30,7 @@ html.splash-on .splash {
   color: color-mix(in srgb, var(--cream, #f4efe4) 76%, transparent); display: flex; justify-content: center; flex-wrap: wrap; gap: 0 .32em; }
 .splash .sp-for .line { display: inline-block; overflow: hidden; padding-bottom: .12em; }
 .splash .sp-for .line > span { display: inline-block; transform: translateY(110%); }
-.splash .sp-for i { color: var(--cream, #f4efe4); font-weight: 350; }
+.splash .sp-for b { color: var(--cream, #f4efe4); font-weight: 450; }
 
 .splash.go .sp-bf .w { animation: sp-soak 1.15s cubic-bezier(.22,1,.36,1) calc(.45s + var(--i) * .28s) both, sp-sweep 1.15s cubic-bezier(.3,.7,.3,1) calc(.45s + var(--i) * .28s) both; }
 .splash.go .sp-stroke path { animation: sp-draw .7s cubic-bezier(.65,0,.35,1) 1.45s both; }

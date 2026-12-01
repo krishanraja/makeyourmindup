@@ -77,7 +77,7 @@ body {
 
   .dek {
     font-family: var(--font-fraunces), Georgia, serif;
-    font-style: italic;
+    font-style: normal;
     font-weight: 400;
   }
 
@@ -278,3 +278,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .panel-card[open], .panel-card[open]::backdrop { animation: none; }
 }
+
+/* No italics anywhere on the site (Ruling, Krish, 2026-12-01: "the italic does not look good, anywhere").
+   Emphasis, quotes and asides stay upright; this also stops the browser's default italic on em, i, q and cite. */
+*, *::before, *::after { font-style: normal !important; }

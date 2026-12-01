@@ -6,6 +6,14 @@ kill_list_scope: canon
 Older entries rolled out of `NOW.md`. Newest first.
 
 
+## 2026-12-01 (moved from NOW.md, to keep it under its size cap)
+
+- 2026-11-25 apps/cover/substack-kit/COPY.md (About page and welcome email), apps/cover/components/edition/Edition.tsx (subscribe box), apps/cover/tests/promise.test.ts (refuses three emails a week, the Monday, Wednesday and Friday email and one email a morning).
+- 2026-11-26 Krish ruled on 2026-11-26 that content-engine makes every asset (derived posts and captions included) and growth-makeyourmindup only grows the channel; AGENTS.md and the repo brief now say so.
+- 2026-11-19 The paid tier's reusable files now exist (Ruling, Krish, 2026-11-19: files on a code-gated members page).
+- 2026-11-19 Krish ruled the publication always has good humour, welcome emails included, and set what each paid plan gets (2026-11-19).
+
+
 ## 2026-11-26 (moved from NOW.md, to keep it under its size cap)
 
 - The brand-kit builder no longer writes the prediction format: mind.the.gap's device "says where they lead" instead of "ending in a dated call", and the house rules say "Where the record runs out, we say so." instead of "Misses go up as big as hits." (Ruling, Krish, 2026-11-18: "i have abandoned the prediction format, it feels lame"). The Drive brand kit and its PDFs still carry the old copy until the kit is rebuilt. (2026-11-18)

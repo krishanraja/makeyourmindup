@@ -167,7 +167,7 @@ export function Splash() {
           <span className="w" style={{ '--i': 0 } as React.CSSProperties} aria-hidden="true">
             Brain
           </span>
-          <span className="w it" style={{ '--i': 1 } as React.CSSProperties} aria-hidden="true">
+          <span className="w" style={{ '--i': 1 } as React.CSSProperties} aria-hidden="true">
             Food
           </span>
           <svg className="sp-stroke" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
@@ -177,7 +177,7 @@ export function Splash() {
         <p className="sp-for" aria-label="for visionaries and creatives">
           {['for', 'visionaries', 'and', 'creatives'].map((w, i) => (
             <span className="line" key={w} aria-hidden="true">
-              <span style={{ '--i': i } as React.CSSProperties}>{i % 2 ? <i>{w}</i> : w}</span>
+              <span style={{ '--i': i } as React.CSSProperties}>{i % 2 ? <b>{w}</b> : w}</span>
             </span>
           ))}
         </p>
