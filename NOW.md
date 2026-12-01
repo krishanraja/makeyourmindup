@@ -2,7 +2,7 @@
 kill_list_scope: canon
 repo: krishanraja/makeyourmindup
 product: makeyourmindup
-as_of: 2026-11-28
+as_of: 2026-12-01
 head: 45f76de
 lifecycle: building
 production_url: https://makeyourmindup.ai
@@ -48,7 +48,7 @@ optimises this channel for click-through. Its second job is public proof that
 the operator opens the machine rather than talking about it. Its third is its
 own revenue through paid subscriptions.
 
-## Where it is right now (as of 2026-11-28)
+## Where it is right now (as of 2026-12-01)
 
 <!-- north-star-state {"week_of": "2026-10-26", "week_target": null, "current": null, "current_as_of": null, "current_source": null, "urgency": 4, "urgency_reason": "not measured yet (no Substack reading)"} --> **North Star number: U4, far behind.** Publication subscribers: not measured yet (no Substack reading), against week one set by the first reading this week, on the way to 50,000 by 27 December 2027. A bold swing every day; work that does not move the number waits.
 
@@ -111,6 +111,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- The cover is rebuilt as approved on 1 Dec 2026: the Brain Food splash on the first visit of the day, a calm front page of today's three with a question to sit with, and one-step subscribe to Brain Food from every screen. It reads question, lenses and curation from content-engine when the hub supplies them. (2026-12-01)
 - The cover reads the edition's trend lanes (money, behaviour, technology) from content-engine's hub and shows them as "What's moving in AI" after this week's pieces, each lane's line of what is moving and why beside its own checked stories. The section stays hidden until a lane has a story, and a bad lane is left out, never the edition. (2026-11-28)
 - The Substack welcome email draft no longer offers an email per piece; v5 sends one email every Saturday to all subscribers. (2026-11-28)
 - The v5 docs now teach a cold session the rebrand: the narrowed North Star reader, the promise and the 5 Whys in NOW.md, a v5 header and Krish's approved positioning lines (27 Nov 2026) in the media kit, the Substack kit on ink with Edition-first draft copy, and the brand kit README and zip regenerated with the footnote and opener exception. (2026-11-27)
@@ -139,7 +140,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 ## What is next and what is waiting on Krish
 
 
-- Next (2026-11-28): Once content-engine's first edition with trends is stored (after krishanraja/content-engine#1027 merges and the 06:00 UTC run), check the section on makeyourmindup.ai at phone and desk width.
+- Next (2026-12-01): Watch the first edition content-engine publishes after its gate fix, then check the live page shows today's date and the questions.
 Waiting on Krish, none of which a tool should answer:
 
 - **Change Substack's byline, author, copyright, footer, sender and second
@@ -162,7 +163,7 @@ Waiting on Krish, none of which a tool should answer:
 - **The story shape collision.** Five names are retired publication formats in
   the fleet brief and live story shapes in content-engine's `api/_formats.ts`.
   Listed in `project-documentation/02_REPO_BRIEF.md`.
-- North Star check (2026-11-28): holds.
+- North Star check (2026-12-01): holds.
 
 ## Read next
 
