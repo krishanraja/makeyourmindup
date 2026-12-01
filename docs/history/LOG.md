@@ -8,6 +8,10 @@ Older entries rolled out of `NOW.md`. Newest first.
 
 ## 2026-12-01 (moved from NOW.md, to keep it under its size cap)
 
+- 2026-11-26 The 26 Nov kit had drawn its own profile set, which broke Krish's 25 Nov rulings (banners with text, the retired stacked lockup, an off-ink wordmark); the channels session caught it and rebuilt Channel art from the Library.
+- 2026-11-26 Krish, 26 Nov 2026: "I wanted the makeyourmindup square", "Square word mark with the icon as the O"; the bare icon had been used as the avatar.
+- 2026-11-26 apps/cover/substack-kit (images removed, README, COPY.md, email-signature), apps/cover/public/brand/email-signature-banner.png, apps/cover/content/site.json, scripts/brand-kit-v5/build.py, brand-kit/makeyourmindup-brand-kit.zip, brand-kit/.gitignore, NOW.md.
+- 2026-11-26 The cover now gives readers a reason to come back every morning and a direct path to subscribe; its effect on subscribers is not measured yet.
 - 2026-11-25 apps/cover/substack-kit/COPY.md (About page and welcome email), apps/cover/components/edition/Edition.tsx (subscribe box), apps/cover/tests/promise.test.ts (refuses three emails a week, the Monday, Wednesday and Friday email and one email a morning).
 - 2026-11-26 Krish ruled on 2026-11-26 that content-engine makes every asset (derived posts and captions included) and growth-makeyourmindup only grows the channel; AGENTS.md and the repo brief now say so.
 - 2026-11-19 The paid tier's reusable files now exist (Ruling, Krish, 2026-11-19: files on a code-gated members page).
