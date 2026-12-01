@@ -26,7 +26,7 @@ export function SubscribeForm({ autoFocus = false, tone = 'light' }: { autoFocus
       const res = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, url: location.href, referrer: document.referrer }),
       })
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; fallback?: string; reason?: string }
       if (data.ok) return setStatus('done')
