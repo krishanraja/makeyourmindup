@@ -35,7 +35,7 @@ function Dots({ item }: { item: Item }) {
   const on = item.lenses || []
   if (!on.length) return null
   return (
-    <span className="k-dots" role="img" aria-label={`Cleared ${on.length} of 3 curation lenses`}>
+    <span className="k-dots" role="img" aria-label={`Offers ${on.length} of 3: an idea, another angle, a question`}>
       {LENS_KEYS.map((k) => (
         <b key={k} className={on.includes(k) ? 'on' : ''} />
       ))}
@@ -193,7 +193,7 @@ export function CardsEdition({
             <path d="M4 7h12M4 13h8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
           </svg>
         </button>
-        <a className="k-lock" href="/" aria-label="Make Your Mind Up, today">
+        <a className="k-lock" href="/" aria-label="makeyourmindup home">
           <Wordmark width={190} height={18} />
         </a>
         <GlanceButton className="k-glance" />
@@ -213,7 +213,7 @@ export function CardsEdition({
           <p className="k-intro-k">Today's edition</p>
           <h1 className="k-intro-d" id="k-day">{day(snapshot.edition_date, true)}</h1>
           <p className="k-intro-m">Creativity, AI and money, simplified.</p>
-          <h2 className="k-intro-l">Reading for</h2>
+          <h2 className="k-intro-l">Choose your industry</h2>
           <div className="k-chips" role="group" aria-label="Choose your industry">
           {[{ key: 'all', label: 'All industries' }, ...snapshot.subsectors].map((r) => (
             <button key={r.key} type="button" className={'k-chip' + (desk === r.key ? '' : ' off')} aria-pressed={desk === r.key} onClick={() => select(r.key as Desk)}>
@@ -278,14 +278,14 @@ export function CardsEdition({
         )}
 
         <nav className="k-foot" aria-label="Publication">
-          <a href="/creative-24">Creative 24</a>
+          <a href="/creative-24">Creative shares</a>
           <a href="/editions">Archive</a>
           <a href="/why">Why us</a>
           <a href="/members">Members</a>
           <a href="/terms">Terms</a>
           <a href="/privacy">Privacy</a>
         </nav>
-        <p className="k-note">The panel checks machine-written summaries of the linked sources, and some images are illustrative.</p>
+        <p className="k-note">Summaries are written by machine and checked against the linked sources. Some images are illustrations.</p>
       </main>
 
       <div className="k-fade" aria-hidden="true" />
@@ -324,10 +324,10 @@ export function CardsEdition({
               )}
               {current.item.question && (
                 <div className="k-sit">
-                  <span>A question to sit with</span>
+                  <span>A question to think about</span>
                   <p>{current.item.question}</p>
                   {current.item.lenses && (
-                    <ul aria-label="Picked because it offers">
+                    <ul aria-label="Why we picked it">
                       {current.item.lenses.map((l) => (
                         <li key={l}>{LENS[l]}</li>
                       ))}
@@ -356,7 +356,7 @@ export function CardsEdition({
                     else setOpen({ kind: 'bf' })
                   }}
                 >
-                  {open?.kind === 'story' && open.i < list.length - 1 ? 'Next story' : 'All done'}
+                  {open?.kind === 'story' && open.i < list.length - 1 ? 'Next story' : 'Close'}
                 </button>
               ) : (
                 <a className="go" href={current.item.url} target={current.own ? undefined : '_blank'} rel="noopener">
@@ -394,7 +394,7 @@ export function CardsEdition({
       <section ref={menuCard} className={'k-card k-menu' + (open?.kind === 'menu' ? ' on' : '')} role="dialog" aria-modal="true" aria-label="Industries and pages" aria-hidden={open?.kind !== 'menu'}>
         <Grab onClose={close} />
         <div className="k-card-body">
-          <h2 className="k-label">Read the edition for</h2>
+          <h2 className="k-label">Choose your industry</h2>
           {[{ key: 'all', label: 'All industries' }, ...snapshot.subsectors].map((r) => {
             const n = r.key === 'all' ? snapshot.items.length : snapshot.items.filter((s) => s.subsector === r.key).length
             return (
@@ -424,10 +424,10 @@ export function CardsEdition({
           })}
           <h2 className="k-label">More</h2>
           {[
-            { href: '/why', label: 'Why us', note: 'Our manifesto', d: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0 -18M12 8v5M12 16v.5' },
+            { href: '/why', label: 'Why us', note: 'Who it\'s for and why', d: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0 -18M12 8v5M12 16v.5' },
             { href: '/creative-24', label: 'Creative business shares', note: 'Prices at last close', d: 'M3 19l5-6 4 3 6-8 3 3' },
             { href: '/editions', label: 'The archive', note: 'Every edition', d: 'M4 7h16v12H4zM3 4h18v3H3zM9 11h6' },
-            { href: '/members', label: 'Members', note: 'Code needed', d: 'M12 12h9M18 12v3M21 12v2M4 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0' },
+            { href: '/members', label: 'Members', note: 'Needs a member code', d: 'M12 12h9M18 12v3M21 12v2M4 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0' },
           ].map((m) => (
             <a key={m.href} className="k-mrow" href={m.href}>
               <span className="k-thumb k-type k-icon" style={{ width: 52, height: 52 }} aria-hidden="true">

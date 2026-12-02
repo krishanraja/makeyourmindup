@@ -40,7 +40,7 @@ export default async function Page({ params }: Props) {
         {snapshot && room ? <MarketTable index={room.index} asOf={snapshot.ticker.as_of}
           stocks={stocks} />
           : <p>Market data is currently unavailable.</p>}
-        <a className="desk-source" href="/creative-24">The Creative 24 index ↗</a>
+        <a className="desk-source" href="/creative-24">Creative business shares ↗</a>
       </aside>
     </div>
   </SectionPage>

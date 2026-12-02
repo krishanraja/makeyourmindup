@@ -64,10 +64,10 @@ function Three({ story: s, n, snapshot, dated, whyIn }: { story: Story; n: numbe
         )}
         {s.item.question && (
           <div className="c-sit">
-            <span className="c-sit-k">A question to sit with</span>
+            <span className="c-sit-k">A question to think about</span>
             <p className="c-q">{s.item.question}</p>
             {s.item.lenses && (
-              <ul className="c-lens" aria-label="Picked because it offers">
+              <ul className="c-lens" aria-label="Why we picked it">
                 {s.item.lenses.map((l) => (
                   <li key={l}>{LENS_LABEL[l]}</li>
                 ))}
@@ -177,7 +177,7 @@ export default function Edition({
             ))}
             <section className="c-done" id="subscribe" aria-labelledby="doneH">
               <div>
-                <h2 id="doneH">That's today. You're done.</h2>
+                <h2 id="doneH">That's all of today's stories</h2>
                 <p>
                   Get <b>Brain Food: Weekly Digest</b>, the week's best in one email every Saturday. Free.
                 </p>
@@ -217,7 +217,7 @@ export default function Edition({
             )}
             <footer className="c-foot">
               <EditionLinks date={isFixture ? undefined : snapshot.edition_date} />
-              <p>The panel checks machine-written summaries of the linked sources, and some images are illustrative.</p>
+              <p>Summaries are written by machine and checked against the linked sources. Some images are illustrations.</p>
               <nav aria-label="Publication">
                 <a href="/members">Members</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a>
               </nav>

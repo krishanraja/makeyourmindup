@@ -26,7 +26,7 @@ export function Ask({
   }
   return (
     <div className="ask">
-      <h3 className="sc">{desk === 'all' ? 'Ask the edition' : 'Ask the ' + label + ' room'}</h3>
+      <h3 className="sc">{desk === 'all' ? 'Ask about today\'s stories' : 'Ask about today\'s ' + label + ' stories'}</h3>
       <p className="ask-sub">
         Answers come only from today's {desk === 'all' ? '' : label.toLowerCase() + ' '}stories, and every
         line cites one.
@@ -125,7 +125,7 @@ export function FullFeed({
         <div className="wrap">
           <div className="row">
             <h2>
-              Everything today{' '}
+              All of today's stories{' '}
               <small>
                 {items.length} of {snapshot.items.length} stories,{' '}
                 {new Set(snapshot.items.map((n) => n.source)).size} sources
@@ -198,13 +198,13 @@ export function FullFeed({
                     <p className="d">{n.dek}</p>
                     <Note label="Why it matters" text={n.why} />
                     <Source n={n} snapshot={snapshot} />
-                    {dated && <a className="desk-source" href={storyPath(snapshot.edition_date, n.id)}>Edition permalink</a>}
+                    {dated && <a className="desk-source" href={storyPath(snapshot.edition_date, n.id)}>Link to this story</a>}
                   </div>
                 </article>
               </div>
             )
           })}
-          {!items.length && <p className="empty">No stories in this cut today.</p>}
+          {!items.length && <p className="empty">No stories for this industry today.</p>}
         </div>
       </div>
     </main>

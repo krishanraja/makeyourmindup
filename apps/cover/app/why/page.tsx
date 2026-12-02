@@ -18,7 +18,7 @@ export default function Page() {
       <p>makeyourmindup exists so the people who make the work, and the businesses around them, use AI rather than get used by it: what it lets them make, earn and express, and who gets paid.</p>
 
       <h2>Who it&apos;s for</h2>
-      <p>People who make the work, or make the calls, in <b>music, film and TV, gaming, sport, publishing and media, and art and design</b>. You don&apos;t need to be technical. If a line needs a computer science degree to follow, we rewrite it.</p>
+      <p>People who make the work, or make the calls, in <b>music, film and TV, gaming, sport, publishing and media, and art and design</b>. You don&apos;t need to be technical. We explain every technical term in plain English.</p>
 
       <h2>What makes it different</h2>
       <p>We don&apos;t hand you a verdict. Every piece climbs five whys from one story to how the money moves, so you make your own mind up. Positive about what AI lets makers do, honest about who gets paid.</p>
@@ -34,7 +34,7 @@ export default function Page() {
       <p>Predictions, hype, a lecture at the end, numbers without a source we can name, or jargon we haven&apos;t explained.</p>
 
       <div className="mf-row">
-        <a className="mf-go" href="/">Read today</a>
+        <a className="mf-go" href="/">Today&apos;s stories</a>
         <a className="mf-ghost" href="/?subscribe">Brain Food</a>
       </div>
     </div>

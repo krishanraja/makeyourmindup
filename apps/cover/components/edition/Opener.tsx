@@ -157,7 +157,7 @@ export function Opener({
           <h2>Today&apos;s three stories</h2>
           <p>Each picked because it gives you an idea, another angle or a question to think about. We check the facts against the original source.</p>
           <label className="c-for">
-            <span>For</span>
+            <span>Industry</span>
             <select value={desk} onChange={(e) => select(e.target.value as Desk)} aria-label="Choose your industry">
               <option value="all">All industries</option>
               {snapshot.subsectors.map((r) => (
