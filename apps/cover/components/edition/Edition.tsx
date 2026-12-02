@@ -12,6 +12,7 @@ import { Pac } from '../Pac'
 import { Credit, Picture, Source } from './Story'
 import { SubscribeForm, SubscribeSheet, openSubscribe } from './Subscribe'
 import { CardsEdition } from './CardsEdition'
+import { Opener } from './Opener'
 import { DEFAULT_IMAGE, roomImage } from '@/lib/room-images'
 import { Glance, GlanceButton } from '../Glance'
 import { Wordmark } from '../Wordmark'
@@ -140,7 +141,6 @@ export default function Edition({
   const shown = new Set(three.map((s) => s.item.id))
   const remaining = snapshot.items.filter((n) => !shown.has(n.id))
   const whyIn = cut.room ? cut.whyIn : 'across the creative industries'
-  const words = ['', 'one', 'two', 'three'][three.length] || 'brief'
   return (
     <>
     <SubscribeSheet />
@@ -174,26 +174,7 @@ export default function Edition({
             </div>
           </header>
           <main className="c-wrap" id="today">
-            <section className="c-open">
-              <h1>
-                Today, <em>in {words}.</em>
-              </h1>
-              <p>
-                Three AI stories from the creative industries, read in a few minutes. Each one picked to give you an
-                idea, another angle and a question to take into your day.
-              </p>
-              <label className="c-for">
-                <span>For</span>
-                <select value={desk} onChange={(e) => select(e.target.value as Desk)} aria-label="Choose your industry">
-                  <option value="all">All industries</option>
-                  {snapshot.subsectors.map((r) => (
-                    <option key={r.key} value={r.key}>
-                      {r.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </section>
+            <Opener three={three} snapshot={snapshot} desk={desk} select={select} dateLabel={dayLabel(snapshot.edition_date)} />
             {three.map((s, i) => (
               <Three key={s.item.id} story={s} n={i + 1} snapshot={snapshot} dated={!isFixture} whyIn={whyIn} />
             ))}

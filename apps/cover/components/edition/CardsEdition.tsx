@@ -295,6 +295,7 @@ export function CardsEdition({
         <nav className="k-foot" aria-label="Publication">
           <a href="/creative-24">Creative 24</a>
           <a href="/editions">Archive</a>
+          <a href="/why">Why us</a>
           <a href="/members">Members</a>
           <a href="/terms">Terms</a>
           <a href="/privacy">Privacy</a>
@@ -436,7 +437,8 @@ export function CardsEdition({
           })}
           <h2 className="k-label">More</h2>
           {[
-            { href: '/creative-24', label: 'The Creative 24', note: 'Delayed close', d: 'M3 19l5-6 4 3 6-8 3 3' },
+            { href: '/why', label: 'Why us', note: 'Our manifesto', d: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0 -18M12 8v5M12 16v.5' },
+            { href: '/creative-24', label: 'Creative business shares', note: 'Prices at last close', d: 'M3 19l5-6 4 3 6-8 3 3' },
             { href: '/editions', label: 'The archive', note: 'Every edition', d: 'M4 7h16v12H4zM3 4h18v3H3zM9 11h6' },
             { href: '/members', label: 'Members', note: 'Code needed', d: 'M12 12h9M18 12v3M21 12v2M4 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0' },
           ].map((m) => (
