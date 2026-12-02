@@ -1,0 +1,3 @@
+Status: one of the publication's own pieces now sits in today's three every day, laid out like the news stories with no badge: a piece from the last three days goes first, otherwise the best piece for today's industries goes second, otherwise the pieces rotate by day. Its label is its industry and its link reads "Read the piece on Substack". Piece questions written by content-engine (#1078) replace the Substack subtitle with a question in the same tone as the news, from the 3 Dec edition; until then the piece card shows its title only.
+Next: check the 3 Dec edition shows a question on the piece card.
+North Star check (2026-12-02): holds.

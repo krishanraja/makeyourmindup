@@ -156,7 +156,7 @@ export function Opener({
               <Picture src={s.art?.url || s.portrait?.url || roomImage(s.item.subsector)} fallback={roomImage(s.item.subsector)} priority={i === 0} large={i === 0} />
               <span className="op-t">
                 <span className="op-n">
-                  {i + 1} · {room(s.item.subsector)}
+                  {i + 1} · {s.own?.label ?? room(s.item.subsector)}
                 </span>
                 <span className="op-h3">{s.item.headline}</span>
                 {s.item.question && <span className="op-q">{s.item.question}</span>}

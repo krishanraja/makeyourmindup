@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Desk, Item, Piece, Sector, Snapshot } from '@/lib/hub'
 import type { Story } from '@/lib/edition'
-import { recut, story as toStory } from '@/lib/edition'
+import { recut, story as toStory, pieceStory, withPiece, type OwnPiece } from '@/lib/edition'
 import { storyPath } from '@/lib/desks'
 import { ROOM_IMAGE, DEFAULT_IMAGE, roomImage } from '@/lib/room-images'
 import { Pac } from '../Pac'
@@ -60,12 +60,14 @@ export function CardsEdition({
   pieces,
   desk,
   select,
+  own = null,
 }: {
   snapshot: Snapshot
   isFixture: boolean
   pieces: Piece[]
   desk: Desk
   select: (d: Desk) => void
+  own?: { piece: OwnPiece; at: number } | null
 }) {
   const [open, setOpen] = useState<Open>(null)
   const [collapsed, setCollapsed] = useState(false)
@@ -73,7 +75,8 @@ export function CardsEdition({
   const mark = useRef<HTMLDivElement>(null)
 
   const cut = recut(snapshot, desk, isFixture)
-  const three = [cut.lead, ...cut.things].slice(0, 3)
+  const labels = Object.fromEntries(snapshot.subsectors.map((r) => [r.key, r.label]))
+  const three = withPiece([cut.lead, ...cut.things], own ? { story: pieceStory(own.piece, labels), at: own.at } : null)
   const shown = new Set(three.map((s) => s.item.id))
   const rest = cut.scoped.filter((n) => !shown.has(n.id)).map((n) => toStory(n, isFixture))
   const href = (n: Item) => (isFixture ? n.url : storyPath(snapshot.edition_date, n.id))
@@ -227,35 +230,18 @@ export function CardsEdition({
             <span className="k-pic">
               <Picture src={pictureOf(s)} fallback={roomImage(s.item.subsector)} priority={i === 0} />
               <span className="k-n">
-                {i + 1} · {roomLabel(s.item.subsector)}
+                {i + 1} · {s.own?.label ?? roomLabel(s.item.subsector)}
               </span>
             </span>
             <span className="k-tx">
               <span className="k-t">
                 <span className="k-h">{s.item.headline}</span>
-                <span className="k-p">{s.item.question || s.why}</span>
+                {(s.item.question || s.why) && <span className="k-p">{s.item.question || s.why}</span>}
               </span>
               <Dots item={s.item} />
             </span>
           </button>
         ))}
-
-        {pieces[0] && (
-          <>
-            <h2 className="k-label">Latest piece</h2>
-            <a className="k-tcard k-piece" href={pieces[0].link}>
-              <span className="k-pic">
-                <Picture src={pieces[0].image || DEFAULT_IMAGE} />
-              </span>
-              <span className="k-tx">
-                <span className="k-t">
-                  <span className="k-h">{pieces[0].title}</span>
-                  <span className="k-p">{pieces[0].series ? pieces[0].series + ' · ' : ''}{day(pieces[0].date)} · Read on Substack</span>
-                </span>
-              </span>
-            </a>
-          </>
-        )}
 
         {rest.length > 0 && (
           <>
@@ -277,13 +263,12 @@ export function CardsEdition({
         {pieces.length > 1 && (
           <>
             <h2 className="k-label">More pieces</h2>
-            {pieces.slice(1, 3).map((p) => (
+            {pieces.filter((p) => p.link !== own?.piece.link).slice(0, 3).map((p) => (
               <a key={p.link} className="k-row" href={p.link}>
                 <Thumb src={p.image || null} />
                 <span className="k-t">
                   <span className="k-h">{p.title}</span>
                   <span className="k-p">
-                    {p.series ? p.series + ' · ' : ''}
                     {day(p.date)}
                   </span>
                 </span>
@@ -324,17 +309,19 @@ export function CardsEdition({
               <div className="k-kick">
                 <span>
                   {inThree ? `${open!.kind === 'story' ? open!.i + 1 : 1} of 3 · ` : ''}
-                  {roomLabel(current.item.subsector)}
+                  {current.own?.label ?? roomLabel(current.item.subsector)}
                 </span>
                 {current.art && current.art.kind === 'generated' && <span>Illustration</span>}
               </div>
               <h2 className="k-card-h">
-                <a href={href(current.item)}>{current.item.headline}</a>
+                <a href={current.own ? current.own.link : href(current.item)}>{current.item.headline}</a>
               </h2>
               <p className="k-dek">{current.item.dek}</p>
-              <p className="k-why">
-                <b>Why it matters.</b> {current.why}
-              </p>
+              {current.why && (
+                <p className="k-why">
+                  <b>Why it matters.</b> {current.why}
+                </p>
+              )}
               {current.item.question && (
                 <div className="k-sit">
                   <span>A question to sit with</span>
@@ -349,8 +336,8 @@ export function CardsEdition({
                 </div>
               )}
               <p className="k-src">
-                <a href={current.item.url} target="_blank" rel="noopener">
-                  {current.item.source} ↗
+                <a href={current.item.url} target={current.own ? undefined : '_blank'} rel="noopener">
+                  {current.own ? 'Read the piece on Substack' : current.item.source} ↗
                 </a>{' '}
                 · {day(current.item.date)}
               </p>
@@ -372,8 +359,8 @@ export function CardsEdition({
                   {open?.kind === 'story' && open.i < list.length - 1 ? 'Next story' : 'All done'}
                 </button>
               ) : (
-                <a className="go" href={current.item.url} target="_blank" rel="noopener">
-                  Read source
+                <a className="go" href={current.item.url} target={current.own ? undefined : '_blank'} rel="noopener">
+                  {current.own ? 'Open piece' : 'Read source'}
                 </a>
               )}
             </div>

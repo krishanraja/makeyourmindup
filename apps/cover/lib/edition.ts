@@ -1,5 +1,6 @@
 import notes from '../content/edition-notes.json'
-import type { Desk, HubImage, Item, Snapshot } from './hub'
+import type { Desk, HubImage, Item, Piece, Sector, Snapshot } from './hub'
+import { pieceKey } from './hub'
 
 export type Treatment = 'number' | 'quote' | 'portrait' | 'evidence' | 'photo' | 'type'
 type Material = {
@@ -20,6 +21,9 @@ export type Story = {
   art: HubImage | null
   portrait: HubImage | null
   material: Material
+  /** Set when the story is one of the publication's own pieces: its Substack address, its date, the label its card
+   *  carries (the industry it is about, else "In depth") and its cover. */
+  own?: { link: string; date: string; label: string; image?: string }
 }
 
 function portraitSubject(photo: HubImage, content: string) {
@@ -177,4 +181,95 @@ export function answer(items: Item[], desk: Desk, question: string, fixture = fa
     .sort((a, b) => b.hits - a.hits)
     .slice(0, 3)
     .map(({ item }) => ({ item, text: item.dek }))
+}
+
+
+/* One of the publication's own pieces in today's three (Krish, 2 Dec 2026: "ensure a substack piece ALWAYS features
+   within the top 3, but the substack pieces and external pieces feel like they are interwoven in to the same
+   experience"). The three are two news stories and one piece, in the same card. A piece published in the last three days
+   leads; otherwise the piece closest to today's stories takes second place, and with nothing close the pieces take turns
+   by day, so a returning reader meets a different one. */
+export type OwnPiece = { link: string; title: string; date: string; blurb: string; image?: string; question?: string }
+const STOP = new Set('about after again also because been before being both from have here into just like more most much only other over said says some such than that their them then there these they this those through very what when where which while will with would your'.split(' '))
+const stem = (w: string) => w.replace(/(?:ing|ers|er|ed|es|s)$/, '')
+const words = (t: string) => new Set(t.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter((w) => w.length > 3 && !STOP.has(w)).map(stem))
+const SECTOR_WORDS: [Sector, RegExp][] = [
+  ['music', /\b(?:music|musicians?|songs?|albums?|tracks?|record labels?|spotify|dj|grammys?|singers?)\b/i],
+  ['film_tv', /\b(?:films?|movies?|tv|television|netflix|disney|hollywood|actors?|dubbing|cinema)\b/i],
+  ['gaming', /\b(?:games?|gaming|gamers?|roblox|nintendo|esports?)\b/i],
+  ['sport', /\b(?:sports?|football|clubs?|leagues?|athletes?|fifa|nba|nfl)\b/i],
+  ['publishing_media', /\b(?:news|publishers?|publishing|books?|journalis\w*|newspapers?)\b/i],
+  ['art_design', /\b(?:art|design|designers?|figma|adobe|galler(?:y|ies)|illustrat\w*)\b/i],
+]
+export function pieceSector(text: string): Sector | null {
+  return SECTOR_WORDS.find(([, re]) => re.test(text))?.[0] ?? null
+}
+
+export function pickPiece(pieces: OwnPiece[], items: Item[], edition: string): { piece: OwnPiece; at: number } | null {
+  if (!pieces.length) return null
+  const day = Date.parse(edition + 'T12:00:00Z')
+  const fresh = pieces.find((p) => Number.isFinite(Date.parse(p.date)) && day - Date.parse(p.date) <= 3 * 864e5 && Date.parse(p.date) - day < 864e5)
+  if (fresh) return { piece: fresh, at: 0 }
+  const top = items.slice(0, 6)
+  const today = words(top.map((i) => i.headline + ' ' + i.dek + ' ' + (i.question || '')).join(' '))
+  const rooms = new Set(top.map((i) => i.subsector))
+  let best: OwnPiece | null = null,
+    score = 0
+  for (const p of pieces) {
+    const text = p.title + ' ' + p.blurb
+    // Related means about one of today's industries first; shared words only rank the related pieces.
+    const sector = pieceSector(text)
+    if (!sector || !rooms.has(sector)) continue
+    const s = 1 + [...words(text)].filter((w) => today.has(w)).length
+    if (s > score) {
+      score = s
+      best = p
+    }
+  }
+  if (best && score >= 2) return { piece: best, at: 1 }
+  return { piece: pieces[Math.floor(day / 864e5) % pieces.length], at: 1 }
+}
+
+export function pieceStory(p: OwnPiece, labels: Partial<Record<Sector, string>>): Story {
+  const sector = pieceSector(p.title + ' ' + p.blurb)
+  const item: Item = {
+    id: 'piece-' + (p.link.split('/').filter(Boolean).pop() || 'latest').replace(/[^a-z0-9-]/gi, '').slice(0, 80),
+    subsector: sector ?? 'publishing_media',
+    date: p.date.slice(0, 10),
+    source: 'makeyourmindup',
+    url: p.link,
+    headline: p.title,
+    dek: p.blurb,
+    why: '',
+    companies: [],
+    tickers: [],
+    coverage: 1,
+    image: null,
+    ...(p.question ? { question: p.question } : {}),
+  }
+  return {
+    item,
+    why: '',
+    sub: '',
+    art: p.image ? { kind: 'generated', url: p.image } : null,
+    portrait: null,
+    material: { evidence: p.blurb },
+    own: { link: p.link, date: p.date, label: (sector && labels[sector]) || 'In depth', image: p.image },
+  }
+}
+
+/** Today's three with the piece in its place: two news stories and one piece. */
+export function withPiece(news: Story[], own: { story: Story; at: number } | null) {
+  if (!own) return news.slice(0, 3)
+  const two = news.filter((s) => s.item.url !== own.story.item.url).slice(0, 2)
+  two.splice(Math.min(own.at, two.length), 0, own.story)
+  return two
+}
+
+/** The piece for today's three, from the latest pieces and the edition's stories, with its question when content-engine
+ *  has written one. Serialisable, so the page picks once and the client builds the card in the reader's industry cut. */
+export function ownPick(pieces: Piece[], snapshot: Snapshot): { piece: OwnPiece; at: number } | null {
+  const list = pieces.map((p) => ({ link: p.link, title: p.title, date: p.date, blurb: p.blurb, image: p.image,
+    ...(snapshot.piece_questions?.[pieceKey(p.link)] ? { question: snapshot.piece_questions[pieceKey(p.link)] } : {}) }))
+  return pickPiece(list, snapshot.items, snapshot.edition_date)
 }
