@@ -97,6 +97,12 @@ async function checkCards(width) {
   }
 }
 
+// The desktop opener hides the industry picker until its cards have grown into the front page: scroll there first.
+async function toFrontPage(page) {
+  await page.evaluate(() => { const o = document.querySelector('.op'); if (o) scrollTo(0, o.getBoundingClientRect().top + scrollY + o.offsetHeight * 0.6) })
+  await page.waitForTimeout(250)
+}
+
 async function checkFront(width) {
   if (width <= 760) return checkCards(width)
   const context = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 800 } })
@@ -106,6 +112,7 @@ async function checkFront(width) {
     await page.evaluate(() => document.fonts.ready)
     assert.equal(await page.locator('.splash').isVisible(), false, 'splash hidden under automation')
     const first = await page.locator('.c-story h2').first().textContent()
+    await toFrontPage(page)
     await page.locator('.c-for select').selectOption('music')
     assert.equal(await page.locator('.c-story .c-kicker').first().textContent().then(t => /music/i.test(t)), true, 'music cut leads with music')
     assert.notEqual(await page.locator('.c-story h2').first().textContent(), first)
@@ -139,7 +146,7 @@ async function checkFront(width) {
 // Krish's two standing rules for every screen (2 Dec 2026): a button never says more than two words or wraps to a second
 // line ("buttons should never have 3 words, they sprawl to two lines on mobile"), and every picture slot shows a picture
 // ("Everything must always have imagery even fallbacks").
-const PILLS = '.k-fab, .k-round, .k-glance, .k-card-foot .ghost, .k-card-foot .go, .c-sub, .c-glance, .sp-sub, .bf-form button, .g-go, .g-more, .g-seg button'
+const PILLS = '.op-go, .op-ghost, .mf-go, .mf-ghost, .k-fab, .k-round, .k-glance, .k-card-foot .ghost, .k-card-foot .go, .c-sub, .c-glance, .sp-sub, .bf-form button, .g-go, .g-more, .g-seg button'
 async function checkRules(width) {
   const context = await browser.newContext({ viewport: { width, height: 844 }, hasTouch: width <= 760, isMobile: width <= 760 })
   const page = await context.newPage()
@@ -155,7 +162,7 @@ async function checkRules(width) {
       return (text.split(' ').filter(Boolean).length > 2 || (text && e.scrollWidth > e.clientWidth + 1)) ? text : ''
     }).filter(Boolean), PILLS)
     assert.deepEqual(bad, [], width + 'px: buttons over two words or overflowing: ' + bad.join(' | '))
-    const empty = await page.evaluate(() => [...document.querySelectorAll('.k-pic, .k-thumb, .k-card-pic, .c-fig, .c-piece, .g-piece')]
+    const empty = await page.evaluate(() => [...document.querySelectorAll('.k-pic, .k-thumb, .k-card-pic, .c-fig, .c-piece, .g-piece, .op-card')]
       .filter((e) => e.offsetParent && !e.closest('[aria-hidden="true"]'))
       .filter((e) => { const img = e.querySelector('img'); return !img || (img.complete && img.naturalWidth === 0) })
       .map((e) => e.className + ' ' + (e.closest('a, button, article')?.textContent || '').trim().slice(0, 40)))
@@ -172,7 +179,7 @@ async function checkContrast(theme, width) {
   await context.addInitScript((t) => localStorage.setItem('mymu-theme', t), theme)
   const page = await context.newPage()
   try {
-    for (const path of ['/', '/editions', '/creative-24', '/music']) {
+    for (const path of ['/', '/editions', '/creative-24', '/music', '/why']) {
       await page.goto(new URL(path, url).href)
       await page.waitForTimeout(400)
       const bad = await page.evaluate(() => {
@@ -258,6 +265,7 @@ try {
         await check('subscribe sheet')
         await page.keyboard.press('Escape')
       } else {
+        await toFrontPage(page)
         for (const option of await page.locator('.c-for select option').evaluateAll((els) => els.map((el) => el.value))) {
           await page.locator('.c-for select').selectOption(option)
           await check('for ' + option)
