@@ -2,27 +2,12 @@ import site from '@/content/site.json'
 import config from '@/content/config.json'
 
 export type Site = typeof site
-export type Subchannel = Site['subchannels'][number]
 
 export type PlatformKey = 'youtube' | 'instagram' | 'tiktok' | 'x' | 'spotify'
 /** A profile the publication keeps that has no tile on the cover. It is still
  * listed in the structured data's sameAs and in llms.txt. */
 export type ProfileKey = PlatformKey | 'facebook'
 
-/** A staff box row. `link` opens the panel, at one judge when it names one. */
-export type StaffRow = { k: string; v: string; link?: { text: string; judge?: string }; heads?: boolean }
-
-export type Judge = {
-  id: string
-  name: string
-  stamp: 'absolute' | 'veto' | 'none' | 'chair'
-  says: string
-  asks: string
-  offLimits: string
-  footnote?: string
-  alt: string
-}
-export const JUDGES = site.panel.cards as Judge[]
 
 export const SITE = site
 type Config = Omit<typeof config, 'platforms'> & {
