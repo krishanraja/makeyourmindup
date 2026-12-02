@@ -84,3 +84,7 @@
 .archive-days ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .3rem; }
 .archive-days ul a { color: var(--th-soft); text-decoration: none; }
 .archive-days ul a:hover { color: var(--th-fg); text-decoration: underline; text-underline-offset: 3px; }
+
+/* the shares page's method reads as plain paragraphs, not a row of columns */
+.section-page .method { display: block; }
+.section-page .method p { font-family: var(--font-sans), system-ui, sans-serif; font-size: 1rem; line-height: 1.6; color: var(--muted); }
