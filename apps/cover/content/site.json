@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Make Your Mind Up: AI news for the creative industries, every morning",
-    "description": "Creativity, AI and money, simplified. Daily AI news from six creative industries, the Creative 24 stock index and the latest pieces from Make Your Mind Up."
+    "description": "Creativity, AI and money, simplified. Daily AI news from six creative industries, creative business share prices and the latest pieces from Make Your Mind Up."
   },
   "strap": {
     "centre": "Mon · Wed · Fri",
@@ -361,12 +361,12 @@
     ]
   },
   "footer": {
-    "line": "Made in public. Corrections welcome in the Substack comments.",
+    "line": "Corrections are welcome in the Substack comments.",
     "copyright": "makeyourmindup",
     "note": "{brand} is a {llc} company. {ltd} in the UK.",
     "subscribe": "Subscribe free",
-    "top": "Back to the cover",
-    "home": "The cover",
+    "top": "Home",
+    "home": "Home",
     "terms": "Terms",
     "privacy": "Privacy"
   },
@@ -376,12 +376,12 @@
     "operator": "{brand} is operated by {llc}, a United States company, and {ltd}, a United Kingdom company (together, \"we\" and \"us\").",
     "terms": {
       "title": "Terms",
-      "description": "The terms for using the makeyourmindup cover.",
+      "description": "The terms for using makeyourmindup.ai.",
       "sections": [
         {
           "heading": "What this site is",
           "body": [
-            "This site is the cover of a publication. It is one page that shows what we publish and sends you to our Substack, where the writing lives."
+            "This site is the home page of a publication. It is one page that shows what we publish and sends you to our Substack, where the writing lives."
           ]
         },
         {
@@ -418,7 +418,7 @@
     },
     "privacy": {
       "title": "Privacy",
-      "description": "What the makeyourmindup cover does and does not collect.",
+      "description": "What makeyourmindup.ai does and does not collect.",
       "responsible": "{llc} and {ltd} are responsible for the personal information described in this policy.",
       "sections": [
         {
@@ -457,9 +457,9 @@
     }
   },
   "notFound": {
-    "title": "This page hasn't made its mind up.",
-    "body": "Neither have we, about this one. The cover is a safer bet.",
-    "cta": "Back to the cover"
+    "title": "Page not found",
+    "body": "This page does not exist or has moved. Today's stories are on the home page.",
+    "cta": "Home"
   },
   "a11y": {
     "skip": "Skip to the contents",

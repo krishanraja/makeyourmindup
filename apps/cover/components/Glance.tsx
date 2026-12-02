@@ -131,7 +131,7 @@ export function Glance({ snapshot, piece, days, isFixture }: { snapshot: Snapsho
             <section className="g-tile g-today" style={{ ['--i' as string]: 0 }}>
               <h3>Today</h3>
               <p className="g-big">{snapshot.items.length} stories</p>
-              <p className="g-sm">{questions === snapshot.items.length ? 'Each with a question to sit with' : questions + ' with a question to sit with'}</p>
+              <p className="g-sm">{questions === snapshot.items.length ? 'Each with a question to think about' : questions + ' with a question to think about'}</p>
               <button className="g-go" type="button" tabIndex={open ? 0 : -1} data-first onClick={() => { close(); scrollTo({ top: 0, behavior: 'smooth' }) }}>Start reading</button>
             </section>
 
@@ -139,7 +139,7 @@ export function Glance({ snapshot, piece, days, isFixture }: { snapshot: Snapsho
               <h3><Pac /> Brain Food: Weekly Digest</h3>
               <p className="g-big">{saturday === null ? 'Saturday' : saturday === 0 ? 'Out today' : saturday === 1 ? 'Out tomorrow' : 'Out in ' + saturday + ' days'}</p>
               <p className="g-sm">The week's best stories in one free email, every Saturday.</p>
-              <button className="g-go" type="button" tabIndex={open ? 0 : -1} onClick={() => { close(); openSubscribe() }}>Get it</button>
+              <button className="g-go" type="button" tabIndex={open ? 0 : -1} onClick={() => { close(); openSubscribe() }}>Subscribe</button>
             </section>
 
             {piece && (
