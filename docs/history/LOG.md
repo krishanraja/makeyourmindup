@@ -8,6 +8,8 @@ Older entries rolled out of `NOW.md`. Newest first.
 
 ## 2026-12-02 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
 
+- the brand kit README names Outfit as the video caption face (content-engine holds the font) and no longer gives Archivo the captions. (2026-12-01)
+- The sign-up is called Brain Food: Weekly Digest everywhere on the site, with an animated chomping icon; the play button is gone from the bar; pulling the phone edition down now refreshes it, with no second mark behind it. (2026-12-01)
 - The phone edition leads with the wordmark and motto again, in DM Mono labels on grained ink, under a frosted bar; Brain Food on a phone is a dark panel from the top that never grabs focus or moves the page; the section pages are on ink with the wordmark, and Creative 24 shows its last stored prices with their date until an edition publishes. (2026-12-01)
 - On a phone makeyourmindup.ai is now the card edition: today's three as picture cards, every story a row with its thumbnail, a card per story with Next story, an industries menu with pictures, and a Brain Food button; desktop keeps the calm layout. (2026-12-01)
 - The site sets nothing in italic, the splash included: emphasis, quotes and asides stay upright, the italic font is no longer loaded, and the share cards' strapline is upright. (2026-12-01)

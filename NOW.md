@@ -118,8 +118,6 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 - on a draft pull request, waiting on Krish's yes: the share ticker, its board and the shares page read in plain words (company names, "up 1.9%", "Prices at 2 Dec close", "Creative business shares"; no index level or ticker symbols up front), and scripts/qa/now-trim.mjs, run by .github/workflows/now-trim.yml after every closeout fold, moves NOW.md's oldest entries to docs/history/LOG.md so main stays under the size cap by itself. (2026-12-02)
 - on a draft pull request, waiting on Krish's yes: buttons say two words at most, the Overview market tile reads in plain words, the phone bar carries the logo and wordmark with the date and industry filter as the first card, every card stretches, springs and swipes, and every picture slot always shows a picture (its industry's photograph when a story has none or its image fails). The layout audit now enforces the two-word buttons and the always-a-picture rule. (2026-12-02)
 - Live since #81 (2 Dec): light and dark mode (Auto follows the device, his choice is remembered), the Overview panel that drops from the top, one of his Substack pieces always on the page with its real date, and the archive listing each day with the stories it led on.
-- the brand kit README names Outfit as the video caption face (content-engine holds the font) and no longer gives Archivo the captions. (2026-12-01)
-- The sign-up is called Brain Food: Weekly Digest everywhere on the site, with an animated chomping icon; the play button is gone from the bar; pulling the phone edition down now refreshes it, with no second mark behind it. (2026-12-01)
 
 ## What changed recently
 
