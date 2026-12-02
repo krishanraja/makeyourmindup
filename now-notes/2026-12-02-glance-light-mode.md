@@ -1,3 +1,0 @@
-Status: on a draft pull request, waiting on Krish's approval: light and dark mode (Auto follows the device, his choice is remembered), the At a glance panel that drops from the top (today, Brain Food, latest piece, this week's editions, the Creative 24 line, appearance), one of his Substack pieces always on the page with its real date, and the archive listing each day with the stories it led on. The first stored edition published at 08:30 UTC on 2 Dec, so the archive has one day so far.
-Next: Krish approves the preview, then the pull request is marked ready and merges itself.
-North Star check (2026-12-02): holds.

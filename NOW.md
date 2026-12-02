@@ -111,6 +111,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- on a draft pull request, waiting on Krish's approval: light and dark mode (Auto follows the device, his choice is remembered), the At a glance panel that drops from the top (today, Brain Food, latest piece, this week's editions, the Creative 24 line, appearance), one of his Substack pieces always on the page with its real date, and the archive listing each day with the stories it led on. The first stored edition published at 08:30 UTC on 2 Dec, so the archive has one day so far. (2026-12-02)
 - the brand kit README names Outfit as the video caption face (content-engine holds the font) and no longer gives Archivo the captions. (2026-12-01)
 - The sign-up is called Brain Food: Weekly Digest everywhere on the site, with an animated chomping icon; the play button is gone from the bar; pulling the phone edition down now refreshes it, with no second mark behind it. (2026-12-01)
 - The phone edition leads with the wordmark and motto again, in DM Mono labels on grained ink, under a frosted bar; Brain Food on a phone is a dark panel from the top that never grabs focus or moves the page; the section pages are on ink with the wordmark, and Creative 24 shows its last stored prices with their date until an edition publishes. (2026-12-01)
@@ -141,7 +142,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 ## What is next and what is waiting on Krish
 
 
-- Next (2026-12-01): none for this change.
+- Next (2026-12-02): Krish approves the preview, then the pull request is marked ready and merges itself.
 Waiting on Krish, none of which a tool should answer:
 
 - **Change Substack's byline, author, copyright, footer, sender and second
