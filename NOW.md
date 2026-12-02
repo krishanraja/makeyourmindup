@@ -111,6 +111,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- the site's tests all pass (45 of 45): the Substack kit test now reads the kit's approved line, "One email every Saturday"; the avatar sprite and its data, unused since the staff box went, are deleted. (2026-12-02)
 - content/site.json holds only the copy the site shows (meta, footer, legal, the 404 page and accessibility labels); the old cover's strap, splash, marquee, contents, subchannels, newsstand, platforms, staff box and panel copy is deleted, with the unused StaffBox and PanelSheet components and their types. (2026-12-02)
 - the site's own copy says what things are in plain words, with no knowing quips: "Today's three stories" on the phone, "Choose your industry" for the industry picker, "A question to think about" on story cards, "That's all of today's stories" at the end, "Page not found" on the 404 page, "Home" for the old "The cover" links, and plainer notes, screen-reader labels and members copy. The approved canon lines on /why are unchanged; old copy in content/site.json that no page renders was left alone. (2026-12-02)
 - the phone layout's headings are Fraunces bold at its display size, sentence case, like desktop: the date card, the feed's section headings (Today, in three; More stories; More pieces), the Brain Food heading, and the section pages' headings (/music and the other rooms, /editions, /creative-24). The menu's labels and the manifesto's section labels stay small capitals. (2026-12-02)
@@ -126,7 +127,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 ## What is next and what is waiting on Krish
 
 
-- Next (2026-12-02): none for this; the live site is unchanged by it.
+- Next (2026-12-02): none for this.
 Waiting on Krish, none of which a tool should answer:
 
 - **Change Substack's byline, author, copyright, footer, sender and second
