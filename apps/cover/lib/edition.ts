@@ -184,7 +184,7 @@ export function answer(items: Item[], desk: Desk, question: string, fixture = fa
 }
 
 
-/* One of the publication's own pieces in today's three (Krish, 2 Dec 2026: "ensure a substack piece ALWAYS features
+/* One of the publication's own pieces among the three stories (Krish, 2 Dec 2026: "ensure a substack piece ALWAYS features
    within the top 3, but the substack pieces and external pieces feel like they are interwoven in to the same
    experience"). The three are two news stories and one piece, in the same card. A piece published in the last three days
    leads; otherwise the piece closest to today's stories takes second place, and with nothing close the pieces take turns
