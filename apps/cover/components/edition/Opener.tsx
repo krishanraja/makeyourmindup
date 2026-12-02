@@ -43,6 +43,26 @@ export function Opener({
     const lerp = (a: number, b: number, t: number) => a + (b - a) * t
     const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
     let frame = 0
+    const sum = (a: number[]) => a.reduce((x, y) => x + y, 0)
+    // The heading's own height at the width it gets, so the industry picker never sits on the second card (the same
+    // fix as the stacked cards: measured, never a fixed share of the screen).
+    const headFits = (w: number, ah: number) => {
+      head.style.width = w + 'px'
+      return Math.min(Math.max(120, Math.ceil(head.offsetHeight) + 4), ah * 0.45)
+    }
+    // The height each card's words need in the stacked place: the card set to that width and face, its words measured.
+    const fit = (w: number, f: number, q: number) =>
+      cards.map((c) => {
+        const t = c.querySelector<HTMLElement>('.op-t')
+        if (!t) return 200
+        c.style.width = w + 'px'
+        c.style.setProperty('--f', f + 'px')
+        c.style.setProperty('--qf', '14px')
+        c.style.setProperty('--ql', String(q))
+        c.style.setProperty('--pad', w * 0.16 + 'px')
+        c.style.setProperty('--tl', '22px')
+        return Math.max(170, Math.ceil(t.offsetHeight) + 20 + 22)
+      })
 
     function layout() {
       frame = 0
@@ -57,21 +77,30 @@ export function Opener({
         H = st!.clientHeight
       const travel = Math.max(1, el!.offsetHeight - H)
       const t = ease(Math.min(1, Math.max(0, -el!.getBoundingClientRect().top / (travel * 0.75))))
-      // D: the introduction on the left, the three stacked on the right
+      // D: the introduction on the left, the three stacked on the right. Each card is as tall as its words need, so a
+      // four-line headline never pushes its label out of the top of the card (Krish, 2 Dec 2026: "The top card is not
+      // spaced correctly"); on a short screen the stacked cards first take a smaller face, then a one-line question.
       const dw = W * 0.45,
         dx = W - dw,
-        dh = Math.min(236, (H - 90) / 3),
-        dy = (H - (dh * 3 + 28)) / 2
+        gapD = 14
+      let df = 18,
+        dq = 2
+      let dhs = fit(dw, df, dq)
+      const room = H - 32
+      if (sum(dhs) + gapD * 2 > room) dhs = fit(dw, (df = 16), dq)
+      if (sum(dhs) + gapD * 2 > room) dhs = fit(dw, df, (dq = 1))
+      const dy = Math.max(16, (H - (sum(dhs) + gapD * 2)) / 2)
+      const dTops = dhs.map((_, i) => dy + dhs.slice(0, i).reduce((a, b) => a + b, 0) + i * gapD)
       // A: the lead full height on the left, the other two beside it under the heading
       const gap = 18,
         lw = ((W - gap) * 1.55) / 2.55,
         sw = W - gap - lw,
         top = 20,
         ah = H - 40,
-        hh = Math.min(200, ah * 0.27),
+        hh = headFits(sw - 8, ah),
         sh = (ah - hh - gap * 2) / 2
       const lead = Math.max(34, Math.min(52, W * 0.045))
-      const D = [0, 1, 2].map((i) => ({ x: dx, y: dy + i * (dh + 14), w: dw, h: dh, f: 18 }))
+      const D = [0, 1, 2].map((i) => ({ x: dx, y: dTops[i] ?? dy, w: dw, h: dhs[i] ?? 0, f: df }))
       const A = [
         { x: 0, y: top, w: lw, h: ah, f: lead },
         { x: lw + gap, y: top + hh + gap, w: sw, h: sh, f: 22 },
@@ -91,7 +120,9 @@ export function Opener({
         c.style.setProperty('--side', lerp(38, 0, t) + '%')
         c.style.setProperty('--sa', String(lerp(0.94, 0, t)))
         c.style.setProperty('--pad', (i === 0 ? lerp(dw * 0.16, 40, t) : lerp(dw * 0.16, 22, t)) + 'px')
-        c.style.setProperty('--ql', i === 0 ? (t > 0.5 ? '4' : '2') : '2')
+        c.style.setProperty('--ql', t > 0.5 ? (i === 0 ? '4' : '2') : String(dq))
+        c.style.setProperty('--tl', (i === 0 ? lerp(22, 40, t) : 22) + 'px')
+        c.style.setProperty('--tb', (i === 0 ? lerp(20, 36, t) : 20) + 'px')
       })
       intro.style.opacity = String(Math.max(0, 1 - t * 1.8))
       intro.style.transform = `translateY(calc(-50% - ${t * 90}px))`

@@ -1,5 +1,8 @@
 .section-page { min-height: 100svh; }
 .section-page .section-body { padding-top: clamp(2rem, 5vw, 5rem); padding-bottom: 4rem; }
+/* A section page's words start where its bar's mark starts (Krish, 2 Dec 2026, on /why: "The heading and alignment here do
+   not work either"): the same 1120px column and 16px gutter as .sp-bar. */
+.section-page > main.wrap, .section-page > footer.wrap { max-width: 1120px; padding-left: 16px; padding-right: 16px; }
 .section-body h1, .section-body h2, .desk-stories h3 {
   font-family: var(--serif);
   line-height: 1.08;

@@ -1,5 +1,7 @@
 /* The manifesto page: Anton title, mint labels, plain paragraphs and the three things you get as cards. */
-.section-page:has(.mf) .section-body h1 { font: 400 clamp(52px, 8vw, 96px)/0.94 var(--font-anton), Impact, sans-serif; text-transform: uppercase; letter-spacing: 0.005em; max-width: 14ch; }
+/* The brand's one long word never sets alone at poster size: the title is sized so "makeyourmindup" sits on one line with
+   its neighbours and the heading reads as one line of thought (Krish, 2 Dec 2026). */
+.section-page:has(.mf) .section-body h1 { font: 400 clamp(40px, 5.2vw, 68px)/0.98 var(--font-anton), Impact, sans-serif; text-transform: uppercase; letter-spacing: 0.005em; max-width: 18ch; }
 .mf { max-width: 720px; }
 .mf .mf-lede { margin-top: 28px; font: 380 clamp(21px, 2.4vw, 27px)/1.4 var(--font-fraunces), serif; color: var(--th-fg); }
 .mf h2 { margin: 52px 0 0; font: 500 12px/1.2 var(--font-mono), monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--th-accent-text); }
