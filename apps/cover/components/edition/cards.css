@@ -39,6 +39,10 @@
 .k-sheet { position: relative; z-index: 2; min-height: 100vh; background: var(--sheet); border-radius: 28px 28px 0 0; padding: 22px 0 140px; will-change: transform; }
 .k-sheet.spring { transition: transform 0.5s cubic-bezier(0.2, 1.4, 0.4, 1); }
 .k-label { margin: 0; padding: 18px 22px 10px; font: 500 11px/1 var(--font-mono), monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); }
+/* The feed's section headings are Fraunces at its display size, like the desktop front page (Ruling of 2 Dec 2026);
+   the menu's labels stay small capitals. */
+.k-sec { padding: 26px 22px 12px; font: 700 26px/1.08 var(--font-fraunces), Georgia, serif; font-variation-settings: 'opsz' 144;
+  letter-spacing: -0.025em; text-transform: none; color: inherit; text-wrap: balance; }
 .k-chips { display: flex; gap: 8px; padding: 4px 22px 14px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 0 22px; overscroll-behavior-x: contain; }
 .k-chips::-webkit-scrollbar { display: none; }
 .k-chip { flex: none; display: inline-flex !important; align-items: center; gap: 9px; height: 48px; scroll-snap-align: start; padding: 0 16px !important; border-radius: 999px;
@@ -126,7 +130,7 @@
 .k-top-k { font: 500 11px/1 var(--font-mono), monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); }
 .k-x { width: 46px; height: 46px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--th-line-2); display: grid; place-items: center; }
 .k-x svg { width: 14px; height: 14px; }
-.k-bf-h { margin: 10px 0 0; font: 400 36px/1.08 var(--font-fraunces), serif; letter-spacing: -0.02em; }
+.k-bf-h { margin: 10px 0 0; font: 700 34px/1.06 var(--font-fraunces), serif; font-variation-settings: 'opsz' 144; letter-spacing: -0.03em; text-wrap: balance; }
 .k-bf-p { margin: 10px 0 0; color: var(--soft); font-size: 16px; }
 .k-bf-week { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; gap: 12px; }
 .k-bf-q { display: flex; align-items: center; gap: 12px; font: 400 15px/1.35 var(--font-fraunces), serif; color: var(--soft); }
@@ -153,7 +157,7 @@
 /* the first card: the day and the industry filter */
 .k-intro { margin: 2px 14px 6px; padding: 18px 0 4px; border-radius: 22px; background: var(--raised); }
 .k-intro-k, .k-intro-l { margin: 0; padding: 0 20px; font: 500 11px/1 var(--font-mono), monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); }
-.k-intro-d { margin: 10px 0 0; padding: 0 20px; font: 450 30px/1.08 var(--font-fraunces), serif; letter-spacing: -0.015em; }
+.k-intro-d { margin: 10px 0 0; padding: 0 20px; font: 700 32px/1.04 var(--font-fraunces), serif; font-variation-settings: 'opsz' 144; letter-spacing: -0.03em; }
 .k-intro-m { margin: 8px 0 0; padding: 0 20px; color: var(--soft); font-size: 15px; }
 .k-intro-l { margin-top: 20px; color: var(--faint); }
 .k-intro .k-chips { padding: 12px 20px 16px; scroll-padding: 0 20px; }

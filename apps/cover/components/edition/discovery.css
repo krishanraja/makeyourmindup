@@ -52,7 +52,8 @@
 .sp-word { width: min(207px, 52vw); height: auto; display: block; }
 .sp-sub { gap: 8px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px; display: inline-flex; align-items: center; background: #7ef0c0; color: #0c1512 !important;
   font: 600 15px/1 var(--font-sans), sans-serif; text-decoration: none !important; }
-.section-page .section-body h1 { font-weight: 420; letter-spacing: -0.03em; }
+.section-page .section-body h1 { font-weight: 700; font-variation-settings: 'opsz' 144; letter-spacing: -0.035em; }
+.section-page .section-body h2:not(.mf *) { font-weight: 700; font-variation-settings: 'opsz' 144; letter-spacing: -0.025em; }
 .section-page .market-date, .section-page .market-data small { color: var(--th-faint); }
 .section-empty { margin-top: 1.5rem; padding: 1.25rem 1.4rem; border-radius: 14px; background: var(--th-raised); color: var(--th-soft); max-width: 60ch; }
 .section-empty a { color: var(--th-accent-text); }

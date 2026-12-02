@@ -224,7 +224,7 @@ export function CardsEdition({
           </div>
         </section>
 
-        <h2 className="k-label">Today, in three</h2>
+        <h2 className="k-label k-sec">Today, in three</h2>
         {three.map((s, i) => (
           <button key={s.item.id} type="button" className="k-tcard" onClick={() => setOpen({ kind: 'story', group: 'three', i })}>
             <span className="k-pic">
@@ -245,7 +245,7 @@ export function CardsEdition({
 
         {rest.length > 0 && (
           <>
-            <h2 className="k-label">More stories</h2>
+            <h2 className="k-label k-sec">More stories</h2>
             {rest.map((s, i) => (
               <button key={s.item.id} type="button" className="k-row" onClick={() => setOpen({ kind: 'story', group: 'rest', i })}>
                 <Thumb src={pictureOf(s)} fallback={roomImage(s.item.subsector)} />
@@ -262,7 +262,7 @@ export function CardsEdition({
 
         {pieces.length > 1 && (
           <>
-            <h2 className="k-label">More pieces</h2>
+            <h2 className="k-label k-sec">More pieces</h2>
             {pieces.filter((p) => p.link !== own?.piece.link).slice(0, 3).map((p) => (
               <a key={p.link} className="k-row" href={p.link}>
                 <Thumb src={p.image || null} />
