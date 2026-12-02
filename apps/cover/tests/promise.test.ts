@@ -26,7 +26,7 @@ describe('the email promise', () => {
     for (const line of RETIRED) assert.doesNotMatch(site.meta.description, line)
   })
   test('the Substack kit copy promises the Saturday email, and no retired promise', () => {
-    assert.match(kit, /One email a week, every Saturday/)
+    assert.match(kit, /One email every Saturday/)
     for (const line of RETIRED) assert.doesNotMatch(kit, line)
   })
   test("the Edition's subscribe box promises the Saturday email, and no retired promise", () => {
