@@ -89,7 +89,10 @@ export function Opener({
         c.style.height = lerp(a.h, b.h, t) + 'px'
         c.style.setProperty('--f', lerp(a.f, b.f, t) + 'px')
         c.style.setProperty('--qf', (i === 0 ? lerp(13.5, 21, t) : 13.5) + 'px')
-        c.style.setProperty('--qo', String(i === 0 ? lerp(roomy, 1, t) : roomy * Math.max(0, 1 - t * 1.6)))
+        const qo = i === 0 ? lerp(roomy, 1, t) : roomy * Math.max(0, 1 - t * 1.6)
+        c.style.setProperty('--qo', String(qo))
+        // A question that has faded out gives its lines back to the headline.
+        c.classList.toggle('op-noq', qo === 0)
         // Stacked, every card starts its words at the same inset and keeps its headline to three lines across a wider
         // measure; grown, the lead takes its larger inset and room for four.
         c.style.setProperty('--tl', (i === 0 ? lerp(22, 40, t) : 22) + 'px')
