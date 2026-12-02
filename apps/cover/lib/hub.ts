@@ -65,6 +65,8 @@ export type Snapshot = {
   attention: { name: string; wiki_title: string; views_today: number; avg_30d: number; spiking: boolean }[]
   pieces: Piece[]
   trends: Trend[]
+  /** A question to sit with for each of the publication's own pieces, keyed by pieceKey(link) (content-engine pieceQuestions.ts). */
+  piece_questions: Record<string, string>
 }
 
 const obj = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x)
@@ -168,6 +170,20 @@ export function trends(raw: unknown): Trend[] {
   return out
 }
 
+/** A piece's own address as content-engine keys it: origin and path, lower case, no query or trailing slash. */
+export function pieceKey(url: string) {
+  try {
+    const u = new URL(url)
+    return (u.origin + u.pathname).replace(/\/+$/, '').toLowerCase()
+  } catch {
+    return ''
+  }
+}
+function pieceQuestions(x: unknown): Record<string, string> {
+  if (!obj(x)) return {}
+  return Object.fromEntries(Object.entries(x).filter(([k, v]) => https(k) && typeof v === 'string' && v.length <= 200 && v.trim().endsWith('?')) as [string, string][])
+}
+
 export function parseSnapshot(raw: unknown): Snapshot {
   if (
     !obj(raw) ||
@@ -245,6 +261,7 @@ export function parseSnapshot(raw: unknown): Snapshot {
     attention,
     pieces: raw.pieces.flatMap(piece),
     trends: trends(raw.trends),
+    piece_questions: pieceQuestions(raw.piece_questions),
   }
 }
 

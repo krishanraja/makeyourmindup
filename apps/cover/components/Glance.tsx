@@ -148,7 +148,7 @@ export function Glance({ snapshot, piece, days, isFixture }: { snapshot: Snapsho
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={piece.image || '/hub/studio.jpg'} alt="" loading="lazy" onError={(e) => { if (!e.currentTarget.src.endsWith('/hub/studio.jpg')) e.currentTarget.src = '/hub/studio.jpg' }} />
                 <p className="g-title">{piece.title}</p>
-                <p className="g-sm">{piece.series ? piece.series + ' · ' : ''}{short(piece.date)}</p>
+                <p className="g-sm">{short(piece.date)}</p>
               </a>
             )}
 

@@ -6,7 +6,7 @@ import { EditionMotion } from './EditionMotion'
 import { EditionLinks } from './EditionLinks'
 import { StoryList } from './StoryList'
 import { storyPath } from '@/lib/desks'
-import { recut } from '@/lib/edition'
+import { recut, pieceStory, withPiece, type OwnPiece } from '@/lib/edition'
 import { FullFeed } from './Reading'
 import { Pac } from '../Pac'
 import { Credit, Picture, Source } from './Story'
@@ -37,12 +37,13 @@ const LENS_LABEL: Record<Lens, string> = { idea: 'An idea', angle: 'Another angl
 /** One of today's three: the same shape every time, so the page is predictable to read. */
 function Three({ story: s, n, snapshot, dated, whyIn }: { story: Story; n: number; snapshot: Snapshot; dated: boolean; whyIn: string }) {
   const art = s.art?.url ? s.art : s.portrait
-  const room = snapshot.subsectors.find((r) => r.key === s.item.subsector)?.label
+  const room = s.own?.label ?? snapshot.subsectors.find((r) => r.key === s.item.subsector)?.label
+  const href = s.own ? s.own.link : dated ? storyPath(snapshot.edition_date, s.item.id) : s.item.url
   return (
     <article className="c-story" id={s.item.id}>
       <figure className="c-fig">
         <Picture src={art?.url || roomImage(s.item.subsector)} fallback={roomImage(s.item.subsector)} priority={n === 1} />
-        {art?.kind === 'person' ? <Credit photo={art} /> : <figcaption className="c-cap">{art ? 'Illustration' : room}</figcaption>}
+        {s.own ? null : art?.kind === 'person' ? <Credit photo={art} /> : <figcaption className="c-cap">{art ? 'Illustration' : room}</figcaption>}
       </figure>
       <div className="c-body">
         <div className="c-kicker">
@@ -53,12 +54,14 @@ function Three({ story: s, n, snapshot, dated, whyIn }: { story: Story; n: numbe
           </span>
         </div>
         <h2>
-          <a href={dated ? storyPath(snapshot.edition_date, s.item.id) : s.item.url}>{s.item.headline}</a>
+          <a href={href}>{s.item.headline}</a>
         </h2>
         <p className="c-dek">{s.item.dek}</p>
-        <p className="c-why">
-          <b>Why it matters {whyIn}.</b> {s.why}
-        </p>
+        {s.why && (
+          <p className="c-why">
+            <b>Why it matters {whyIn}.</b> {s.why}
+          </p>
+        )}
         {s.item.question && (
           <div className="c-sit">
             <span className="c-sit-k">A question to sit with</span>
@@ -72,26 +75,15 @@ function Three({ story: s, n, snapshot, dated, whyIn }: { story: Story; n: numbe
             )}
           </div>
         )}
-        <Source n={s.item} snapshot={snapshot} />
+        {s.own ? (
+          <p className="prov">
+            <a href={s.own.link}>Read the piece on Substack</a> · {dayLabel(s.own.date, true)}
+          </p>
+        ) : (
+          <Source n={s.item} snapshot={snapshot} />
+        )}
       </div>
     </article>
-  )
-}
-
-/** One of Krish's own pieces is always on the page (Krish, 2 Dec 2026: "ensure at least one of my Substack pieces makes
- *  the page at all times, even if its an older one"): the newest, with its own date, so an older one is never passed off
- *  as new. */
-function LatestPiece({ piece }: { piece: Piece }) {
-  return (
-    <a className="c-piece" href={piece.link}>
-      <Picture src={piece.image || DEFAULT_IMAGE} />
-      <span className="c-piece-t">
-        <span className="c-piece-k">Latest piece{piece.series ? ' · ' + piece.series : ''}</span>
-        <span className="c-piece-h">{piece.title}</span>
-        {piece.blurb && <span className="c-piece-p">{piece.blurb}</span>}
-        <span className="c-piece-d">{dayLabel(piece.date)} · Read on Substack</span>
-      </span>
-    </a>
   )
 }
 
@@ -101,6 +93,7 @@ export default function Edition({
   pieces,
   dated = false,
   days = [],
+  own = null,
 }: {
   snapshot: Snapshot
   isFixture: boolean
@@ -108,6 +101,8 @@ export default function Edition({
   dated?: boolean
   /** Dates with a published edition, newest first, for the week strip in At a glance. */
   days?: string[]
+  /** The publication's own piece for today's three, and its place (lib/edition.ts ownPick). */
+  own?: { piece: OwnPiece; at: number } | null
 }) {
   const [desk, setDesk] = useState<Desk>('all'),
     [feed, setFeed] = useState(false)
@@ -137,7 +132,9 @@ export default function Edition({
     })
   }, [])
   const cut = recut(snapshot, desk, isFixture)
-  const three = [cut.lead, ...cut.things].slice(0, 3)
+  // Today's three: two news stories and one of the publication's own pieces, in the same card (Krish, 2 Dec 2026).
+  const labels = Object.fromEntries(snapshot.subsectors.map((r) => [r.key, r.label]))
+  const three = withPiece([cut.lead, ...cut.things], own ? { story: pieceStory(own.piece, labels), at: own.at } : null)
   const shown = new Set(three.map((s) => s.item.id))
   const remaining = snapshot.items.filter((n) => !shown.has(n.id))
   const whyIn = cut.room ? cut.whyIn : 'across the creative industries'
@@ -145,7 +142,7 @@ export default function Edition({
     <>
     <SubscribeSheet />
     <Glance snapshot={snapshot} piece={pieces[0]} days={days} isFixture={isFixture} />
-    {!feed && <CardsEdition snapshot={snapshot} isFixture={isFixture} pieces={pieces} desk={desk} select={select} />}
+    {!feed && <CardsEdition snapshot={snapshot} isFixture={isFixture} pieces={pieces} own={own} desk={desk} select={select} />}
     <div className="edition-page calm evening calm-desktop">
       {feed ? (
         <>
@@ -178,7 +175,6 @@ export default function Edition({
             {three.map((s, i) => (
               <Three key={s.item.id} story={s} n={i + 1} snapshot={snapshot} dated={!isFixture} whyIn={whyIn} />
             ))}
-            {pieces[0] && <LatestPiece piece={pieces[0]} />}
             <section className="c-done" id="subscribe" aria-labelledby="doneH">
               <div>
                 <h2 id="doneH">That's today. You're done.</h2>
@@ -208,11 +204,10 @@ export default function Edition({
               <section className="c-pieces" aria-labelledby="piecesH">
                 <h2 id="piecesH">More pieces</h2>
                 <ul>
-                  {pieces.slice(1, 3).map((p) => (
+                  {pieces.filter((p) => p.link !== own?.piece.link).slice(0, 3).map((p) => (
                     <li key={p.link}>
                       <a href={p.link}>{p.title}</a>
                       <span>
-                        {p.series ? p.series + ' · ' : ''}
                         {dayLabel(p.date, true)}
                       </span>
                     </li>
