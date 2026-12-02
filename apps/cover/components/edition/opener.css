@@ -42,6 +42,7 @@
 .calm .op-q { display: block; margin-top: 12px; padding-left: 14px; border-left: 2px solid var(--mint); font: 380 var(--qf)/1.35 var(--font-fraunces), serif;
   color: rgba(244, 239, 228, 0.82); max-width: 36ch; opacity: var(--qo);
   display: -webkit-box; -webkit-line-clamp: var(--ql); -webkit-box-orient: vertical; overflow: hidden; }
+.calm .op-noq .op-q { display: none; }
 .calm .op-card:hover .op-h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 
 /* The live version: one sticky stage, every part placed by the script */
