@@ -1,0 +1,45 @@
+name: NOW.md trim
+# After every closeout fold on main, move NOW.md's oldest entries into docs/history/LOG.md so it stays well under its
+# byte cap and the next pull request's size check never fails on main's own growth (Krish, 2 Dec 2026: "yes fix the
+# NOW.md trim"). The fold itself is the harness's pinned hook and is not touched; this runs straight after it, in the
+# same concurrency group, so the two never race.
+on:
+  workflow_run:
+    workflows: ["Repository operating context"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: closeout-fold
+  cancel-in-progress: false
+jobs:
+  trim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Trim NOW.md under its cap
+        run: |
+          set -uo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch --quiet origin main && git reset --quiet --hard origin/main || exit 1
+            node scripts/qa/now-trim.mjs || exit 1
+            if [ -z "$(git status --porcelain -- NOW.md docs/history/LOG.md)" ]; then exit 0; fi
+            node scripts/qa/now-size.mjs || exit 1
+            node scripts/qa/kill-list.mjs NOW.md docs/history/LOG.md || exit 1
+            git add -- NOW.md docs/history/LOG.md
+            git commit --quiet -m "docs(now): move NOW.md's oldest entries to the history log" -m "Written by scripts/qa/now-trim.mjs after the closeout fold, to keep NOW.md under its byte cap."
+            if git push --quiet origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 5))
+          done
+          echo "::error::Main kept moving; the trim runs again after the next fold."
+          exit 1

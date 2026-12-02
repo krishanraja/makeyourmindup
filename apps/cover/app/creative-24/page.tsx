@@ -19,9 +19,9 @@ export default async function Page() {
     variableMeasured: ['Index level', 'Daily percentage change', 'Monthly percentage change'],
     ...(live && { dateModified: live.generated_at, keywords: Object.keys(live.ticker.stocks) }),
   }
-  return <SectionPage title="The Creative 24" crumb={{ name: 'Creative 24', path }} nodes={[dataset]}>
-    <p className="section-dek">The share prices of 24 listed companies across the creative industries.</p>
-    <section className="method"><h2>How the index works</h2>
+  return <SectionPage title="Creative business shares" crumb={{ name: 'Creative business shares', path }} nodes={[dataset]}>
+    <p className="section-dek">How the share prices of 24 big creative companies moved, from Disney and Netflix to Spotify and Nintendo.</p>
+    <section className="method"><h2>How the average works</h2>
       <p>Each company in the table starts with the same weight. The index starts at 100 on the first shared observation of the rolling month. A market holiday carries forward the last available price. A company without an opening price in the first week sits out that series.</p>
       <p>The Edition uses Yahoo Finance daily closes and the latest available quote. The morning run is scheduled for 06:00 UTC, with a price refresh at 15:00 UTC. Day and month moves are percentage changes in price.</p>
     </section>

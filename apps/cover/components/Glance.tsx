@@ -6,6 +6,7 @@ import { editionPath } from '@/lib/desks'
 import { openSubscribe } from './edition/Subscribe'
 import { Pac } from './Pac'
 import { useElastic } from './elastic'
+import { capital, moveWords, plainName as plain } from '@/lib/plain-market'
 import './glance.css'
 
 /** At a glance (Krish, 2 Dec 2026: "a minimalist stunning panel at the top which slides out a useful set of at-a-glance
@@ -28,12 +29,6 @@ const short = (d: string) =>
   new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(d))
 const weekday = (d: string) =>
   new Intl.DateTimeFormat('en-GB', { weekday: 'narrow', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z'))
-
-/** A day's move in words a layperson reads at once: "Up 0.1% today", never an index level. */
-const move = (n: number | null | undefined) =>
-  typeof n !== 'number' ? 'No change yet' : Math.abs(n) < 0.05 ? 'Flat today' : (n > 0 ? 'Up ' : 'Down ') + Math.abs(n).toFixed(1) + '% today'
-/** A company's everyday name: "The Walt Disney Company" reads as "Walt Disney". */
-const plain = (name: string) => name.replace(/^The /, '').replace(/,? (Inc\.?|Corporation|Company|Entertainment|Group Holdings|Holdings|Group|plc|Ltd)$/i, '')
 
 /** The seven days up to the edition's date, oldest first. */
 function week(end: string) {
@@ -175,7 +170,7 @@ export function Glance({ snapshot, piece, days, isFixture }: { snapshot: Snapsho
 
             <a className="g-tile g-market" href="/creative-24" style={{ ['--i' as string]: 4 }} tabIndex={open ? 0 : -1}>
               <h3>Creative business shares</h3>
-              <p className="g-big">{move(idx.day_pct)}</p>
+              <p className="g-big">{capital(moveWords(idx.day_pct))} today</p>
               <p className="g-sm">
                 Share prices of 24 big creative companies, such as Disney, Netflix and Spotify, on average.
                 {up && down && (up[1].day_pct as number) > 0 && (down[1].day_pct as number) < 0 ? <> {plain(up[1].name)} rose most, {plain(down[1].name)} fell most.</> : null}
