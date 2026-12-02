@@ -111,6 +111,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- the first North Star reading is in NOW.md: 497 subscribers on 2 Dec 2026, 6 paid, read from the Substack dashboard, the same as on 16 Nov; the Substack kit's About page, free welcome, paid and founding welcomes and benefit lists are the plain versions approved that day (no series names, no knowing quips, no names, no prices, no members code in the email), and a Cowork session applies them in Substack. (2026-12-02)
 - the site's tests all pass (45 of 45): the Substack kit test now reads the kit's approved line, "One email every Saturday"; the avatar sprite and its data, unused since the staff box went, are deleted. (2026-12-02)
 - content/site.json holds only the copy the site shows (meta, footer, legal, the 404 page and accessibility labels); the old cover's strap, splash, marquee, contents, subchannels, newsstand, platforms, staff box and panel copy is deleted, with the unused StaffBox and PanelSheet components and their types. (2026-12-02)
 - the site's own copy says what things are in plain words, with no knowing quips: "Today's three stories" on the phone, "Choose your industry" for the industry picker, "A question to think about" on story cards, "That's all of today's stories" at the end, "Page not found" on the 404 page, "Home" for the old "The cover" links, and plainer notes, screen-reader labels and members copy. The approved canon lines on /why are unchanged; old copy in content/site.json that no page renders was left alone. (2026-12-02)
@@ -127,7 +128,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 ## What is next and what is waiting on Krish
 
 
-- Next (2026-12-02): none for this.
+- Next (2026-12-02): draw the front-loaded weekly ladder to 50,000 from the 497 reading.
 Waiting on Krish, none of which a tool should answer:
 
 - **Change Substack's byline, author, copyright, footer, sender and second
