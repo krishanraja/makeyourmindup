@@ -1,0 +1,3 @@
+Status: on a draft pull request, waiting on Krish's yes: the share ticker, its board and the shares page read in plain words (company names, "up 1.9%", "Prices at 2 Dec close", "Creative business shares"; no index level or ticker symbols up front), and scripts/qa/now-trim.mjs, run by .github/workflows/now-trim.yml after every closeout fold, moves NOW.md's oldest entries to docs/history/LOG.md so main stays under the size cap by itself.
+Next: Krish approves the preview, then the pull request is marked ready and merged; the first fold after it shows the trim running.
+North Star check (2026-12-02): holds.

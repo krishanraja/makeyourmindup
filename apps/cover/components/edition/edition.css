@@ -244,7 +244,7 @@
 :where(.edition-page) .piece.small h3{font-size:1.5rem}
 :where(.edition-page) .piece.small p{font-size:0.875rem}
 :where(.edition-page) .s-money{color:var(--butter)} :where(.edition-page) .s-hood{color:var(--lilac)} :where(.edition-page) .s-gap{color:var(--coral)}
-:where(.edition-page) .method{margin-top:44px;border-top:1px solid rgba(244,239,228,.16);padding-top:20px;display:flex;gap:40px;flex-wrap:wrap;font-family:var(--mono);font-size:0.75rem;color:rgba(244,239,228,.62)}
+:where(.edition-page) .method{margin-top:44px;border-top:1px solid var(--rule);padding-top:20px;display:flex;gap:40px;flex-wrap:wrap;font-family:var(--mono);font-size:0.75rem;color:var(--muted)}
 :where(.edition-page) .method b{font-weight:500}
 
 /* ---------- Subscribe and footer ---------- */

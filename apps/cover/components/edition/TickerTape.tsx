@@ -2,8 +2,8 @@
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import type { Snapshot, Stock } from '@/lib/hub'
-import { Percent } from './Story'
-import { price, Spark } from './MarketValues'
+import { Spark } from './MarketValues'
+import { capital, closeDay, moveClass, moveWords, plainName } from '@/lib/plain-market'
 
 type Props = {
   index: Snapshot['ticker']['index']
@@ -43,23 +43,20 @@ export function TickerTape({ index, asOf, stocks, scope, children }: Props) {
 
   const entries = stocks.map(([symbol, stock]) => (
     <span className="mv" key={symbol}>
-      <b className="nm">{stock.name}</b>
-      <span className="sym">{symbol}</span>
-      <span className="p">{price(stock)}</span>
-      <Percent value={stock.day_pct} />
+      <b className="nm">{plainName(stock.name)}</b>
+      <span className={moveClass(stock.day_pct)}>{moveWords(stock.day_pct)}</span>
     </span>
   ))
-  const close = asOf?.replace(/^Close,\s*/, 'Close ').replace(/(?: \d{4})? \(delayed\)$/i, ', delayed')
+  const day = closeDay(asOf)
   return <div className="ticker">
     <div className="wrap tick-row">
       <div className="idx">
-        <span className="idx-name">{index.name}</span>
-        <span className="idx-val">{index.series.at(-1)?.toFixed(2) ?? 'n/a'}</span>
+        <span className="idx-name">Creative shares</span>
         <Spark data={index.series} width={58} height={18} />
-        <Percent value={index.day_pct} />
+        <span className={moveClass(index.day_pct)}>{capital(moveWords(index.day_pct))}</span>
       </div>
       <div className="movers" role="region" tabIndex={0} ref={viewport}
-        aria-label={scope + ' constituent closing prices'} aria-live="off">
+        aria-label={scope + ' share prices'} aria-live="off">
         <div className="tape-track" key={scope}>
           <div className="tape-group" ref={group}>{entries.length ? entries : 'Prices unavailable'}</div>
           {Array.from({ length: copies - 1 }, (_, i) => (
@@ -67,7 +64,7 @@ export function TickerTape({ index, asOf, stocks, scope, children }: Props) {
           ))}
         </div>
       </div>
-      <span className="tick-label">{close ? /delayed/i.test(close) ? close : close + ', delayed' : 'Close unavailable'}</span>
+      <span className="tick-label">{day ? 'Prices at ' + day + ' close' : 'No prices yet'}</span>
       {children}
     </div>
   </div>

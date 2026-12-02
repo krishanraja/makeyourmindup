@@ -165,8 +165,57 @@ async function checkRules(width) {
   }
 }
 
+// Both themes, every kind of page: no text may blend into what is behind it (a light-mode slip left the shares page's
+// method in cream on cream, 2 Dec 2026). Backgrounds that are not plain colours are skipped rather than guessed.
+async function checkContrast(theme, width) {
+  const context = await browser.newContext({ viewport: { width, height: 900 } })
+  await context.addInitScript((t) => localStorage.setItem('mymu-theme', t), theme)
+  const page = await context.newPage()
+  try {
+    for (const path of ['/', '/editions', '/creative-24', '/music']) {
+      await page.goto(new URL(path, url).href)
+      await page.waitForTimeout(400)
+      const bad = await page.evaluate(() => {
+        const rgb = (s) => (/^rgba?\(/.test(s) ? s.match(/[\d.]+/g).map(Number) : null)
+        const lum = ([r, g, b]) => [r, g, b].map((c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 }).reduce((t, c, i) => t + c * [0.2126, 0.7152, 0.0722][i], 0)
+        const bgOf = (el) => {
+          for (let e = el; e; e = e.parentElement) {
+            const cs = getComputedStyle(e)
+            if (cs.backgroundImage !== 'none' && e !== document.documentElement && e !== document.body) return null
+            const raw = cs.backgroundColor
+            if (raw === 'rgba(0, 0, 0, 0)' || raw === 'transparent') continue
+            const c = rgb(raw)
+            if (!c) return null
+            if (c[3] === undefined || c[3] > 0.9) return c
+            return null
+          }
+          return null
+        }
+        const out = new Set()
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+        while (walker.nextNode()) {
+          const t = walker.currentNode, el = t.parentElement
+          if (!t.textContent.trim() || !el || !el.offsetParent || el.closest('[aria-hidden="true"], .sr, .skip, .splash, .k-pic, .c-fig, img')) continue
+          const cs = getComputedStyle(el)
+          if (cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.1) continue
+          const fg = rgb(cs.color), bg = bgOf(el)
+          if (!fg || !bg) continue
+          const a = fg[3] ?? 1, mix = fg.slice(0, 3).map((c, i) => c * a + bg[i] * (1 - a))
+          const l1 = lum(mix), l2 = lum(bg), ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)
+          if (ratio < 2.2) out.add('"' + t.textContent.trim().slice(0, 40) + '" ' + ratio.toFixed(2))
+        }
+        return [...out]
+      })
+      assert.deepEqual(bad, [], theme + ' ' + width + 'px ' + path + ': text that disappears into its background: ' + bad.join(' | '))
+    }
+  } finally {
+    await context.close()
+  }
+}
+
 let failures = 0
 try {
+  for (const theme of ['light', 'dark']) for (const width of [390, 1280]) await checkContrast(theme, width)
   for (const width of [390, 1280]) await checkRules(width)
   for (const width of [390, 1280]) await checkFront(width)
   for (const width of widths)

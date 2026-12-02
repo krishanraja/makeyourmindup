@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { TickerTape } from './TickerTape'
+import { capital, closeDay, moveClass, moveWords, plainName } from '@/lib/plain-market'
 import type { Desk, Index, Snapshot } from '@/lib/hub'
 import type { recut } from '@/lib/edition'
 import { Percent } from './Story'
@@ -31,13 +32,11 @@ export function Ticker({ snapshot, desk }: { snapshot: Snapshot; desk: Desk }) {
         <div className="wrap">
           <div className="board-grid">
             <div className="board-idx">
-              <h3 className="sec-h">The Creative 24</h3>
-              <div className="big">{last(idx)}</div>
+              <h3 className="sec-h">Creative business shares</h3>
+              <div className={'big ' + moveClass(idx.day_pct)}>{capital(moveWords(idx.day_pct))} today</div>
               <Spark data={idx.series} width={220} height={54} />
-              <p>
-                <Percent value={idx.day_pct} /> today · <Percent value={idx.month_pct} /> this month
-              </p>
-              <p>Equal-weighted across the listed companies, rebased to 100 one month ago.</p>
+              <p>{capital(moveWords(idx.month_pct))} this month</p>
+              <p>The average move in the share prices of 24 big creative companies, each counted equally.</p>
             </div>
             {[0, 1, 2].map((col) => (
               <div key={col}>
@@ -53,10 +52,9 @@ export function Ticker({ snapshot, desk }: { snapshot: Snapshot; desk: Desk }) {
                         .filter(([, s]) => s.subsector === r.key)
                         .map(([k, s]) => (
                           <div className="srow" key={k}>
-                            <span>{k}</span>
-                            <span className="nm">{s.name}</span>
+                            <span className="nm">{plainName(s.name)}</span>
                             <span className="pr">{price(s)}</span>
-                            <Percent className="dp" value={s.day_pct} />
+                            <span className={'dp ' + moveClass(s.day_pct)}>{moveWords(s.day_pct)}</span>
                           </div>
                         ))}
                     </section>
@@ -65,7 +63,7 @@ export function Ticker({ snapshot, desk }: { snapshot: Snapshot; desk: Desk }) {
             ))}
           </div>
           <div className="board-foot">
-            {ticker.as_of || 'Close unavailable'}. Source: {ticker.source || 'Yahoo Finance'}. Not investment
+            {closeDay(ticker.as_of) ? 'Prices at the ' + closeDay(ticker.as_of) + ' close' : 'No prices yet'}. Source: {ticker.source || 'Yahoo Finance'}. Not investment
             advice.
           </div>
         </div>
