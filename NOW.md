@@ -134,10 +134,6 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 ## What changed recently
 
 - 2026-12-01 Brain Food: Weekly Digest, the chomping icon and pull to refresh (2026-12-01).
-- 2026-12-01 Brand, top bar and Brain Food sign-up fixed on phones (2026-12-01).
-- 2026-12-01 The phone layout is the card edition (2026-12-01).
-- 2026-12-01 No italics anywhere on makeyourmindup.ai (2026-12-01).
-- 2026-12-01 Docs now name the Saturday email Brain Food and record the Edition's permanent curation judge in the canon (2026-12-01).
 
 ## What is next and what is waiting on Krish
 

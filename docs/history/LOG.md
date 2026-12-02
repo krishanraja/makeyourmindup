@@ -6,6 +6,14 @@ kill_list_scope: canon
 Older entries rolled out of `NOW.md`. Newest first.
 
 
+## 2026-12-02, later (moved from NOW.md, to keep it under its size cap)
+
+- 2026-12-01 Brand, top bar and Brain Food sign-up fixed on phones (2026-12-01).
+- 2026-12-01 The phone layout is the card edition (2026-12-01).
+- 2026-12-01 No italics anywhere on makeyourmindup.ai (2026-12-01).
+- 2026-12-01 Docs now name the Saturday email Brain Food and record the Edition's permanent curation judge in the canon (2026-12-01).
+
+
 ## 2026-12-02 (moved from NOW.md, to keep it under its size cap)
 
 - 2026-11-28 apps/cover/substack-kit/COPY.md (welcome email, still marked Draft until approved for pasting).
