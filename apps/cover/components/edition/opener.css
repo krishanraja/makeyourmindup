@@ -21,7 +21,7 @@
 .calm .op-go:active, .calm .op-ghost:active { transform: scale(0.94); transition-duration: 0.1s; }
 .calm .op-head { grid-area: head; display: flex; flex-direction: column; gap: 8px; padding: 4px 2px 8px; }
 .calm .op-k { font: 500 11px/1.2 var(--font-mono), monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--th-accent-text); }
-.calm .op-head h2 { margin: 2px 0 0; font: 400 38px/1 var(--font-anton), Impact, sans-serif; text-transform: uppercase; letter-spacing: 0.01em; color: var(--th-fg); }
+.calm .op-head h2 { margin: 2px 0 0; font: 700 38px/1.04 var(--font-fraunces), Georgia, serif; font-variation-settings: 'opsz' 144; letter-spacing: -0.03em; color: var(--th-fg); }
 .calm .op-head p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--c-soft); }
 .calm .op-head .c-for { margin-top: 6px; }
 .calm .op-short .op-head p { display: none; }
