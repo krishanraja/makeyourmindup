@@ -137,8 +137,6 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 - 2026-12-01 The phone layout is the card edition (2026-12-01).
 - 2026-12-01 No italics anywhere on makeyourmindup.ai (2026-12-01).
 - 2026-12-01 Docs now name the Saturday email Brain Food and record the Edition's permanent curation judge in the canon (2026-12-01).
-- 2026-11-28 apps/cover/substack-kit/COPY.md (welcome email, still marked Draft until approved for pasting).
-- 2026-11-27 docs/NORTH_STAR.md, NOW.md, project-documentation/01_MEDIA_KIT.md and 02_REPO_BRIEF.md, apps/cover/substack-kit/COPY.md and README.md, scripts/brand-kit-v5/build.py, brand-kit/README.md and makeyourmindup-brand-kit.zip (README and START HERE only), AGENTS.md stray-branch rule.
 
 ## What is next and what is waiting on Krish
 
