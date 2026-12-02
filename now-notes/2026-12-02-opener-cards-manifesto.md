@@ -1,3 +1,0 @@
-Status: the opener's three stacked cards start their words at one inset and keep them inside the card on short laptop screens (three-line headlines across a wider measure, the question shown once there is room), and the layout audit now fails if a card's words run past it. The manifesto page lines its wordmark up with the heading, sets the heading in Fraunces in sentence case and runs the text beside it on a wide screen. Six headline font options from the brand kit are mocked, waiting on a pick.
-Next: pick a headline font from the six mocks, then it goes on the opener and the manifesto.
-North Star check (2026-12-02): holds.

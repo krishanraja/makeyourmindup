@@ -111,6 +111,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- the opener's three stacked cards start their words at one inset and keep them inside the card on short laptop screens (three-line headlines across a wider measure, the question shown once there is room), and the layout audit now fails if a card's words run past it. The manifesto page lines its wordmark up with the heading, sets the heading in Fraunces in sentence case and runs the text beside it on a wide screen. Six headline font options from the brand kit are mocked, waiting on a pick. (2026-12-02)
 - one of the publication's own pieces now sits among the three stories every day, laid out like the news stories with no badge: a piece from the last three days goes first, otherwise the best piece for today's industries goes second, otherwise the pieces rotate by day. Its label is its industry and its link reads "Read the piece on Substack". Piece questions written by content-engine (#1078) replace the Substack subtitle with a question in the same tone as the news, from the 3 Dec edition; until then the piece card shows its title only. (2026-12-02)
 - on a draft pull request, waiting on Krish's yes: the desktop front page opens on "Who gets paid when AI makes the work?" with today's three beside it, and as the reader scrolls the introduction steps aside and the same three cards grow into the front page; a manifesto page at /why ("Why makeyourmindup exists"), linked as "Why us" from the opener, the footers and the phone menu. The plain-word ticker, the self-trimming NOW.md and the readable shares page (#83) are live. (2026-12-02)
 - on a draft pull request, waiting on Krish's yes: the share ticker, its board and the shares page read in plain words (company names, "up 1.9%", "Prices at 2 Dec close", "Creative business shares"; no index level or ticker symbols up front), and scripts/qa/now-trim.mjs, run by .github/workflows/now-trim.yml after every closeout fold, moves NOW.md's oldest entries to docs/history/LOG.md so main stays under the size cap by itself. (2026-12-02)
@@ -128,7 +129,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 ## What is next and what is waiting on Krish
 
 
-- Next (2026-12-02): check the 3 Dec edition shows a question on the piece card.
+- Next (2026-12-02): pick a headline font from the six mocks, then it goes on the opener and the manifesto.
 Waiting on Krish, none of which a tool should answer:
 
 - **Change Substack's byline, author, copyright, footer, sender and second
