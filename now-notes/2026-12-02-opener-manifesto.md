@@ -1,3 +1,0 @@
-Status: on a draft pull request, waiting on Krish's yes: the desktop front page opens on "Who gets paid when AI makes the work?" with today's three beside it, and as the reader scrolls the introduction steps aside and the same three cards grow into the front page; a manifesto page at /why ("Why makeyourmindup exists"), linked as "Why us" from the opener, the footers and the phone menu. The plain-word ticker, the self-trimming NOW.md and the readable shares page (#83) are live.
-Next: Krish tries the preview, then the pull request is marked ready and merged.
-North Star check (2026-12-02): holds.
