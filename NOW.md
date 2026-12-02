@@ -111,6 +111,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- the phone layout's headings are Fraunces bold at its display size, sentence case, like desktop: the date card, the feed's section headings (Today, in three; More stories; More pieces), the Brain Food heading, and the section pages' headings (/music and the other rooms, /editions, /creative-24). The menu's labels and the manifesto's section labels stay small capitals. (2026-12-02)
 - the front page's "Today's three stories" heading is set in Fraunces bold, sentence case, like the opener headline, so the desktop front page uses Anton only in the wordmark. (2026-12-02)
 - the desktop opener headline and the manifesto heading are set in Fraunces bold at its display size, sentence case (option B of the six mocked headline fonts), wrapping with "the work?" kept together; Anton stays on covers, video and the front page's section heading. On short laptop screens the grown cards no longer cover the industry picker, and their titles read over bright or lettered pictures. The layout audit checks the picker stays clear. (2026-12-02)
 - the opener's three stacked cards start their words at one inset and keep them inside the card on short laptop screens (three-line headlines across a wider measure, the question shown once there is room), and the layout audit now fails if a card's words run past it. The manifesto page lines its wordmark up with the heading, sets the heading in Fraunces in sentence case and runs the text beside it on a wide screen. Six headline font options from the brand kit are mocked, waiting on a pick. (2026-12-02)
@@ -126,7 +127,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 ## What is next and what is waiting on Krish
 
 
-- Next (2026-12-02): check the live front page at a laptop size.
+- Next (2026-12-02): check the live phone layout in both themes.
 Waiting on Krish, none of which a tool should answer:
 
 - **Change Substack's byline, author, copyright, footer, sender and second
