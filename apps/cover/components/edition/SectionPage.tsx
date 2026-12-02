@@ -20,7 +20,7 @@ export function SectionPage({ title, crumb, children, ticker, nodes = [] }: {
           <svg className="sp-back" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
           <Wordmark className="sp-word" width={207} height={20} />
         </a>
-        <a className="sp-sub" href="/?subscribe" aria-label="Brain Food: Weekly Digest"><Pac /><span className="sp-sub-t">Brain Food: Weekly Digest</span></a>
+        <a className="sp-sub" href="/?subscribe" aria-label="Brain Food: Weekly Digest"><Pac /><span className="sp-sub-t">Brain Food</span></a>
       </div>
       {ticker}
     </header>

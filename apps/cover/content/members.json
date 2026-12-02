@@ -7,7 +7,7 @@
   "lead": "The working behind every piece: the diagrams and artifacts, as files you can take and reuse.",
   "form": {
     "label": "Your members code",
-    "button": "Open the files",
+    "button": "Open files",
     "hint": "It is in your paid welcome email. Lost it? Reply to any of our emails and we will send it again.",
     "wrong": "That code does not open anything. Check your welcome email, or reply to any of our emails."
   },

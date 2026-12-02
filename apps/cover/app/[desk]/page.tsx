@@ -28,7 +28,7 @@ export default async function Page({ params }: Props) {
   const room = snapshot?.subsectors.find(r => r.key === key)
   const stocks = snapshot ? Object.entries(snapshot.ticker.stocks).filter(([, stock]) => stock.subsector === key) : []
   const ticker = snapshot && <TickerTape index={snapshot.ticker.index} asOf={snapshot.ticker.as_of} stocks={stocks} scope={desk.label}>
-    <a className="all24" href="/creative-24">All 24</a>
+    <a className="all24" href="/creative-24">All shares</a>
   </TickerTape>
   return <SectionPage ticker={ticker} title={'AI in ' + desk.subject} crumb={{ name: desk.label, path: '/' + desk.slug }}>
     {room?.line && <p className="section-dek">{room.line}</p>}

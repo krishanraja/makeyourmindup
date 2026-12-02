@@ -5,10 +5,12 @@ import type { Desk, Item, Piece, Sector, Snapshot } from '@/lib/hub'
 import type { Story } from '@/lib/edition'
 import { recut, story as toStory } from '@/lib/edition'
 import { storyPath } from '@/lib/desks'
+import { ROOM_IMAGE, DEFAULT_IMAGE, roomImage } from '@/lib/room-images'
 import { Pac } from '../Pac'
 import { Picture } from './Story'
 import { SubscribeForm, OPEN_SUBSCRIBE } from './Subscribe'
 import { GlanceButton } from '../Glance'
+import { useElastic } from '../elastic'
 import { Wordmark } from '../Wordmark'
 import './cards.css'
 
@@ -18,14 +20,6 @@ import './cards.css'
  * industries in a menu with their pictures, and Brain Food one tap away. Desktop keeps the calm layout in Edition.tsx.
  */
 
-const ROOM_IMAGE: Record<Sector, string> = {
-  music: '/hub/headphones.jpg',
-  film_tv: '/hub/filmset.jpg',
-  gaming: '/hub/esports.jpg',
-  sport: '/hub/stadium.jpg',
-  publishing_media: '/hub/press.jpg',
-  art_design: '/hub/gallery.jpg',
-}
 const LENS = { idea: 'An idea', angle: 'Another angle', question: 'A question' } as const
 const LENS_KEYS = ['idea', 'angle', 'question'] as const
 
@@ -35,7 +29,7 @@ const day = (d: string, long = false) =>
     .replace(',', '')
 const THIS_WEEK = 'This week'
 
-const pictureOf = (s: Story) => s.art?.url || s.portrait?.url || null
+const pictureOf = (s: Story) => s.art?.url || s.portrait?.url || roomImage(s.item.subsector)
 
 function Dots({ item }: { item: Item }) {
   const on = item.lenses || []
@@ -49,14 +43,11 @@ function Dots({ item }: { item: Item }) {
   )
 }
 
-function Thumb({ src, label, size = 64 }: { src: string | null; label: string; size?: number }) {
-  return src ? (
+/** A square picture. It always shows one: the given image, else the fallback, and the fallback again if it fails. */
+function Thumb({ src, fallback = DEFAULT_IMAGE, size = 64 }: { src: string | null; fallback?: string; label?: string; size?: number }) {
+  return (
     <span className="k-thumb" style={{ width: size, height: size }}>
-      <Picture src={src} />
-    </span>
-  ) : (
-    <span className="k-thumb k-type" style={{ width: size, height: size }} aria-hidden="true">
-      {label}
+      <Picture src={src || fallback} fallback={fallback} />
     </span>
   )
 }
@@ -179,6 +170,18 @@ export function CardsEdition({
     body.current?.scrollTo({ top: 0 })
   }, [current])
 
+  // Every card stretches and springs, follows the thumb from anywhere on it, and a story swipes to the next one.
+  const storyCard = useRef<HTMLElement>(null),
+    menuCard = useRef<HTMLElement>(null),
+    bfPanel = useRef<HTMLElement>(null)
+  const canSwipe = (dir: 1 | -1) => open?.kind === 'story' && open.i + dir >= 0 && open.i + dir < list.length
+  useElastic(storyCard, {
+    edge: 'bottom', open: open?.kind === 'story', onDismiss: close, scroller: () => body.current,
+    canSwipe, onSwipe: (dir) => { if (!canSwipe(dir) || open?.kind !== 'story') return false; setOpen({ ...open, i: open.i + dir }); return true },
+  })
+  useElastic(menuCard, { edge: 'bottom', open: open?.kind === 'menu', onDismiss: close, scroller: () => menuCard.current?.querySelector('.k-card-body') || null })
+  useElastic(bfPanel, { edge: 'top', open: open?.kind === 'bf', onDismiss: close, scroller: () => bfPanel.current })
+
   return (
     <div className={'k-root' + (collapsed ? ' collapsed' : '')}>
       <header className="k-bar">
@@ -187,22 +190,13 @@ export function CardsEdition({
             <path d="M4 7h12M4 13h8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
           </svg>
         </button>
-        <a className="k-markbtn" href="/" aria-label="Make Your Mind Up, today">
-          <svg viewBox="12 17 88 86" aria-hidden="true">
-            <path d="M50 17a38 38 0 0 0 0 76z" fill="currentColor" />
-            <path className="k-mark-half" d="M62 27a38 38 0 0 1 0 76z" />
-          </svg>
-          <span className="k-bar-title">Today</span>
+        <a className="k-lock" href="/" aria-label="Make Your Mind Up, today">
+          <Wordmark width={190} height={18} />
         </a>
         <GlanceButton className="k-glance" />
       </header>
 
       <div className="k-band">
-        <h1 className="k-brand">
-          <Wordmark width={300} height={29} />
-        </h1>
-        <p className="k-motto">Creativity, AI and money, simplified.</p>
-        <p className="k-date">{day(snapshot.edition_date, true)}</p>
         <div className="k-mark" ref={mark} aria-hidden="true">
           <i className="k-spin" />
           <span className="k-pull">Pull to refresh</span>
@@ -212,21 +206,26 @@ export function CardsEdition({
       </div>
 
       <main className="k-sheet" ref={sheet} id="today-cards">
-        <h2 className="k-label">Reading for</h2>
-        <div className="k-chips" role="group" aria-label="Choose your industry">
-          {[{ key: 'all', label: 'All six industries' }, ...snapshot.subsectors].map((r) => (
+        <section className="k-intro" aria-labelledby="k-day">
+          <p className="k-intro-k">Today's edition</p>
+          <h1 className="k-intro-d" id="k-day">{day(snapshot.edition_date, true)}</h1>
+          <p className="k-intro-m">Creativity, AI and money, simplified.</p>
+          <h2 className="k-intro-l">Reading for</h2>
+          <div className="k-chips" role="group" aria-label="Choose your industry">
+          {[{ key: 'all', label: 'All industries' }, ...snapshot.subsectors].map((r) => (
             <button key={r.key} type="button" className={'k-chip' + (desk === r.key ? '' : ' off')} aria-pressed={desk === r.key} onClick={() => select(r.key as Desk)}>
               <i />
               {r.label}
             </button>
           ))}
-        </div>
+          </div>
+        </section>
 
         <h2 className="k-label">Today, in three</h2>
         {three.map((s, i) => (
           <button key={s.item.id} type="button" className="k-tcard" onClick={() => setOpen({ kind: 'story', group: 'three', i })}>
             <span className="k-pic">
-              {pictureOf(s) && <Picture src={pictureOf(s)!} priority={i === 0} />}
+              <Picture src={pictureOf(s)} fallback={roomImage(s.item.subsector)} priority={i === 0} />
               <span className="k-n">
                 {i + 1} · {roomLabel(s.item.subsector)}
               </span>
@@ -246,7 +245,7 @@ export function CardsEdition({
             <h2 className="k-label">Latest piece</h2>
             <a className="k-tcard k-piece" href={pieces[0].link}>
               <span className="k-pic">
-                {pieces[0].image && <Picture src={pieces[0].image} />}
+                <Picture src={pieces[0].image || DEFAULT_IMAGE} />
               </span>
               <span className="k-tx">
                 <span className="k-t">
@@ -260,10 +259,10 @@ export function CardsEdition({
 
         {rest.length > 0 && (
           <>
-            <h2 className="k-label">Everything else today</h2>
+            <h2 className="k-label">More stories</h2>
             {rest.map((s, i) => (
               <button key={s.item.id} type="button" className="k-row" onClick={() => setOpen({ kind: 'story', group: 'rest', i })}>
-                <Thumb src={pictureOf(s)} label={s.item.source} />
+                <Thumb src={pictureOf(s)} fallback={roomImage(s.item.subsector)} />
                 <span className="k-t">
                   <span className="k-h">{s.item.headline}</span>
                   <span className="k-p">
@@ -280,7 +279,7 @@ export function CardsEdition({
             <h2 className="k-label">More pieces</h2>
             {pieces.slice(1, 3).map((p) => (
               <a key={p.link} className="k-row" href={p.link}>
-                <Thumb src={p.image || null} label={p.series || 'Piece'} />
+                <Thumb src={p.image || null} />
                 <span className="k-t">
                   <span className="k-h">{p.title}</span>
                   <span className="k-p">
@@ -306,19 +305,19 @@ export function CardsEdition({
       <div className="k-fade" aria-hidden="true" />
       <button className="k-fab" type="button" onClick={() => setOpen({ kind: 'bf' })}>
         <Pac />
-        Brain Food: Weekly Digest
+        Brain Food
       </button>
 
       <div className={'k-scrim' + (open ? ' on' : '')} onClick={close} aria-hidden="true" />
 
-      <section className={'k-card' + (open?.kind === 'story' ? ' on' : '')} role="dialog" aria-modal="true" aria-label="Story" aria-hidden={open?.kind !== 'story'}>
+      <section ref={storyCard} className={'k-card' + (open?.kind === 'story' ? ' on' : '')} role="dialog" aria-modal="true" aria-label="Story" aria-hidden={open?.kind !== 'story'}>
         <Grab onClose={close} />
         {current && (
           <>
             <div className="k-card-body" ref={body}>
               {pictureOf(current) && (
                 <span className="k-card-pic">
-                  <Picture src={pictureOf(current)!} large priority />
+                  <Picture src={pictureOf(current)} fallback={roomImage(current.item.subsector)} large priority />
                 </span>
               )}
               <div className="k-kick">
@@ -369,11 +368,11 @@ export function CardsEdition({
                     else setOpen({ kind: 'bf' })
                   }}
                 >
-                  {open?.kind === 'story' && open.i < list.length - 1 ? 'Next story' : 'Done for today'}
+                  {open?.kind === 'story' && open.i < list.length - 1 ? 'Next story' : 'All done'}
                 </button>
               ) : (
                 <a className="go" href={current.item.url} target="_blank" rel="noopener">
-                  Read the source
+                  Read source
                 </a>
               )}
             </div>
@@ -381,7 +380,7 @@ export function CardsEdition({
         )}
       </section>
 
-      <section className={'k-top' + (open?.kind === 'bf' ? ' on' : '')} role="dialog" aria-modal="true" aria-labelledby="k-bf-h" aria-hidden={open?.kind !== 'bf'}>
+      <section ref={bfPanel} className={'k-top' + (open?.kind === 'bf' ? ' on' : '')} role="dialog" aria-modal="true" aria-labelledby="k-bf-h" aria-hidden={open?.kind !== 'bf'}>
         <div className="k-top-bar">
           <span className="k-top-k"><Pac className="pac-sm" /> Every Saturday</span>
           <button type="button" className="k-x" aria-label="Close" onClick={close}>
@@ -396,18 +395,19 @@ export function CardsEdition({
         <div className="k-bf-week" aria-label={THIS_WEEK + ' in Brain Food: Weekly Digest'}>
           {three.map((s) => (
             <span key={s.item.id} className="k-bf-q">
-              <Thumb src={pictureOf(s)} label={s.item.source} size={48} />
+              <Thumb src={pictureOf(s)} fallback={roomImage(s.item.subsector)} size={48} />
               <span>{s.item.question || s.item.headline}</span>
             </span>
           ))}
         </div>
+        <div className="g-grab" aria-hidden="true"><i /></div>
       </section>
 
-      <section className={'k-card k-menu' + (open?.kind === 'menu' ? ' on' : '')} role="dialog" aria-modal="true" aria-label="Industries and pages" aria-hidden={open?.kind !== 'menu'}>
+      <section ref={menuCard} className={'k-card k-menu' + (open?.kind === 'menu' ? ' on' : '')} role="dialog" aria-modal="true" aria-label="Industries and pages" aria-hidden={open?.kind !== 'menu'}>
         <Grab onClose={close} />
         <div className="k-card-body">
           <h2 className="k-label">Read the edition for</h2>
-          {[{ key: 'all', label: 'All six industries' }, ...snapshot.subsectors].map((r) => {
+          {[{ key: 'all', label: 'All industries' }, ...snapshot.subsectors].map((r) => {
             const n = r.key === 'all' ? snapshot.items.length : snapshot.items.filter((s) => s.subsector === r.key).length
             return (
               <button
@@ -427,7 +427,7 @@ export function CardsEdition({
                     ))}
                   </span>
                 ) : (
-                  <Thumb src={ROOM_IMAGE[r.key as Sector]} label={r.label} size={52} />
+                  <Thumb src={ROOM_IMAGE[r.key as Sector]} size={52} />
                 )}
                 <span className="k-nm">{r.label}</span>
                 <small>{desk === r.key ? 'Reading' : n + ' today'}</small>
@@ -456,33 +456,11 @@ export function CardsEdition({
   )
 }
 
-/** The handle on every card: drag it down to dismiss, or tap Close. */
+/** The handle on every card: a visible cue that the whole card drags (useElastic does the work). */
 function Grab({ onClose }: { onClose: () => void }) {
-  const y0 = useRef<number | null>(null)
   return (
-    <div
-      className="k-grab"
-      onPointerDown={(e) => {
-        y0.current = e.clientY
-        const card = e.currentTarget.parentElement!
-        card.style.transition = 'none'
-        e.currentTarget.setPointerCapture(e.pointerId)
-      }}
-      onPointerMove={(e) => {
-        if (y0.current === null) return
-        e.currentTarget.parentElement!.style.transform = `translateY(${Math.max(0, e.clientY - y0.current)}px)`
-      }}
-      onPointerUp={(e) => {
-        if (y0.current === null) return
-        const dy = e.clientY - y0.current
-        y0.current = null
-        const card = e.currentTarget.parentElement!
-        card.style.transition = ''
-        card.style.transform = ''
-        if (dy > 90) onClose()
-      }}
-    >
+    <button type="button" className="k-grab" aria-label="Close" onClick={onClose}>
       <i />
-    </div>
+    </button>
   )
 }

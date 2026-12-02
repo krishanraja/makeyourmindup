@@ -24,7 +24,7 @@ export function Ticker({ snapshot, desk }: { snapshot: Snapshot; desk: Desk }) {
           aria-controls="board"
           onClick={() => setOpen(!open)}
         >
-          {open ? 'Close' : 'All 24'}
+          {open ? 'Close' : 'All shares'}
         </button>
       </TickerTape>
       <div id="board" className={'board' + (open ? ' open' : '')}>

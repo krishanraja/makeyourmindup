@@ -5,6 +5,7 @@ import type { Piece, Snapshot } from '@/lib/hub'
 import { editionPath } from '@/lib/desks'
 import { openSubscribe } from './edition/Subscribe'
 import { Pac } from './Pac'
+import { useElastic } from './elastic'
 import './glance.css'
 
 /** At a glance (Krish, 2 Dec 2026: "a minimalist stunning panel at the top which slides out a useful set of at-a-glance
@@ -27,7 +28,12 @@ const short = (d: string) =>
   new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(d))
 const weekday = (d: string) =>
   new Intl.DateTimeFormat('en-GB', { weekday: 'narrow', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z'))
-const pct = (n: number | null | undefined) => (typeof n === 'number' ? (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(2) + '%' : 'n/a')
+
+/** A day's move in words a layperson reads at once: "Up 0.1% today", never an index level. */
+const move = (n: number | null | undefined) =>
+  typeof n !== 'number' ? 'No change yet' : Math.abs(n) < 0.05 ? 'Flat today' : (n > 0 ? 'Up ' : 'Down ') + Math.abs(n).toFixed(1) + '% today'
+/** A company's everyday name: "The Walt Disney Company" reads as "Walt Disney". */
+const plain = (name: string) => name.replace(/^The /, '').replace(/,? (Inc\.?|Corporation|Company|Entertainment|Group Holdings|Holdings|Group|plc|Ltd)$/i, '')
 
 /** The seven days up to the edition's date, oldest first. */
 function week(end: string) {
@@ -83,6 +89,7 @@ export function Glance({ snapshot, piece, days, isFixture }: { snapshot: Snapsho
   }
 
   const close = useCallback(() => setOpen(false), [])
+  useElastic(panel, { edge: 'top', open, onDismiss: close, scroller: () => panel.current })
   useEffect(() => {
     dispatchEvent(new CustomEvent(GLANCE_STATE, { detail: open }))
     if (!open) return
@@ -97,13 +104,13 @@ export function Glance({ snapshot, piece, days, isFixture }: { snapshot: Snapsho
 
   const filed = new Set(days)
   const idx = snapshot.ticker.index
-  const level = idx.series.at(-1)
   const movers = Object.entries(snapshot.ticker.stocks)
     .filter(([, s]) => typeof s.day_pct === 'number')
     .sort((a, b) => (b[1].day_pct as number) - (a[1].day_pct as number))
   const up = movers[0],
     down = movers.at(-1)
   const questions = snapshot.items.filter((i) => i.question).length
+  const weekCount = week(snapshot.edition_date).filter((d) => filed.has(d)).length
 
   return (
     <>
@@ -130,30 +137,28 @@ export function Glance({ snapshot, piece, days, isFixture }: { snapshot: Snapsho
               <h3>Today</h3>
               <p className="g-big">{snapshot.items.length} stories</p>
               <p className="g-sm">{questions === snapshot.items.length ? 'Each with a question to sit with' : questions + ' with a question to sit with'}</p>
-              <button className="g-go" type="button" tabIndex={open ? 0 : -1} data-first onClick={() => { close(); scrollTo({ top: 0, behavior: 'smooth' }) }}>Read today's three</button>
+              <button className="g-go" type="button" tabIndex={open ? 0 : -1} data-first onClick={() => { close(); scrollTo({ top: 0, behavior: 'smooth' }) }}>Start reading</button>
             </section>
 
             <section className="g-tile g-bf" style={{ ['--i' as string]: 1 }}>
               <h3><Pac /> Brain Food: Weekly Digest</h3>
-              <p className="g-big">{saturday === null ? 'Saturday' : saturday === 0 ? 'Out today' : saturday === 1 ? 'Tomorrow' : 'In ' + saturday + ' days'}</p>
-              <p className="g-sm">The week's best in one email every Saturday. Free.</p>
+              <p className="g-big">{saturday === null ? 'Saturday' : saturday === 0 ? 'Out today' : saturday === 1 ? 'Out tomorrow' : 'Out in ' + saturday + ' days'}</p>
+              <p className="g-sm">The week's best stories in one free email, every Saturday.</p>
               <button className="g-go" type="button" tabIndex={open ? 0 : -1} onClick={() => { close(); openSubscribe() }}>Get it</button>
             </section>
 
             {piece && (
               <a className="g-tile g-piece" href={piece.link} style={{ ['--i' as string]: 2 }} tabIndex={open ? 0 : -1}>
                 <h3>Latest piece</h3>
-                {piece.image && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={piece.image} alt="" loading="lazy" />
-                )}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={piece.image || '/hub/studio.jpg'} alt="" loading="lazy" onError={(e) => { if (!e.currentTarget.src.endsWith('/hub/studio.jpg')) e.currentTarget.src = '/hub/studio.jpg' }} />
                 <p className="g-title">{piece.title}</p>
                 <p className="g-sm">{piece.series ? piece.series + ' · ' : ''}{short(piece.date)}</p>
               </a>
             )}
 
             <section className="g-tile g-week" style={{ ['--i' as string]: 3 }}>
-              <h3>This week <a className="g-all" href="/editions" tabIndex={open ? 0 : -1}>Every edition</a></h3>
+              <h3>This week <a className="g-all" href="/editions" tabIndex={open ? 0 : -1}>Archive</a></h3>
               <ol className="g-days">
                 {week(snapshot.edition_date).map((d) => (
                   <li key={d}>
@@ -165,17 +170,20 @@ export function Glance({ snapshot, piece, days, isFixture }: { snapshot: Snapsho
                   </li>
                 ))}
               </ol>
+              <p className="g-sm">{weekCount === 1 ? 'One edition' : weekCount + ' editions'} published this week. Tap a day to read it.</p>
             </section>
 
             <a className="g-tile g-market" href="/creative-24" style={{ ['--i' as string]: 4 }} tabIndex={open ? 0 : -1}>
-              <h3>Creative 24 index</h3>
-              <p className="g-big">{typeof level === 'number' ? level.toFixed(1) : 'n/a'} <span className={(idx.day_pct ?? 0) >= 0 ? 'up' : 'down'}>{pct(idx.day_pct)}</span></p>
+              <h3>Creative business shares</h3>
+              <p className="g-big">{move(idx.day_pct)}</p>
               <p className="g-sm">
-                {up && down ? <>Up most {up[0]} {pct(up[1].day_pct)} · down most {down[0]} {pct(down[1].day_pct)}</> : 'Close, delayed'}
+                Share prices of 24 big creative companies, such as Disney, Netflix and Spotify, on average.
+                {up && down && (up[1].day_pct as number) > 0 && (down[1].day_pct as number) < 0 ? <> {plain(up[1].name)} rose most, {plain(down[1].name)} fell most.</> : null}
               </p>
             </a>
 
           </div>
+          <div className="g-grab" aria-hidden="true"><i /></div>
         </div>
       </div>
     </>
@@ -183,7 +191,7 @@ export function Glance({ snapshot, piece, days, isFixture }: { snapshot: Snapsho
 }
 
 /** The handle that opens the panel: a small pill with a chevron that turns when the panel is open. */
-export function GlanceButton({ className = '', label = 'At a glance' }: { className?: string; label?: string }) {
+export function GlanceButton({ className = '', label = 'Overview' }: { className?: string; label?: string }) {
   const [open, setOpen] = useState(false)
   useEffect(() => {
     const t = (e: Event) => setOpen(!!(e as CustomEvent<boolean>).detail)
