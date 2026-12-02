@@ -6,6 +6,12 @@ kill_list_scope: canon
 Older entries rolled out of `NOW.md`. Newest first.
 
 
+## 2026-12-02 (moved from NOW.md, to keep it under its size cap)
+
+- 2026-11-28 apps/cover/substack-kit/COPY.md (welcome email, still marked Draft until approved for pasting).
+- 2026-11-27 docs/NORTH_STAR.md, NOW.md, project-documentation/01_MEDIA_KIT.md and 02_REPO_BRIEF.md, apps/cover/substack-kit/COPY.md and README.md, scripts/brand-kit-v5/build.py, brand-kit/README.md and makeyourmindup-brand-kit.zip (README and START HERE only), AGENTS.md stray-branch rule.
+
+
 ## 2026-12-01 (moved from NOW.md, to keep it under its size cap)
 
 - 2026-11-26 The 26 Nov kit had drawn its own profile set, which broke Krish's 25 Nov rulings (banners with text, the retired stacked lockup, an off-ink wordmark); the channels session caught it and rebuilt Channel art from the Library.

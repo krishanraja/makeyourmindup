@@ -2,7 +2,7 @@
 kill_list_scope: canon
 repo: krishanraja/makeyourmindup
 product: makeyourmindup
-as_of: 2026-12-01
+as_of: 2026-12-02
 head: 45f76de
 lifecycle: building
 production_url: https://makeyourmindup.ai
@@ -48,7 +48,7 @@ optimises this channel for click-through. Its second job is public proof that
 the operator opens the machine rather than talking about it. Its third is its
 own revenue through paid subscriptions.
 
-## Where it is right now (as of 2026-12-01)
+## Where it is right now (as of 2026-12-02)
 
 <!-- north-star-state {"week_of": "2026-10-26", "week_target": null, "current": null, "current_as_of": null, "current_source": null, "urgency": 4, "urgency_reason": "not measured yet (no Substack reading)"} --> **North Star number: U4, far behind.** Publication subscribers: not measured yet (no Substack reading), against week one set by the first reading this week, on the way to 50,000 by 27 December 2027. A bold swing every day; work that does not move the number waits.
 
@@ -137,8 +137,6 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 - 2026-12-01 The phone layout is the card edition (2026-12-01).
 - 2026-12-01 No italics anywhere on makeyourmindup.ai (2026-12-01).
 - 2026-12-01 Docs now name the Saturday email Brain Food and record the Edition's permanent curation judge in the canon (2026-12-01).
-- 2026-11-28 apps/cover/substack-kit/COPY.md (welcome email, still marked Draft until approved for pasting).
-- 2026-11-27 docs/NORTH_STAR.md, NOW.md, project-documentation/01_MEDIA_KIT.md and 02_REPO_BRIEF.md, apps/cover/substack-kit/COPY.md and README.md, scripts/brand-kit-v5/build.py, brand-kit/README.md and makeyourmindup-brand-kit.zip (README and START HERE only), AGENTS.md stray-branch rule.
 
 ## What is next and what is waiting on Krish
 
@@ -166,7 +164,7 @@ Waiting on Krish, none of which a tool should answer:
 - **The story shape collision.** Five names are retired publication formats in
   the fleet brief and live story shapes in content-engine's `api/_formats.ts`.
   Listed in `project-documentation/02_REPO_BRIEF.md`.
-- North Star check (2026-12-01): holds.
+- North Star check (2026-12-02): holds.
 
 ## Read next
 

@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import { SectionPage } from '@/components/edition/SectionPage'
 import Edition from '@/components/edition/Edition'
+import { fixturePieces } from '@/lib/hub'
 import { StructuredData } from '@/components/StructuredData'
 import { editionPath, fullDate } from '@/lib/desks'
 import { breadcrumbs, editionSchema, pageMeta, publication } from '@/lib/discovery'
@@ -36,6 +37,6 @@ export default async function Page({ params }: Props) {
       breadcrumbs({ name: 'Edition archive', path: '/editions' }, { name: fullDate(date), path: editionPath(date) }),
       editionSchema(snapshot),
     ]} />
-    <Edition snapshot={snapshot} isFixture={false} pieces={snapshot.pieces} dated />
+    <Edition snapshot={snapshot} isFixture={false} pieces={snapshot.pieces.length ? snapshot.pieces : fixturePieces} dated days={(await archiveDates() || []).slice(0, 14)} />
   </>
 }

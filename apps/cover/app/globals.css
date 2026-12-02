@@ -21,7 +21,35 @@
   --butter: #ffd84d;
   --lilac: #b7a6ff;
   color-scheme: dark;
+  /* Theme tokens (Krish, 2 Dec 2026: "I want light mode and dark mode"). Ink is the default; the reader's choice is
+     held in localStorage 'mymu-theme' and set as data-theme on <html> before paint (layout.tsx), and with no choice the
+     device setting decides. Every themed surface (the calm page, the phone cards, section pages) reads these. */
+  --th-bg: #0c1512; --th-deep: #070d0b; --th-sheet: #101b17; --th-raised: #17241f; --th-raised-2: #111d19;
+  --th-fg: #f4efe4; --th-soft: rgba(244, 239, 228, 0.72); --th-faint: rgba(244, 239, 228, 0.56);
+  --th-line: rgba(244, 239, 228, 0.1); --th-line-2: rgba(244, 239, 228, 0.18);
+  --th-accent: #7ef0c0; --th-on-accent: #0c1512; --th-accent-text: #7ef0c0;
+  --th-bar: rgba(7, 13, 11, 0.8); --th-ph: #1c2a24; --th-field: #f4efe4;
+  --th-card: #f4efe4; --th-card-fg: #0c1512; --th-card-soft: rgba(12, 21, 18, 0.74);
+  --th-shadow: rgba(0, 0, 0, 0.45); --th-grain-op: 0.07; --th-grain-mix: screen;
+  --th-up: #7ef0c0; --th-down: #ff6a4d;
 }
+/* Light: warm paper, ink type, the card inverted to ink, and mint kept for fills while text in the accent darkens so it
+   stays readable on paper. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --th-bg: #f4efe4; --th-deep: #ebe4d5; --th-sheet: #f9f6ef; --th-raised: #ffffff; --th-raised-2: #ece6d8;
+  --th-fg: #0c1512; --th-soft: rgba(12, 21, 18, 0.74); --th-faint: rgba(12, 21, 18, 0.58);
+  --th-line: rgba(12, 21, 18, 0.11); --th-line-2: rgba(12, 21, 18, 0.2);
+  --th-accent-text: #0f7a53;
+  --th-bar: rgba(244, 239, 228, 0.84); --th-ph: #e3dac7; --th-field: #ffffff;
+  --th-card: #0c1512; --th-card-fg: #f4efe4; --th-card-soft: rgba(244, 239, 228, 0.74);
+  --th-shadow: rgba(12, 21, 18, 0.18); --th-grain-op: 0.05; --th-grain-mix: multiply;
+  --th-up: #0f7a53; --th-down: #c93e22;
+}
+.th-light { display: none !important; }
+:root[data-theme='light'] .th-light { display: revert !important; }
+:root[data-theme='light'] .th-dark { display: none !important; }
+html:has(.calm), html:has(.section-page) { background: var(--th-bg); }
 
 html {
   scroll-behavior: smooth;

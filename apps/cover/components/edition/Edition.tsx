@@ -12,6 +12,8 @@ import { Pac } from '../Pac'
 import { Credit, Picture, Source } from './Story'
 import { SubscribeForm, SubscribeSheet, openSubscribe } from './Subscribe'
 import { CardsEdition } from './CardsEdition'
+import { Glance, GlanceButton } from '../Glance'
+import { Wordmark } from '../Wordmark'
 import type { Story } from '@/lib/edition'
 import './edition.css'
 import './discovery.css'
@@ -76,16 +78,39 @@ function Three({ story: s, n, snapshot, dated, whyIn }: { story: Story; n: numbe
   )
 }
 
+/** One of Krish's own pieces is always on the page (Krish, 2 Dec 2026: "ensure at least one of my Substack pieces makes
+ *  the page at all times, even if its an older one"): the newest, with its own date, so an older one is never passed off
+ *  as new. */
+function LatestPiece({ piece }: { piece: Piece }) {
+  return (
+    <a className="c-piece" href={piece.link}>
+      {piece.image && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={piece.image} alt="" loading="lazy" />
+      )}
+      <span className="c-piece-t">
+        <span className="c-piece-k">Latest piece{piece.series ? ' · ' + piece.series : ''}</span>
+        <span className="c-piece-h">{piece.title}</span>
+        {piece.blurb && <span className="c-piece-p">{piece.blurb}</span>}
+        <span className="c-piece-d">{dayLabel(piece.date)} · Read on Substack</span>
+      </span>
+    </a>
+  )
+}
+
 export default function Edition({
   snapshot,
   isFixture,
   pieces,
   dated = false,
+  days = [],
 }: {
   snapshot: Snapshot
   isFixture: boolean
   pieces: Piece[]
   dated?: boolean
+  /** Dates with a published edition, newest first, for the week strip in At a glance. */
+  days?: string[]
 }) {
   const [desk, setDesk] = useState<Desk>('all'),
     [feed, setFeed] = useState(false)
@@ -123,6 +148,7 @@ export default function Edition({
   return (
     <>
     <SubscribeSheet />
+    <Glance snapshot={snapshot} piece={pieces[0]} days={days} isFixture={isFixture} />
     {!feed && <CardsEdition snapshot={snapshot} isFixture={isFixture} pieces={pieces} desk={desk} select={select} />}
     <div className="edition-page calm evening calm-desktop">
       {feed ? (
@@ -138,13 +164,13 @@ export default function Edition({
           <header className="c-head">
             <div className="c-bar">
               <a className="c-home" href="/" aria-label="Make Your Mind Up, home">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/hub/wordmark.svg" alt="Make Your Mind Up" width={238} height={23} />
+                <Wordmark width={238} height={23} />
               </a>
               <span className="c-when">
                 <span className="lg">{dayLabel(snapshot.edition_date)} · Morning edition</span>
                 <span className="sm">{dayLabel(snapshot.edition_date, true)}</span>
               </span>
+              <GlanceButton className="c-glance" />
               <button className="c-sub" type="button" onClick={openSubscribe}>
                 <Pac />
                 Brain Food: Weekly Digest
@@ -175,6 +201,7 @@ export default function Edition({
             {three.map((s, i) => (
               <Three key={s.item.id} story={s} n={i + 1} snapshot={snapshot} dated={!isFixture} whyIn={whyIn} />
             ))}
+            {pieces[0] && <LatestPiece piece={pieces[0]} />}
             <section className="c-done" id="subscribe" aria-labelledby="doneH">
               <div>
                 <h2 id="doneH">That's today. You're done.</h2>
@@ -196,18 +223,15 @@ export default function Edition({
                   Everything else today <span>{remaining.length} stories</span>
                 </button>
               )}
-              <a href="/creative-24">
-                The Creative 24 index <span>Close, delayed</span>
-              </a>
               <a href="/editions">
                 The archive <span>Every edition</span>
               </a>
             </nav>
-            {pieces.length > 0 && (
+            {pieces.length > 1 && (
               <section className="c-pieces" aria-labelledby="piecesH">
-                <h2 id="piecesH">This week's pieces</h2>
+                <h2 id="piecesH">More pieces</h2>
                 <ul>
-                  {pieces.slice(0, 3).map((p) => (
+                  {pieces.slice(1, 3).map((p) => (
                     <li key={p.link}>
                       <a href={p.link}>{p.title}</a>
                       <span>
