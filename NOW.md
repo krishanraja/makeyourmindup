@@ -121,8 +121,6 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 - The site sets nothing in italic, the splash included: emphasis, quotes and asides stay upright, the italic font is no longer loaded, and the share cards' strapline is upright. (2026-12-01)
 - The Saturday email is called Brain Food and the site leads with today in three; the media kit, the repo brief, AGENTS.md, the cover README and panel/PANEL.md (the Edition's curation gate: an idea, another angle, a question, and a prosecutor for plain news) say so. (2026-12-01)
 - The cover is rebuilt as approved on 1 Dec 2026: the Brain Food splash on the first visit of the day, a calm front page of today's three with a question to sit with, and one-step subscribe to Brain Food from every screen. It reads question, lenses and curation from content-engine when the hub supplies them. (2026-12-01)
-- The cover reads the edition's trend lanes (money, behaviour, technology) from content-engine's hub and shows them as "What's moving in AI" after this week's pieces, each lane's line of what is moving and why beside its own checked stories. The section stays hidden until a lane has a story, and a bad lane is left out, never the edition. (2026-11-28)
-- The Substack welcome email draft no longer offers an email per piece; v5 sends one email every Saturday to all subscribers. (2026-11-28)
 
 ## What changed recently
 
