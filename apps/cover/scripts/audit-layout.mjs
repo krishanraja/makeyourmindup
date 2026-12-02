@@ -220,8 +220,34 @@ async function checkContrast(theme, width) {
   }
 }
 
+// The desktop opener: on every common laptop screen, each card's words sit inside the card, and before the scroll the
+// three cards start their words at the same distance from the left edge (2 Dec 2026: the top card was clipped and indented).
+async function checkOpener(width, height) {
+  const context = await browser.newContext({ viewport: { width, height } })
+  const page = await context.newPage()
+  try {
+    await page.goto(url)
+    await page.evaluate(() => document.fonts.ready)
+    if (!(await page.locator('.op.op-live').count())) return
+    const measure = () => page.$$eval('.op-card', (cards) => cards.map((c) => {
+      const k = c.getBoundingClientRect(), t = c.querySelector('.op-t').getBoundingClientRect()
+      return { top: t.top - k.top, bottom: k.bottom - t.bottom, left: Math.round(t.left - k.left) }
+    }))
+    for (const [state, y] of [['introduction', 0], ['front page', null]]) {
+      if (y === null) await toFrontPage(page)
+      await page.waitForTimeout(120)
+      const cards = await measure()
+      cards.forEach((c, i) => assert.ok(c.top >= 4 && c.bottom >= 4, `${width}x${height} ${state}: card ${i + 1} words run past the card (${Math.round(c.top)}px top, ${Math.round(c.bottom)}px bottom)`))
+      if (state === 'introduction') assert.equal(new Set(cards.map((c) => c.left)).size, 1, `${width}x${height}: the three cards' words start at different distances from the left`)
+    }
+  } finally {
+    await context.close()
+  }
+}
+
 let failures = 0
 try {
+  for (const [w, h] of [[1024, 640], [1280, 680], [1440, 760], [1440, 900], [1920, 1080]]) await checkOpener(w, h)
   for (const theme of ['light', 'dark']) for (const width of [390, 1280]) await checkContrast(theme, width)
   for (const width of [390, 1280]) await checkRules(width)
   for (const width of [390, 1280]) await checkFront(width)
@@ -248,7 +274,7 @@ try {
       // The fallback edition has no dated page, so the homepage links to one only once an edition is published.
       const editionLink = (await page.locator('.edition-links a[href^="/edition/"]').count())
         ? await page.locator('.edition-links a[href^="/edition/"]').first().getAttribute('href') : null
-      const routes = [...(editionLink ? [editionLink] : []), '/music', '/film-tv', '/gaming', '/sport', '/publishing-media', '/art-design', '/creative-24', '/editions']
+      const routes = [...(editionLink ? [editionLink] : []), '/music', '/film-tv', '/gaming', '/sport', '/publishing-media', '/art-design', '/creative-24', '/editions', '/why']
       await check('front page')
       if (phone) {
         for (const chip of await page.locator('.k-chip').all()) {

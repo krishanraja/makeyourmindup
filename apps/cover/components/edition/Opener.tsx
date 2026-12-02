@@ -77,6 +77,8 @@ export function Opener({
         { x: lw + gap, y: top + hh + gap, w: sw, h: sh, f: 22 },
         { x: lw + gap, y: top + hh + gap * 2 + sh, w: sw, h: sh, f: 22 },
       ]
+      // A short screen leaves the stacked cards too little room for a question as well: they show it once they have grown.
+      const roomy = dh >= 172 ? 1 : 0
       cards.forEach((c, i) => {
         const a = D[i],
           b = A[i]
@@ -86,8 +88,14 @@ export function Opener({
         c.style.width = lerp(a.w, b.w, t) + 'px'
         c.style.height = lerp(a.h, b.h, t) + 'px'
         c.style.setProperty('--f', lerp(a.f, b.f, t) + 'px')
-        c.style.setProperty('--qf', (i === 0 ? lerp(14, 21, t) : 14) + 'px')
-        c.style.setProperty('--qo', String(i === 0 ? 1 : Math.max(0, 1 - t * 1.6)))
+        c.style.setProperty('--qf', (i === 0 ? lerp(13.5, 21, t) : 13.5) + 'px')
+        c.style.setProperty('--qo', String(i === 0 ? lerp(roomy, 1, t) : roomy * Math.max(0, 1 - t * 1.6)))
+        // Stacked, every card starts its words at the same inset and keeps its headline to three lines across a wider
+        // measure; grown, the lead takes its larger inset and room for four.
+        c.style.setProperty('--tl', (i === 0 ? lerp(22, 40, t) : 22) + 'px')
+        c.style.setProperty('--tb', (i === 0 ? lerp(20, 36, t) : 20) + 'px')
+        c.style.setProperty('--hw', lerp(26, 17, t) + 'ch')
+        c.style.setProperty('--hl', i === 0 && t > 0.5 ? '4' : '3')
         c.style.setProperty('--side', lerp(38, 0, t) + '%')
         c.style.setProperty('--sa', String(lerp(0.94, 0, t)))
         c.style.setProperty('--pad', (i === 0 ? lerp(dw * 0.16, 40, t) : lerp(dw * 0.16, 22, t)) + 'px')
