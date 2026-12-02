@@ -121,7 +121,6 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 - On a phone makeyourmindup.ai is now the card edition: today's three as picture cards, every story a row with its thumbnail, a card per story with Next story, an industries menu with pictures, and a Brain Food button; desktop keeps the calm layout. (2026-12-01)
 - The site sets nothing in italic, the splash included: emphasis, quotes and asides stay upright, the italic font is no longer loaded, and the share cards' strapline is upright. (2026-12-01)
 - The Saturday email is called Brain Food and the site leads with today in three; the media kit, the repo brief, AGENTS.md, the cover README and panel/PANEL.md (the Edition's curation gate: an idea, another angle, a question, and a prosecutor for plain news) say so. (2026-12-01)
-- The cover is rebuilt as approved on 1 Dec 2026: the Brain Food splash on the first visit of the day, a calm front page of today's three with a question to sit with, and one-step subscribe to Brain Food from every screen. It reads question, lenses and curation from content-engine when the hub supplies them. (2026-12-01)
 
 ## What changed recently
 
