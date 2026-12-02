@@ -7,7 +7,9 @@ import { recut, story as toStory } from '@/lib/edition'
 import { storyPath } from '@/lib/desks'
 import { Pac } from '../Pac'
 import { Picture } from './Story'
-import { SubscribeForm } from './Subscribe'
+import { SubscribeForm, OPEN_SUBSCRIBE } from './Subscribe'
+import { GlanceButton } from '../Glance'
+import { Wordmark } from '../Wordmark'
 import './cards.css'
 
 /**
@@ -114,6 +116,10 @@ export function CardsEdition({
   // makeyourmindup.ai/?subscribe opens Brain Food straight away (other pages link here).
   useEffect(() => {
     if (new URLSearchParams(location.search).has('subscribe')) setOpen({ kind: 'bf' })
+    // At a glance asks for Brain Food the same way on every screen; on a phone this panel answers it.
+    const bf = () => matchMedia('(max-width: 760px)').matches && setOpen({ kind: 'bf' })
+    addEventListener(OPEN_SUBSCRIBE, bf)
+    return () => removeEventListener(OPEN_SUBSCRIBE, bf)
   }, [])
 
   // Pull the sheet down at the top of the page and the mark splits open behind it.
@@ -183,18 +189,17 @@ export function CardsEdition({
         </button>
         <a className="k-markbtn" href="/" aria-label="Make Your Mind Up, today">
           <svg viewBox="12 17 88 86" aria-hidden="true">
-            <path d="M50 17a38 38 0 0 0 0 76z" fill="#F4EFE4" />
-            <path d="M62 27a38 38 0 0 1 0 76z" fill="#7EF0C0" />
+            <path d="M50 17a38 38 0 0 0 0 76z" fill="currentColor" />
+            <path className="k-mark-half" d="M62 27a38 38 0 0 1 0 76z" />
           </svg>
           <span className="k-bar-title">Today</span>
         </a>
-        <span className="k-bar-gap" aria-hidden="true" />
+        <GlanceButton className="k-glance" />
       </header>
 
       <div className="k-band">
         <h1 className="k-brand">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/hub/wordmark.svg" alt="Make Your Mind Up" width={300} height={29} />
+          <Wordmark width={300} height={29} />
         </h1>
         <p className="k-motto">Creativity, AI and money, simplified.</p>
         <p className="k-date">{day(snapshot.edition_date, true)}</p>
@@ -236,6 +241,23 @@ export function CardsEdition({
           </button>
         ))}
 
+        {pieces[0] && (
+          <>
+            <h2 className="k-label">Latest piece</h2>
+            <a className="k-tcard k-piece" href={pieces[0].link}>
+              <span className="k-pic">
+                {pieces[0].image && <Picture src={pieces[0].image} />}
+              </span>
+              <span className="k-tx">
+                <span className="k-t">
+                  <span className="k-h">{pieces[0].title}</span>
+                  <span className="k-p">{pieces[0].series ? pieces[0].series + ' · ' : ''}{day(pieces[0].date)} · Read on Substack</span>
+                </span>
+              </span>
+            </a>
+          </>
+        )}
+
         {rest.length > 0 && (
           <>
             <h2 className="k-label">Everything else today</h2>
@@ -253,10 +275,10 @@ export function CardsEdition({
           </>
         )}
 
-        {pieces.length > 0 && (
+        {pieces.length > 1 && (
           <>
-            <h2 className="k-label">This week's pieces</h2>
-            {pieces.slice(0, 3).map((p) => (
+            <h2 className="k-label">More pieces</h2>
+            {pieces.slice(1, 3).map((p) => (
               <a key={p.link} className="k-row" href={p.link}>
                 <Thumb src={p.image || null} label={p.series || 'Piece'} />
                 <span className="k-t">

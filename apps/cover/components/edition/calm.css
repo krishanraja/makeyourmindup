@@ -1,14 +1,14 @@
 /* The calm front page (approved by Krish, 1 Dec 2026): today in three, one question to sit with on each,
    and Brain Food one step away on every screen. Scoped to .calm so the feed, desks and archive keep their own styles. */
 .calm {
-  --c-line: rgba(244, 239, 228, 0.12);
-  --c-soft: rgba(244, 239, 228, 0.74);
-  --c-faint: rgba(244, 239, 228, 0.56);
-  --c-raised: #111d19;
-  color: var(--cream);
+  --c-line: var(--th-line);
+  --c-soft: var(--th-soft);
+  --c-faint: var(--th-faint);
+  --c-raised: var(--th-raised-2);
+  color: var(--th-fg);
   font: 400 17px/1.6 var(--font-sans), system-ui, sans-serif;
 }
-.calm .c-head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--ink) 92%, transparent);
+.calm .c-head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--th-bg) 92%, transparent);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--c-line); }
 .calm .c-bar { max-width: 1120px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 16px; }
 .calm .c-home { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; flex: none; }
@@ -29,7 +29,7 @@
 .calm .c-for { margin-top: 26px; display: inline-flex; align-items: center; gap: 10px;
   font: 400 12px/1 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-faint); }
 .calm .c-for select { appearance: none; -webkit-appearance: none; min-height: 44px; padding: 0 38px 0 16px; border-radius: 999px;
-  border: 1px solid var(--c-line); color: var(--cream); font: inherit; letter-spacing: 0.1em; cursor: pointer;
+  border: 1px solid var(--c-line); color: var(--th-fg); font: inherit; letter-spacing: 0.1em; cursor: pointer;
   background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23f4efe4' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 16px center; }
 .calm .c-for select option { color: #0c1512; }
 
@@ -40,39 +40,39 @@
 .calm .c-fig .credit { text-transform: none; letter-spacing: 0.02em; }
 .calm .c-kicker { display: flex; align-items: baseline; gap: 14px; font: 400 12px/1.4 var(--font-mono), monospace; letter-spacing: 0.14em;
   text-transform: uppercase; color: var(--c-faint); }
-.calm .c-n { font: 300 30px/1 var(--font-fraunces), serif; color: var(--cream); letter-spacing: 0; }
+.calm .c-n { font: 300 30px/1 var(--font-fraunces), serif; color: var(--th-fg); letter-spacing: 0; }
 .calm .c-story h2 { margin: 16px 0 0; font: 450 clamp(30px, 4.4vw, 42px)/1.1 var(--font-fraunces), Georgia, serif; letter-spacing: -0.015em; }
 .calm .c-story h2 a { color: inherit; text-decoration: none; }
 .calm .c-story h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .calm .c-dek { margin: 20px 0 0; font-size: 19px; line-height: 1.6; }
 .calm .c-why { margin: 14px 0 0; color: var(--c-soft); }
-.calm .c-why b { color: var(--cream); font-weight: 500; }
+.calm .c-why b { color: var(--th-fg); font-weight: 500; }
 .calm .c-sit { margin: 28px 0 0; padding: 26px 28px; background: var(--c-raised); border-radius: 6px; }
-.calm .c-sit-k { font: 400 12px/1.4 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mint); }
+.calm .c-sit-k { font: 400 12px/1.4 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--th-accent-text); }
 .calm .c-q { margin: 12px 0 0; font: 380 clamp(21px, 2.6vw, 25px)/1.38 var(--font-fraunces), serif; }
 .calm .c-lens { margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
 .calm .c-lens li { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px; border: 1px solid var(--c-line);
   border-radius: 999px; color: var(--c-soft); font: 400 11px/1 var(--font-mono), monospace; letter-spacing: 0.12em; text-transform: uppercase; }
-.calm .c-lens li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
+.calm .c-lens li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--th-accent-text); }
 .calm .c-story .prov { margin-top: 18px; color: var(--c-faint); font: 400 12px/1.6 var(--font-mono), monospace; letter-spacing: 0.1em; }
 
-.calm .c-done { margin: 72px 0 0; padding: 44px 36px; border-radius: 8px; background: var(--cream); color: var(--ink); }
+.calm .c-done { margin: 72px 0 0; padding: 44px 36px; border-radius: 8px; background: var(--th-card); color: var(--th-card-fg); }
 .calm .c-done h2 { margin: 0; font: 400 clamp(30px, 4vw, 40px)/1.1 var(--font-fraunces), serif; letter-spacing: -0.015em; }
-.calm .c-done p { margin: 12px 0 0; color: rgba(12, 21, 18, 0.74); max-width: 46ch; }
-.calm .c-done p b { color: var(--ink); font-weight: 600; }
+.calm .c-done p { margin: 12px 0 0; color: var(--th-card-soft); max-width: 46ch; }
+.calm .c-done p b { color: var(--th-card-fg); font-weight: 600; }
 
 .calm .c-rest { margin-top: 56px; }
 .calm .c-rest h2, .calm .c-pieces h2 { margin: 0 0 12px; font: 400 12px/1.4 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-faint); }
 .calm .c-more { margin: 56px 0 0; display: grid; }
 .calm .c-more a, .calm .c-more button { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; width: 100%;
-  padding: 0; border: 0; border-top: 1px solid var(--c-line); background: none; color: var(--cream); text-align: left; text-decoration: none;
+  padding: 0; border: 0; border-top: 1px solid var(--c-line); background: none; color: var(--th-fg); text-align: left; text-decoration: none;
   font: 400 20px/1.3 var(--font-fraunces), serif; cursor: pointer; }
 .calm .c-more span { color: var(--c-faint); font: 400 12px/1 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
-.calm .c-more a:hover, .calm .c-more button:hover { color: var(--mint); }
+.calm .c-more a:hover, .calm .c-more button:hover { color: var(--th-accent-text); }
 .calm .c-pieces { margin-top: 48px; }
 .calm .c-pieces ul { margin: 0; padding: 0; list-style: none; }
 .calm .c-pieces li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-top: 1px solid var(--c-line); }
-.calm .c-pieces li a { color: var(--cream); text-decoration: none; font: 400 18px/1.35 var(--font-fraunces), serif; }
+.calm .c-pieces li a { color: var(--th-fg); text-decoration: none; font: 400 18px/1.35 var(--font-fraunces), serif; }
 .calm .c-pieces li a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .calm .c-pieces li span { flex: none; color: var(--c-faint); font: 400 11px/1.4 var(--font-mono), monospace; letter-spacing: 0.12em; text-transform: uppercase; }
 .calm .c-foot { margin-top: 64px; padding: 28px 0 80px; border-top: 1px solid var(--c-line); color: var(--c-faint); font-size: 14px; display: grid; gap: 14px; }
@@ -139,3 +139,24 @@
 .calm .c-sub .pac { --pac: 18px; color: var(--ink); }
 .bf-k { display: inline-flex; align-items: center; gap: 10px; }
 .bf-k .pac { --pac: 14px; color: #2f7d5c; }
+
+/* Light theme: the select's arrow in ink, and the end-of-edition card (ink on paper) takes the dark form styles */
+:root[data-theme='light'] .calm .c-for select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230c1512' stroke-width='1.6' fill='none'/%3E%3C/svg%3E"); }
+:root[data-theme='light'] .calm .c-done .bf-form input { border-color: transparent; }
+:root[data-theme='light'] .calm .c-done .bf-form button { background: var(--mint); color: #0c1512; }
+:root[data-theme='light'] .calm .c-done .bf-note { color: var(--th-card-soft); }
+:root[data-theme='light'] .calm .c-done .bf-done { color: var(--th-card-fg); }
+
+/* the latest piece: one of Krish's own, always on the page, with its real date */
+.calm .c-piece { margin-top: 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 18px; border-radius: 10px;
+  background: var(--c-raised); color: inherit; text-decoration: none; }
+.calm .c-piece img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; display: block; background: var(--th-ph); }
+.calm .c-piece-t { display: grid; gap: 10px; align-content: center; padding: 4px 6px 6px; }
+.calm .c-piece-k, .calm .c-piece-d { font: 400 12px/1.4 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--th-accent-text); }
+.calm .c-piece-d { color: var(--c-faint); }
+.calm .c-piece-h { font: 450 clamp(26px, 3.4vw, 34px)/1.12 var(--font-fraunces), serif; letter-spacing: -0.015em; }
+.calm .c-piece-p { color: var(--c-soft); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.calm .c-piece:hover .c-piece-h { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+@media (min-width: 1024px) { .calm .c-piece { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; padding: 22px; } }
+.calm .c-glance { flex: none; }
+@media (max-width: 640px) { .calm .c-glance .g-handle-t { display: none; } .calm .c-glance { padding: 0 12px; } }

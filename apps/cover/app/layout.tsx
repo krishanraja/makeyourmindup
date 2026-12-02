@@ -64,7 +64,7 @@ const JSON_LD = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#070D0B',
+  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#F4EFE4' }, { media: '(prefers-color-scheme: dark)', color: '#070D0B' }],
   width: 'device-width',
   initialScale: 1,
 }
@@ -74,6 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-GB" suppressHydrationWarning className={`${anton.variable} ${sans.variable} ${fraunces.variable} ${mono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "if(matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('motion')" }} />
+        <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('mymu-theme');if(/^(light|dark)$/.test(t||'')==0)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}" }} />
         {/* The splash plays on the homepage on a reader's first visit of the day (components/Splash.tsx). ?splash forces it. */}
         <script dangerouslySetInnerHTML={{ __html: "try{var q=location.search,d=new Date().toISOString().slice(0,10),seen=localStorage.getItem('mymu-splash')==d;if(location.pathname=='/'&&(/[?&]splash\\b/.test(q)||(navigator.webdriver||seen?0:1)))document.documentElement.classList.add('splash-on')}catch(e){}" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, '\\u003c') }} />
