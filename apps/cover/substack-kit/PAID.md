@@ -19,25 +19,24 @@ names neither the company behind the brain modules nor its site, and names no pe
 
 ## Welcome email to paid subscribers
 
-Substack sends one paid welcome to monthly and annual subscribers alike, so it describes both.
+Substack sends one paid welcome to monthly and annual subscribers alike, so it describes both. Cleaned on 2 Dec 2026
+(approved: "yes"): no series names, no knowing quips, and no members code in the email: a subscriber asks for it by reply.
 
-Subject: Thank you, properly.
+Subject: Thank you for subscribing
 
-Every written piece on makeyourmindup is free, and it stays free. So you've just paid for something you could have read for nothing. That is either a vote of confidence or a billing error, and we are choosing to treat it as the first. Thank you.
+Every written piece on makeyourmindup is free, and it stays free, so thank you for paying for it anyway.
 
 Every paid plan gets:
 
-- The diagrams and artifacts from every piece, as files you can take and reuse, at makeyourmindup.ai/members with the code [MEMBERS CODE].
+- The diagrams and artifacts from our pieces, as files you can take and reuse, at makeyourmindup.ai/members. Reply and we will send you the code.
 - The audio editions.
 - One brain module of your choice: a small piece of working software that checks a number, a board update or an email against your own files before you rely on it. On the monthly plan it arrives with your second payment.
 
-The annual plan also gets two things. A live session with us, once a month. And the Real-or-Theatre Desk: once a month, send us one AI claim you are being asked to believe, such as a vendor pitch, a board slide or a press release, and it comes back to you as a written teardown, every part stamped real or theatre.
+The annual plan also gets two things. A live session with us, once a month. And the Real-or-Theatre Desk: once a month, send us one AI claim you are being asked to believe, such as a vendor pitch, a board slide or a press release, and it comes back to you as a written teardown, every part marked real or theatre.
 
-To claim the rest, hit reply. Ask for the list of brain modules and we'll send you a code for yours, or paste in the claim for the Desk. We read every reply.
+To claim any of it, reply to this email. Ask for the list of brain modules and we will send you a code for yours, or paste in the claim for the Desk. We read every reply.
 
-If something here hasn't reached you yet, it's still at the printers, and it lands in your inbox the day it's ready.
-
-In the spirit of follow.the.money, here's where your money goes. It pays the running costs of the machinery behind this, so the machines do the grind and we get to spend our time on the thinking and the writing.
+Anything not ready yet reaches your inbox the day it is.
 
 makeyourmindup
 
@@ -45,14 +44,14 @@ makeyourmindup
 
 The paid email above, with this paragraph added straight after the first one:
 
-You went founding member, which means you paid more than you had to. Thank you twice. So every brain module is yours, free, not just one. And once a month, whenever you want one, we sit down with you to unpick your biggest AI bottleneck: where it slows you down, where it is theatre, and what to change. Reply to book it.
+As a founding member, every brain module is yours, free, not just one. And once a month, whenever you want one, we sit down with you to work through your biggest AI bottleneck: where it slows you down, what is real and what to change. Reply to book it.
 
 ## Subscription benefits (Settings, Payments)
 
 Free:
 
 - Every written piece, in full
-- follow.the.money on Mondays, under.the.hood on Wednesdays, mind.the.gap on Fridays
+- Brain Food, one email every Saturday
 
 Paid:
 
@@ -65,7 +64,7 @@ Founding:
 
 - Everything in the annual plan
 - Every brain module, free
-- A check-in once a month, whenever you want one, to unpick your biggest AI bottlenecks
+- A check-in once a month, whenever you want one, to work through your biggest AI bottleneck
 
 ## Release email to existing paid subscribers
 

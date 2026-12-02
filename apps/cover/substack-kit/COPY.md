@@ -10,35 +10,23 @@ AI news for the creative industries, every morning. Creativity, AI and money, si
 
 ## About page
 
-Draft: awaiting approval before it is pasted into Substack.
+Approved on 2 Dec 2026 ("yes", to the plain About page proposed that day). Paste exactly.
 
-AI news for the creative industries, every morning. Every day the Edition at makeyourmindup.ai brings the AI stories that change how work in the creative, arts, music, entertainment, media and sports industries is made, sold and paid for. Each piece takes one story and asks why, five times, until the money is in plain sight.
-
-One email every Saturday brings you the week's pieces and the creative-industry news that matters.
-
-**The house rules.** Plain English. If jargon sneaks in, we translate it on the spot. No sermons: we show our working, and you make your mind up. Every number names whoever produced it. British spelling, obviously.
-
-**Who makes it.** We write every piece, read the audio edition and front the Shorts. A blind panel of AI judges checks every draft, then a human makes the final call.
-
-Every written piece is free to read, in full.
+AI news for the creative industries, every morning. Every day the Edition at makeyourmindup.ai brings the AI stories that change how work in music, film and TV, gaming, sport, publishing and media, and art and design is made, sold and paid for. Each piece takes one story apart, why by why, down to who gets paid. One email every Saturday, Brain Food, brings you the week's pieces and the creative-industry news that matters. Every number names whoever produced it, and every written piece is free to read in full.
 
 ## Welcome email
 
-Draft: awaiting approval before it is pasted into Substack.
+Approved on 2 Dec 2026 ("yes", to the plain welcome proposed that day, after the ruling against knowing quips). Paste exactly. Imported subscribers get no welcome email: they never signed up.
 
-Subject: You're in.
+Subject: Welcome to makeyourmindup
 
-Welcome to makeyourmindup.
+Thanks for subscribing.
 
-Most AI coverage is a launch video with a press release stapled to the back. We read the invoice, open the thing up and check which parts are real.
+Every morning there is a new Edition at makeyourmindup.ai: AI news for the creative industries, and one story taken apart, why by why, down to who gets paid.
 
-Every morning there is a new Edition at makeyourmindup.ai: the AI news for the creative industries, and one story taken apart, why by why, down to who gets paid.
+Every Saturday you get one email from us, Brain Food: the week's pieces and the creative-industry news that matters.
 
-One email every Saturday brings you the week's pieces and the creative-industry news that matters.
-
-Every piece is free, in full, and every number names whoever produced it.
-
-One small job, about ten seconds: hit reply and tell us which AI claim you most want taken apart. We read every reply, and a reply also tells your email app that we're welcome. If the pictures in these emails don't show, add this sender to your contacts and they'll appear.
+Which AI claim would you most like us to look into? Reply and tell us. We read every reply, and a reply also helps our emails reach your inbox.
 
 makeyourmindup
 
