@@ -1,6 +1,13 @@
-/* The manifesto page: Anton title, mint labels, plain paragraphs and the three things you get as cards. */
-.section-page:has(.mf) .section-body h1 { font: 400 clamp(52px, 8vw, 96px)/0.94 var(--font-anton), Impact, sans-serif; text-transform: uppercase; letter-spacing: 0.005em; max-width: 14ch; }
-.mf { max-width: 720px; }
+/* The manifesto page. On a wide screen the title holds the left of the page's column while the text runs beside it;
+   on a phone they stack. Mint labels, plain paragraphs and the three things you get as cards. */
+.section-page:has(.mf) .section-body h1 { margin: 0; font: 600 clamp(40px, 4.4vw, 64px)/1.02 var(--font-fraunces), Georgia, serif;
+  font-variation-settings: 'opsz' 144; letter-spacing: -0.03em; text-transform: none; max-width: none; }
+.mf { max-width: 680px; }
+@media (min-width: 1024px) {
+  .section-page .section-body:has(.mf) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(48px, 6vw, 96px); align-items: start; }
+  .section-page:has(.mf) .section-body h1 { position: sticky; top: 108px; }
+  .section-page .mf .mf-lede { margin-top: 0; }
+}
 .mf .mf-lede { margin-top: 28px; font: 380 clamp(21px, 2.4vw, 27px)/1.4 var(--font-fraunces), serif; color: var(--th-fg); }
 .mf h2 { margin: 52px 0 0; font: 500 12px/1.2 var(--font-mono), monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--th-accent-text); }
 .mf p { margin-top: 14px; font-size: 19px; line-height: 1.62; color: var(--th-soft); max-width: 62ch; }

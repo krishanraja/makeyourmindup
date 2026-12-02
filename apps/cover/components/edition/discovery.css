@@ -44,7 +44,8 @@
 .section-page.evening { background: var(--th-bg); color: var(--th-fg); }
 .sp-head { position: sticky; top: 0; z-index: 20; background: var(--th-bar); -webkit-backdrop-filter: saturate(140%) blur(18px);
   backdrop-filter: saturate(140%) blur(18px); border-bottom: 1px solid var(--th-line); }
-.sp-bar { max-width: 1120px; margin: 0 auto; height: 60px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; }
+/* The bar shares the page's column, so the wordmark lines up with the heading under it. */
+.sp-bar { max-width: calc(var(--wrap) + 2 * var(--gut)); margin: 0 auto; height: 60px; padding: 0 var(--gut); display: flex; align-items: center; justify-content: space-between; }
 .sp-home { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none !important; color: var(--th-fg);
   font: 450 17px/1 var(--font-fraunces), serif; }
 .sp-back { width: 16px; height: 16px; opacity: 0.7; }
