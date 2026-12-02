@@ -228,7 +228,8 @@ async function checkOpener(width, height) {
   try {
     await page.goto(url)
     await page.evaluate(() => document.fonts.ready)
-    if (!(await page.locator('.op.op-live').count())) return
+    // Every size checked here is one the live opener runs at, so it must switch on; a skipped check would pass silently.
+    await page.waitForSelector('.op.op-live', { timeout: 8000 })
     const measure = () => page.$$eval('.op-card', (cards) => cards.map((c) => {
       const k = c.getBoundingClientRect(), t = c.querySelector('.op-t').getBoundingClientRect()
       return { top: t.top - k.top, bottom: k.bottom - t.bottom, left: Math.round(t.left - k.left) }
@@ -238,6 +239,10 @@ async function checkOpener(width, height) {
       await page.waitForTimeout(120)
       const cards = await measure()
       cards.forEach((c, i) => assert.ok(c.top >= 4 && c.bottom >= 4, `${width}x${height} ${state}: card ${i + 1} words run past the card (${Math.round(c.top)}px top, ${Math.round(c.bottom)}px bottom)`))
+      if (state === 'front page') {
+        const [pick, card] = await page.evaluate(() => [document.querySelector('.op-head .c-for').getBoundingClientRect().bottom, document.querySelector('.op-c2').getBoundingClientRect().top])
+        assert.ok(pick <= card, `${width}x${height}: the second card covers the industry picker (${Math.round(pick - card)}px)`)
+      }
       if (state === 'introduction') assert.equal(new Set(cards.map((c) => c.left)).size, 1, `${width}x${height}: the three cards' words start at different distances from the left`)
     }
   } finally {
