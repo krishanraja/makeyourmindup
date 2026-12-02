@@ -224,7 +224,7 @@ export function CardsEdition({
           </div>
         </section>
 
-        <h2 className="k-label k-sec">Today, in three</h2>
+        <h2 className="k-label k-sec">Today&apos;s three stories</h2>
         {three.map((s, i) => (
           <button key={s.item.id} type="button" className="k-tcard" onClick={() => setOpen({ kind: 'story', group: 'three', i })}>
             <span className="k-pic">
