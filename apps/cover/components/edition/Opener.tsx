@@ -47,7 +47,7 @@ export function Opener({
     function layout() {
       frame = 0
       if (!ok()) {
-        el!.classList.remove('op-live')
+        el!.classList.remove('op-live', 'op-short')
         for (const n of [intro, head, ...cards]) n.removeAttribute('style')
         return
       }
@@ -67,9 +67,17 @@ export function Opener({
         lw = ((W - gap) * 1.55) / 2.55,
         sw = W - gap - lw,
         top = 20,
-        ah = H - 40,
-        hh = Math.min(200, ah * 0.27),
-        sh = (ah - hh - gap * 2) / 2
+        ah = H - 40
+      // The heading takes the room its words need, measured at its width, so the cards below it never cover the
+      // industry picker; on a short screen it drops its explanation first (2 Dec 2026: a card sat over the picker).
+      head.style.width = sw - 8 + 'px'
+      el!.classList.remove('op-short')
+      let hh = head.offsetHeight + 6
+      if ((ah - hh - gap * 2) / 2 < 150) {
+        el!.classList.add('op-short')
+        hh = head.offsetHeight + 6
+      }
+      const sh = (ah - hh - gap * 2) / 2
       const lead = Math.max(34, Math.min(52, W * 0.045))
       const D = [0, 1, 2].map((i) => ({ x: dx, y: dy + i * (dh + 14), w: dw, h: dh, f: 18 }))
       const A = [
@@ -109,7 +117,6 @@ export function Opener({
       intro.style.visibility = t > 0.6 ? 'hidden' : ''
       head.style.left = lw + gap + 4 + 'px'
       head.style.top = top + 'px'
-      head.style.width = sw - 8 + 'px'
       head.style.opacity = String(Math.max(0, (t - 0.55) / 0.45))
       head.style.visibility = t < 0.5 ? 'hidden' : ''
     }
@@ -132,7 +139,7 @@ export function Opener({
       <div className="op-stage" ref={stage}>
         <div className="op-intro">
           <h1 id="op-h">
-            Who gets paid when <span>AI makes the work?</span>
+            Who gets paid when <span>AI makes the&nbsp;work?</span>
           </h1>
           <p>AI news for the creative industries, every morning. Three stories, each with a question to take into your day.</p>
           <div className="op-row">

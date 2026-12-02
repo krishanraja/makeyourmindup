@@ -8,7 +8,7 @@
 .calm .op-intro { grid-area: intro; max-width: 640px; padding-bottom: 40px; }
 /* Fraunces at its display size, the brand kit's site headline face (Ruling of 2 Dec 2026: option B of the six mocked). */
 .calm .op .op-intro h1 { margin: 0; font: 700 clamp(54px, 5.6vw, 80px)/1 var(--font-fraunces), Georgia, serif; font-variation-settings: 'opsz' 144;
-  letter-spacing: -0.035em; color: var(--th-fg); }
+  letter-spacing: -0.035em; color: var(--th-fg); text-wrap: balance; }
 .calm .op .op-intro h1 span { color: var(--th-accent-text); }
 .calm .op .op-intro p { margin: 24px 0 0; font: 380 clamp(19px, 1.8vw, 24px)/1.4 var(--font-fraunces), serif; color: var(--c-soft); max-width: 34ch; }
 .calm .op-row { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
@@ -24,6 +24,7 @@
 .calm .op-head h2 { margin: 2px 0 0; font: 400 38px/1 var(--font-anton), Impact, sans-serif; text-transform: uppercase; letter-spacing: 0.01em; color: var(--th-fg); }
 .calm .op-head p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--c-soft); }
 .calm .op-head .c-for { margin-top: 6px; }
+.calm .op-short .op-head p { display: none; }
 
 .calm .op-card { --f: 22px; --qf: 14px; --qo: 0; --side: 0%; --sa: 0; --ql: 4; --pad: 22px; position: relative; display: block; overflow: hidden; border-radius: 14px;
   min-height: 300px; color: #f4efe4; text-decoration: none; background: #1c2a24; }
