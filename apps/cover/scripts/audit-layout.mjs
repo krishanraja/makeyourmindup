@@ -84,7 +84,7 @@ async function checkCards(width) {
     await page.locator('.k-bar .k-round').click()
     await page.locator('.k-menu.on').waitFor()
     await page.locator('.k-menu .k-mrow').nth(1).click()
-    assert.equal(await page.locator('.k-chip[aria-pressed="true"]').textContent().then((t) => t.trim() !== 'All six industries'), true, 'menu recuts the edition')
+    assert.equal(await page.locator('.k-chip[aria-pressed="true"]').textContent().then((t) => t.trim() !== 'All industries'), true, 'menu recuts the edition')
     await page.locator('.k-fab').click()
     await page.locator('.k-top.on input[type=email]').waitFor()
     assert.notEqual(await page.evaluate(() => document.activeElement?.type), 'email', 'Brain Food never grabs focus on its own')
@@ -127,7 +127,7 @@ async function checkFront(width) {
   try {
     const p = await plain.newPage()
     await p.goto(url)
-    for (const selector of width <= 760 ? ['.k-brand', '.k-tcard', '.k-row', '.k-fab'] : ['.c-open h1', '.c-story', '.c-done', '#subscribe']) {
+    for (const selector of width <= 760 ? ['.k-lock', '.k-intro', '.k-tcard', '.k-row', '.k-fab'] : ['.c-open h1', '.c-story', '.c-done', '#subscribe']) {
       assert(await p.locator(selector).first().isVisible(), 'Server-rendered ' + selector)
     }
     assert.equal(await p.locator('.splash').isVisible(), false, 'no splash without scripts')
@@ -136,8 +136,38 @@ async function checkFront(width) {
   }
 }
 
+// Krish's two standing rules for every screen (2 Dec 2026): a button never says more than two words or wraps to a second
+// line ("buttons should never have 3 words, they sprawl to two lines on mobile"), and every picture slot shows a picture
+// ("Everything must always have imagery even fallbacks").
+const PILLS = '.k-fab, .k-round, .k-glance, .k-card-foot .ghost, .k-card-foot .go, .c-sub, .c-glance, .sp-sub, .bf-form button, .g-go, .g-more, .g-seg button'
+async function checkRules(width) {
+  const context = await browser.newContext({ viewport: { width, height: 844 }, hasTouch: width <= 760, isMobile: width <= 760 })
+  const page = await context.newPage()
+  try {
+    await page.goto(url)
+    await page.evaluate(() => document.fonts.ready)
+    await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)) } scrollTo(0, 0) })
+    await page.waitForTimeout(1500)
+    const bad = await page.evaluate((sel) => [...document.querySelectorAll(sel)].filter((e) => e.offsetParent).map((e) => {
+      const text = (e.innerText || '').trim().replace(/\s+/g, ' ')
+      const lh = parseFloat(getComputedStyle(e).lineHeight) || parseFloat(getComputedStyle(e).fontSize) * 1.2
+      const lines = Math.round(Math.max(0, e.getBoundingClientRect().height - parseFloat(getComputedStyle(e).paddingTop) - parseFloat(getComputedStyle(e).paddingBottom)) / lh)
+      return (text.split(' ').filter(Boolean).length > 2 || (text && e.scrollWidth > e.clientWidth + 1)) ? text : ''
+    }).filter(Boolean), PILLS)
+    assert.deepEqual(bad, [], width + 'px: buttons over two words or overflowing: ' + bad.join(' | '))
+    const empty = await page.evaluate(() => [...document.querySelectorAll('.k-pic, .k-thumb, .k-card-pic, .c-fig, .c-piece, .g-piece')]
+      .filter((e) => e.offsetParent && !e.closest('[aria-hidden="true"]'))
+      .filter((e) => { const img = e.querySelector('img'); return !img || (img.complete && img.naturalWidth === 0) })
+      .map((e) => e.className + ' ' + (e.closest('a, button, article')?.textContent || '').trim().slice(0, 40)))
+    assert.deepEqual(empty, [], width + 'px: picture slots with no picture: ' + empty.join(' | '))
+  } finally {
+    await context.close()
+  }
+}
+
 let failures = 0
 try {
+  for (const width of [390, 1280]) await checkRules(width)
   for (const width of [390, 1280]) await checkFront(width)
   for (const width of widths)
     for (const scale of scales) {

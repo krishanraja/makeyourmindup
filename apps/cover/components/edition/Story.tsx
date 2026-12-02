@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { SafeImage } from './SafeImage'
 import { storyPath } from '@/lib/desks'
 import type { HubImage, Item, Snapshot } from '@/lib/hub'
 import type { Story, Treatment } from '@/lib/edition'
@@ -8,17 +8,21 @@ export function Picture({
   alt = '',
   large = false,
   priority = false,
+  fallback,
 }: {
   src: string
   alt?: string
   large?: boolean
   priority?: boolean
+  /** Shown if src fails to load; the studio photograph when none is given. */
+  fallback?: string
 }) {
   // Stills and publication covers can arrive from the producer's own CDN.
   // Only local fixtures and Commons go through the image optimisation proxy.
   const remote = src.startsWith('https://')
   return (
-    <Image
+    <SafeImage
+      fallback={fallback}
       src={src}
       alt={alt}
       width={large ? 1440 : 640}

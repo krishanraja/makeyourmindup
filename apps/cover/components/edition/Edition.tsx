@@ -12,6 +12,7 @@ import { Pac } from '../Pac'
 import { Credit, Picture, Source } from './Story'
 import { SubscribeForm, SubscribeSheet, openSubscribe } from './Subscribe'
 import { CardsEdition } from './CardsEdition'
+import { DEFAULT_IMAGE, roomImage } from '@/lib/room-images'
 import { Glance, GlanceButton } from '../Glance'
 import { Wordmark } from '../Wordmark'
 import type { Story } from '@/lib/edition'
@@ -38,12 +39,10 @@ function Three({ story: s, n, snapshot, dated, whyIn }: { story: Story; n: numbe
   const room = snapshot.subsectors.find((r) => r.key === s.item.subsector)?.label
   return (
     <article className="c-story" id={s.item.id}>
-      {art && (
-        <figure className="c-fig">
-          <Picture src={art.url} priority={n === 1} />
-          {art.kind === 'person' ? <Credit photo={art} /> : <figcaption className="c-cap">Illustration</figcaption>}
-        </figure>
-      )}
+      <figure className="c-fig">
+        <Picture src={art?.url || roomImage(s.item.subsector)} fallback={roomImage(s.item.subsector)} priority={n === 1} />
+        {art?.kind === 'person' ? <Credit photo={art} /> : <figcaption className="c-cap">{art ? 'Illustration' : room}</figcaption>}
+      </figure>
       <div className="c-body">
         <div className="c-kicker">
           <span className="c-n">{n}</span>
@@ -84,10 +83,7 @@ function Three({ story: s, n, snapshot, dated, whyIn }: { story: Story; n: numbe
 function LatestPiece({ piece }: { piece: Piece }) {
   return (
     <a className="c-piece" href={piece.link}>
-      {piece.image && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={piece.image} alt="" loading="lazy" />
-      )}
+      <Picture src={piece.image || DEFAULT_IMAGE} />
       <span className="c-piece-t">
         <span className="c-piece-k">Latest piece{piece.series ? ' · ' + piece.series : ''}</span>
         <span className="c-piece-h">{piece.title}</span>
@@ -173,7 +169,7 @@ export default function Edition({
               <GlanceButton className="c-glance" />
               <button className="c-sub" type="button" onClick={openSubscribe}>
                 <Pac />
-                Brain Food: Weekly Digest
+                Brain Food
               </button>
             </div>
           </header>
@@ -189,7 +185,7 @@ export default function Edition({
               <label className="c-for">
                 <span>For</span>
                 <select value={desk} onChange={(e) => select(e.target.value as Desk)} aria-label="Choose your industry">
-                  <option value="all">All six industries</option>
+                  <option value="all">All industries</option>
                   {snapshot.subsectors.map((r) => (
                     <option key={r.key} value={r.key}>
                       {r.label}
@@ -220,7 +216,7 @@ export default function Edition({
             <nav className="c-more" aria-label="More from today">
               {remaining.length > 0 && (
                 <button type="button" className="c-feed" onClick={openFeed}>
-                  Everything else today <span>{remaining.length} stories</span>
+                  More stories <span>{remaining.length} today</span>
                 </button>
               )}
               <a href="/editions">
