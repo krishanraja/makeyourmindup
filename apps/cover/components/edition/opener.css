@@ -35,11 +35,11 @@
 .calm .op-card:hover img { transform: scale(1.03); }
 .calm .op-card::after { content: ''; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(90deg, rgba(7, 13, 11, var(--sa)) var(--side), rgba(7, 13, 11, calc(var(--sa) * 0.2)) calc(var(--side) + 40%)),
-    linear-gradient(180deg, rgba(7, 13, 11, 0) 35%, rgba(7, 13, 11, 0.92)); }
+    linear-gradient(180deg, rgba(7, 13, 11, 0.04) 0%, rgba(7, 13, 11, 0.4) 30%, rgba(7, 13, 11, 0.84) 58%, rgba(7, 13, 11, 0.95)); }
 .calm .op-t { position: absolute; z-index: 2; left: var(--tl, 22px); right: var(--pad); bottom: var(--tb, 20px); display: flex; flex-direction: column; align-items: flex-start; }
 .calm .op-n { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(7, 13, 11, 0.72);
   font: 500 10.5px/1 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; }
-.calm .op-h3 { margin-top: 10px; font: 450 var(--f)/1.1 var(--font-fraunces), Georgia, serif; letter-spacing: -0.015em; max-width: var(--hw, 17ch);
+.calm .op-h3 { margin-top: 10px; text-shadow: 0 1px 16px rgba(7, 13, 11, 0.7), 0 0 2px rgba(7, 13, 11, 0.5); font: 450 var(--f)/1.1 var(--font-fraunces), Georgia, serif; letter-spacing: -0.015em; max-width: var(--hw, 17ch);
   display: -webkit-box; -webkit-line-clamp: var(--hl, 5); -webkit-box-orient: vertical; overflow: hidden; }
 .calm .op-q { display: block; margin-top: 12px; padding-left: 14px; border-left: 2px solid var(--mint); font: 380 var(--qf)/1.35 var(--font-fraunces), serif;
   color: rgba(244, 239, 228, 0.82); max-width: 36ch; opacity: var(--qo);
