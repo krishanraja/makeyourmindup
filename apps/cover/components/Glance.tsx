@@ -1,12 +1,11 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { Piece, Snapshot } from '@/lib/hub'
+import type { Desk, Piece, Snapshot } from '@/lib/hub'
 import { editionPath } from '@/lib/desks'
 import { openSubscribe } from './edition/Subscribe'
 import { Pac } from './Pac'
 import { useElastic, useScrollLock } from './elastic'
-import { capital, moveWords, plainName as plain } from '@/lib/plain-market'
 import './glance.css'
 
 /** At a glance (Krish, 2 Dec 2026: "a minimalist stunning panel at the top which slides out a useful set of at-a-glance
@@ -44,7 +43,7 @@ function untilSaturday() {
   return (6 - d + 7) % 7
 }
 
-export function Glance({ snapshot, piece, days, isFixture }: { snapshot: Snapshot; piece?: Piece; days: string[]; isFixture: boolean }) {
+export function Glance({ snapshot, piece, days, isFixture, desk = 'all' }: { snapshot: Snapshot; piece?: Piece; days: string[]; isFixture: boolean; desk?: Desk }) {
   const [open, setOpen] = useState(false)
   const [theme, setTheme] = useState<Theme>('auto')
   const [saturday, setSaturday] = useState<number | null>(null)
@@ -99,12 +98,20 @@ export function Glance({ snapshot, piece, days, isFixture }: { snapshot: Snapsho
   }, [open, close])
 
   const filed = new Set(days)
-  const idx = snapshot.ticker.index
-  const movers = Object.entries(snapshot.ticker.stocks)
-    .filter(([, s]) => typeof s.day_pct === 'number')
-    .sort((a, b) => (b[1].day_pct as number) - (a[1].day_pct as number))
-  const up = movers[0],
-    down = movers.at(-1)
+  // What this week means for you, for the industry the reader chose, or the first card on the whole edition; none when
+  // the cards below have none to show, so the line always leads somewhere.
+  const mine = desk === 'all' ? snapshot.week_cards[0] : snapshot.week_cards.find((c) => c.subsector === desk)
+  const mineLabel = mine ? snapshot.subsectors.find((r) => r.key === mine.subsector)?.label || '' : ''
+  const toWeek = () => {
+    close()
+    // After the panel lets the page scroll again, to whichever layout's cards are on screen.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const el = Array.from(document.querySelectorAll<HTMLElement>('.wk')).find((x) => x.offsetParent !== null)
+        el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }),
+    )
+  }
   const questions = snapshot.items.filter((i) => i.question).length
   const weekCount = week(snapshot.edition_date).filter((d) => filed.has(d)).length
 
@@ -169,7 +176,13 @@ export function Glance({ snapshot, piece, days, isFixture }: { snapshot: Snapsho
               <p className="g-sm">{weekCount === 1 ? 'One edition' : weekCount + ' editions'} published this week. Tap a day to read it.</p>
             </section>
 
-
+            {mine && (
+              <a className="g-tile g-mean" href="#" style={{ ['--i' as string]: 4 }} tabIndex={open ? 0 : -1}
+                onClick={(e) => { e.preventDefault(); toWeek() }}>
+                <h3>What this week means for you{mineLabel && <span className="g-ind">{mineLabel}</span>}</h3>
+                <p className="g-you">{mine.you}</p>
+              </a>
+            )}
           </div>
           <div className="g-grab" aria-hidden="true"><i /></div>
         </div>

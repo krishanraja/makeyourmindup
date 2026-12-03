@@ -142,7 +142,7 @@ export default function Edition({
   return (
     <>
     <SubscribeSheet />
-    <Glance snapshot={snapshot} piece={pieces[0]} days={days} isFixture={isFixture} />
+    <Glance snapshot={snapshot} piece={pieces[0]} days={days} isFixture={isFixture} desk={desk} />
     {!feed && <CardsEdition snapshot={snapshot} isFixture={isFixture} pieces={pieces} own={own} desk={desk} select={select} />}
     <div className="edition-page calm evening calm-desktop">
       {feed ? (

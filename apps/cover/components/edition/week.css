@@ -1,5 +1,5 @@
 /* What this week means for you (WeekCards.tsx). Theme tokens only, so it reads in light and dark. */
-.wk { margin: 0; }
+.wk { margin: 0; scroll-margin-top: 84px; }
 .wk-h { margin: 0; font: 700 26px/1.08 var(--font-fraunces), Georgia, serif; font-variation-settings: 'opsz' 144; letter-spacing: -0.025em; color: var(--th-fg); }
 .wk-grid { display: grid; gap: 14px; margin-top: 14px; }
 .wk-card { border-radius: 22px; background: var(--th-raised); padding: 18px 18px 16px; color: var(--th-fg); }
