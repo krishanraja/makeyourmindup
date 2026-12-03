@@ -111,6 +111,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- The canon records Ruling 6 (3 Dec 2026): the book ghostwriter writes is the one ruled exception to the no-name rule and carries its author's byline in its own section of makeyourmindup.ai, apart from the editorial, which is unchanged (media kit, Voice and the kill list). ghostwriter is in the repo brief and AGENTS.md as the writer content-engine's Scripts step calls once one of its scripts passes every content-engine gate and is approved. Nothing was built and no open decision was closed. (2026-12-03)
 - The one-line mark (MAKE YOUR MIND/UP with the icon as the O) replaces the horizontal lockup on the site header and footer, the share cards, the email signature strip, the brand kit and its Channel art (the Substack wide logo, the email banner and the share card); every logo in the kit now has a dark and a light version. (2026-12-03)
 - The Substack kit fits what Substack allows (3 Dec 2026, "yes to all, go"): the benefits merged to one free, three paid and one founding line; the editor's profile bio set to the Drive X bio without its web address; and the header wordmark is a transparent version of the Channel art file, so the grained ground no longer shows as a box on the #0C1512 header. (2026-12-03)
 - The Overview panel now carries What this week means for you in the slot the share prices left: the "If you" line for the industry the reader chose, or the first card on the whole edition, and a tap closes the panel and lands on the full cards below. No tile shows when there is no card for that industry, so it always leads somewhere. Checked at phone and desktop sizes against a sample edition with cards; the phone panel still fits one screen. (2026-12-03)
@@ -126,7 +127,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 ## What is next and what is waiting on Krish
 
 
-- Next (2026-12-03): Krish uploads the new Substack header and email banner from Channel art once the PC sync lands the kit in Drive, then deletes the old horizontal files there.
+- Next (2026-12-03): when the book's section of the site is built, settle how the kill list's personal_name veto is scoped to it.
 Waiting on Krish, none of which a tool should answer:
 
 - **Change Substack's byline, author, copyright, footer, sender and second
