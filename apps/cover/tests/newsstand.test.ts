@@ -2,7 +2,8 @@
 // page from a failed feed. Run: npm test (node --test through tsx; no network: every fetch is faked here).
 import { afterEach, describe, test } from 'node:test'
 import assert from 'node:assert/strict'
-import { FeedUnavailable, latestPosts, postKey, readArchive, readCatalogue, readRss, select } from '../lib/rss'
+import type { Piece } from '../lib/hub'
+import { FeedUnavailable, latestPosts, postKey, readArchive, readCatalogue, readRss, select, withPosts } from '../lib/rss'
 
 const post = (slug: string, date: string, extra: Record<string, unknown> = {}) => ({
   id: 1, title: `Title ${slug}`, canonical_url: `https://home.makeyourmindup.ai/p/${slug}`, post_date: date,
@@ -93,5 +94,30 @@ describe('failures never become an empty newsstand', () => {
     const out = await latestPosts(3)
     assert.deepEqual(out.map(p => p.link.split('/p/')[1]), ['a', 'b', 'c'])
     assert.equal(calls, 2)
+  })
+})
+
+describe('the edition\'s own pieces', () => {
+  const hubPiece = (slug: string, extra: Record<string, unknown> = {}): Piece => ({
+    link: `https://home.makeyourmindup.ai/p/${slug}`, title: `Title ${slug}`, date: '2026-11-13', blurb: '',
+    series: 'mind.the.gap', video: { url: 'https://www.youtube.com/watch?v=x', id: 'x' }, ...extra,
+  })
+  const posts = readArchive({ posts: [post('meta', '2026-11-13T17:31:02Z')] })
+  test('a hub piece with no summary or cover takes both from its Substack post, however its address is written', () => {
+    const [p] = withPosts([hubPiece('meta', { link: 'https://Home.MakeYourMindUp.ai/p/meta/' })], posts)
+    assert.equal(p.blurb, 'Sub meta')
+    assert.equal(p.image, 'https://substack-post-media.s3.amazonaws.com/meta.png')
+  })
+  test('what the hub sent is never overwritten', () => {
+    const [p] = withPosts([hubPiece('meta', { blurb: 'Hub words', image: '/hub/piece-meta.jpg' })], posts)
+    assert.equal(p.blurb, 'Hub words')
+    assert.equal(p.image, '/hub/piece-meta.jpg')
+    assert.equal(p.series, 'mind.the.gap')
+    assert.deepEqual(p.video, { url: 'https://www.youtube.com/watch?v=x', id: 'x' })
+  })
+  test('a piece with no matching post, or no posts at all, stays as it was', () => {
+    const lone = hubPiece('other')
+    assert.deepEqual(withPosts([lone], posts), [lone])
+    assert.deepEqual(withPosts([lone], []), [lone])
   })
 })

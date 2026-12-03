@@ -8,6 +8,7 @@ import { editionPath, fullDate } from '@/lib/desks'
 import { breadcrumbs, editionSchema, pageMeta, publication } from '@/lib/discovery'
 import { recut } from '@/lib/edition'
 import { archiveDates, datedEdition } from '@/lib/published'
+import { latestPosts, withPosts } from '@/lib/rss'
 
 export const revalidate = 3600
 export async function generateStaticParams() {
@@ -33,11 +34,14 @@ export default async function Page({ params }: Props) {
     <p>This edition is temporarily unavailable.</p>
   </SectionPage>
   if (!snapshot) notFound()
+  // The hub's pieces carry no summary or cover: Substack's own post fills them, and a Substack outage leaves the page as it was.
+  const posts = await latestPosts(12).catch(() => [])
+  const pieces = snapshot.pieces.length ? withPosts(snapshot.pieces, posts) : fixturePieces
   return <>
     <StructuredData nodes={[
       breadcrumbs({ name: 'Edition archive', path: '/editions' }, { name: fullDate(date), path: editionPath(date) }),
       editionSchema(snapshot),
     ]} />
-    <Edition snapshot={snapshot} isFixture={false} pieces={snapshot.pieces.length ? snapshot.pieces : fixturePieces} own={ownPick(snapshot.pieces.length ? snapshot.pieces : fixturePieces, snapshot)} dated days={(await archiveDates() || []).slice(0, 14)} />
+    <Edition snapshot={snapshot} isFixture={false} pieces={pieces} own={ownPick(pieces, snapshot)} dated days={(await archiveDates() || []).slice(0, 14)} />
   </>
 }
