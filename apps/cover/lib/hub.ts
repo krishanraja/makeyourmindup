@@ -67,6 +67,29 @@ export type Snapshot = {
   trends: Trend[]
   /** A question to sit with for each of the publication's own pieces, keyed by pieceKey(link) (content-engine pieceQuestions.ts). */
   piece_questions: Record<string, string>
+  /** What this week means for you: one card per industry (content-engine weekCards.ts). */
+  week_cards: WeekCard[]
+}
+
+export type WeekCard = { subsector: Sector; story_id: string; date: string; headline: string; change: string; you: string; source: string; url: string }
+
+/** The edition's weekly cards, each in a known industry, beginning "If you", with an https source, once per industry. */
+export function weekCards(x: unknown): WeekCard[] {
+  if (!Array.isArray(x)) return []
+  const seen = new Set<string>()
+  const out: WeekCard[] = []
+  for (const c of x) {
+    if (!c || typeof c !== 'object') continue
+    const r = c as Record<string, unknown>
+    const text = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : '')
+    const sector = text(r.subsector)
+    if (!(keys as readonly string[]).includes(sector) || seen.has(sector)) continue
+    const change = text(r.change), you = text(r.you), url = text(r.url), date = text(r.date)
+    if (!change || change.length > 260 || !you.startsWith('If you ') || you.length > 260 || !url.startsWith('https://') || !isEditionDate(date)) continue
+    seen.add(sector)
+    out.push({ subsector: sector as Sector, story_id: text(r.story_id), date, headline: text(r.headline), change, you, source: text(r.source) || 'Source', url })
+  }
+  return out
 }
 
 const obj = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x)
@@ -262,6 +285,7 @@ export function parseSnapshot(raw: unknown): Snapshot {
     pieces: raw.pieces.flatMap(piece),
     trends: trends(raw.trends),
     piece_questions: pieceQuestions(raw.piece_questions),
+    week_cards: weekCards(raw.week_cards),
   }
 }
 

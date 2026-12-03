@@ -1,0 +1,29 @@
+/* What this week means for you (WeekCards.tsx). Theme tokens only, so it reads in light and dark. */
+.wk { margin: 0; }
+.wk-h { margin: 0; font: 700 26px/1.08 var(--font-fraunces), Georgia, serif; font-variation-settings: 'opsz' 144; letter-spacing: -0.025em; color: var(--th-fg); }
+.wk-grid { display: grid; gap: 14px; margin-top: 14px; }
+.wk-card { border-radius: 22px; background: var(--th-raised); padding: 18px 18px 16px; color: var(--th-fg); }
+.wk-ind { margin: 0; display: flex; justify-content: space-between; gap: 12px; font: 500 11px/1.2 var(--font-mono), monospace; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--th-accent-text); }
+.wk-ind span:last-child { color: var(--th-faint, var(--th-soft)); }
+.wk-chg { margin: 12px 0 10px; font: 600 21px/1.2 var(--font-fraunces), Georgia, serif; font-variation-settings: 'opsz' 72; letter-spacing: -0.01em; text-wrap: balance; }
+.wk-you { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--th-soft); }
+.wk-you b { color: var(--th-fg); font-weight: 600; }
+.wk-src { margin: 12px 0 0; font: 500 11px/1.4 var(--font-mono), monospace; letter-spacing: 0.06em; }
+.wk-src a { color: var(--th-soft); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* On the phone, under today's three, in the feed's own gutters. */
+.wk-phone { padding: 26px 14px 6px; }
+.wk-phone .wk-h { padding: 0 8px; }
+
+/* On desktop, under the front page, a row of cards. */
+.wk-desk { padding: 56px 0 8px; }
+.wk-desk .wk-h { font-size: 38px; }
+.wk-desk .wk-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 20px; }
+
+/* On an industry page, the one card above the stories. */
+.wk-page { margin: 28px 0 8px; max-width: 720px; }
+.wk-page .wk-h { font-size: clamp(1.4rem, 2.6vw, 2rem); }
+
+/* Section pages cap every paragraph's measure; a card sets its own. */
+.wk .wk-ind, .wk .wk-chg, .wk .wk-you, .wk .wk-src { max-width: none; }

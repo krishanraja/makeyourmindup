@@ -16,6 +16,7 @@ import { Opener } from './Opener'
 import { DEFAULT_IMAGE, roomImage } from '@/lib/room-images'
 import { Glance, GlanceButton } from '../Glance'
 import { Wordmark } from '../Wordmark'
+import { WeekCards } from './WeekCards'
 import type { Story } from '@/lib/edition'
 import './edition.css'
 import './discovery.css'
@@ -175,6 +176,7 @@ export default function Edition({
             {three.map((s, i) => (
               <Three key={s.item.id} story={s} n={i + 1} snapshot={snapshot} dated={!isFixture} whyIn={whyIn} />
             ))}
+            <WeekCards snapshot={snapshot} desk={desk} variant="desk" />
             <section className="c-done" id="subscribe" aria-labelledby="doneH">
               <div>
                 <h2 id="doneH">That's all of today's stories</h2>
