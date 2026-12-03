@@ -6,6 +6,11 @@ kill_list_scope: canon
 Older entries rolled out of `NOW.md`. Newest first.
 
 
+## 2026-12-03 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
+
+- the desktop opener headline and the manifesto heading are set in Fraunces bold at its display size, sentence case (option B of the six mocked headline fonts), wrapping with "the work?" kept together; Anton stays on covers, video and the front page's section heading. On short laptop screens the grown cards no longer cover the industry picker, and their titles read over bright or lettered pictures. The layout audit checks the picker stays clear. (2026-12-02)
+
+
 ## 2026-12-02 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
 
 - the opener's three stacked cards start their words at one inset and keep them inside the card on short laptop screens (three-line headlines across a wider measure, the question shown once there is room), and the layout audit now fails if a card's words run past it. The manifesto page lines its wordmark up with the heading, sets the heading in Fraunces in sentence case and runs the text beside it on a wide screen. Six headline font options from the brand kit are mocked, waiting on a pick. (2026-12-02)
