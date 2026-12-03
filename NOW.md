@@ -2,7 +2,7 @@
 kill_list_scope: canon
 repo: krishanraja/makeyourmindup
 product: makeyourmindup
-as_of: 2026-12-02
+as_of: 2026-12-03
 head: 45f76de
 lifecycle: building
 production_url: https://makeyourmindup.ai
@@ -48,7 +48,7 @@ optimises this channel for click-through. Its second job is public proof that
 the operator opens the machine rather than talking about it. Its third is its
 own revenue through paid subscriptions.
 
-## Where it is right now (as of 2026-12-02)
+## Where it is right now (as of 2026-12-03)
 
 <!-- north-star-state {"week_of": "2026-11-30", "week_target": null, "current": 497, "current_as_of": "2026-12-02", "current_source": "the Substack dashboard (its default date range), read in Krish's own signed-in browser by his Cowork session on 2 Dec 2026: 497 subscribers, 6 paid and about 491 free", "urgency": 4, "urgency_reason": "first reading taken on 2 Dec 2026 (497, the same as on 16 Nov); the weekly ladder is not drawn from it yet, so there is no target to judge it against"} --> **North Star number: U4, far behind.** Publication subscribers: 497 on 2 Dec 2026 (6 paid), read from the Substack dashboard, flat since 16 Nov through three silent weeks; this is week one, and the front-loaded weekly ladder to 50,000 by 27 December 2027 is drawn from it next. A bold swing every day; work that does not move the number waits.
 
@@ -111,6 +111,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- on a phone, a swipe up at the top of a story scrolls its words (the card no longer catches it and stretches, so nothing is cut off at the bottom), closing a card puts the page back where it was in one step instead of scrolling it from the top, and the Overview panel holds the page still while it is open; the layout audit drives both with real touch input. Share prices are off the reader's path: no ticker or index on the desk pages, no Overview tile, no menu or footer link; /creative-24 stays live, unlinked. (2026-12-03)
 - the first North Star reading is in NOW.md: 497 subscribers on 2 Dec 2026, 6 paid, read from the Substack dashboard, the same as on 16 Nov; the Substack kit's About page, free welcome, paid and founding welcomes and benefit lists are the plain versions approved that day (no series names, no knowing quips, no names, no prices, no members code in the email), and a Cowork session applies them in Substack. (2026-12-02)
 - the site's tests all pass (45 of 45): the Substack kit test now reads the kit's approved line, "One email every Saturday"; the avatar sprite and its data, unused since the staff box went, are deleted. (2026-12-02)
 - content/site.json holds only the copy the site shows (meta, footer, legal, the 404 page and accessibility labels); the old cover's strap, splash, marquee, contents, subchannels, newsstand, platforms, staff box and panel copy is deleted, with the unused StaffBox and PanelSheet components and their types. (2026-12-02)
@@ -126,7 +127,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 ## What is next and what is waiting on Krish
 
 
-- Next (2026-12-02): draw the front-loaded weekly ladder to 50,000 from the 497 reading.
+- Next (2026-12-03): propose what replaces share prices: what a week's company moves mean for a reader in each industry.
 Waiting on Krish, none of which a tool should answer:
 
 - **Change Substack's byline, author, copyright, footer, sender and second
@@ -149,7 +150,7 @@ Waiting on Krish, none of which a tool should answer:
 - **The story shape collision.** Five names are retired publication formats in
   the fleet brief and live story shapes in content-engine's `api/_formats.ts`.
   Listed in `project-documentation/02_REPO_BRIEF.md`.
-- North Star check (2026-12-02): holds.
+- North Star check (2026-12-03): holds.
 
 ## Read next
 
