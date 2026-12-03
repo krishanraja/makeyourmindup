@@ -1,0 +1,3 @@
+Status: The canon records Ruling 6 (3 Dec 2026): the book ghostwriter writes is the one ruled exception to the no-name rule and carries its author's byline in its own section of makeyourmindup.ai, apart from the editorial, which is unchanged (media kit, Voice and the kill list). ghostwriter is in the repo brief and AGENTS.md as the writer content-engine's Scripts step calls once one of its scripts passes every content-engine gate and is approved. Nothing was built and no open decision was closed.
+Next: when the book's section of the site is built, settle how the kill list's personal_name veto is scoped to it.
+North Star check (2026-12-03): holds.

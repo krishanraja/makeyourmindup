@@ -3,7 +3,7 @@ kill_list_scope: canon
 ---
 # Media kit v1.0
 
-**v5 (25 to 27 Nov 2026) overrides this kit where they differ:** the promise is "AI news for the creative industries, every morning." and the motto "Creativity, AI and money, simplified."; every piece is a 5 Whys ladder (content-engine `docs/FIVE-WHYS.md`), with no predictions, calls, odds or scores; the reader is in `docs/NORTH_STAR.md`; follow.the.money, under.the.hood and mind.the.gap stay internal routing and never appear on a new public surface; one email a week, every Saturday, goes to all subscribers, and it is called Brain Food: Weekly Digest (Ruling, Krish, 2026-12-01), its subject line opening "Brain Food: " (Ruling, Krish, 2026-12-01: "Agreed with Brain Food"; never "AI Brain Food"); the site's front page leads with today in three, each story picked by the Edition's curation judge for an idea, another angle and a question to sit with, and its splash reads "Brain Food for visionaries and creatives" (Ruling, Krish, 2026-12-01: "Love it all"); the one place Krish is named is the Saturday email's signed footnote and opener (growth `docs/V5-REBRAND.md`, section 3).
+**v5 (25 to 27 Nov 2026) overrides this kit where they differ:** the promise is "AI news for the creative industries, every morning." and the motto "Creativity, AI and money, simplified."; every piece is a 5 Whys ladder (content-engine `docs/FIVE-WHYS.md`), with no predictions, calls, odds or scores; the reader is in `docs/NORTH_STAR.md`; follow.the.money, under.the.hood and mind.the.gap stay internal routing and never appear on a new public surface; one email a week, every Saturday, goes to all subscribers, and it is called Brain Food: Weekly Digest (Ruling, Krish, 2026-12-01), its subject line opening "Brain Food: " (Ruling, Krish, 2026-12-01: "Agreed with Brain Food"; never "AI Brain Food"); the site's front page leads with today in three, each story picked by the Edition's curation judge for an idea, another angle and a question to sit with, and its splash reads "Brain Food for visionaries and creatives" (Ruling, Krish, 2026-12-01: "Love it all"); the one place Krish is named is the Saturday email's signed footnote and opener (growth `docs/V5-REBRAND.md`, section 3); apart from the editorial, his book carries his byline in its own section of the site, the one ruled exception to the no-name rule (Ruling, Krish, 2026-12-03; see Voice).
 
 Positioning (approved by Krish, 27 Nov 2026):
 
@@ -98,6 +98,17 @@ the video format." His answers the same day:
 What follows from the ruling, not from his answers: a link whose address or
 label shows his name or handle names him, so the publication's site does not
 link to his own accounts (krishraja.com, his LinkedIn, @therealkrisho).
+
+**The one ruled exception: his book (3 Dec 2026).** Ruling (Krish,
+2026-12-03): Krish's book, written by krishanraja/ghostwriter, is the one ruled
+exception to the rule that the publication never names him. It carries his
+byline in its own section of makeyourmindup.ai, kept apart from Make Your Mind
+Up's editorial. The exception is narrow. It covers the book and its own section
+and nothing else: every editorial piece, title, subtitle, description, credit,
+caption and link stays as this section says, never naming him, and Mindmake and
+CTRL stay out of every editorial piece. The section is not built yet. How the
+kill list's `personal_name` veto is scoped to it is settled when it is built;
+until then the veto runs on everything public as before.
 
 Two registers, split by surface:
 
@@ -282,7 +293,9 @@ Executable at `scripts/qa/kill-list.mjs` against
 - Jargon a twelve-year-old could not follow
 - Mindmake or CTRL inside the editorial
 - Krish's name, a spelling or a handle of it, anywhere public (the
-  `personal_name` veto, from the 28 October ruling under Voice)
+  `personal_name` veto, from the 28 October ruling under Voice); the one ruled
+  exception is his book's own section, apart from the editorial (Ruling, Krish,
+  2026-12-03, under Voice)
 - A signature piece without a diagram
 - A closing moral, a lesson for leaders, or any sentence telling the reader what
   to believe
