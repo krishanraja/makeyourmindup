@@ -158,7 +158,7 @@ export default function Edition({
           <header className="c-head">
             <div className="c-bar">
               <a className="c-home" href="/" aria-label="Make Your Mind Up, home">
-                <Wordmark width={238} height={23} />
+                <Wordmark width={204} height={23} />
               </a>
               <span className="c-when">
                 <span className="lg">{dayLabel(snapshot.edition_date)} · Morning edition</span>

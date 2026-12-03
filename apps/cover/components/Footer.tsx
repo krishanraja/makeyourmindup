@@ -13,8 +13,8 @@ export function Footer({ onCover = true }: { onCover?: boolean }) {
         <Image
           src="/hub/wordmark.svg"
           alt="makeyourmindup"
-          width={3319}
-          height={391}
+          width={1597}
+          height={178}
           sizes="(min-width: 1400px) 1320px, 94vw"
           className="h-auto w-full"
         />

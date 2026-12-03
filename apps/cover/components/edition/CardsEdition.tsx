@@ -197,7 +197,7 @@ export function CardsEdition({
           </svg>
         </button>
         <a className="k-lock" href="/" aria-label="makeyourmindup home">
-          <Wordmark width={190} height={18} />
+          <Wordmark width={163} height={18} />
         </a>
         <GlanceButton className="k-glance" />
       </header>

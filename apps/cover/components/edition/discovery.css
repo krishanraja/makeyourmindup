@@ -49,7 +49,7 @@
 .sp-home { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none !important; color: var(--th-fg);
   font: 450 17px/1 var(--font-fraunces), serif; }
 .sp-back { width: 16px; height: 16px; opacity: 0.7; }
-.sp-word { width: min(207px, 52vw); height: auto; display: block; }
+.sp-word { width: min(178px, 45vw); height: auto; display: block; }
 .sp-sub { gap: 8px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px; display: inline-flex; align-items: center; background: #7ef0c0; color: #0c1512 !important;
   font: 600 15px/1 var(--font-sans), sans-serif; text-decoration: none !important; }
 .section-page .section-body h1 { font-weight: 700; font-variation-settings: 'opsz' 144; letter-spacing: -0.035em; }

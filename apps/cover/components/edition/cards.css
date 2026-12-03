@@ -152,7 +152,7 @@
 /* the bar carries the brand: icon and wordmark together in the middle (Krish, 2 Dec 2026) */
 .k-lock { position: absolute; left: 50%; top: calc(env(safe-area-inset-top) + 30px); transform: translate(-50%, -50%); display: flex; align-items: center;
   min-height: 44px; line-height: 0; }
-.k-lock img { width: min(190px, calc(100vw - 150px)); height: auto; display: block; }
+.k-lock img { width: min(163px, calc(100vw - 150px)); height: auto; display: block; }
 
 /* the first card: the day and the industry filter */
 .k-intro { margin: 2px 14px 6px; padding: 18px 0 4px; border-radius: 22px; background: var(--raised); }

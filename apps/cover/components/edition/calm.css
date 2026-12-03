@@ -12,7 +12,7 @@
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--c-line); }
 .calm .c-bar { max-width: 1120px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 16px; }
 .calm .c-home { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; flex: none; }
-.calm .c-home img { display: block; width: 238px; height: auto; }
+.calm .c-home img { display: block; width: 204px; height: auto; }
 .calm .c-when { padding-left: 16px; border-left: 1px solid var(--c-line); }
 .calm .c-when { flex: 1; min-width: 0; font: 400 12px/1.4 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--c-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

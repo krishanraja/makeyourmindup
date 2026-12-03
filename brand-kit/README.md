@@ -6,9 +6,8 @@
 `scripts/library-sync.ps1`). Package it with `python scripts/brand-kit-v5/build.py --content-engine <checkout> --channel-art <Drive Channel art>`;
 `preview.png` is its YouTube banner.
 
-`substack-wordmark-wide-1280x256-transparent.png` beside it is Channel art's Substack wordmark with its grained ground
-keyed out, for Substack's header (3 Dec 2026; `apps/cover/substack-kit/README.md`). It joins Channel art and the zip
-only on a yes.
+`substack-wordmark-wide-1280x256-transparent.png` beside it is Channel art's Substack wordmark, the one-line mark, with
+its grained ground keyed out, for Substack's header (3 Dec 2026; `apps/cover/substack-kit/README.md`).
 
 Krish locked the v5 look on 25 November 2026 ("s3h is great, lock v5"). Everything older is retired and must not be used:
 the gift-box and splashes marks, the felt robot, painted scenes, the day colours and pills, the series names, IBM Plex
@@ -23,7 +22,8 @@ Mono, the v1.5 brand book, the old intro sting and the YouTube watermark. Retire
 1. "There should only be one of these wordmarks on any given artifact or page, and the headline should only appear once
    on any given medium." Banners carry the climb on grained ink and S3h, with no text line; the headline lives in each
    platform's bio.
-2. The wordmark lives on ink only. S3h, the square lockup with the icon as the O, is every profile picture (YouTube,
+2. Every mark has a dark drawing for ink and a light one for cream or paper (Krish, 3 Dec 2026). The one-line mark,
+   with the icon as the O, is the wide mark: mastheads, the email banner and the Substack header. S3h, the square lockup with the icon as the O, is every profile picture (YouTube,
    Instagram, the Facebook Page; Krish, 26 Nov: "Yes insta too"). The Substack logo is the icon.
 3. Ink is the page, always with 7% grain. Mint is the answer and the one accent. No badges, no watermark.
 4. makeyourmindup never names Krish, mind/make, Mindmake or CTRL, and never says "AI Brain". The one exception is the
@@ -38,12 +38,16 @@ nothing of its own.
 | File | What it is |
 |---|---|
 | `logos/makeyourmindup-square.svg` | S3h, the square lockup: MAKE YOUR MIND/UP stacked, with the icon as the O, on its own grained ink. Every profile picture and square slot. |
+| `logos/makeyourmindup-square-on-light.svg` | S3h for light grounds: ink, with UP and the right half of the O in deep mint, on its own grained cream. |
 | `logos/makeyourmindup-icon.svg` | The icon: the split circle, cream and mint. Favicons, app icons, the Substack logo. |
-| `logos/makeyourmindup-wordmark.svg` | The wordmark (V4, `v4.svg`; the Library calls it W0): cream with UP in mint, for ink only. |
-| `logos/makeyourmindup-horizontal.svg` | Icon and wordmark on one line (V9), for ink only: mastheads and email banners. |
-| `logos/*.png` | Plain exports of those marks: the icon on ink and transparent, the horizontal lockup and S3h. |
+| `logos/makeyourmindup-icon-on-light.svg` | The icon for light grounds: ink and deep mint. |
+| `logos/makeyourmindup-oneline.svg` | The one-line mark: MAKE YOUR MIND/UP on one line with the icon as the O, cream with UP in mint, for ink. Mastheads, email banners, the Substack header, wide spaces. |
+| `logos/makeyourmindup-oneline-on-light.svg` | The one-line mark for light grounds: ink, with UP and the right half of the O in deep mint. |
+| `logos/makeyourmindup-wordmark.svg` | The wordmark (V4, `v4.svg`; the Library calls it W0): cream with UP in mint, for ink. Small spots, such as the email signature. |
+| `logos/makeyourmindup-wordmark-on-light.svg` | The wordmark for light grounds: ink with UP in deep mint. |
+| `logos/*.png` | Plain exports of those marks, dark and light: the icon on its ground and transparent, the one-line mark (transparent, 2400 px wide) and S3h. |
 
-Retired from logos: v4-ink, v9-ink, v10, v10-ink, v6, v6-ink: the on-light variants and the stacked lockups.
+Retired from logos: V9 (the horizontal lockup, the icon beside the wordmark; the one-line mark replaced it on 3 Dec 2026), V10 and V6 (the stacked lockups).
 
 | File | Family | Use |
 |---|---|---|
