@@ -32,7 +32,11 @@ export type Item = {
   lenses?: Lens[]
   /** The curation judges' mean lens score, 0 to 10. Higher leads. */
   curation?: number
+  /** What people are saying about it: public comments content-engine sourced and gated, quoted word for word. */
+  voices?: Voice[]
 }
+/** One public comment, quoted word for word with who said it and where. */
+export type Voice = { text: string; author: string; platform: 'youtube' | 'reddit'; likes?: number; url: string }
 export const lensKeys = ['idea', 'angle', 'question'] as const
 export type Lens = (typeof lensKeys)[number]
 export type Index = { day_pct: number | null; month_pct: number | null; series: number[] }
@@ -67,6 +71,8 @@ export type Snapshot = {
   trends: Trend[]
   /** A question to sit with for each of the publication's own pieces, keyed by pieceKey(link) (content-engine pieceQuestions.ts). */
   piece_questions: Record<string, string>
+  /** What people are saying about each of the publication's own pieces, keyed by pieceKey(link). */
+  piece_voices: Record<string, Voice[]>
   /** What this week means for you: one card per industry (content-engine weekCards.ts). */
   week_cards: WeekCard[]
 }
@@ -153,6 +159,7 @@ function item(x: unknown): Item {
     question: string(x.question) && x.question.trim().endsWith('?') && x.question.length <= 200 ? x.question.trim() : undefined,
     lenses: lenses.length ? lenses : undefined,
     curation: num(x.curation) && x.curation >= 0 && x.curation <= 10 ? x.curation : undefined,
+    voices: voices(x.voices),
   } as Item
 }
 
@@ -202,6 +209,25 @@ export function pieceKey(url: string) {
     return ''
   }
 }
+/** The most quotes a story shows, and the fewest worth showing: one comment alone is an anecdote, not a room. */
+export const VOICES_MAX = 5, VOICES_MIN = 2
+/** Public comments, read leniently: a malformed one is left out, never the story. Fewer than two shows none. */
+export function voices(x: unknown): Voice[] | undefined {
+  if (!Array.isArray(x)) return undefined
+  const out = x.flatMap((v): Voice[] => {
+    if (!obj(v) || !string(v.text) || !string(v.author) || !https(v.url) || !['youtube', 'reddit'].includes(String(v.platform))) return []
+    const text = v.text.replace(/\s+/g, ' ').trim(), author = v.author.replace(/^@/, '').trim()
+    if (!text || text.length > 400 || !author || author.length > 60) return []
+    return [{ text, author, platform: v.platform as Voice['platform'], url: v.url,
+      ...(num(v.likes) && Number.isInteger(v.likes) && v.likes >= 0 ? { likes: v.likes } : {}) }]
+  }).slice(0, VOICES_MAX)
+  return out.length >= VOICES_MIN ? out : undefined
+}
+function pieceVoices(x: unknown): Record<string, Voice[]> {
+  if (!obj(x)) return {}
+  return Object.fromEntries(Object.entries(x).flatMap(([k, v]) => { const q = https(k) ? voices(v) : undefined; return q ? [[k, q]] : [] }))
+}
+
 function pieceQuestions(x: unknown): Record<string, string> {
   if (!obj(x)) return {}
   return Object.fromEntries(Object.entries(x).filter(([k, v]) => https(k) && typeof v === 'string' && v.length <= 200 && v.trim().endsWith('?')) as [string, string][])
@@ -285,6 +311,7 @@ export function parseSnapshot(raw: unknown): Snapshot {
     pieces: raw.pieces.flatMap(piece),
     trends: trends(raw.trends),
     piece_questions: pieceQuestions(raw.piece_questions),
+    piece_voices: pieceVoices(raw.piece_voices),
     week_cards: weekCards(raw.week_cards),
   }
 }

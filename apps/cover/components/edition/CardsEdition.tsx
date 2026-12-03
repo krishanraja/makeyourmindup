@@ -13,6 +13,7 @@ import { GlanceButton } from '../Glance'
 import { useElastic } from '../elastic'
 import { Wordmark } from '../Wordmark'
 import { WeekCards } from './WeekCards'
+import { Voices } from './Voices'
 import './cards.css'
 
 /**
@@ -230,14 +231,21 @@ export function CardsEdition({
         <h2 className="k-label k-sec">Today&apos;s three stories</h2>
         {three.map((s, i) => (
           <button key={s.item.id} type="button" className="k-tcard" onClick={() => setOpen({ kind: 'story', group: 'three', i })}>
-            <span className="k-pic">
+            <span className={'k-pic' + (s.own?.cover ? ' is-cover' : '')}>
               <Picture src={pictureOf(s)} fallback={roomImage(s.item.subsector)} priority={i === 0} />
-              <span className="k-n">
-                {i + 1} · {s.own?.label ?? roomLabel(s.item.subsector)}
-              </span>
+              {!s.own?.cover && (
+                <span className="k-n">
+                  {i + 1} · {s.own?.label ?? roomLabel(s.item.subsector)}
+                </span>
+              )}
             </span>
             <span className="k-tx">
               <span className="k-t">
+                {s.own?.cover && (
+                  <span className="k-n k-n-in">
+                    {i + 1} · {s.own.label}
+                  </span>
+                )}
                 <span className="k-h">{s.item.headline}</span>
                 {(s.item.question || s.why) && <span className="k-p">{s.item.question || s.why}</span>}
               </span>
@@ -306,7 +314,7 @@ export function CardsEdition({
           <>
             <div className="k-card-body" ref={body}>
               {pictureOf(current) && (
-                <span className="k-card-pic">
+                <span className={'k-card-pic' + (current.own?.cover ? ' is-cover' : '')}>
                   <Picture src={pictureOf(current)} fallback={roomImage(current.item.subsector)} large priority />
                 </span>
               )}
@@ -315,7 +323,7 @@ export function CardsEdition({
                   {inThree ? `${open!.kind === 'story' ? open!.i + 1 : 1} of 3 · ` : ''}
                   {current.own?.label ?? roomLabel(current.item.subsector)}
                 </span>
-                {current.art && current.art.kind === 'generated' && <span>Illustration</span>}
+                {current.art && current.art.kind === 'generated' && !current.own?.cover && <span>Illustration</span>}
               </div>
               <h2 className="k-card-h">
                 <a href={current.own ? current.own.link : href(current.item)}>{current.item.headline}</a>
@@ -345,6 +353,7 @@ export function CardsEdition({
                 </a>{' '}
                 · {day(current.item.date)}
               </p>
+              {current.item.voices && <Voices voices={current.item.voices} className="k-vx" />}
             </div>
             <div className="k-card-foot">
               <button type="button" className="ghost" onClick={close}>

@@ -17,6 +17,7 @@ import { DEFAULT_IMAGE, roomImage } from '@/lib/room-images'
 import { Glance, GlanceButton } from '../Glance'
 import { Wordmark } from '../Wordmark'
 import { WeekCards } from './WeekCards'
+import { Voices } from './Voices'
 import type { Story } from '@/lib/edition'
 import './edition.css'
 import './discovery.css'
@@ -41,11 +42,16 @@ function Three({ story: s, n, snapshot, dated, whyIn }: { story: Story; n: numbe
   const room = s.own?.label ?? snapshot.subsectors.find((r) => r.key === s.item.subsector)?.label
   const href = s.own ? s.own.link : dated ? storyPath(snapshot.edition_date, s.item.id) : s.item.url
   return (
-    <article className="c-story" id={s.item.id}>
-      <figure className="c-fig">
-        <Picture src={art?.url || roomImage(s.item.subsector)} fallback={roomImage(s.item.subsector)} priority={n === 1} />
-        {s.own ? null : art?.kind === 'person' ? <Credit photo={art} /> : <figcaption className="c-cap">{art ? 'Illustration' : room}</figcaption>}
-      </figure>
+    <article className={'c-story' + (s.item.voices ? ' has-vx' : '')} id={s.item.id}>
+      {/* The left column is what the story looks like and what people say about it; the right is what happened and what
+          to think. Each column has one job, so a card with comments stays as tidy as one without. */}
+      <div className="c-side">
+        <figure className={'c-fig' + (s.own?.cover ? ' is-cover' : '')}>
+          <Picture src={art?.url || roomImage(s.item.subsector)} fallback={roomImage(s.item.subsector)} priority={n === 1} />
+          {s.own ? null : art?.kind === 'person' ? <Credit photo={art} /> : <figcaption className="c-cap">{art ? 'Illustration' : room}</figcaption>}
+        </figure>
+        {s.item.voices && <Voices voices={s.item.voices} className="c-vx" />}
+      </div>
       <div className="c-body">
         <div className="c-kicker">
           <span className="c-n">{n}</span>
