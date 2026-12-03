@@ -1,0 +1,3 @@
+Status: on a phone, a swipe up at the top of a story scrolls its words (the card no longer catches it and stretches, so nothing is cut off at the bottom), closing a card puts the page back where it was in one step instead of scrolling it from the top, and the Overview panel holds the page still while it is open; the layout audit drives both with real touch input. Share prices are off the reader's path: no ticker or index on the desk pages, no Overview tile, no menu or footer link; /creative-24 stays live, unlinked.
+Next: propose what replaces share prices: what a week's company moves mean for a reader in each industry.
+North Star check (2026-12-03): holds.

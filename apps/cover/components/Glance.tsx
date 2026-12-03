@@ -5,7 +5,7 @@ import type { Piece, Snapshot } from '@/lib/hub'
 import { editionPath } from '@/lib/desks'
 import { openSubscribe } from './edition/Subscribe'
 import { Pac } from './Pac'
-import { useElastic } from './elastic'
+import { useElastic, useScrollLock } from './elastic'
 import { capital, moveWords, plainName as plain } from '@/lib/plain-market'
 import './glance.css'
 
@@ -85,6 +85,7 @@ export function Glance({ snapshot, piece, days, isFixture }: { snapshot: Snapsho
 
   const close = useCallback(() => setOpen(false), [])
   useElastic(panel, { edge: 'top', open, onDismiss: close, scroller: () => panel.current })
+  useScrollLock(open)
   useEffect(() => {
     dispatchEvent(new CustomEvent(GLANCE_STATE, { detail: open }))
     if (!open) return
@@ -168,14 +169,6 @@ export function Glance({ snapshot, piece, days, isFixture }: { snapshot: Snapsho
               <p className="g-sm">{weekCount === 1 ? 'One edition' : weekCount + ' editions'} published this week. Tap a day to read it.</p>
             </section>
 
-            <a className="g-tile g-market" href="/creative-24" style={{ ['--i' as string]: 4 }} tabIndex={open ? 0 : -1}>
-              <h3>Creative business shares</h3>
-              <p className="g-big">{capital(moveWords(idx.day_pct))} today</p>
-              <p className="g-sm">
-                Share prices of 24 big creative companies, such as Disney, Netflix and Spotify, on average.
-                {up && down && (up[1].day_pct as number) > 0 && (down[1].day_pct as number) < 0 ? <> {plain(up[1].name)} rose most, {plain(down[1].name)} fell most.</> : null}
-              </p>
-            </a>
 
           </div>
           <div className="g-grab" aria-hidden="true"><i /></div>

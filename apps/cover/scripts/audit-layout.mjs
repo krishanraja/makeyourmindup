@@ -250,8 +250,55 @@ async function checkOpener(width, height) {
   }
 }
 
+// The phone story card under real touch (3 Dec 2026: "sweeping down a card makes the page scroll randomly" and "each
+// content card is also cutting stuff off at the bottom"): a swipe up at the top of a story that has more to read scrolls
+// its words (the card never blocks it or stretches), and closing the card puts the page back where it was in one step.
+async function checkCardTouch() {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 })
+  const page = await context.newPage()
+  try {
+    const cdp = await context.newCDPSession(page)
+    await page.addInitScript(() => {
+      window.__moves = []
+      document.addEventListener('touchmove', (e) => window.__moves.push(e.defaultPrevented), { passive: true })
+    })
+    const swipe = async (x, y0, y1) => {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y: y0 }] })
+      for (let i = 1; i <= 12; i++) {
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y0 + ((y1 - y0) * i) / 12 }] })
+        await page.waitForTimeout(20)
+      }
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    }
+    await page.goto(url)
+    await page.locator('.k-tcard').first().waitFor()
+    await page.evaluate(() => scrollTo({ top: 700, behavior: 'instant' }))
+    const before = await page.evaluate(() => scrollY)
+    await page.evaluate(() => document.querySelector('.k-tcard').click())
+    await page.waitForTimeout(800)
+    const more = await page.evaluate(() => { const b = document.querySelector('.k-card.on .k-card-body'); return b.scrollHeight - b.clientHeight })
+    if (more >= 48) {
+      await page.evaluate(() => (window.__moves = []))
+      await swipe(195, 600, 300)
+      await page.waitForTimeout(300)
+      assert.equal(await page.evaluate(() => window.__moves.some(Boolean)), false, 'a swipe up at the top of a story is blocked instead of scrolling its words')
+    }
+    await page.evaluate(() => { const b = document.querySelector('.k-card.on .k-card-body'); if (b) b.scrollTop = 0 })
+    await swipe(195, 400, 750)
+    // The card slides away for 260ms before it closes; the page is read after that.
+    await page.waitForTimeout(450)
+    const seen = []
+    for (let i = 0; i < 8; i++) { seen.push(await page.evaluate(() => Math.round(scrollY))); await page.waitForTimeout(40) }
+    assert.equal(await page.locator('.k-card.on').count(), 0, 'a swipe down from the top of a story closes it')
+    assert.deepEqual([...new Set(seen)], [before], `closing a story moves the page (${[...new Set(seen)].join(', ')}, not ${before})`)
+  } finally {
+    await context.close()
+  }
+}
+
 let failures = 0
 try {
+  await checkCardTouch()
   for (const [w, h] of [[1024, 640], [1280, 680], [1440, 760], [1440, 900], [1920, 1080]]) await checkOpener(w, h)
   for (const theme of ['light', 'dark']) for (const width of [390, 1280]) await checkContrast(theme, width)
   for (const width of [390, 1280]) await checkRules(width)
