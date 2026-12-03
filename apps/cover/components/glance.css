@@ -66,12 +66,11 @@ a.g-tile:hover { box-shadow: inset 0 0 0 1px var(--th-line-2); }
   .g-in { padding: calc(10px + env(safe-area-inset-top)) 14px 18px; }
   .g-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
   .g-tile { min-height: 0; padding: 16px; border-radius: 18px; }
-  .g-today, .g-bf, .g-market { grid-column: span 1; }
+  .g-today, .g-bf { grid-column: span 1; }
   .g-piece { grid-row: auto; grid-column: 1 / -1; display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 14px; align-items: start; }
   .g-piece h3 { grid-column: 1 / -1; }
   .g-piece img { grid-row: span 2; margin: 4px 0 0; aspect-ratio: 1; }
-  .g-week, .g-market { grid-column: 1 / -1; }
-  .g-market { min-height: 0; }
+  .g-week, .g-mean { grid-column: 1 / -1; }
   .g-seg { width: 186px; }
   .g-seg button { min-height: 32px; font-size: 12.5px; }
   .g-big { font-size: 24px; }
@@ -106,4 +105,12 @@ a.g-tile:hover { box-shadow: inset 0 0 0 1px var(--th-line-2); }
   .g-week .g-sm { display: none; }
   .g-go { min-height: 44px; margin-top: 8px; }
   .g-grab { padding-top: 10px; }
+}
+
+/* What this week means for you: the reader's industry, one line, and a tap takes them to the card below. */
+.g-mean h3 .g-ind { margin-left: auto; color: var(--th-accent-text); letter-spacing: 0.12em; }
+.g-you { margin: 4px 0 0; font: 450 17px/1.35 var(--font-fraunces), serif; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 560px) {
+  .g-mean { min-height: 0; }
+  .g-you { font-size: 15px; -webkit-line-clamp: 3; }
 }
