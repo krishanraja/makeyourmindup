@@ -111,6 +111,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- The one-line mark (MAKE YOUR MIND/UP with the icon as the O) replaces the horizontal lockup on the site header and footer, the share cards, the email signature strip, the brand kit and its Channel art (the Substack wide logo, the email banner and the share card); every logo in the kit now has a dark and a light version. (2026-12-03)
 - The Substack kit fits what Substack allows (3 Dec 2026, "yes to all, go"): the benefits merged to one free, three paid and one founding line; the editor's profile bio set to the Drive X bio without its web address; and the header wordmark is a transparent version of the Channel art file, so the grained ground no longer shows as a box on the #0C1512 header. (2026-12-03)
 - The Overview panel now carries What this week means for you in the slot the share prices left: the "If you" line for the industry the reader chose, or the first card on the whole edition, and a tap closes the panel and lands on the full cards below. No tile shows when there is no card for that industry, so it always leads somewhere. Checked at phone and desktop sizes against a sample edition with cards; the phone panel still fits one screen. (2026-12-03)
 - makeyourmindup.ai shows What this week means for you from the edition's week_cards: on the phone under today's three, on desktop under the front page, and at the top of each industry page, a card per industry saying what changed and, beginning "If you", what follows, with its source; the section hides itself when the edition has no card. The layout audit's industry check now picks an industry other than the lead's, so it holds on any day. (2026-12-03)
@@ -126,7 +127,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 ## What is next and what is waiting on Krish
 
 
-- Next (2026-12-03): Cowork pastes the benefits and the bio and uploads the transparent wordmark, then reads the live pages back.
+- Next (2026-12-03): Krish uploads the new Substack header and email banner from Channel art once the PC sync lands the kit in Drive, then deletes the old horizontal files there.
 Waiting on Krish, none of which a tool should answer:
 
 - **Change Substack's byline, author, copyright, footer, sender and second
