@@ -8,6 +8,14 @@ makeyourmindup
 
 AI news for the creative industries, every morning. Creativity, AI and money, simplified.
 
+## Profile bio (the editor's own Substack profile)
+
+Approved on 3 Dec 2026 ("yes to all, go"), with leave to edit the profile for this one change. It is the X bio in
+Drive's `bios-and-descriptions.txt` without the web address. Replace the whole bio with it and nothing else; it
+shows beside every post and on the About page.
+
+Editor of makeyourmindup: AI news for the creative industries, every morning.
+
 ## About page
 
 Approved on 2 Dec 2026 ("yes", to the plain About page proposed that day). Paste exactly.

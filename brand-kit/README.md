@@ -6,6 +6,10 @@
 `scripts/library-sync.ps1`). Package it with `python scripts/brand-kit-v5/build.py --content-engine <checkout> --channel-art <Drive Channel art>`;
 `preview.png` is its YouTube banner.
 
+`substack-wordmark-wide-1280x256-transparent.png` beside it is Channel art's Substack wordmark with its grained ground
+keyed out, for Substack's header (3 Dec 2026; `apps/cover/substack-kit/README.md`). It joins Channel art and the zip
+only on a yes.
+
 Krish locked the v5 look on 25 November 2026 ("s3h is great, lock v5"). Everything older is retired and must not be used:
 the gift-box and splashes marks, the felt robot, painted scenes, the day colours and pills, the series names, IBM Plex
 Mono, the v1.5 brand book, the old intro sting and the YouTube watermark. Retired files are in Drive under

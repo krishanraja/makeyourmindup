@@ -48,23 +48,22 @@ As a founding member, every brain module is yours, free, not just one. And once 
 
 ## Subscription benefits (Settings, Payments)
 
-Free:
+Substack gives a fixed number of boxes: one for free, three for paid and one for founding. These are the lines
+merged to fit, approved on 3 Dec 2026 ("yes to all, go"). One line per box, in this order. Paste exactly.
 
-- Every written piece, in full
-- Brain Food, one email every Saturday
+Free (1 box):
 
-Paid:
+- Every written piece in full, and Brain Food every Saturday
 
-- Diagrams and artifacts as files you can reuse
-- The audio editions
+Paid (3 boxes):
+
+- Diagrams and artifacts as files you can reuse, and the audio editions
 - One brain module of your choice (monthly plan: from your second payment)
-- Annual plan: a monthly live session, and the Real-or-Theatre Desk, one written teardown a month
+- Annual plan: a monthly live session and one written teardown a month
 
-Founding:
+Founding (1 box):
 
-- Everything in the annual plan
-- Every brain module, free
-- A check-in once a month, whenever you want one, to work through your biggest AI bottleneck
+- Everything in the annual plan, every brain module free, and a monthly check-in on your biggest AI bottleneck
 
 ## Release email to existing paid subscribers
 
