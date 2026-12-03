@@ -21,6 +21,24 @@ type Options = {
 const SPRING = 'transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1)'
 const rubber = (d: number) => Math.sign(d) * 60 * (1 - 1 / (Math.abs(d) / 160 + 1))
 
+/** Holds the page still while a sheet is open, so a swipe on the sheet never scrolls the page behind it (3 Dec 2026:
+ *  swiping down a card made the page scroll). Restores exactly what was there when the sheet closes. */
+export function useScrollLock(active: boolean) {
+  useEffect(() => {
+    if (!active) return
+    const html = document.documentElement, body = document.body
+    const was = [html.style.overflow, body.style.overflow, body.style.overscrollBehavior]
+    html.style.overflow = 'hidden'
+    body.style.overflow = 'hidden'
+    body.style.overscrollBehavior = 'none'
+    return () => {
+      html.style.overflow = was[0]
+      body.style.overflow = was[1]
+      body.style.overscrollBehavior = was[2]
+    }
+  }, [active])
+}
+
 export function useElastic(ref: RefObject<HTMLElement | null>, opts: Options) {
   const o = useRef(opts)
   o.current = opts
@@ -30,9 +48,13 @@ export function useElastic(ref: RefObject<HTMLElement | null>, opts: Options) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let x0 = 0, y0 = 0, t0 = 0, lock: 'x' | 'y' | 'none' | null = null, dx = 0, dy = 0, fromHandle = false
 
+    const scrolls = () => {
+      const s = o.current.scroller?.() || null
+      return !!s && s.scrollHeight - s.clientHeight >= 48
+    }
     const at = () => {
       const s = o.current.scroller?.() || null
-      if (!s || s.scrollHeight - s.clientHeight < 48) return true
+      if (!s || !scrolls()) return true
       return o.current.edge === 'bottom' ? s.scrollTop <= 0 : s.scrollTop + s.clientHeight >= s.scrollHeight - 1
     }
     const set = (x: number, y: number) => {
@@ -57,8 +79,11 @@ export function useElastic(ref: RefObject<HTMLElement | null>, opts: Options) {
       const away = o.current.edge === 'bottom' ? dy : -dy
       if (lock === null) {
         if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return
+        // The sheet takes the drag only from its handle, towards its edge once its words are at their end, or when there
+        // is nothing to scroll. A swipe the other way always reads on (3 Dec 2026: swiping up at the top of a story
+        // stretched the card instead of scrolling it, so its last lines could not be reached).
         if (o.current.onSwipe && Math.abs(dx) > Math.abs(dy) * 1.2) lock = 'x'
-        else if (Math.abs(dy) >= Math.abs(dx) && (fromHandle || at())) lock = 'y'
+        else if (Math.abs(dy) >= Math.abs(dx) && (fromHandle || (away > 0 && at()) || (away < 0 && !scrolls()))) lock = 'y'
         else lock = 'none'
         if (lock === 'none') return
       }
