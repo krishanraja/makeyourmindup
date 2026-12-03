@@ -36,6 +36,8 @@
 .calm .c-story { margin-top: 44px; padding-top: 52px; border-top: 1px solid var(--c-line); }
 .calm .c-fig { margin: 0 0 26px; }
 .calm .c-fig img { width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover; display: block; border-radius: 4px; }
+/* A piece's cover is artwork with its words in it: shown whole at its own shape, never cropped like a photograph. */
+.calm .c-fig.is-cover img { aspect-ratio: 40 / 21; object-fit: contain; background: var(--th-ph); }
 .calm .c-cap, .calm .c-fig .credit { margin-top: 8px; font: 400 11px/1.4 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-faint); }
 .calm .c-fig .credit { text-transform: none; letter-spacing: 0.02em; }
 .calm .c-kicker { display: flex; align-items: baseline; gap: 14px; font: 400 12px/1.4 var(--font-mono), monospace; letter-spacing: 0.14em;
@@ -109,7 +111,10 @@
   .calm .c-wrap { max-width: 1120px; }
   .calm .c-story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: start; }
   .calm .c-story:not(:has(.c-fig)) { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
-  .calm .c-fig { margin: 0; position: sticky; top: 96px; }
+  /* the picture and what people say about it travel together down the left column */
+  .calm .c-side { position: sticky; top: 96px; }
+  .calm .c-fig { margin: 0; }
+  .calm .c-vx { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--c-line); }
   .calm .c-fig img { aspect-ratio: 4 / 3; }
   .calm .c-done { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 48px; align-items: center; padding: 52px 56px; }
   .calm .c-done .bf-form, .calm .c-done .bf-done { margin-top: 0; }
@@ -126,6 +131,13 @@
   .calm .c-story { padding-top: 40px; }
   .calm .c-sit { padding: 22px 20px; }
   .calm .c-done { padding: 32px 22px; }
+}
+/* Below the desk the card is one column in reading order: picture, story, question, what people say, source. */
+@media (max-width: 1023px) {
+  .calm .c-story.has-vx { display: flex; flex-direction: column; }
+  .calm .c-story.has-vx .c-side, .calm .c-story.has-vx .c-body { display: contents; }
+  .calm .c-story.has-vx .c-body > * { order: 1; }
+  .calm .c-story.has-vx .c-vx { order: 2; }
 }
 @media (max-width: 640px) {
   .calm .c-pieces li { flex-direction: column; gap: 6px; }

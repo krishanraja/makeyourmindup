@@ -1,0 +1,27 @@
+/* What people are saying (components/edition/Voices.tsx): quiet, quoted, one at a time. Comments are other people's
+   words, so they wear the reading face with real quotation marks, never the headline face (3 Dec 2026). */
+.vx { margin: 28px 0 0; }
+.vx-top { display: flex; align-items: center; gap: 16px; }
+.vx-k { margin: 0; white-space: nowrap; font: 400 11px/1.4 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--th-faint); }
+.vx-stage { display: grid; margin-top: 8px; }
+/* One quote at a time, never two on top of each other: the last fades out, then the next fades in. */
+.vx-q { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transform: translateY(4px);
+  transition: opacity 0.28s ease, transform 0.28s ease, visibility 0s linear 0.28s; }
+.vx-q.vx-now { opacity: 1; visibility: visible; transform: none;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s, visibility 0s linear 0s; }
+.vx-q blockquote { margin: 0; }
+.vx-q blockquote p { margin: 0; font: 400 16px/1.55 var(--font-sans), system-ui, sans-serif; color: var(--th-fg); text-wrap: pretty; }
+.vx-q blockquote p::before { content: "\201C"; margin-left: -0.5em; display: inline-block; width: 0.5em; color: var(--th-accent-text); }
+.vx-q blockquote p::after { content: "\201D"; color: var(--th-accent-text); }
+.vx-q figcaption { margin-top: 10px; font: 400 11px/1.5 var(--font-mono), monospace; letter-spacing: 0.06em; color: var(--th-faint); }
+.vx-q figcaption a { color: inherit; text-decoration: underline; text-decoration-color: var(--th-line); text-underline-offset: 3px; }
+.vx-q figcaption a:hover { text-decoration-color: currentColor; }
+.vx-dots { display: flex; gap: 5px; flex: 1; max-width: 150px; margin-left: auto; }
+.vx-dot { flex: 1 1 0; min-width: 0; min-height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; align-items: center; }
+.vx-dot i { position: relative; display: block; height: 2px; border-radius: 2px; overflow: hidden; background: var(--th-line); }
+.vx-dot i::after { content: ""; position: absolute; inset: 0; background: var(--th-soft); transform: scaleX(0); transform-origin: left; }
+.vx-dot.vx-past i::after, .vx-dot.vx-now i::after { transform: none; }
+.vx-dot.vx-now.vx-run i::after { transform: scaleX(0); animation: vx-fill var(--vx-hold, 6500ms) linear forwards; }
+.vx-dot:focus-visible { outline: 2px solid var(--th-accent-text); outline-offset: 2px; border-radius: 2px; }
+@keyframes vx-fill { to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .vx-q, .vx-q.vx-now { transition: none; } }
