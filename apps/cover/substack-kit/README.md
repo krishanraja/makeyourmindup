@@ -45,8 +45,9 @@ The header's wordmark is `substack-wordmark-wide-1280x256-transparent.png`, the 
 keyed out (3 Dec 2026, "yes to all, go"). The Channel art file sits on grained ink, which reads as `#141D1A` on
 average, so on the flat `#0C1512` header it showed as a faint box. The transparent version keeps the lockup's
 exact position, size and colours (cream `#F4EFE4`, mint `#7EF0C0`) and lets the header's own ink show through.
-Its sha256 is `09a252f6b2a6f5211b5ffd72fe5635fdd3f7a953ffd18d9949d56c1b9f8e958a`. It is not in Channel art yet: adding it there, with its
-`MANIFEST.sha256` line, waits for a yes.
+It is `brand-kit/substack-wordmark-wide-1280x256-transparent.png` in this repository, sha256
+`09a252f6b2a6f5211b5ffd72fe5635fdd3f7a953ffd18d9949d56c1b9f8e958a`. It is not in Drive's Channel art or the kit's zip
+yet: adding it there, with its `MANIFEST.sha256` line, waits for a yes.
 
 Substack builds the publication's own share card from the logo, name and short
 description, so there is no publication-level social image to upload. The
@@ -75,9 +76,10 @@ website editor at `https://home.makeyourmindup.ai/publish/website-editor/home`.
    `COPY.md`.
 3. Open Drive, `makeyourmindup > 1 Brand kit (permanent) > Channel art`, and
    download the files named in the table above. Website editor: upload
-   `substack-logo-1024.png` as the logo, `substack-wordmark-wide-1280x256.png`
-   as the wordmark and `substack-cover-1080.png` as the welcome page
-   image, then set the colours above.
+   `substack-logo-1024.png` as the logo and `substack-cover-1080.png` as the
+   welcome page image, and as the wordmark the transparent version
+   (`brand-kit/substack-wordmark-wide-1280x256-transparent.png`, above), then
+   set the colours above.
 4. Settings, Website, Edit next to About page: delete everything and paste the
    About section of `COPY.md`.
 5. Settings, Emails, Edit next to Email header & footer: upload
@@ -94,9 +96,11 @@ website editor at `https://home.makeyourmindup.ai/publish/website-editor/home`.
    "Remember, no content refers to Krish, ever. I still see that popping up
    from time to time. Even articles written are not authored by Krish. My face
    only, for assets and the video format."; Krish picked D3: "Drop it"). So
-   this kit no longer writes a profile bio or photo, and his own profile at
+   this kit writes no profile photo, and his own profile at
    `https://substack.com/profile/edit` stays his own (Krish picked D2: "No,
-   personal stays personal"). What makes a post show a person, a name or a
+   personal stays personal"), with one exception he approved on 3 Dec 2026
+   ("yes to all, go"): the bio is replaced with the line under "Profile bio"
+   in `COPY.md`, and nothing else on the profile changes. What makes a post show a person, a name or a
    face (bylines, the author shown on each post, the copyright line, the email
    sender name) is in Substack's settings, which only Krish changes.
 9. Leave the old posts where they are. The cover only lists posts published on
