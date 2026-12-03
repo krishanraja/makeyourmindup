@@ -48,6 +48,8 @@ superseded scaffold and will not be built). The full split is
 | **Growth-MakeYourMindUp** | Grows the channel: posts content-engine's finished assets through its approved route, schedules them in Buffer, places the weekly edition, Brain Food, on Substack, distributes, runs the subscribe route, measures and learns, owns `mix.json` and experiments, and reports performance back. It makes no assets (Ruling, Krish, 2026-11-26). |
 | **control-center** | Krish's approvals, on the one live publish board in its Content tab: each idea ends in one of five outcomes (Approve, File for later, Reject and learn, Save as a trend, Improve), and only his Approve puts an idea on a day (Ruling, Krish, 2026-11-11). Every press goes through content-engine's routes. |
 
+One more writer sits beside them: **ghostwriter** (private), Krish's first-person writer. It writes his book, which carries his byline in its own section of makeyourmindup.ai, apart from the editorial: the one ruled exception to the no-name rule (Ruling, Krish, 2026-12-03). Once one ghostwriter script has passed every content-engine gate and Krish has approved it, it becomes the writer content-engine's Scripts step calls for the video scripts (Ruling, Krish, 2026-12-03). Its row is in `02_REPO_BRIEF.md`.
+
 ## The rule that governs every design decision
 
 **Two to four hours of Krish's time per signature piece.** If a workflow adds
