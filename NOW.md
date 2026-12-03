@@ -111,6 +111,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- makeyourmindup.ai shows What this week means for you from the edition's week_cards: on the phone under today's three, on desktop under the front page, and at the top of each industry page, a card per industry saying what changed and, beginning "If you", what follows, with its source; the section hides itself when the edition has no card. The layout audit's industry check now picks an industry other than the lead's, so it holds on any day. (2026-12-03)
 - on a phone, a swipe up at the top of a story scrolls its words (the card no longer catches it and stretches, so nothing is cut off at the bottom), closing a card puts the page back where it was in one step instead of scrolling it from the top, and the Overview panel holds the page still while it is open; the layout audit drives both with real touch input. Share prices are off the reader's path: no ticker or index on the desk pages, no Overview tile, no menu or footer link; /creative-24 stays live, unlinked. (2026-12-03)
 - the first North Star reading is in NOW.md: 497 subscribers on 2 Dec 2026, 6 paid, read from the Substack dashboard, the same as on 16 Nov; the Substack kit's About page, free welcome, paid and founding welcomes and benefit lists are the plain versions approved that day (no series names, no knowing quips, no names, no prices, no members code in the email), and a Cowork session applies them in Substack. (2026-12-02)
 - the site's tests all pass (45 of 45): the Substack kit test now reads the kit's approved line, "One email every Saturday"; the avatar sprite and its data, unused since the staff box went, are deleted. (2026-12-02)
@@ -126,7 +127,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 ## What is next and what is waiting on Krish
 
 
-- Next (2026-12-03): propose what replaces share prices: what a week's company moves mean for a reader in each industry.
+- Next (2026-12-03): read the first real cards in the 4 Dec 06:00 edition once content-engine's week_cards step is live.
 Waiting on Krish, none of which a tool should answer:
 
 - **Change Substack's byline, author, copyright, footer, sender and second
