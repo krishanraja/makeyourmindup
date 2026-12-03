@@ -8,6 +8,7 @@ Older entries rolled out of `NOW.md`. Newest first.
 
 ## 2026-12-03 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
 
+- the front page's "Today's three stories" heading is set in Fraunces bold, sentence case, like the opener headline, so the desktop front page uses Anton only in the wordmark. (2026-12-02)
 - the desktop opener headline and the manifesto heading are set in Fraunces bold at its display size, sentence case (option B of the six mocked headline fonts), wrapping with "the work?" kept together; Anton stays on covers, video and the front page's section heading. On short laptop screens the grown cards no longer cover the industry picker, and their titles read over bright or lettered pictures. The layout audit checks the picker stays clear. (2026-12-02)
 
 
