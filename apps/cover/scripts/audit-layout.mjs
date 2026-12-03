@@ -112,9 +112,13 @@ async function checkFront(width) {
     await page.evaluate(() => document.fonts.ready)
     assert.equal(await page.locator('.splash').isVisible(), false, 'splash hidden under automation')
     const first = await page.locator('.c-story h2').first().textContent()
+    const lead = (await page.locator('.c-story .c-kicker').first().textContent()) || ''
     await toFrontPage(page)
-    await page.locator('.c-for select').selectOption('music')
-    assert.equal(await page.locator('.c-story .c-kicker').first().textContent().then(t => /music/i.test(t)), true, 'music cut leads with music')
+    // Choose an industry the lead is not from, so the cut has to change on any day's edition (3 Dec 2026: the lead was a
+    // music story, and choosing music rightly kept it).
+    const [value, name] = /music/i.test(lead) ? ['gaming', /gaming/i] : ['music', /music/i]
+    await page.locator('.c-for select').selectOption(value)
+    assert.equal(await page.locator('.c-story .c-kicker').first().textContent().then(t => name.test(t)), true, value + ' cut leads with ' + value)
     assert.notEqual(await page.locator('.c-story h2').first().textContent(), first)
     await page.locator('.c-sub').click()
     await page.locator('.bf-sheet input[type=email]').waitFor()

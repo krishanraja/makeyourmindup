@@ -12,6 +12,7 @@ import { SubscribeForm, OPEN_SUBSCRIBE } from './Subscribe'
 import { GlanceButton } from '../Glance'
 import { useElastic } from '../elastic'
 import { Wordmark } from '../Wordmark'
+import { WeekCards } from './WeekCards'
 import './cards.css'
 
 /**
@@ -244,6 +245,8 @@ export function CardsEdition({
             </span>
           </button>
         ))}
+
+        <WeekCards snapshot={snapshot} desk={desk} variant="phone" />
 
         {rest.length > 0 && (
           <>
