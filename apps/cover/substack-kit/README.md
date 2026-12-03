@@ -32,7 +32,7 @@ repository (built by `scripts/brand-kit-v5/build.py`).
 | File in Channel art | Where it goes in Substack | Size |
 |---|---|---|
 | `substack-logo-1024.png` | Website editor, Header, Logos: logo | 1024 square, the icon on ink |
-| `substack-wordmark-wide-1280x256.png` | Website editor, Header, Logos: wordmark (wide logo), but upload the transparent version below | 1280 x 256, the email banner's lockup on ink, at 5:1 |
+| `substack-wordmark-wide-1280x256.png` | Website editor, Header, Logos: wordmark (wide logo), but upload the transparent version below | 1280 x 256, the one-line mark (the icon as the O) on ink, at 5:1 |
 | `substack-cover-1080.png` | Website editor, Welcome page, Image (cover photo) | 1080 square, S3h, the same image as the profile picture |
 | `substack-email-banner-2200x440.png` | Settings, Emails, Email header & footer: banner, the one masthead on every email | 2200 x 440, so 1100 x 220 at 2x |
 | `social-card-1200x630.png` | Per post, not a setting: post Settings, Social preview, Upload New, for a post with no image of its own | 1200 x 630 |
@@ -42,12 +42,12 @@ same Drive folder word for word; if they differ, the Drive file wins. `how-they-
 crops.
 
 The header's wordmark is `substack-wordmark-wide-1280x256-transparent.png`, the same file with its ground
-keyed out (3 Dec 2026, "yes to all, go"). The Channel art file sits on grained ink, which reads as `#141D1A` on
-average, so on the flat `#0C1512` header it showed as a faint box. The transparent version keeps the lockup's
+keyed out (3 Dec 2026, "yes to all, go"). Both carry the one-line mark since 3 Dec 2026 (Krish: "yes, add it
+everywhere and swap the Substack header"); the email banner does too. The Channel art file sits on grained ink, which reads as `#141D1A` on
+average, so on the flat `#0C1512` header it showed as a faint box. The transparent version keeps the mark's
 exact position, size and colours (cream `#F4EFE4`, mint `#7EF0C0`) and lets the header's own ink show through.
 It is `brand-kit/substack-wordmark-wide-1280x256-transparent.png` in this repository, sha256
-`09a252f6b2a6f5211b5ffd72fe5635fdd3f7a953ffd18d9949d56c1b9f8e958a`. It is not in Drive's Channel art or the kit's zip
-yet: adding it there, with its `MANIFEST.sha256` line, waits for a yes.
+`7dc2019fc03e81bd2d4f4f93b84bc5386bcade80050495a2872992a00b5ae21c`. It is not in Drive's Channel art or the kit's zip.
 
 Substack builds the publication's own share card from the logo, name and short
 description, so there is no publication-level social image to upload. The
@@ -63,7 +63,7 @@ Website editor, Home page, Colors. On 2026-09-25 the live values were a dark
 teal background `#042f2e` and a green accent `#059669`.
 
 - Accent: mint `#7EF0C0`
-- Background: ink `#0C1512`. The v5 wide logo is the lockup on its own ink
+- Background: ink `#0C1512`. The v5 wide logo is the one-line mark on its own ink
   ground, so the page stays ink; never set it on cream.
 
 ## Steps

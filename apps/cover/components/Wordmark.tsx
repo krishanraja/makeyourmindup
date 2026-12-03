@@ -1,4 +1,4 @@
-/** The horizontal lockup in the reader's theme: cream and mint on ink, ink and deep mint on paper. Both are in the page
+/** The one-line mark (the icon as the O) in the reader's theme: cream and mint on ink, ink and deep mint on paper. Both are in the page
  *  and CSS shows the one that matches data-theme, so the right mark paints first with no flash. */
 export function Wordmark({ width, height, className = '' }: { width: number; height: number; className?: string }) {
   return (

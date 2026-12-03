@@ -7,9 +7,10 @@ This script draws no artwork. Krish's rulings of 25 Nov 2026 (content-engine doc
 v5 Library the only source of makeyourmindup art; on 26 Nov an earlier version of this script drew its own profile set and
 broke them (banners with text lines, a retired stacked lockup, an off-ink wordmark). So:
 
-- logos/ copies content-engine's v5 marks, on ink only: the icon, the wordmark (V4), the horizontal lockup (V9) and the
-  square lockup S3h (the icon as the O). The on-light variants and the stacked lockups (V10, V6) are retired
-  ("the wordmark lives on ink only"; S3h replaced V10). Its PNGs are plain exports of those marks.
+- logos/ copies content-engine's v5 marks, each dark (for ink) and light (for cream or paper): the icon, the wordmark
+  (V4), the one-line mark (the icon as the O in YOUR, which replaced the horizontal lockup V9 on 3 Dec 2026) and the
+  square lockup S3h (the icon as the O). Ruling (Krish, 2026-12-03): every logo has a light and a dark version. The
+  stacked lockups (V10, V6) and V9 are retired. Its PNGs are plain exports of those marks.
 - fonts/ copies content-engine's four v5 faces with their licences.
 - Channel art/ is copied byte for byte from the given folder, which must be Drive's "1 Brand kit (permanent) >
   Channel art" (the Library's renders, kept by the session that uploads them). Every file listed in its MANIFEST.sha256
@@ -36,14 +37,18 @@ MOTTO = 'Creativity, AI and money, simplified.'
 
 MARKS = {  # content-engine v5 file -> (kit name, what it is)
     's3h.svg': ('makeyourmindup-square.svg', 'S3h, the square lockup: MAKE YOUR MIND/UP stacked, with the icon as the O, on its own grained ink. Every profile picture and square slot.'),
+    's3h-ink.svg': ('makeyourmindup-square-on-light.svg', 'S3h for light grounds: ink, with UP and the right half of the O in deep mint, on its own grained cream.'),
     'd-face-off.svg': ('makeyourmindup-icon.svg', 'The icon: the split circle, cream and mint. Favicons, app icons, the Substack logo.'),
-    'v4.svg': ('makeyourmindup-wordmark.svg', 'The wordmark (V4, `v4.svg`; the Library calls it W0): cream with UP in mint, for ink only.'),
-    'v9.svg': ('makeyourmindup-horizontal.svg', 'Icon and wordmark on one line (V9), for ink only: mastheads and email banners.'),
+    'd-face-off-ink.svg': ('makeyourmindup-icon-on-light.svg', 'The icon for light grounds: ink and deep mint.'),
+    'oneline.svg': ('makeyourmindup-oneline.svg', 'The one-line mark: MAKE YOUR MIND/UP on one line with the icon as the O, cream with UP in mint, for ink. Mastheads, email banners, the Substack header, wide spaces.'),
+    'oneline-ink.svg': ('makeyourmindup-oneline-on-light.svg', 'The one-line mark for light grounds: ink, with UP and the right half of the O in deep mint.'),
+    'v4.svg': ('makeyourmindup-wordmark.svg', 'The wordmark (V4, `v4.svg`; the Library calls it W0): cream with UP in mint, for ink. Small spots, such as the email signature.'),
+    'v4-ink.svg': ('makeyourmindup-wordmark-on-light.svg', 'The wordmark for light grounds: ink with UP in deep mint.'),
 }
-RETIRED_MARKS = 'v4-ink, v9-ink, v10, v10-ink, v6, v6-ink: the on-light variants and the stacked lockups'
+RETIRED_MARKS = 'V9 (the horizontal lockup, the icon beside the wordmark; the one-line mark replaced it on 3 Dec 2026), V10 and V6 (the stacked lockups)'
 FONTS = [  # (file, family, role)
     ('Anton-Regular.ttf', 'Anton', 'Cover and video headlines, one face per headline'),
-    ('Archivo-Variable.ttf', 'Archivo', 'Structure and video captions'),
+    ('Archivo-Variable.ttf', 'Archivo', 'Structure and quoted answers'),
     ('Fraunces-Upright-Variable.ttf', 'Fraunces', 'Site and share-card headlines, the human line'),
     ('Fraunces-Italic-Variable.ttf', 'Fraunces Italic', 'The motto and asides'),
     ('DMMono-Regular.ttf', 'DM Mono', 'Labels, data, sources, timestamps'),
@@ -52,6 +57,8 @@ FONTS = [  # (file, family, role)
 LICENCES = ['OFL-Anton.txt', 'OFL-Archivo.txt', 'OFL-Fraunces.txt', 'OFL-DM-Mono.txt']
 SQUARE_RECTS = ('<rect width="700" height="700" fill="#0C1512"/>',
                 '<rect width="700" height="700" filter="url(#grain)" opacity=".07"/>')
+SQUARE_LIGHT_RECTS = ('<rect width="700" height="700" fill="#F4EFE4"/>',
+                      '<rect width="700" height="700" filter="url(#grain)" opacity=".07"/>')
 
 
 def sha(p: Path) -> str:
@@ -80,22 +87,26 @@ def channel_art(src: Path, dst: Path) -> list[str]:
 
 
 def mark_pngs(logos: Path):
-    """Plain PNG exports of the v5 marks, on ink or transparent."""
+    """Plain PNG exports of the v5 marks, on their ground or transparent."""
     grain = ('<svg style="position:absolute;inset:0;opacity:.07" width="100%" height="100%"><filter id="n"><feTurbulence '
              'type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  '
              '0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>')
-    def one(svg, w, h, box, ink):
-        ground = f'background:{INK};' if ink else ''
+    def one(svg, w, h, box, ink, colour=INK):
+        ground = f'background:{colour};' if ink else ''
         x, y, bw, bh = box
         return (w, h, f'<div style="position:relative;width:{w}px;height:{h}px;overflow:hidden;{ground}">{grain if ink else ""}'
                       f'<img src="{(logos / svg).as_uri()}" style="position:absolute;left:{x}px;top:{y}px;width:{bw}px;height:{bh}px"></div>')
     hw = 2400
-    hh = round(hw * 90 / 930.684)
+    hh = round(hw * 89 / 798.6947)
     out = {
         'makeyourmindup-icon-on-ink-1024.png': one('makeyourmindup-icon.svg', 1024, 1024, (212, 212, 600, 600), True),
         'makeyourmindup-icon-transparent-1024.png': one('makeyourmindup-icon.svg', 1024, 1024, (0, 0, 1024, 1024), False),
-        'makeyourmindup-horizontal-2400w.png': one('makeyourmindup-horizontal.svg', hw, hh, (0, 0, hw, hh), False),
+        'makeyourmindup-icon-on-cream-1024.png': one('makeyourmindup-icon-on-light.svg', 1024, 1024, (212, 212, 600, 600), True, CREAM),
+        'makeyourmindup-icon-on-light-transparent-1024.png': one('makeyourmindup-icon-on-light.svg', 1024, 1024, (0, 0, 1024, 1024), False),
+        'makeyourmindup-oneline-2400w.png': one('makeyourmindup-oneline.svg', hw, hh, (0, 0, hw, hh), False),
+        'makeyourmindup-oneline-on-light-2400w.png': one('makeyourmindup-oneline-on-light.svg', hw, hh, (0, 0, hw, hh), False),
         'makeyourmindup-square-1080.png': one('makeyourmindup-square.svg', 1080, 1080, (0, 0, 1080, 1080), False),
+        'makeyourmindup-square-on-light-1080.png': one('makeyourmindup-square-on-light.svg', 1080, 1080, (0, 0, 1080, 1080), False),
     }
     page = logos / '_render.html'
     with sync_playwright() as p:
@@ -146,7 +157,8 @@ Mono, the v1.5 brand book, the old intro sting and the YouTube watermark. Retire
 1. "There should only be one of these wordmarks on any given artifact or page, and the headline should only appear once
    on any given medium." Banners carry the climb on grained ink and S3h, with no text line; the headline lives in each
    platform's bio.
-2. The wordmark lives on ink only. S3h, the square lockup with the icon as the O, is every profile picture (YouTube,
+2. Every mark has a dark drawing for ink and a light one for cream or paper (Krish, 3 Dec 2026). The one-line mark,
+   with the icon as the O, is the wide mark: mastheads, the email banner and the Substack header. S3h, the square lockup with the icon as the O, is every profile picture (YouTube,
    Instagram, the Facebook Page; Krish, 26 Nov: "Yes insta too"). The Substack logo is the icon.
 3. Ink is the page, always with 7% grain. Mint is the answer and the one accent. No badges, no watermark.
 4. makeyourmindup never names Krish, mind/make, Mindmake or CTRL, and never says "AI Brain". The one exception is the
@@ -161,13 +173,17 @@ nothing of its own.
 | File | What it is |
 |---|---|
 {marks}
-| `logos/*.png` | Plain exports of those marks: the icon on ink and transparent, the horizontal lockup and S3h. |
+| `logos/*.png` | Plain exports of those marks, dark and light: the icon on its ground and transparent, the one-line mark (transparent, 2400 px wide) and S3h. |
 
 Retired from logos: {RETIRED_MARKS}.
 
 | File | Family | Use |
 |---|---|---|
 {fonts}
+
+Video captions and lock-ups are set in Outfit, one family a frame, emphasis by weight and slant (ruled 1 Dec
+2026). content-engine holds the font (`config/ve/fonts.json`, role `caption`); it is not in
+this zip.
 
 The licences are beside the fonts (SIL Open Font License). `colours/` holds every colour and its one job.
 
@@ -206,6 +222,12 @@ def main():
             sys.exit(f's3h.svg no longer carries {rect}: update the transparent copy')
         square = square.replace(rect, '')
     (kit / 'logos' / 'makeyourmindup-square-transparent.svg').write_text(square, encoding='utf-8', newline='\n')
+    light = (kit / 'logos' / 'makeyourmindup-square-on-light.svg').read_text(encoding='utf-8')
+    for rect in SQUARE_LIGHT_RECTS:
+        if rect not in light:
+            sys.exit(f's3h-ink.svg no longer carries {rect}: update the transparent copy')
+        light = light.replace(rect, '')
+    (kit / 'logos' / 'makeyourmindup-square-on-light-transparent.svg').write_text(light, encoding='utf-8', newline='\n')
     for f, _, _ in FONTS:
         shutil.copy(src_fonts / f, kit / 'fonts' / f)
     for f in LICENCES:
