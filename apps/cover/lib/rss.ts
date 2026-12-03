@@ -156,3 +156,20 @@ export async function latestPosts(limit: number = CONFIG.latestCount): Promise<P
   if (!out.length) throw new FeedUnavailable('newsstand: the sources answered with no pieces')
   return out
 }
+
+/** The edition's own pieces with their summary and cover from Substack, joined by the post's address. The hub sends a
+ *  piece with its title, address and videos but no summary or cover, and a card built from that alone showed an empty
+ *  summary over a stock photo (3 Dec 2026: "so the mobile experience is just a headline, with an abstract question and
+ *  some youtube comments?"). Only an empty summary or a missing cover is filled; everything the hub sent stays. */
+export function withPosts<T extends { link: string; blurb: string; image?: string }>(pieces: T[], posts: Post[]): T[] {
+  const byKey = new Map(posts.map(p => [postKey(p.link), p]))
+  return pieces.map(piece => {
+    const post = byKey.get(postKey(piece.link))
+    if (!post) return piece
+    return {
+      ...piece,
+      blurb: piece.blurb.trim() ? piece.blurb : post.blurb,
+      ...(piece.image || !post.image ? {} : { image: post.image }),
+    }
+  })
+}
