@@ -369,7 +369,7 @@ export function CardsEdition({
                     else setOpen({ kind: 'bf' })
                   }}
                 >
-                  {open?.kind === 'story' && open.i < list.length - 1 ? 'Next story' : 'Close'}
+                  {open?.kind === 'story' && open.i < list.length - 1 ? 'Next story' : 'Brain Food'}
                 </button>
               ) : (
                 <a className="go" href={current.item.url} target={current.own ? undefined : '_blank'} rel="noopener">
