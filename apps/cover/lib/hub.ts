@@ -154,6 +154,8 @@ function item(x: unknown): Item {
   const lenses = Array.isArray(x.lenses) ? lensKeys.filter((k) => (x.lenses as unknown[]).includes(k)) : []
   return {
     ...x,
+    // English only (Krish, 2026-12-04): an outlet named in another script shows as its web address instead.
+    source: latin(x.source as string) ? x.source : new URL(x.url as string).hostname.replace(/^www\./, ''),
     series: string(x.series) ? x.series : undefined,
     image: image(x.image),
     question: string(x.question) && x.question.trim().endsWith('?') && x.question.length <= 200 ? x.question.trim() : undefined,
@@ -212,12 +214,22 @@ export function pieceKey(url: string) {
 /** The most quotes a story shows, and the fewest worth showing: one comment alone is an anecdote, not a room. */
 export const VOICES_MAX = 5, VOICES_MIN = 2
 /** Public comments, read leniently: a malformed one is left out, never the story. Fewer than two shows none. */
+/** Mostly Latin script, or no letters at all: the English-only rule's first test (Krish, 2026-12-04). */
+export function latin(text: string): boolean {
+  const letters = text.match(/\p{L}/gu) || []
+  return !letters.length || letters.filter((l) => /\p{Script=Latin}/u.test(l)).length / letters.length >= 0.9
+}
+
 export function voices(x: unknown): Voice[] | undefined {
   if (!Array.isArray(x)) return undefined
+  const seen = new Set<string>()
   const out = x.flatMap((v): Voice[] => {
     if (!obj(v) || !string(v.text) || !string(v.author) || !https(v.url) || !['youtube', 'reddit'].includes(String(v.platform))) return []
     const text = v.text.replace(/\s+/g, ' ').trim(), author = v.author.replace(/^@/, '').trim()
     if (!text || text.length > 400 || !author || author.length > 60) return []
+    // English only, one quote a person (Krish, 2026-12-04; the first live quotes were Korean).
+    if (!latin(text) || !latin(author) || seen.has(author.toLowerCase())) return []
+    seen.add(author.toLowerCase())
     return [{ text, author, platform: v.platform as Voice['platform'], url: v.url,
       ...(num(v.likes) && Number.isInteger(v.likes) && v.likes >= 0 ? { likes: v.likes } : {}) }]
   }).slice(0, VOICES_MAX)
