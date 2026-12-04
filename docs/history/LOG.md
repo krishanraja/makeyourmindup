@@ -6,6 +6,11 @@ kill_list_scope: canon
 Older entries rolled out of `NOW.md`. Newest first.
 
 
+## 2026-12-04 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
+
+- The Overview panel now carries What this week means for you in the slot the share prices left: the "If you" line for the industry the reader chose, or the first card on the whole edition, and a tap closes the panel and lands on the full cards below. No tile shows when there is no card for that industry, so it always leads somewhere. Checked at phone and desktop sizes against a sample edition with cards; the phone panel still fits one screen. (2026-12-03)
+
+
 ## 2026-12-03 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
 
 - makeyourmindup.ai shows What this week means for you from the edition's week_cards: on the phone under today's three, on desktop under the front page, and at the top of each industry page, a card per industry saying what changed and, beginning "If you", what follows, with its source; the section hides itself when the edition has no card. The layout audit's industry check now picks an industry other than the lead's, so it holds on any day. (2026-12-03)
