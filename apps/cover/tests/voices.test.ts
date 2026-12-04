@@ -6,26 +6,27 @@ import raw from '../content/edition-snapshot.json'
 import { parseSnapshot, pieceKey, voices, VOICES_MAX, type Piece } from '../lib/hub'
 import { ownPick, pieceStory } from '../lib/edition'
 
+let people = 0
 const v = (text: string, extra: Record<string, unknown> = {}) =>
-  ({ text, author: '@someone', platform: 'youtube', url: 'https://www.youtube.com/watch?v=abc', ...extra })
+  ({ text, author: '@someone' + people++, platform: 'youtube', url: 'https://www.youtube.com/watch?v=abc', ...extra })
 
 test('a quote keeps its words exactly, loses the @ from its author and keeps a whole like count', () => {
-  const out = voices([v('The KLF did it 27 years ago....\nAnd they were actually good.', { likes: 22 }), v('At least own the fact that it’s AI.')])
+  const out = voices([v('The KLF did it 27 years ago....\nAnd they were actually good.', { likes: 22, author: '@someone' }), v('At least own the fact that it’s AI.', { author: 'another' })])
   assert.deepEqual(out, [
     { text: 'The KLF did it 27 years ago.... And they were actually good.', author: 'someone', platform: 'youtube', url: 'https://www.youtube.com/watch?v=abc', likes: 22 },
-    { text: 'At least own the fact that it’s AI.', author: 'someone', platform: 'youtube', url: 'https://www.youtube.com/watch?v=abc' },
+    { text: 'At least own the fact that it’s AI.', author: 'another', platform: 'youtube', url: 'https://www.youtube.com/watch?v=abc' },
   ])
 })
 
 test('a bad quote is dropped, never the rest', () => {
-  const good = v('A fair point.')
-  assert.equal(voices([good, v('x', { url: 'http://example.org' }), good])?.length, 2)
-  assert.equal(voices([good, v('x', { platform: 'tiktok' }), good])?.length, 2)
-  assert.equal(voices([good, v('x'.repeat(401)), good])?.length, 2)
-  assert.equal(voices([good, v('  '), good])?.length, 2)
-  assert.equal(voices([good, { ...good, author: '' }, good])?.length, 2)
-  assert.equal(voices([good, v('ok', { likes: -1 })])?.[1].likes, undefined)
-  assert.equal(voices([good, v('ok', { likes: 2.5 })])?.[1].likes, undefined)
+  const good = () => v('A fair point.')
+  assert.equal(voices([good(), v('x', { url: 'http://example.org' }), good()])?.length, 2)
+  assert.equal(voices([good(), v('x', { platform: 'tiktok' }), good()])?.length, 2)
+  assert.equal(voices([good(), v('x'.repeat(401)), good()])?.length, 2)
+  assert.equal(voices([good(), v('  '), good()])?.length, 2)
+  assert.equal(voices([good(), { ...good(), author: '' }, good()])?.length, 2)
+  assert.equal(voices([good(), v('ok', { likes: -1 })])?.[1].likes, undefined)
+  assert.equal(voices([good(), v('ok', { likes: 2.5 })])?.[1].likes, undefined)
 })
 
 test('more than five is cut to five; fewer than two shows nothing', () => {
@@ -58,4 +59,17 @@ test('a piece is marked as a cover only when it has its Substack picture', () =>
   const p = { link: 'https://home.makeyourmindup.ai/p/x', title: 'T', date: '2026-12-03', blurb: 'b' }
   assert.equal(pieceStory({ ...p, image: 'https://substackcdn.com/x.png' }, {}).own?.cover, true)
   assert.equal(pieceStory(p, {}).own?.cover, false)
+})
+
+test('quotes in another script, and a second quote from the same person, are not shown (4 Dec 2026)', () => {
+  const korean = { text: '노래는 듣는 사람이 판단한다. 좋으면 끝 AI는 거스럴수 없다', author: '꿈같은일장춘몽', platform: 'youtube', url: 'https://www.youtube.com/watch?v=abc' }
+  assert.equal(voices([korean, { ...korean, author: 'dream725' }]), undefined)
+  const out = voices([v('First point.', { author: 'anon' }), v('Second point.', { author: '@anon' }), v('Third point.', { author: 'other' })])
+  assert.deepEqual(out?.map((q) => q.author), ['anon', 'other'])
+})
+
+test('a story from an outlet named in another script shows its web address', () => {
+  const first = (raw as { items: Record<string, unknown>[] }).items[0]
+  const snap = parseSnapshot({ ...raw, items: [{ ...first, source: '재경일보', url: 'https://news.jkn.co.kr/editions/english/post/1' }, ...(raw as { items: unknown[] }).items.slice(1)] })
+  assert.equal(snap.items[0].source, 'news.jkn.co.kr')
 })
