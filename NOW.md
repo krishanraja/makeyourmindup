@@ -111,6 +111,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- The first live "What people are saying" quotes were four Korean comments, one piece quoted the same person twice, and one story's source was named in Korean. The site now shows only quotes in Latin script, one a person, and shows an outlet named in another script as its web address; content-engine stops all three at the source from the next hub run. (2026-12-04)
 - The last of the three story cards had two buttons labelled Close, and the dark one opened the Brain Food sign-up (Krish, 2026-12-04: "this card has two close buttons"). The dark one now reads "Brain Food" and still opens the weekly sign-up; the light one closes the card. (2026-12-04)
 - The story card is rebuilt around the picture and the people. Our own piece's Substack cover now shows whole at its own shape (1200 by 630) on the desktop card, the phone sheet and the phone list, never cropped like a photograph, and on the list the story's number moves off the cover's words onto the text. A new "What people are saying" panel (`components/edition/Voices.tsx`) shows public comments word for word in the body face with real quotation marks, one at a time, credited and linked to the source: under the picture on desktop, so each column has one job; last on the phone sheet and on narrow screens. It is inert until the edition sends at least two quotes (`voices` on a news story, `piece_voices` keyed like `piece_questions` for our own pieces); nothing on the site fetches or writes one. (2026-12-03)
 - The dated Edition page fills our own piece's summary and cover from its Substack post (`withPosts` in `apps/cover/lib/rss.ts`), because content-engine's hub sends pieces with no summary or cover and the card showed a headline and a question over a stock photo. With summaries present the piece picker now matches the homepage's pick (on 3 December the Reiki piece, not the Meta one). (2026-12-03)
@@ -125,7 +126,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 ## What is next and what is waiting on Krish
 
 
-- Next (2026-12-04): read the edition after the 06:00 UTC hub run for "What people are saying" quotes.
+- Next (2026-12-04): read the site after the 06:00 UTC hub run on 5 Dec: a new edition, every industry filled, English quotes only.
 Waiting on Krish, none of which a tool should answer:
 
 - **Change Substack's byline, author, copyright, footer, sender and second
