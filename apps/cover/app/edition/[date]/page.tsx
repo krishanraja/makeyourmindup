@@ -4,6 +4,7 @@ import Edition from '@/components/edition/Edition'
 import { fixturePieces } from '@/lib/hub'
 import { ownPick } from '@/lib/edition'
 import { StructuredData } from '@/components/StructuredData'
+import { Tally } from '@/components/Tally'
 import { editionPath, fullDate } from '@/lib/desks'
 import { breadcrumbs, editionSchema, pageMeta, publication } from '@/lib/discovery'
 import { recut } from '@/lib/edition'
@@ -38,6 +39,7 @@ export default async function Page({ params }: Props) {
   const posts = await latestPosts(12).catch(() => [])
   const pieces = snapshot.pieces.length ? withPosts(snapshot.pieces, posts) : fixturePieces
   return <>
+    <Tally />
     <StructuredData nodes={[
       breadcrumbs({ name: 'Edition archive', path: '/editions' }, { name: fullDate(date), path: editionPath(date) }),
       editionSchema(snapshot),

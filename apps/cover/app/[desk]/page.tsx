@@ -1,4 +1,5 @@
 import { SectionPage } from '@/components/edition/SectionPage'
+import { Tally } from '@/components/Tally'
 import { WeekCards } from '@/components/edition/WeekCards'
 import { StoryList } from '@/components/edition/StoryList'
 import { deskEdition } from '@/lib/desk-edition'
@@ -28,6 +29,7 @@ export default async function Page({ params }: Props) {
   // Share prices left the reader's path on 3 Dec 2026 (Krish: "Nobody cares about share prices, they care about what
   // that means for them"); the desk is its stories. /creative-24 stays live for links already out there.
   return <SectionPage title={'AI in ' + desk.subject} crumb={{ name: desk.label, path: '/' + desk.slug }}>
+    <Tally />
     {room?.line && <p className="section-dek">{room.line}</p>}
     {snapshot && <WeekCards snapshot={snapshot} desk={key} variant="page" />}
     <section><h2>From the last 14 editions</h2>

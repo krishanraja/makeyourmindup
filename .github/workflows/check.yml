@@ -16,3 +16,24 @@ jobs:
           package-manager-cache: false
       - name: Kill list self-test and the NOW.md byte cap
         run: npm test
+  # The cover at makeyourmindup.ai: its own lint (the kill list on its copy and the typecheck), its tests and its
+  # build, so a pull request that breaks any of them shows a red check. Before this job CI never ran them.
+  cover:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/cover
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Install
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Tests
+        run: npm test
+      - name: Build
+        run: npm run build
