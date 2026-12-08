@@ -14,7 +14,8 @@
     "audit": "node scripts/audit-layout.mjs",
     "verify": "npm run kill-list && npm run typecheck && npm run build",
     "test": "node --import tsx --test tests/*.test.ts",
-    "tally": "node --import tsx scripts/tally-read.mjs"
+    "tally": "node --import tsx scripts/tally-read.mjs",
+    "check-sending": "node --import tsx scripts/check-sending.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.23.0",

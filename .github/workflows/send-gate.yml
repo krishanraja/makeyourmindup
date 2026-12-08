@@ -1,0 +1,42 @@
+name: Send gate
+# Ship before build: a pull request that builds a reader feature shows red while the last Brain Food is more than
+# 7 days old, or while Substack's archive cannot be read (unknown is never a pass). It runs only on pull requests that
+# change a feature file, or a page or component where Ask or Listen could be mounted; check-sending.mjs --gate then
+# reads the diff and passes at once unless it builds a feature (apps/cover/lib/send-gate.ts names the files).
+# There is no label or other bypass. The one way to turn it green is to send Brain Food.
+on:
+  pull_request:
+    paths:
+      - 'apps/cover/components/edition/Save.tsx'
+      - 'apps/cover/components/edition/Saved.tsx'
+      - 'apps/cover/lib/saves.ts'
+      - 'apps/cover/lib/handoff.ts'
+      - 'apps/cover/app/q/**'
+      - 'apps/cover/app/\[desk\]/feed.xml/**'
+      - 'apps/cover/components/edition/Reading.tsx'
+      # Where a mount of Ask or Listen could land.
+      - 'apps/cover/app/**/*.tsx'
+      - 'apps/cover/components/**/*.tsx'
+permissions:
+  contents: read
+jobs:
+  brain-food-sent:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/cover
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Install
+        run: npm ci
+      - name: Brain Food sent in the last 7 days
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: npm run check-sending -- --gate "$BASE_SHA" --head "$HEAD_SHA"
