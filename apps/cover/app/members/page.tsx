@@ -49,6 +49,12 @@ export default async function Members({ searchParams }: { searchParams: Promise<
             </form>
           )}
 
+          {!member && (
+            <p className="mt-8 max-w-2xl text-lg [text-wrap:pretty]">
+              <a href={MEMBERS.upgrade.href} className="underline">{MEMBERS.upgrade.text}</a>
+            </p>
+          )}
+
           {code && member && (
             <div className="mt-10 max-w-2xl space-y-10 text-lg leading-relaxed">
               {pieces.length === 0 && <p className="[text-wrap:pretty]">{MEMBERS.empty}</p>}

@@ -8,8 +8,12 @@
   "form": {
     "label": "Your members code",
     "button": "Open files",
-    "hint": "It is in your paid welcome email. Lost it? Reply to any of our emails and we will send it again.",
-    "wrong": "That code does not open anything. Check your welcome email, or reply to any of our emails."
+    "hint": "It is in your paid welcome email. Not there, or lost it? Reply to any of our emails and we will send it.",
+    "wrong": "That code does not open anything. Reply to any of our emails and we will send you the right one."
+  },
+  "upgrade": {
+    "text": "Not a paid member yet? See the paid plans.",
+    "href": "/go/upgrade?from=mym&src=members-page"
   },
   "closed": "The members page is not open yet. It opens the day the first files are ready.",
   "empty": "The first files will appear here with the next piece.",

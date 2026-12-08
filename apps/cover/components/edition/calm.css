@@ -91,6 +91,8 @@
 .bf-form button[disabled] { opacity: 0.7; cursor: progress; }
 .bf-note { flex-basis: 100%; margin: 2px 0 0; font: 400 11px/1.4 var(--font-mono), monospace; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(12, 21, 18, 0.64); }
 .bf-done { margin: 24px 0 0; font: 400 22px/1.3 var(--font-fraunces), serif; color: #0c1512; }
+p.bf-members { text-wrap: pretty; }
+p.bf-members a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .bf-layer { position: fixed; inset: 0; z-index: 60; }
 .bf-scrim { position: absolute; inset: 0; background: rgba(7, 13, 11, 0.62); }
 .bf-sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #f4efe4; color: #0c1512; border-radius: 20px 20px 0 0;

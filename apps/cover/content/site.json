@@ -13,6 +13,20 @@
     "terms": "Terms",
     "privacy": "Privacy"
   },
+  "brainFood": {
+    "name": "Brain Food: Weekly Digest",
+    "short": "Brain Food",
+    "when": "Every Saturday",
+    "sheet": "The week's best, in one email every Saturday. Free, and nothing else lands in your inbox.",
+    "end": "the week's best in one email every Saturday. Free.",
+    "glance": "The week's best stories in one free email, every Saturday.",
+    "note": "Free · One email a week · Unsubscribe in one tap",
+    "done": "You're in. Your first Brain Food: Weekly Digest lands on Saturday."
+  },
+  "membersLine": {
+    "text": "Members get the working files behind every piece.",
+    "href": "/go/upgrade?from=mym&src=members"
+  },
   "legal": {
     "updated": "Last updated: 19 October 2026",
     "who": "Who we are",

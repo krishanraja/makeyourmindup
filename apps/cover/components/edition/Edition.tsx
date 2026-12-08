@@ -10,7 +10,8 @@ import { recut, pieceStory, withPiece, type OwnPiece } from '@/lib/edition'
 import { FullFeed } from './Reading'
 import { Pac } from '../Pac'
 import { Credit, Picture, Source } from './Story'
-import { SubscribeForm, SubscribeSheet, openSubscribe } from './Subscribe'
+import { MembersLine, SubscribeForm, SubscribeSheet, openSubscribe } from './Subscribe'
+import { SITE } from '@/lib/content'
 import { CardsEdition } from './CardsEdition'
 import { Opener } from './Opener'
 import { DEFAULT_IMAGE, roomImage } from '@/lib/room-images'
@@ -173,7 +174,7 @@ export default function Edition({
               <GlanceButton className="c-glance" />
               <button className="c-sub" type="button" onClick={openSubscribe}>
                 <Pac />
-                Brain Food
+                {SITE.brainFood.short}
               </button>
             </div>
           </header>
@@ -187,8 +188,9 @@ export default function Edition({
               <div>
                 <h2 id="doneH">That's all of today's stories</h2>
                 <p>
-                  Get <b>Brain Food: Weekly Digest</b>, the week's best in one email every Saturday. Free.
+                  Get <b>{SITE.brainFood.name}</b>, {SITE.brainFood.end}
                 </p>
+                <MembersLine />
               </div>
               <SubscribeForm />
             </section>

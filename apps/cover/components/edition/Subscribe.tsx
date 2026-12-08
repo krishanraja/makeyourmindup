@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
-import { subscribeUrl } from '@/lib/content'
+import { SITE, subscribeUrl } from '@/lib/content'
 import { Pac } from '../Pac'
 
 /** Any element can open the sheet: dispatch this event (the header's Subscribe button does). */
@@ -40,7 +40,7 @@ export function SubscribeForm({ autoFocus = false, tone = 'light' }: { autoFocus
   if (status === 'done')
     return (
       <p className={'bf-done ' + tone} role="status">
-        You're in. Your first Brain Food: Weekly Digest lands on Saturday.
+        {SITE.brainFood.done}
       </p>
     )
   return (
@@ -64,9 +64,18 @@ export function SubscribeForm({ autoFocus = false, tone = 'light' }: { autoFocus
         {status === 'sending' ? 'Subscribing' : 'Subscribe'}
       </button>
       <p className="bf-note" id={id + '-note'}>
-        {status === 'error' ? 'That email does not look right. Try again?' : 'Free · One email a week · Unsubscribe in one tap'}
+        {status === 'error' ? 'That email does not look right. Try again?' : SITE.brainFood.note}
       </p>
     </form>
+  )
+}
+
+/** The one line that points a reader at the paid plans (site.json membersLine): no price, one perk that exists. */
+export function MembersLine({ className }: { className?: string }) {
+  return (
+    <p className={'bf-members' + (className ? ' ' + className : '')}>
+      <a href={SITE.membersLine.href}>{SITE.membersLine.text}</a>
+    </p>
   )
 }
 
@@ -101,10 +110,11 @@ export function SubscribeSheet() {
             <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.6" fill="none" />
           </svg>
         </button>
-        <span className="bf-k"><Pac /> Every Saturday</span>
-        <h2 id="bf-h">Brain Food: Weekly Digest</h2>
-        <p>The week's best, in one email every Saturday. Free, and nothing else lands in your inbox.</p>
+        <span className="bf-k"><Pac /> {SITE.brainFood.when}</span>
+        <h2 id="bf-h">{SITE.brainFood.name}</h2>
+        <p>{SITE.brainFood.sheet}</p>
         <SubscribeForm autoFocus />
+        <MembersLine />
       </section>
     </div>
   )

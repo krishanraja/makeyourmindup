@@ -20,7 +20,9 @@ names neither the company behind the brain modules nor its site, and names no pe
 ## Welcome email to paid subscribers
 
 Substack sends one paid welcome to monthly and annual subscribers alike, so it describes both. Cleaned on 2 Dec 2026
-(approved: "yes"): no series names, no knowing quips, and no members code in the email: a subscriber asks for it by reply.
+(approved: "yes"): no series names and no knowing quips. On 8 Dec 2026, under the plan approved that day, the
+members code went back into the email as `[MEMBERS CODE]`, because the members page says the code is in this email and
+a reader who was told to reply for it went round in a circle. Substack sends this email to paying subscribers only.
 
 Subject: Thank you for subscribing
 
@@ -28,13 +30,13 @@ Every written piece on makeyourmindup is free, and it stays free, so thank you f
 
 Every paid plan gets:
 
-- The diagrams and artifacts from our pieces, as files you can take and reuse, at makeyourmindup.ai/members. Reply and we will send you the code.
+- The diagrams and artifacts from our pieces, as files you can take and reuse, at makeyourmindup.ai/members. Your members code is [MEMBERS CODE].
 - The audio editions.
 - One brain module of your choice: a small piece of working software that checks a number, a board update or an email against your own files before you rely on it. On the monthly plan it arrives with your second payment.
 
 The annual plan also gets two things. A live session with us, once a month. And the Real-or-Theatre Desk: once a month, send us one AI claim you are being asked to believe, such as a vendor pitch, a board slide or a press release, and it comes back to you as a written teardown, every part marked real or theatre.
 
-To claim any of it, reply to this email. Ask for the list of brain modules and we will send you a code for yours, or paste in the claim for the Desk. We read every reply.
+To claim the rest, reply to this email. Ask for the list of brain modules and we will send you a code for yours, or paste in the claim for the Desk. We read every reply.
 
 Anything not ready yet reaches your inbox the day it is.
 
@@ -48,8 +50,10 @@ As a founding member, every brain module is yours, free, not just one. And once 
 
 ## Subscription benefits (Settings, Payments)
 
-Substack gives a fixed number of boxes: one for free, three for paid and one for founding. These are the lines
-merged to fit, approved on 3 Dec 2026 ("yes to all, go"). One line per box, in this order. Paste exactly.
+Substack gives a fixed number of boxes: one for free, three for paid and one for founding. The three paid boxes show
+on every paid card (Monthly, Annual and Founding), so each line names the plans it is true for. The lines approved on
+3 Dec 2026 ("yes to all, go") put the annual-only line and the monthly caveat on every card; these are the same perks,
+labelled by plan under the plan approved on 8 Dec 2026. One line per box, in this order. Paste exactly.
 
 Free (1 box):
 
@@ -57,13 +61,13 @@ Free (1 box):
 
 Paid (3 boxes):
 
-- Diagrams and artifacts as files you can reuse, and the audio editions
-- One brain module of your choice (monthly plan: from your second payment)
-- Annual plan: a monthly live session and one written teardown a month
+- Every paid plan: diagrams and artifacts as files you can reuse, and the audio editions
+- Every paid plan: one brain module of your choice (monthly: from your second payment)
+- Annual and founding: a monthly live session and one written teardown a month
 
 Founding (1 box):
 
-- Everything in the annual plan, every brain module free, and a monthly check-in on your biggest AI bottleneck
+- Founding: every brain module free, and a monthly check-in on your biggest AI bottleneck
 
 ## Release email to existing paid subscribers
 
