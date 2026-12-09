@@ -1,0 +1,62 @@
+/* Save and the Saved sheet (Build 4, 8 Dec 2026). Nothing new to look at: the Note's mark, the mono kicker type the
+   cards already use, the mint the site already has, and the Brain Food sheet's own dialog. */
+
+/* The mark: a quiet pill in the colour of the text around it; saved, it fills mint with ink, like the Brain Food button. */
+.sv { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 12px; margin-top: 14px; border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, currentColor 32%, transparent); background: none; color: inherit; cursor: pointer;
+  font: 500 11px/1 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; }
+.sv:hover { border-color: currentColor; }
+.sv[aria-pressed='true'] { background: #7ef0c0; border-color: #7ef0c0; color: #0c1512; }
+/* On the mint fill the mark's mint half would vanish: both halves take the ink. */
+.sv[aria-pressed='true'] .sv-g path { fill: currentColor; }
+.sv-g { width: 15px; height: 15px; flex: none; }
+.desk-stories .sv { margin: 0 0 0 14px; vertical-align: middle; }
+.wk-card .sv { margin-top: 10px; }
+.k-card-foot .sv { flex: none; margin: 0; min-height: 56px; padding: 0 18px 0 16px; }
+
+/* The Saved sheet on a phone: the Brain Food sheet is the phone edition's own panel there, so this one shows itself. */
+@media (max-width: 760px) { .bf-layer.sv-layer { display: block !important; } }
+.sv-sheet { max-height: min(88vh, 760px); overflow-y: auto; overscroll-behavior: contain; }
+.sv-sheet .bf-k .sv-g { width: 14px; height: 14px; color: #2f7d5c; }
+.sv-landed { font-weight: 600; color: #0c1512 !important; }
+.sv-undo { margin-left: 6px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: #0c1512; font: inherit; text-decoration: underline;
+  text-underline-offset: 3px; cursor: pointer; }
+.sv-ask { margin-top: 18px !important; color: #0c1512 !important; }
+.sv-list { list-style: none; margin: 20px 0 0; padding: 0; }
+.sv-list li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(12, 21, 18, 0.14); }
+.sv-t { min-width: 0; }
+.sv-list a { color: #0c1512; text-decoration: none; font: 400 18px/1.3 var(--font-fraunces), serif; }
+.sv-list a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.sv-meta { display: block; margin-top: 4px; font: 400 11px/1.4 var(--font-mono), monospace; letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(12, 21, 18, 0.64); }
+.sv-x { flex: none; min-height: 44px; padding: 0 6px; border: 0; background: none; color: rgba(12, 21, 18, 0.64); cursor: pointer;
+  font: 400 11px/1 var(--font-mono), monospace; letter-spacing: 0.12em; text-transform: uppercase; }
+.sv-x:hover { color: #0c1512; }
+.sv-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
+.sv-acts button { min-height: 52px; padding: 0 24px; border: 0; border-radius: 999px; background: #0c1512; color: #f4efe4;
+  font: 600 16px/1 var(--font-sans), sans-serif; cursor: pointer; }
+.sv-acts .bf-note { flex-basis: auto; margin: 0; }
+.sv-notes { width: 100%; margin-top: 8px; padding: 12px; border-radius: 12px; border: 1.5px solid rgba(12, 21, 18, 0.25); background: #fff; color: #0c1512;
+  font: 400 13px/1.5 var(--font-mono), monospace; }
+.sv-empty { margin-top: 18px !important; }
+
+/* "Saved 3" beside the Brain Food button: the same pill, outlined instead of filled. */
+.calm .c-saved { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px;
+  border: 1.5px solid var(--mint); background: none; color: var(--th-fg); font: 600 15px/1 var(--font-sans), sans-serif; cursor: pointer; }
+.calm .c-saved .sv-g { width: 16px; height: 16px; }
+.k-fabs { position: fixed; right: 18px; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 30; display: flex; gap: 10px; }
+.k-fabs .k-fab { position: static; }
+.k-fabs .k-fab.k-saved { padding: 0 18px 0 16px !important; background: var(--sheet) !important; color: var(--fg) !important; border: 1.5px solid var(--mint);
+  font-weight: 600; }
+.k-fabs .k-fab.k-saved .sv-g { width: 18px; height: 18px; }
+@media (prefers-reduced-motion: reduce) { .sv { transition: none; } }
+
+/* The hand-off (Build 7, drawn only while NEXT_PUBLIC_BRAIN_HANDOFF is 1): its link wears the sheet's own filled pill,
+   and Copy as notes steps back to the outlined pill "Saved 3" already wears, so the sheet keeps one primary action. */
+.sv-keep { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(12, 21, 18, 0.14); }
+.sv-keep > p:first-child { color: #0c1512 !important; }
+.sv-keep .sv-acts { margin-top: 14px; }
+.sv-keep > .bf-note { margin-top: 10px; }
+.sv-acts a[data-primary] { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #0c1512;
+  color: #f4efe4; font: 600 16px/1 var(--font-sans), sans-serif; text-decoration: none; }
+.sv-acts.sv-second button { background: none; color: #0c1512; border: 1.5px solid #0c1512; }

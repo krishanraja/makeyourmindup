@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react'
 import { SITE, subscribeUrl } from '@/lib/content'
+import { withSrc } from '@/lib/utm'
 import { Pac } from '../Pac'
 
 /** Any element can open the sheet: dispatch this event (the header's Subscribe button does). */
@@ -10,8 +11,11 @@ export const openSubscribe = () => window.dispatchEvent(new Event(OPEN_SUBSCRIBE
 
 type Status = 'idle' | 'sending' | 'done' | 'error'
 
-/** The one-step form: email in, subscribed, without leaving the page. Falls back to Substack's own page if needed. */
-export function SubscribeForm({ autoFocus = false, tone = 'light' }: { autoFocus?: boolean; tone?: 'light' | 'dark' }) {
+/** The one-step form: email in, subscribed, without leaving the page. Falls back to Substack's own page if needed.
+ *  `url` is the address the sign-up is counted by (its from and src): the page itself unless a surface names its own,
+ *  as the first save's ask does with src=save. `src` names the surface on the page's own address, keeping its from, as
+ *  the week's question card does with src=q. */
+export function SubscribeForm({ autoFocus = false, tone = 'light', url, src }: { autoFocus?: boolean; tone?: 'light' | 'dark'; url?: string; src?: string }) {
   const id = useId()
   const input = useRef<HTMLInputElement>(null)
   const [status, setStatus] = useState<Status>('idle')
@@ -27,7 +31,7 @@ export function SubscribeForm({ autoFocus = false, tone = 'light' }: { autoFocus
       const res = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ email, url: location.href, referrer: document.referrer }),
+        body: JSON.stringify({ email, url: url ?? (src ? withSrc(location.href, src) : location.href), referrer: document.referrer }),
       })
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; fallback?: string; reason?: string }
       if (data.ok) return setStatus('done')

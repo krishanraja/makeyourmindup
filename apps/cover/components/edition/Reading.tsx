@@ -1,48 +1,68 @@
-import { useEffect, useRef, useState } from 'react'
-import type { Desk, Item, Snapshot } from '@/lib/hub'
-import { answer, suggestions, type Story } from '@/lib/edition'
+import { useEffect, useId, useRef, useState } from 'react'
+import type { Desk, Snapshot } from '@/lib/hub'
+import { answer, suggestions, type AskItem, type Story } from '@/lib/edition'
+import { MY_DESKS, typedQuestion } from '@/lib/my-desks'
 import { storyPath } from '@/lib/desks'
 import { Credit, dateOf, Note, Picture, Source } from './Story'
 
+/** Ask: answers come only from the stories given, one cited line per story, or say the sources do not answer. Today's
+ *  stories by default; Ask about this week (Build 6, lib/my-desks.ts) passes the last seven editions (weekItems) and
+ *  `scope="week"`. `onAsked` hears whether a question the reader typed found an answer (never the question); the
+ *  example answer shown on arrival and a suggestion pressed are not questions asked. No model call. */
 export function Ask({
   items,
   desk,
   label,
   fixture,
+  scope = 'today',
+  onAsked,
 }: {
-  items: Item[]
+  items: readonly AskItem[]
   desk: Desk
   label: string
   fixture: boolean
+  scope?: 'today' | 'week'
+  onAsked?: (answered: boolean) => void
 }) {
   const prompts = suggestions(items, desk, fixture)
   const [question, setQuestion] = useState(prompts[0] || ''),
     [asked, submit] = useState(question)
   const lines = answer(items, desk, asked, fixture),
     sources = [...new Map(lines.map((l) => [l.item.id, l.item])).values()]
+  const week = scope === 'week'
+  // The phone and the desktop layouts each draw their own Ask, so every id is made unique to this one.
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, ''),
+    inputId = 'ask-' + uid,
+    citeId = (k: number) => 'cite-' + uid + '-' + k
+  // Only a question the reader typed is counted: a suggestion, pressed or sent as the box opens with it, is answered
+  // but never counted (lib/my-desks.ts typedQuestion).
+  function ask(v: string) {
+    submit(v)
+    if (typedQuestion(v, prompts)) onAsked?.(answer(items, desk, v, fixture).length > 0)
+  }
   function choose(v: string) {
     setQuestion(v)
     submit(v)
   }
   return (
-    <div className="ask">
-      <h3 className="sc">{desk === 'all' ? 'Ask about today\'s stories' : 'Ask about today\'s ' + label + ' stories'}</h3>
+    <div className={'ask' + (week ? ' ask-week' : '')}>
+      <h3 className="sc">{week ? MY_DESKS.ask.heading : desk === 'all' ? 'Ask about today\'s stories' : 'Ask about today\'s ' + label + ' stories'}</h3>
       <p className="ask-sub">
-        Answers come only from today's {desk === 'all' ? '' : label.toLowerCase() + ' '}stories, and every
-        line cites one.
+        {week ? MY_DESKS.ask.sub : <>Answers come only from today's {desk === 'all' ? '' : label.toLowerCase() + ' '}stories, and every
+        line cites one.</>}
       </p>
       <form
         className="ask-form"
         onSubmit={(e) => {
           e.preventDefault()
-          submit(question)
+          ask(question)
         }}
       >
-        <label className="sr" htmlFor="askIn">
-          Your question
+        <label className="sr" htmlFor={inputId}>
+          {MY_DESKS.ask.label}
         </label>
         <input
-          id="askIn"
+          id={inputId}
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           autoComplete="off"
@@ -52,7 +72,7 @@ export function Ask({
       </form>
       <div className="ask-sugg">
         {prompts.map((q) => (
-          <button key={q} onClick={() => choose(q)}>
+          <button key={q} type="button" onClick={() => choose(q)}>
             {q}
           </button>
         ))}
@@ -66,23 +86,24 @@ export function Ask({
                   <span key={i}>
                     {l.text}
                     <sup>
-                      <a href={'#cite-' + k} aria-label={'Source ' + k}>
+                      <a href={'#' + citeId(k)} aria-label={'Source ' + k}>
                         {k}
                       </a>
                     </sup>{' '}
                   </span>
                 )
               })
-            : "Today's sources do not answer that question."}
+            : week ? MY_DESKS.ask.none : "Today's sources do not answer that question."}
         </p>
         {sources.length > 0 && (
           <ol className="cites">
             {sources.map((n, i) => (
-              <li key={n.id} id={'cite-' + (i + 1)}>
+              <li key={n.id} id={citeId(i + 1)}>
                 <a href={n.url} target="_blank" rel="noopener">
                   {n.source} ↗
                 </a>{' '}
                 {n.headline}
+                {week && <span className="ask-date"> · {dateOf(n.date)}</span>}
               </li>
             ))}
           </ol>
@@ -244,7 +265,7 @@ export function Listen({ stories, edition }: { stories: Story[]; edition: string
     }
     const speech = window.speechSynthesis,
       token = ++generation.current
-    const paragraphs = stories.flatMap((s) => [s.item.headline, s.item.dek, s.why])
+    const paragraphs = stories.flatMap((s) => [s.item.headline, s.item.dek, s.why]).filter((p) => p && p.trim())
     speech.cancel()
     setProgress(0)
     setState('playing')
@@ -268,9 +289,10 @@ export function Listen({ stories, edition }: { stories: Story[]; edition: string
   return (
     <>
       <button
+        type="button"
         className="listen"
         onClick={play}
-        aria-label={state === 'playing' ? 'Pause reading' : 'Listen to the edition'}
+        aria-label={state === 'playing' ? 'Pause reading' : MY_DESKS.listen.label}
       >
         <span className="play" aria-hidden="true">
           {state === 'playing' ? (
@@ -286,14 +308,14 @@ export function Listen({ stories, edition }: { stories: Story[]; edition: string
       {state !== 'closed' && (
         <div className="reading-controls" aria-live="polite">
           {state === 'unavailable' ? (
-            <span>Audio is unavailable in this browser.</span>
+            <span>{MY_DESKS.listen.unavailable}</span>
           ) : (
             <>
               <span>{edition}</span>
               <progress value={progress} max="1" aria-label="Reading progress" />
             </>
           )}
-          <button onClick={stop}>Close</button>
+          <button type="button" onClick={stop}>Close</button>
         </div>
       )}
     </>

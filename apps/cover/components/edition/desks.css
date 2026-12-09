@@ -1,0 +1,50 @@
+/* My desks (Build 6, components/edition/MyDesks.tsx), drawn only while NEXT_PUBLIC_MY_DESKS is 1. The chips follow the
+   phone's k-chip; the follow block is the end-of-edition card (c-done). */
+.md-pick { margin-top: 10px; }
+.md-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.md-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 0;
+  background: var(--th-raised); color: var(--th-fg); font: 500 14px/1 var(--font-sans), sans-serif; cursor: pointer; }
+.md-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--th-accent-text); }
+.md-chip.off { background: transparent; box-shadow: inset 0 0 0 1px var(--th-line); color: var(--th-soft); }
+.md-chip.off i { background: transparent; box-shadow: inset 0 0 0 1.5px var(--th-faint); }
+.md-chip:focus-visible, .md-add:focus-visible { outline: 2px solid var(--th-accent-text); outline-offset: 2px; }
+.md-note { margin: 8px 0 0; font: 400 11px/1.4 var(--font-mono), monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--th-faint); }
+/* In the live desktop opener the chips share the heading's column with two cards, so they sit tighter, still well over
+   the 24px a pointer target needs (a phone never sees this opener), and a short screen drops the note as it drops the
+   heading's explanation. Without this the seven chips took the room the second card's words need at 1024x640. */
+.calm .op-live .op-head .md-pick { margin-top: 6px; }
+.calm .op-live .op-head .md-chips { gap: 6px; }
+.calm .op-live .op-head .md-chip { min-height: 32px; padding: 0 11px; gap: 6px; font-size: 13px; }
+.calm .op-short .op-head .md-note { display: none; }
+
+.md-tools { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--th-line); display: grid; gap: 24px; }
+.md-listen .listen { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 8px; border-radius: 999px;
+  border: 1px solid var(--th-line); background: transparent; color: var(--th-fg); font: 600 15px/1 var(--font-sans), sans-serif; cursor: pointer; }
+.md-listen .play { width: 28px; height: 28px; border-radius: 50%; background: var(--th-accent-text); color: var(--th-bg); display: grid; place-items: center; }
+.md-listen .play svg { width: 10px; height: 10px; }
+.md-listen .len { font: 400 12px/1 var(--font-mono), monospace; color: var(--th-faint); }
+.md-listen .reading-controls { display: flex; align-items: center; gap: 12px; margin-top: 12px; color: var(--th-soft); font-size: 14px; }
+.md-listen .reading-controls button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--th-line); background: none; color: inherit; cursor: pointer; }
+.md-tools .ask { padding: 0; border: 0; }
+.md-tools .ask .sc { margin: 0 0 6px; font: 700 26px/1.1 var(--font-fraunces), Georgia, serif; }
+.md-tools .ask-sub { margin: 0 0 14px; color: var(--th-soft); font-size: 15px; }
+.md-tools .ask-form { display: flex; gap: 8px; border-bottom: 1.5px solid var(--th-fg); }
+.md-tools .ask-form input { flex: 1; min-width: 0; min-height: 44px; border: 0; background: transparent; color: var(--th-fg); font: italic 400 18px/1.2 var(--font-fraunces), serif; }
+.md-tools .ask-form button { min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--th-fg); cursor: pointer;
+  font: 500 12px/1 var(--font-mono), monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+.md-tools .ask-sugg { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+.md-tools .ask-sugg button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--th-line); background: none; color: var(--th-soft);
+  font-size: 14px; cursor: pointer; text-align: left; }
+.md-tools .answer .ans { margin: 0 0 12px; font-size: 17px; line-height: 1.6; }
+.md-tools .answer sup a { font: 400 10px/1 var(--font-mono), monospace; text-decoration: none; background: var(--th-fg); color: var(--th-bg); border-radius: 2px; padding: 1px 4px; margin-left: 3px; }
+.md-tools .cites { margin: 0; padding-left: 22px; color: var(--th-soft); font-size: 14px; line-height: 1.7; }
+.md-tools .cites a { color: var(--th-fg); }
+.md-tools .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.k-root .md-tools { margin: 28px 22px 0; }
+
+.md-follow { margin: 40px 0; }
+.md-follow .c-done { margin: 0; }
+.md-add { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1.5px solid currentColor; background: none; color: inherit;
+  font: 600 15px/1 var(--font-sans), sans-serif; cursor: pointer; }
+.md-add[aria-pressed='true'] { background: var(--mint, #7ef0c0); border-color: transparent; color: #0c1512; }
+.md-follow .md-feed { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

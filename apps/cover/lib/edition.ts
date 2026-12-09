@@ -1,6 +1,7 @@
 import notes from '../content/edition-notes.json'
 import type { Desk, HubImage, Item, Piece, Sector, Snapshot, Voice } from './hub'
 import { pieceKey } from './hub'
+import { joinLabels } from './my-desks'
 
 export type Treatment = 'number' | 'quote' | 'portrait' | 'evidence' | 'photo' | 'type'
 type Material = {
@@ -23,7 +24,7 @@ export type Story = {
   material: Material
   /** Set when the story is one of the publication's own pieces: its Substack address, its date, the label its card
    *  carries (the industry it is about, else "In depth") and its cover. */
-  own?: { link: string; date: string; label: string; image?: string; cover?: boolean }
+  own?: { link: string; date: string; label: string; image?: string; cover?: boolean; piece_id?: string }
 }
 
 function portraitSubject(photo: HubImage, content: string) {
@@ -72,14 +73,36 @@ export function story(item: Item, fixture: boolean, why = item.why, sub = ''): S
   }
 }
 
-export function recut(snapshot: Snapshot, desk: Desk, fixture = false) {
-  const room = snapshot.subsectors.find((s) => s.key === desk)
-  const cut = fixture ? (notes.cuts as unknown as Record<Desk, Cut>)[desk] : undefined
-  const items = snapshot.items,
-    scoped = room ? items.filter((n) => n.subsector === desk) : items
-  const ranked = (list: Item[]) =>
-    [...list].sort((a, b) => (b.curation ?? 0) - (a.curation ?? 0) || b.coverage - a.coverage || b.date.localeCompare(a.date))
-  const ordered = ranked(scoped).concat(room ? ranked(items.filter((n) => n.subsector !== desk)) : [])
+/** The desks a cut is for, read as one list: "all" (or nothing) means every industry, otherwise known desks each once. */
+function deskList(desk: Desk | readonly Desk[]): Sector[] {
+  const list = (Array.isArray(desk) ? desk : [desk]) as Desk[]
+  if (list.includes('all')) return []
+  return list.filter((d, i): d is Sector => d !== 'all' && list.indexOf(d) === i)
+}
+
+/**
+ * Today's three for one desk, several desks (Build 6, up to three) or all of them. One desk keeps the edition's own cut.
+ * Several desks take turns in the order the reader chose them, each desk's best story first, so the first desk leads
+ * and the others each get a place before any desk gets a second; the other industries follow.
+ */
+export function recut(snapshot: Snapshot, desk: Desk | readonly Desk[], fixture = false) {
+  const list = deskList(desk)
+  const rooms = list.flatMap((k) => snapshot.subsectors.filter((s) => s.key === k))
+  const room = rooms.length === 1 ? rooms[0] : undefined
+  const single = list.length === 1 ? list[0] : undefined
+  const cut = fixture && list.length < 2 ? (notes.cuts as unknown as Record<Desk, Cut>)[single ?? 'all'] : undefined
+  const items = snapshot.items
+  const ranked = (pool: Item[]) =>
+    [...pool].sort((a, b) => (b.curation ?? 0) - (a.curation ?? 0) || b.coverage - a.coverage || b.date.localeCompare(a.date))
+  const mine = (n: Item) => list.includes(n.subsector)
+  const scoped = rooms.length ? items.filter(mine) : items
+  let ordered: Item[]
+  if (rooms.length > 1) {
+    const lanes = list.map((k) => ranked(items.filter((n) => n.subsector === k)))
+    const turns: Item[] = []
+    for (let i = 0; lanes.some((l) => i < l.length); i++) for (const l of lanes) if (l[i]) turns.push(l[i])
+    ordered = turns.concat(ranked(items.filter((n) => !mine(n))))
+  } else ordered = ranked(scoped).concat(rooms.length ? ranked(items.filter((n) => !mine(n))) : [])
   const first = items.find((n) => n.id === cut?.lead.id) || ordered[0]
   const lead = story(first, fixture, cut?.lead.why)
   const things = cut
@@ -91,11 +114,11 @@ export function recut(snapshot: Snapshot, desk: Desk, fixture = false) {
         .filter((n) => n.id !== first.id)
         .slice(0, 3)
         .map((n) => story(n, false))
-  const label = room?.label || 'All of it'
-  const whyIn = room
-    ? 'in ' + label.toLowerCase().replace('&', 'and').replace('tv', 'TV')
+  const label = rooms.length ? joinLabels(rooms.map((r) => r.label)) : 'All of it'
+  const whyIn = rooms.length
+    ? 'in ' + label.toLowerCase().replaceAll('&', 'and').replaceAll('tv', 'TV')
     : 'across the creative industries'
-  return { lead, things, scoped, label, whyIn, room, behind: cut?.behind }
+  return { lead, things, scoped, label, whyIn, room, rooms, behind: cut?.behind }
 }
 
 // Search at most three slots. Reject reused URLs as well as reused treatments.
@@ -143,15 +166,47 @@ export function assign(stories: Story[], reserved: (string | undefined)[] = []):
   return best
 }
 
-type Answer = { text: string; item: Item }
+/** What Ask needs from a story: enough to match a question and cite the source, nothing else, so a week of them is
+ *  small enough to send with the page. */
+export type AskItem = Pick<Item, 'id' | 'url' | 'source' | 'headline' | 'dek' | 'why' | 'companies' | 'tickers' | 'date' | 'subsector'>
+type Answer<T extends AskItem = Item> = { text: string; item: T }
 type Suggested = { q: string; lines: string[][] }
-export function suggestions(items: Item[], desk: Desk, fixture: boolean): string[] {
+export function suggestions(items: readonly AskItem[], desk: Desk, fixture: boolean): string[] {
   const canned = fixture && (notes.ask as Record<string, Suggested[]>)[desk]
   return canned
     ? canned.map((a) => a.q)
     : items.slice(0, 2).map((n) => 'What happened with ' + (n.companies[0] || n.source) + '?')
 }
-export function answer(items: Item[], desk: Desk, question: string, fixture = false): Answer[] {
+
+/** How far back Ask about this week reads. */
+export const ASK_DAYS = 7
+
+/**
+ * The stories Ask about this week answers from (Build 6): every edition dated in the seven days up to and including
+ * `ref`, newest first, each story once (a story carried into a second edition keeps its newest date), cut to the fields
+ * Ask reads. No model call: answer() matches words against these and cites each line.
+ */
+export function weekItems(editions: readonly Snapshot[], ref: string, days = ASK_DAYS): AskItem[] {
+  const end = Date.parse(ref + 'T00:00:00Z'),
+    start = end - (days - 1) * 864e5
+  const seen = new Set<string>(),
+    out: AskItem[] = []
+  const dated = [...editions]
+    .filter((s) => {
+      const t = Date.parse(s.edition_date + 'T00:00:00Z')
+      return Number.isFinite(t) && t >= start && t <= end
+    })
+    .sort((a, b) => b.edition_date.localeCompare(a.edition_date))
+  for (const s of dated)
+    for (const n of s.items) {
+      if (seen.has(n.url)) continue
+      seen.add(n.url)
+      out.push({ id: n.id, url: n.url, source: n.source, headline: n.headline, dek: n.dek, why: n.why, companies: n.companies,
+        tickers: n.tickers, date: n.date, subsector: n.subsector })
+    }
+  return out
+}
+export function answer<T extends AskItem>(items: readonly T[], desk: Desk, question: string, fixture = false): Answer<T>[] {
   const canned = fixture && (notes.ask as Record<string, Suggested[]>)[desk]?.find((a) => a.q === question)
   if (canned)
     return canned.lines.flatMap(([text, id]) => {
@@ -159,7 +214,7 @@ export function answer(items: Item[], desk: Desk, question: string, fixture = fa
       return item ? [{ text, item }] : []
     })
   const stop = new Set(
-    'what who why how where when tell about with have does did today latest happened that their this from paid edition getting stories'.split(
+    'what who why how where when tell about with have does did today latest happened that their this from paid edition getting stories week weeks'.split(
       ' ',
     ),
   )
@@ -189,7 +244,7 @@ export function answer(items: Item[], desk: Desk, question: string, fixture = fa
    experience"). The three are two news stories and one piece, in the same card. A piece published in the last three days
    leads; otherwise the piece closest to today's stories takes second place, and with nothing close the pieces take turns
    by day, so a returning reader meets a different one. */
-export type OwnPiece = { link: string; title: string; date: string; blurb: string; image?: string; question?: string; voices?: Voice[] }
+export type OwnPiece = { link: string; title: string; date: string; blurb: string; image?: string; question?: string; voices?: Voice[]; piece_id?: string }
 const STOP = new Set('about after again also because been before being both from have here into just like more most much only other over said says some such than that their them then there these they this those through very what when where which while will with would your'.split(' '))
 const stem = (w: string) => w.replace(/(?:ing|ers|er|ed|es|s)$/, '')
 const words = (t: string) => new Set(t.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter((w) => w.length > 3 && !STOP.has(w)).map(stem))
@@ -256,7 +311,7 @@ export function pieceStory(p: OwnPiece, labels: Partial<Record<Sector, string>>)
     portrait: null,
     material: { evidence: p.blurb },
     // A piece's picture is its Substack cover: artwork with its words in it, shown whole, never cropped like a photograph.
-    own: { link: p.link, date: p.date, label: (sector && labels[sector]) || 'In depth', image: p.image, cover: !!p.image },
+    own: { link: p.link, date: p.date, label: (sector && labels[sector]) || 'In depth', image: p.image, cover: !!p.image, ...(p.piece_id ? { piece_id: p.piece_id } : {}) },
   }
 }
 
@@ -271,7 +326,7 @@ export function withPiece(news: Story[], own: { story: Story; at: number } | nul
 /** The piece for today's three, from the latest pieces and the edition's stories, with its question when content-engine
  *  has written one. Serialisable, so the page picks once and the client builds the card in the reader's industry cut. */
 export function ownPick(pieces: Piece[], snapshot: Snapshot): { piece: OwnPiece; at: number } | null {
-  const list = pieces.map((p) => ({ link: p.link, title: p.title, date: p.date, blurb: p.blurb, image: p.image,
+  const list = pieces.map((p) => ({ link: p.link, title: p.title, date: p.date, blurb: p.blurb, image: p.image, ...(p.piece_id ? { piece_id: p.piece_id } : {}),
     ...(snapshot.piece_questions?.[pieceKey(p.link)] ? { question: snapshot.piece_questions[pieceKey(p.link)] } : {}),
     ...(snapshot.piece_voices?.[pieceKey(p.link)] ? { voices: snapshot.piece_voices[pieceKey(p.link)] } : {}) }))
   return pickPiece(list, snapshot.items, snapshot.edition_date)

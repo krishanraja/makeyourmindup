@@ -2,7 +2,7 @@ import { describe, test } from 'node:test'
 import assert from 'node:assert/strict'
 import raw from '../content/edition-snapshot.json'
 import { keys, loadEdition, parseSnapshot, type Desk, type Item } from '../lib/hub'
-import { answer, assign, recut } from '../lib/edition'
+import { answer, assign, recut, weekItems } from '../lib/edition'
 
 const snapshot = parseSnapshot(raw)
 describe('snapshot boundary', () => {
@@ -164,4 +164,72 @@ test('reads the trend lanes leniently: a bad lane or story is left out, never th
   assert.equal(s.trends[0].moving, 'Spending on AI is rising.')
   assert.equal(s.trends[1].moving, null, 'a line is shown only beside its own stories')
   assert.deepEqual(parseSnapshot(raw).trends, [], 'an edition without trends still reads')
+})
+
+describe('my desks (Build 6): recut takes up to three desks', () => {
+  test('one desk in a list is the same cut as that desk on its own', () => {
+    for (const d of ['all', ...keys] as Desk[]) {
+      const a = recut(snapshot, d, true),
+        b = recut(snapshot, [d], true)
+      assert.equal(b.lead.item.id, a.lead.item.id)
+      assert.deepEqual(b.things.map((s) => s.item.id), a.things.map((s) => s.item.id))
+      assert.equal(b.whyIn, a.whyIn)
+    }
+    assert.equal(recut(snapshot, [], true).lead.item.id, recut(snapshot, 'all', true).lead.item.id)
+  })
+  test('several desks take turns in the order chosen, so the first leads and each gets a place', () => {
+    const cut = recut(snapshot, ['music', 'gaming'])
+    assert.equal(cut.lead.item.id, 'deezer')
+    assert.deepEqual(cut.things.map((s) => s.item.id), ['finals', 'tidal', 'soundcloud'])
+    assert.equal(cut.label, 'Music and Gaming')
+    assert.equal(cut.whyIn, 'in music and gaming')
+    assert.equal(cut.room, undefined)
+    assert.deepEqual(cut.rooms.map((r) => r.key), ['music', 'gaming'])
+    assert.ok(cut.scoped.every((n) => n.subsector === 'music' || n.subsector === 'gaming'))
+    const flipped = recut(snapshot, ['gaming', 'music'])
+    assert.equal(flipped.lead.item.id, 'finals', 'the first desk chosen leads')
+  })
+  test('three desks: one story from each before any desk gets a second, then the rest of the edition', () => {
+    const cut = recut(snapshot, ['sport', 'gaming', 'art_design'])
+    const ids = [cut.lead, ...cut.things].map((s) => s.item.subsector)
+    assert.deepEqual(ids.slice(0, 3), ['sport', 'gaming', 'art_design'])
+    assert.equal(cut.label, 'Sport, Gaming and Art & Design')
+    assert.equal(cut.whyIn, 'in sport, gaming and art and design')
+  })
+  test('"all" anywhere in the list means every industry; unknown and repeated desks are ignored', () => {
+    assert.equal(recut(snapshot, ['music', 'all']).label, 'All of it')
+    assert.deepEqual(recut(snapshot, ['music', 'music']).rooms.map((r) => r.key), ['music'])
+  })
+})
+
+describe('Ask about this week (Build 6): the last seven editions, cited, no model call', () => {
+  const day = (date: string, id: string, extra: Partial<Item> = {}) => ({
+    ...snapshot,
+    edition_date: date,
+    items: [{ ...snapshot.items[0], id, url: 'https://example.org/' + id, date, ...extra }],
+  })
+  test('reads seven days up to the edition, newest first, each story once, and only the fields Ask needs', () => {
+    const editions = [
+      day('2026-11-26', 'a'),
+      day('2026-11-20', 'b'),
+      day('2026-11-19', 'too-old'),
+      day('2026-11-27', 'future'),
+      { ...day('2026-11-25', 'a-again'), items: [{ ...snapshot.items[0], id: 'a-again', url: 'https://example.org/a', date: '2026-11-25' }] },
+    ]
+    const week = weekItems(editions, '2026-11-26')
+    assert.deepEqual(week.map((n) => n.id), ['a', 'b'])
+    assert.equal(week[0].date, '2026-11-26', 'a story carried into a second edition keeps its newest date')
+    assert.deepEqual(Object.keys(week[0]).sort(), ['companies', 'date', 'dek', 'headline', 'id', 'source', 'subsector', 'tickers', 'url', 'why'])
+  })
+  test('answers one cited line per story from the week, or nothing when the week does not answer', () => {
+    const editions = [
+      day('2026-11-26', 'today', { headline: 'Tidal pays artists for AI training', dek: 'Tidal said it would pay artists.', companies: ['Tidal'] }),
+      day('2026-11-22', 'earlier', { headline: 'A Tidal rival sues', dek: 'A rival of Tidal went to court.', companies: ['Tidal'] }),
+    ]
+    const week = weekItems(editions, '2026-11-26')
+    const lines = answer(week, 'all', 'What happened with Tidal this week?')
+    assert.deepEqual(lines.map((l) => l.item.id), ['today', 'earlier'])
+    assert.ok(lines.every((l) => l.text === l.item.dek && l.item.url.startsWith('https://')))
+    assert.deepEqual(answer(week, 'all', 'Who bought a vineyard this week?'), [])
+  })
 })

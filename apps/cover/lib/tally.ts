@@ -10,18 +10,23 @@
 // specs/subscribe-route.json), so the shape is checked here and the database caps a day at 500 rows, filing any new
 // src past that under overflow. sn is Substack Notes, the door Growth's counted route names for it.
 import { createHmac, timingSafeEqual } from 'node:crypto'
+import { CHANNELS, FROM, type From } from './utm'
 
-/** The doors and channels a reader can come from. The database refuses any other. */
-export const FROM = ['mym', 'mm', 'ctrl', 'ask', 'bf', 'li', 'ig', 'fb', 'yt', 'tt', 'sn', 'welcome'] as const
-export type From = (typeof FROM)[number]
+// The doors and channels a reader can come from live in lib/utm.ts, the one shared set; they are re-exported here.
+export { FROM, type From }
 
 /** Every event the database admits. beat is the site's own daily proof that the counter wrote (app/api/beat, run by
- *  a Vercel cron), so a quiet day with no reader is never read as a day the counter was down. q_open is reserved for the week's question card (Build 5). */
-export const EVENTS = ['visit', 'save', 'signup', 'q_open', 'beat', 'go:upgrade', 'go:subscribe', 'go:ctrl-start'] as const
+ *  a Vercel cron), so a quiet day with no reader is never read as a day the counter was down. q_open is an arrival on
+ *  the week's question card (/q, Build 5). desk_set and ask_answered are My desks' (Build 6, lib/my-desks.ts), posted
+ *  only while it is on: desk_set's src is how many desks the reader holds (desks-0 to desks-3), ask_answered's is ask
+ *  when Ask about this week found an answer and ask-none when it did not. The question is never sent. The database's
+ *  own list (control-center's mym_site_counts migration) must admit both before they are counted. */
+export const EVENTS = ['visit', 'save', 'signup', 'q_open', 'beat', 'go:upgrade', 'go:subscribe', 'go:ctrl-start', 'desk_set', 'ask_answered'] as const
 export type TallyEvent = (typeof EVENTS)[number]
 
-/** The events a page may post to /api/tally. A sign-up and a /go click are counted by the server only. */
-export const CLIENT_EVENTS: readonly TallyEvent[] = ['visit', 'save']
+/** The events a page may post to /api/tally. A sign-up and a /go click are counted by the server only. The question
+ *  card posts q_open in place of visit, so one arrival is one count. */
+export const CLIENT_EVENTS: readonly TallyEvent[] = ['visit', 'save', 'q_open', 'desk_set', 'ask_answered']
 
 /** A surface: lower case letters, digits and hyphens, at most 32 characters. */
 export const SRC = /^[a-z0-9][a-z0-9-]{0,31}$/
@@ -102,9 +107,9 @@ const addDays = (day: string, n: number) => dayOf(new Date(Date.parse(day + 'T00
 /**
  * The last `days` days up to and including `today`, from rows that may reach back further (the read asks for 7 more,
  * so each day has its 7-day median). A day with no beat is missing: the counter did not write that day, so its
- * counts are unknown. A day with a beat and no other row is a quiet day, counted as zero. A day whose visits are more than 10 times
- * the median of the 7 days before it is suspect. A day without 7 days of the counter's life before it is early: it
- * is shown but not judged, so the first week is never called suspect for having no history.
+ * counts are unknown. A day with a beat and no other row is a quiet day, counted as zero. A day whose visits are
+ * more than 10 times the median of the 7 days before it is suspect. A day without 7 days of the counter's life
+ * before it is early: it is shown but not judged, so the first week is never called suspect for having no history.
  */
 export function summarise(rows: readonly Row[], days: number, today: string) {
   const first = rows.reduce<string | null>((a, r) => (a === null || r.day < a ? r.day : a), null)
@@ -144,10 +149,14 @@ export function summarise(rows: readonly Row[], days: number, today: string) {
     ;(bySrc[r.src] ||= {})[r.event] = (bySrc[r.src][r.event] || 0) + r.n
   }
   const go = Object.entries(byEvent).filter(([e]) => e.startsWith('go:')).reduce((n, [, v]) => n + v, 0)
+  const social = (event: string) => CHANNELS.reduce((n, c) => n + (byFrom[c]?.[event] || 0), 0)
   return {
     from: start,
     to: today,
     visits: byEvent.visit || 0,
+    qOpens: byEvent.q_open || 0,
+    socialQOpens: social('q_open'),
+    socialSignups: social('signup'),
     saves: byEvent.save || 0,
     signups: byEvent.signup || 0,
     clicks: go,
@@ -158,4 +167,50 @@ export function summarise(rows: readonly Row[], days: number, today: string) {
     missing: lines.filter((l) => l.flag === 'missing').length,
     suspect: lines.filter((l) => l.flag === 'suspect').length,
   }
+}
+
+/**
+ * The question card's seven-day test (Build 5 of the plan approved on 8 Dec 2026), on a summary of 7 days. Pass: 30 or
+ * more q_open from the social channels and 3 or more sign-ups from them (an assumption, never measured). Kill: fewer
+ * than 10 q_open or no sign-up at all; the bios then go back to the subscribe page. Anything between is held. A range
+ * with a missing day is not read: unknown, never a pass.
+ */
+export function qTest(s: Pick<ReturnType<typeof summarise>, 'socialQOpens' | 'socialSignups' | 'missing'>): 'pass' | 'kill' | 'hold' | 'unknown' {
+  if (s.missing) return 'unknown'
+  if (s.socialQOpens >= 30 && s.socialSignups >= 3) return 'pass'
+  if (s.socialQOpens < 10 || s.socialSignups === 0) return 'kill'
+  return 'hold'
+}
+
+/** My desks' counts out of a summary's bySrc (Build 6): desk setters by how many desks they hold, Ask questions by
+ *  whether they found an answer, and sign-ups from the desk pages (src desk-<slug>). */
+export function desksCounts(s: Pick<ReturnType<typeof summarise>, 'bySrc'>) {
+  const at = (src: string, event: string) => s.bySrc[src]?.[event] || 0
+  const setters = [1, 2, 3].reduce((n, k) => n + at('desks-' + k, 'desk_set'), 0)
+  const several = at('desks-2', 'desk_set') + at('desks-3', 'desk_set')
+  const answered = at('ask', 'ask_answered'),
+    asked = answered + at('ask-none', 'ask_answered')
+  const deskSignups = Object.entries(s.bySrc).reduce((n, [src, c]) => n + (src.startsWith('desk-') ? c.signup || 0 : 0), 0)
+  return { setters, several, asked, answered, deskSignups }
+}
+
+type Verdict = 'pass' | 'kill' | 'hold' | 'unknown'
+
+/**
+ * My desks' seven-day test (Build 6 of the plan approved on 8 Dec 2026), on a summary of 7 days. It starts only once
+ * Save has passed, and it has two parts with two different kills, so each gets its own verdict:
+ * - ask: kill below 5 questions (Ask is unmounted); pass when half or more of 5 or more questions are answered.
+ * - chips: kill with no sign-up from a desk page (the chips go back to one desk); pass when 10% or more of desk setters
+ *   hold two or more desks and 3 or more sign-ups come from desk pages.
+ * Anything between is held. `all` passes only when both pass, and is kill when either is. A range with a missing day is
+ * unknown for every part, never a pass. desk_set is counted once per visit that changed the desks (MyDesks.tsx
+ * useDeskSetCount), so setters are visits, not readers: a reader who comes back and changes again is counted again.
+ */
+export function desksTest(s: Pick<ReturnType<typeof summarise>, 'bySrc' | 'missing'>): { ask: Verdict; chips: Verdict; all: Verdict } {
+  if (s.missing) return { ask: 'unknown', chips: 'unknown', all: 'unknown' }
+  const c = desksCounts(s)
+  const ask: Verdict = c.asked < 5 ? 'kill' : c.answered / c.asked >= 0.5 ? 'pass' : 'hold'
+  const chips: Verdict = c.deskSignups === 0 ? 'kill' : c.setters > 0 && c.several / c.setters >= 0.1 && c.deskSignups >= 3 ? 'pass' : 'hold'
+  const all: Verdict = ask === 'kill' || chips === 'kill' ? 'kill' : ask === 'pass' && chips === 'pass' ? 'pass' : 'hold'
+  return { ask, chips, all }
 }

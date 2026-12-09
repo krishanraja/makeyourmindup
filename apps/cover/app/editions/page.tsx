@@ -1,6 +1,7 @@
 import { SectionPage } from '@/components/edition/SectionPage'
 import { Tally } from '@/components/Tally'
-import { editionPath, fullDate, storyPath } from '@/lib/desks'
+import { deskKeys, desks, editionPath, fullDate, storyPath } from '@/lib/desks'
+import { MY_DESKS, deskFeedPath, myDesksOn } from '@/lib/my-desks'
 import { pageMeta, publication } from '@/lib/discovery'
 import { archiveDates, readDates } from '@/lib/published'
 
@@ -22,6 +23,14 @@ export default async function Page() {
     <Tally />
     {!dates ? <p className="section-empty">The archive is unavailable right now. <a href="/">Read today's edition</a>.</p>
       : !dates.length && <p className="section-empty">Each morning's edition is filed here as it publishes. None is filed yet. <a href="/">Read the latest edition</a>.</p>}
+    {/* Every desk's page and feed (Build 6), only while My desks is on (lib/my-desks.ts). */}
+    {myDesksOn() && <section className="archive-month archive-desks" aria-labelledby="desks-h">
+      <h2 id="desks-h">{MY_DESKS.follow.archiveHeading}</h2>
+      <p>{MY_DESKS.follow.archiveNote}</p>
+      <ul>{deskKeys.map(k => <li key={k}>
+        <a href={'/' + desks[k].slug}>{desks[k].label}</a> · <a href={deskFeedPath(k)} type="application/rss+xml">{MY_DESKS.follow.feedShort}</a>
+      </li>)}</ul>
+    </section>}
     {[...months].map(([month, days]) => <section key={month} className="archive-month">
       <h2>{new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(days[0]))}</h2>
       <ol className="archive-days">{days.map(day => {

@@ -53,6 +53,33 @@ describe('/api/subscribe', () => {
     assert.equal((await subscribe()).status, 502)
     assert.deepEqual(counted, [])
   })
+  test('a server-to-server POST (no browser, no referrer) whose url carries from=ig&src=dmb-1214 counts a sign-up from ig, src dmb-1214', async () => {
+    // Growth's counted route posts from a server: a bare JSON body with no user agent, cookie or referrer. The route
+    // reads from and src off the url it is given, exactly as it does for a reader on the page.
+    const url = 'https://www.makeyourmindup.ai/?subscribe&from=ig&src=dmb-1214&utm_content=engine-2026-12-14-x-instagram'
+    const res = await POST(new Request('https://www.makeyourmindup.ai/api/subscribe', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: 'reader@example.org', url }),
+    }))
+    assert.equal(res.status, 200)
+    assert.deepEqual(await res.json(), { ok: true })
+    assert.deepEqual(counted, [{ p_event: 'signup', p_from: 'ig', p_src: 'dmb-1214' }])
+  })
+  test('a server-to-server POST that Substack refuses answers 400 with a fallback, and counts nothing', async () => {
+    substack = () => new Response('{"errors":[{"msg":"invalid"}]}', { status: 400 })
+    const url = 'https://www.makeyourmindup.ai/?subscribe&from=ig&src=dmb-1214&utm_content=engine-2026-12-14-x-instagram'
+    const res = await POST(new Request('https://www.makeyourmindup.ai/api/subscribe', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: 'reader@example.org', url }),
+    }))
+    assert.equal(res.status, 400)
+    const body = (await res.json()) as { ok: boolean; reason: string; fallback: string }
+    assert.equal(body.ok, false)
+    assert.equal(body.reason, 'email')
+    const fallback = new URL(body.fallback)
+    assert.equal(fallback.origin + fallback.pathname, 'https://home.makeyourmindup.ai/subscribe')
+    assert.equal(fallback.searchParams.get('email'), 'reader@example.org')
+    assert.equal(fallback.searchParams.get('utm_content'), 'engine-2026-12-14-x-instagram')
+    assert.deepEqual(counted, [])
+  })
   test('a bad email never reaches Substack or the counter', async () => {
     const res = await subscribe(undefined, 'not-an-email')
     assert.equal(res.status, 400)

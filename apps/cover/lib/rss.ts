@@ -16,6 +16,8 @@ export type Post = {
   video?: Video
   /** The piece's 9:16 cut on YouTube Shorts: always kept apart from the full video. */
   short?: Video
+  /** The piece's id in content-engine's catalogue: what a save names it by (piece:<piece_id>, lib/saves.ts). */
+  piece_id?: string
 }
 
 /** Raised when no source answered: the page keeps its last good version instead of rendering an empty newsstand. */
@@ -40,7 +42,7 @@ function tag(xml: string, name: string) {
   return m[1].replace(/^<!\[CDATA\[/, '').replace(/\]\]>$/, '').trim()
 }
 
-function decode(s: string) {
+export function decode(s: string) {
   return s
     .replace(/<[^>]+>/g, '')
     .replace(/&amp;/g, '&')
@@ -78,8 +80,8 @@ export function readRss(xml: string): Post[] {
   })
 }
 
-type Entry = { article_url: string | null; series?: string | null; video: Video | null; short: Video | null }
-/** The content engine's catalogue: each published piece's article address and its YouTube cuts. */
+type Entry = { article_url: string | null; series?: string | null; video: Video | null; short: Video | null; piece_id?: string | null }
+/** The content engine's catalogue: each published piece's article address, its id and its YouTube cuts. */
 export function readCatalogue(raw: unknown): Map<string, Entry> {
   const out = new Map<string, Entry>()
   const entries = (raw as { ok?: boolean; entries?: unknown })?.ok === true ? (raw as { entries: unknown }).entries : null
@@ -87,6 +89,10 @@ export function readCatalogue(raw: unknown): Map<string, Entry> {
   for (const e of entries as Entry[]) if (https(e?.article_url)) out.set(postKey(e.article_url), e)
   return out
 }
+
+/** A catalogue piece id, as the save-id grammar admits it (lib/saves.ts), else nothing. */
+export const pieceIdOf = (raw: unknown): string | undefined =>
+  typeof raw === 'string' && /^[a-z0-9][a-z0-9_-]{0,79}$/i.test(raw) ? raw.toLowerCase() : undefined
 
 /** Which posts the newsstand shows: articles only, from the relaunch on, newest first, with their videos joined by address. */
 export function select(posts: Post[], videos: Map<string, Entry>, limit: number): Post[] {
@@ -102,7 +108,7 @@ export function select(posts: Post[], videos: Map<string, Entry>, limit: number)
     .slice(0, limit)
     .map(p => {
       const e = videos.get(postKey(p.link))
-      return { ...p, ...(typeof e?.series === 'string' ? { series: e.series.replaceAll('_','.') } : {}), ...(e?.video && https(e.video.url) ? { video: e.video } : {}), ...(e?.short && https(e.short.url) ? { short: e.short } : {}) }
+      return { ...p, ...(pieceIdOf(e?.piece_id) ? { piece_id: pieceIdOf(e?.piece_id) } : {}), ...(typeof e?.series === 'string' ? { series: e.series.replaceAll('_','.') } : {}), ...(e?.video && https(e.video.url) ? { video: e.video } : {}), ...(e?.short && https(e.short.url) ? { short: e.short } : {}) }
     })
 }
 

@@ -1,6 +1,6 @@
 import { absolute, publication } from './discovery'
-import { editionPath, fullDate, storyPath } from './desks'
-import type { Snapshot } from './hub'
+import { desks, editionPath, fullDate, storyPath } from './desks'
+import type { Item, Sector, Snapshot } from './hub'
 
 const escape = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
   .replaceAll('"', '&quot;').replaceAll("'", '&apos;')
@@ -30,5 +30,25 @@ export function editionRss(editions: Snapshot[]) {
 <title>The Edition | ${publication}</title><link>${absolute('/editions')}</link><language>en-GB</language>
 <description>Daily AI news across the creative industries.</description>
 <atom:link href="${absolute('/edition/feed.xml')}" rel="self" type="application/rss+xml"/>
+${items.join('\n')}</channel></rss>`
+}
+
+/**
+ * One desk's own feed (Build 6, Follow this desk): every story on that desk from the editions given, newest first, one
+ * item per story, linked to its place in its dated edition and to its source. At most 60 items.
+ */
+export function deskRss(key: Sector, stories: readonly { date: string; item: Item }[]) {
+  const d = desks[key]
+  const self = absolute('/' + d.slug + '/feed.xml')
+  const items = stories.slice(0, 60).map(({ date, item: n }) => {
+    const link = absolute(storyPath(date, n.id))
+    return `<item><title>${escape(n.headline)}</title><link>${escape(link)}</link>
+<guid isPermaLink="true">${escape(link)}</guid><pubDate>${new Date(date).toUTCString()}</pubDate>
+<description>${escape(`<p>${escape(n.dek)}</p><p><a href="${escape(n.url)}">${escape(n.source)}</a></p>`)}</description></item>`
+  })
+  return declaration + `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>AI in ${escape(d.subject)} | ${publication}</title><link>${escape(absolute('/' + d.slug))}</link><language>en-GB</language>
+<description>Daily reporting on how AI affects ${escape(d.beat)}, with source links.</description>
+<atom:link href="${escape(self)}" rel="self" type="application/rss+xml"/>
 ${items.join('\n')}</channel></rss>`
 }

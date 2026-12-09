@@ -7,7 +7,7 @@ import { TallyBeacon } from './TallyBeacon'
  * yesterday and drops anything older; a page built once and never rendered again would carry a dead token.
  * With no TALLY_SECRET set it renders nothing at all, so the counter is off by default.
  */
-export function Tally() {
+export function Tally({ event, src }: { event?: 'visit' | 'q_open'; src?: string } = {}) {
   const secret = tallySecret()
-  return secret ? <TallyBeacon token={tallyToken(secret, dayOf(new Date()))} /> : null
+  return secret ? <TallyBeacon token={tallyToken(secret, dayOf(new Date()))} event={event} src={src} /> : null
 }

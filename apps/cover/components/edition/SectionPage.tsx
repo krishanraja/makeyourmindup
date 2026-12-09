@@ -6,6 +6,7 @@ import { EditionLinks } from './EditionLinks'
 import { Pac } from '../Pac'
 import { Wordmark } from '../Wordmark'
 import { SITE } from '@/lib/content'
+import { SavedSheet } from './Saved'
 import './edition.css'
 import './discovery.css'
 
@@ -14,6 +15,7 @@ export function SectionPage({ title, crumb, children, ticker, nodes = [] }: {
 }) {
   return <div className="edition-page section-page evening">
     <EditionMotion light />
+    <SavedSheet />
     {crumb && <StructuredData nodes={[breadcrumbs(crumb), ...nodes]} />}
     <header className="sp-head">
       <div className="sp-bar">

@@ -1,10 +1,15 @@
 import type { Metadata } from 'next'
 import { CONFIG } from './content'
-import { desks, editionPath, fullDate, storyPath } from './desks'
+import { deskKeys, desks, editionPath, fullDate, storyPath } from './desks'
 import type { Snapshot } from './hub'
 
 export const publication = 'Make Your Mind Up'
 export const absolute = (path: string) => new URL(path, CONFIG.siteUrl).href
+
+/** The site's own pages in the sitemap, beside the dated editions and the legal pages. The week's question card (/q,
+ *  /q/<date>) is never listed: it is a landing for the social channels, noindex, and its stories already live on
+ *  their editions (tests/q.test.ts). */
+export const SITEMAP_PAGES = ['/', ...deskKeys.map((k) => '/' + desks[k].slug), '/creative-24', '/editions', '/why']
 export const publisher = { '@id': absolute('/#publication') }
 export const indexDescription = 'The Creative 24 tracks listed companies across six creative industries. See the constituents, index level and daily and monthly price changes.'
 

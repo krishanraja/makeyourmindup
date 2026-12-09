@@ -83,3 +83,58 @@ unknown, never a pass.
   sending, but only when the pull request builds a feature: the files named in `lib/send-gate.ts`, or a new mount of
   Ask or Listen. Any other pull request passes at once. It is in Check, the workflow the stray guard merges on, so a
   held pull request is never merged as green. There is no label or other bypass; the way to green is to send Brain Food.
+
+## Save and the Saved sheet
+
+A Save mark sits on each of today's three cards, the phone's story card, each list row and each weekly card. A save is
+kept in the browser's own storage (`lib/saves.ts`, up to 50, newest first) and counted once as `save` by from and src
+(`components/TallyBeacon.tsx` `countSave`, src naming the surface: `card`, `phone-card`, `list`, `week`, `bf-link`).
+The ids are the shared grammar CTRL admits later: `piece:<catalogue piece_id>` and `story:<YYYY-MM-DD>/<item id>`.
+
+- "Saved 3" beside the Brain Food button opens the Saved sheet (`components/edition/Saved.tsx`), the Subscribe
+  sheet's dialog, with Remove and Copy as notes (a plain numbered list with each source, date and address).
+- The first save on a device opens the sheet once with the email ask, which says saves stay on the device; its
+  sign-up carries src=save, so the counter files it as a save's.
+- `/?save=<id>&from=bf` (Brain Food's Save link, content-engine `config/weekly-edition.json` `save_links`, off until
+  Krish approves the format change) finds the story through `/api/save`, which reads the last 14 daily editions
+  (`recentEditions`) and the catalogue-joined pieces, keeps it and opens the sheet with Undo.
+- Save is a feature the send gate holds (`lib/send-gate.ts`).
+
+## The hand-off from the Saved sheet (built dark)
+
+`lib/handoff.ts` (Build 7 of the plan approved on 8 Dec 2026). Off until the Vercel setting `NEXT_PUBLIC_BRAIN_HANDOFF`
+is `1`; Next writes it into the build, so switching it takes a redeploy. It is switched on only in the same sitting as
+the destination's own flag, and only after Krish amends `brand-kit/README.md` rule 4. While it is off the Saved sheet
+draws nothing new, the privacy page is unchanged and `/go/ctrl-start` answers 404 and counts nothing.
+
+- On, the Saved sheet's one primary action opens `/go/ctrl-start?from=mym&src=saved&saves=<ids>&desks=<slugs>`, and
+  Copy as notes steps back to an outlined pill. The sheet says how many saves go (`Your newest 12 of 15 ...`).
+- `/go/ctrl-start` counts `go:ctrl-start` by from and src, then sends the reader to the destination's `/start` with
+  `from=mym` (whichever door shared the link), `src`, the save ids and the desk. Only ids in the save grammar travel,
+  each once, at most 12 (`HANDOFF_MAX`), and only known desk slugs; no title, address, email or note ever does.
+- Every word is in `content/site.json` `brainHandoff`, in two variants (`buyer`, in force by the 8 Dec buyer ruling,
+  and `broad`), plus one privacy sentence the privacy page adds while it is on. None of it names the product, the
+  company or a person; `tests/handoff.test.ts` holds that, and runs the kill list over it.
+- A story id is `story:<edition date>/<item id>`. The item id is the edition's own slug, written by content-engine's
+  hub ledger into `trend_observations.raw.item_id` on the row observed that day, not `trend_observations.id`. The
+  destination admits a story by `observed_on` and `raw->>item_id`.
+- Like every string in `site.json`, the copy is in the page's script even while it is off; it is never drawn.
+
+## The week's question card (/q)
+
+`makeyourmindup.ai/q` is the one link for every social bio, the video close and the weekly LinkedIn post: the week's
+Brain Food question over its three stories (the front page's Three card, drawn compact, each with Save) and the
+sign-up, on one phone screen (measured at 390 by 844; at 360 by 780 the button sits just below the fold). Each week
+has its own `/q/<date>`, the Saturday Brain Food went out, with its own share image (`lib/share-card.tsx`). Both are
+noindex and never in the sitemap (`lib/discovery.ts` `SITEMAP_PAGES`).
+
+- The question is format 2's thread question, read from the Brain Food post on Substack sent in the 7 days up to the
+  card's date: the first heading in its body that is a question, else its subject when that is the question
+  (`lib/q.ts`). With none, the first of the three stories' own questions stands in, labelled as today's edition's.
+- The links are `/q?from=<channel>` and `/q/<date>?from=<channel>`, with the channels in `lib/utm.ts` (`li`, `ig`,
+  `fb`, `yt`, `tt`), the one from set the counter shares. An arrival counts `q_open` (in place of `visit`) by from,
+  src=q; a Save there counts `save` with src=q; a sign-up there counts `signup` with the reader's from and src=q.
+- `npm run tally -- --days 7` prints the card's seven-day test (`lib/tally.ts` `qTest`): pass at 30 or more social
+  q_open and 3 or more social sign-ups, kill below 10 q_open or at no sign-up.
+- `npm run q-draft -- --date <Saturday>` prints the weekly LinkedIn draft for Krish to post himself: the question,
+  one line, and the link in the first comment. It drafts only from a question Brain Food actually asked.
