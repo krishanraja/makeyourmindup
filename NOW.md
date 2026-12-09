@@ -2,7 +2,7 @@
 kill_list_scope: canon
 repo: krishanraja/makeyourmindup
 product: makeyourmindup
-as_of: 2026-12-04
+as_of: 2026-12-08
 head: 45f76de
 lifecycle: building
 production_url: https://makeyourmindup.ai
@@ -48,7 +48,7 @@ optimises this channel for click-through. Its second job is public proof that
 the operator opens the machine rather than talking about it. Its third is its
 own revenue through paid subscriptions.
 
-## Where it is right now (as of 2026-12-04)
+## Where it is right now (as of 2026-12-08)
 
 <!-- north-star-state {"week_of": "2026-11-30", "week_target": null, "current": 497, "current_as_of": "2026-12-02", "current_source": "the Substack dashboard (its default date range), read in Krish's own signed-in browser by his Cowork session on 2 Dec 2026: 497 subscribers, 6 paid and about 491 free", "urgency": 4, "urgency_reason": "first reading taken on 2 Dec 2026 (497, the same as on 16 Nov); the weekly ladder is not drawn from it yet, so there is no target to judge it against"} --> **North Star number: U4, far behind.** Publication subscribers: 497 on 2 Dec 2026 (6 paid), read from the Substack dashboard, flat since 16 Nov through three silent weeks; this is week one, and the front-loaded weekly ladder to 50,000 by 27 December 2027 is drawn from it next. A bold swing every day; work that does not move the number waits.
 
@@ -111,6 +111,10 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- Built and committed on a branch, not merged, deployed or live: Brain Food's words on the site have one home, content/site.json brainFood, read by Edition, CardsEdition, Subscribe, Glance and SectionPage; the Brain Food sheet, the phone sheet and the end of the edition carry "Members get the working files behind our pieces." to /go/upgrade?from=mym&src=members (counted as go:upgrade), with no price; the members page hint and wrong-code line no longer send a reader round in a circle, and a non-member gets "Not a paid member yet? See the paid plans." through /go; PAID.md puts the members code into the paid welcome email as [MEMBERS CODE] and labels each plan benefit line by the plans it is true for; apps/cover/substack-kit/SETTINGS.md is the numbered Substack checklist with a read-back column; tests/paid-promise.test.ts holds PAID.md, members.json, site.json and the media kit to the same promise with no price; "three pieces a week" is a retired line. Waits on Krish, with the exact words in SETTINGS.md: (1) rows 1 to 10 in Substack (section defaults on, section descriptions, the paid and founding welcome emails with the members code typed in from Vercel, the plan benefits, the expired 25% buttons, the subscribe line on the 19 Oct to 13 Nov posts, the gift message, the one-cadence read), each read back with a date; (2) his ruling on the audio editions and the monthly live session, with its Ruling line, before the pending copy in row 11 replaces anything; (3) whether the release email to existing paid readers goes out. (2026-12-08)
+- Substack reading of 8 Dec 2026 (dashboard, 90 days), the baseline every later bar is set against: 497 subscribers (522 before, net -25, so about -2 a week), 6 paid, 33 new in 90 days, a click rate of 0.15% of delivered, and from makeyourmindup.ai 37 views and 2 sign-ups. Until the site counter has run 7 days these are the only numbers; its first week of visits becomes the denominator for every later bar, set as a rate per visit or per 100 opens. (2026-12-08)
+- Built and committed on a branch, not merged, deployed or live: one "Brain Food sent" rule (apps/cover/lib/sending.ts: the newest 50 archive posts, titles starting "Brain Food: ", sending while the newest is 7 days old or less, an unreadable or empty archive unknown); /.well-known/publication.json serves it live every 15 minutes for Mindmake and CTRL; npm run check-sending prints it; the brain-food-sent job in Check (the workflow the stray guard merges on) turns a pull request red while Brain Food is not sending, only when it changes a named feature file (Save, Saved, saves, handoff, /q, the desk feeds, Reading.tsx) or mounts Ask or Listen, with no bypass. Build 1 and honest-copy diffs pass. Today the value reads not sending: no post titled "Brain Food: " has gone out. (2026-12-08)
+- Built and committed on a branch, not merged, deployed or live: CI now runs the cover's lint, tests and build on every pull request (a seeded broken test fails it locally); a counts-only site counter (apps/cover/lib/tally.ts) with a page beacon on the revalidating pages, a day token that accepts today and yesterday, crawlers dropped and an increment-only database function as its one write; one exit for new calls to action, /go/<target>?from=&src= (upgrade and subscribe open, ctrl-start answers 404 until Build 7); /api/subscribe counts a sign-up only when Substack accepts it; a Vercel cron writes a daily beat (/api/beat, behind CRON_SECRET) so a quiet day is not read as a missing one; npm run tally -- --days 7 reads counts by from and src with a key for the read-only role mym_site_reader and flags days with no beat and suspect days. The counter is off until its table exists in the fleet database (Control Center's migration 20261231242000) and its settings are in Vercel. (2026-12-08)
 - The first live "What people are saying" quotes were four Korean comments, one piece quoted the same person twice, and one story's source was named in Korean. The site now shows only quotes in Latin script, one a person, and shows an outlet named in another script as its web address; content-engine stops all three at the source from the next hub run. (2026-12-04)
 - The last of the three story cards had two buttons labelled Close, and the dark one opened the Brain Food sign-up (Krish, 2026-12-04: "this card has two close buttons"). The dark one now reads "Brain Food" and still opens the weekly sign-up; the light one closes the card. (2026-12-04)
 - The story card is rebuilt around the picture and the people. Our own piece's Substack cover now shows whole at its own shape (1200 by 630) on the desktop card, the phone sheet and the phone list, never cropped like a photograph, and on the list the story's number moves off the cover's words onto the text. A new "What people are saying" panel (`components/edition/Voices.tsx`) shows public comments word for word in the body face with real quotation marks, one at a time, credited and linked to the source: under the picture on desktop, so each column has one job; last on the phone sheet and on narrow screens. It is inert until the edition sends at least two quotes (`voices` on a news story, `piece_voices` keyed like `piece_questions` for our own pieces); nothing on the site fetches or writes one. (2026-12-03)
@@ -120,12 +124,15 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
 ## What changed recently
 
+- 2026-12-08 the members page said the code was in the paid welcome email, the email told readers to reply for it, and the site had no way to the paid plans; now both say the same thing and the site points at the plans once.
+- 2026-12-08 three doors read three different send checks; now there is one value and a gate that keeps feature builds behind the Saturday send.
+- 2026-12-08 the cover's tests never ran in CI, and the site's own sign-ups and clicks were counted nowhere that lasts.
 - 2026-12-01 Brain Food: Weekly Digest, the chomping icon and pull to refresh (2026-12-01).
 
 ## What is next and what is waiting on Krish
 
 
-- Next (2026-12-04): read the site after the 06:00 UTC hub run on 5 Dec: a new edition, every industry filled, English quotes only.
+- Next (2026-12-08): Krish works through SETTINGS.md rows 1 to 10 in Substack and fills in each read-back.
 Waiting on Krish, none of which a tool should answer:
 
 - **Change Substack's byline, author, copyright, footer, sender and second
@@ -148,7 +155,7 @@ Waiting on Krish, none of which a tool should answer:
 - **The story shape collision.** Five names are retired publication formats in
   the fleet brief and live story shapes in content-engine's `api/_formats.ts`.
   Listed in `project-documentation/02_REPO_BRIEF.md`.
-- North Star check (2026-12-04): holds.
+- North Star check (2026-12-08): holds.
 
 ## Read next
 
