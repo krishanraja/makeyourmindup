@@ -71,7 +71,7 @@ The Vercel project's root directory is `apps/cover`. The project's existing prod
 
 ## Is Brain Food sending (the send gate and publication.json)
 
-One rule, in `lib/sending.ts`: read Substack's archive (the newest 50 posts), keep the posts titled "Brain Food: ", and
+One rule, in `lib/sending.ts`: read Substack's archive (the newest 25 posts, the most it answers), keep the posts titled "Brain Food: ", and
 call it sending while the newest is 7 days old or less. An archive that cannot be read, or answers with no posts, is
 unknown, never a pass.
 

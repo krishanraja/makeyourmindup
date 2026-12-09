@@ -22,8 +22,8 @@ const post = (title: string, date: string, slug = title.toLowerCase().replace(/[
 
 describe('is Brain Food sending (lib/sending.ts)', () => {
   test('the archive is read 50 posts deep, from the publication on Substack', () => {
-    assert.equal(ARCHIVE_LIMIT, 50)
-    assert.equal(archiveUrl(), 'https://home.makeyourmindup.ai/api/v1/archive?sort=new&limit=50')
+    assert.equal(ARCHIVE_LIMIT, 25)
+    assert.equal(archiveUrl(), 'https://home.makeyourmindup.ai/api/v1/archive?sort=new&limit=25')
   })
 
   test('6 days old is sending', () => {
