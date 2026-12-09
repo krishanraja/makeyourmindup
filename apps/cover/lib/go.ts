@@ -1,6 +1,7 @@
 // The one exit for every new call to action: makeyourmindup.ai/go/<target>?from=<door>&src=<surface>.
 // It counts go:<target> by from and src (lib/tally.ts) and sends the reader on with utm tags. A target that is not
-// open answers 404, so a link cannot run ahead of the thing it points at.
+// open answers 404, so a link cannot run ahead of the thing it points at. A well formed utm_content on the link (the
+// post key Control Center binds a board item by) travels on to the destination unchanged; any other value is dropped.
 import { CONFIG, subscribeUrl } from '@/lib/content'
 import { handoffOn, readHandoff } from '@/lib/handoff'
 import { fromOf, srcOf, type From, type TallyEvent } from '@/lib/tally'
@@ -41,6 +42,12 @@ export const TARGETS: Record<string, Target> = {
   },
 }
 
+/** A utm_content the exit passes on: lower case letters, digits, underscores and hyphens, at most 64 characters. */
+export const UTM_CONTENT = /^[a-z0-9][a-z0-9_-]{0,63}$/
+
+/** The link's utm_content when it is well formed, else null. */
+export const utmContentOf = (raw: unknown): string | null => (typeof raw === 'string' && UTM_CONTENT.test(raw) ? raw : null)
+
 export type Go = { location: string; event: TallyEvent; from: From; src: string }
 
 /** Where a /go link sends the reader, or null for a target that does not exist or is not open. Pure. */
@@ -58,5 +65,7 @@ export function goTarget(target: string, query: URLSearchParams): Go | null {
   url.searchParams.set('utm_source', from)
   url.searchParams.set('utm_medium', src)
   url.searchParams.set('utm_campaign', 'go-' + target)
+  const content = utmContentOf(query.get('utm_content'))
+  if (content) url.searchParams.set('utm_content', content)
   return { location: url.href, event: t.event, from, src }
 }
