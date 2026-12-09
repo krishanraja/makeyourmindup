@@ -6,6 +6,15 @@ kill_list_scope: canon
 Older entries rolled out of `NOW.md`. Newest first.
 
 
+## 2026-12-09 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
+
+- The story card is rebuilt around the picture and the people. Our own piece's Substack cover now shows whole at its own shape (1200 by 630) on the desktop card, the phone sheet and the phone list, never cropped like a photograph, and on the list the story's number moves off the cover's words onto the text. A new "What people are saying" panel (`components/edition/Voices.tsx`) shows public comments word for word in the body face with real quotation marks, one at a time, credited and linked to the source: under the picture on desktop, so each column has one job; last on the phone sheet and on narrow screens. It is inert until the edition sends at least two quotes (`voices` on a news story, `piece_voices` keyed like `piece_questions` for our own pieces); nothing on the site fetches or writes one. (2026-12-03)
+- The dated Edition page fills our own piece's summary and cover from its Substack post (`withPosts` in `apps/cover/lib/rss.ts`), because content-engine's hub sends pieces with no summary or cover and the card showed a headline and a question over a stock photo. With summaries present the piece picker now matches the homepage's pick (on 3 December the Reiki piece, not the Meta one). (2026-12-03)
+- The canon records Ruling 6 (3 Dec 2026): the book ghostwriter writes is the one ruled exception to the no-name rule and carries its author's byline in its own section of makeyourmindup.ai, apart from the editorial, which is unchanged (media kit, Voice and the kill list). ghostwriter is in the repo brief and AGENTS.md as the writer content-engine's Scripts step calls once one of its scripts passes every content-engine gate and is approved. Nothing was built and no open decision was closed. (2026-12-03)
+- The one-line mark (MAKE YOUR MIND/UP with the icon as the O) replaces the horizontal lockup on the site header and footer, the share cards, the email signature strip, the brand kit and its Channel art (the Substack wide logo, the email banner and the share card); every logo in the kit now has a dark and a light version. (2026-12-03)
+- 2026-12-01 Brain Food: Weekly Digest, the chomping icon and pull to refresh (2026-12-01).
+
+
 ## 2026-12-04 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
 
 - The Substack kit fits what Substack allows (3 Dec 2026, "yes to all, go"): the benefits merged to one free, three paid and one founding line; the editor's profile bio set to the Drive X bio without its web address; and the header wordmark is a transparent version of the Channel art file, so the grained ground no longer shows as a box on the #0C1512 header. (2026-12-03)
