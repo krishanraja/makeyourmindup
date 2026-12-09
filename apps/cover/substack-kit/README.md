@@ -5,7 +5,10 @@ kill_list_scope: canon
 
 The Substack kit, on the v5 brand (locked 2026-11-25). Nothing here posts itself:
 Krish pastes it in. The copy lives in `COPY.md`, and the paid-tier copy in
-`PAID.md`, both scanned by the kill list (`npm run kill-list`). This README is
+`PAID.md`, both scanned by the kill list (`npm run kill-list`). `SETTINGS.md` is
+the numbered checklist of every Substack setting the publication's promises rest
+on (sections, welcome emails, plan benefits, old post buttons, the gift message),
+each with a read-back column, plus the copy that waits on Krish's perks ruling. This README is
 marked canon because it quotes the old tagline in order to remove it.
 
 ## Why it exists

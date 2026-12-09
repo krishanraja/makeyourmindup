@@ -1,4 +1,5 @@
 import { SectionPage } from '@/components/edition/SectionPage'
+import { Tally } from '@/components/Tally'
 import { editionPath, fullDate, storyPath } from '@/lib/desks'
 import { pageMeta, publication } from '@/lib/discovery'
 import { archiveDates, readDates } from '@/lib/published'
@@ -18,6 +19,7 @@ export default async function Page() {
     months.get(month)!.push(date)
   }
   return <SectionPage title="Edition archive" crumb={{ name: 'Edition archive', path: '/editions' }}>
+    <Tally />
     {!dates ? <p className="section-empty">The archive is unavailable right now. <a href="/">Read today's edition</a>.</p>
       : !dates.length && <p className="section-empty">Each morning's edition is filed here as it publishes. None is filed yet. <a href="/">Read the latest edition</a>.</p>}
     {[...months].map(([month, days]) => <section key={month} className="archive-month">

@@ -68,3 +68,18 @@ The layout audit checks 320, 360, 390, 412 and 1280 pixel widths at 100% and 130
 To save full-page fixture screenshots of the homepage, dated edition, six desks, index and archive at 390 and 1280 pixels, run `npm run shots -- http://localhost:3100 ../../.review/screenshots --discovery`.
 
 The Vercel project's root directory is `apps/cover`. The project's existing production and preview deployment settings apply.
+
+## Is Brain Food sending (the send gate and publication.json)
+
+One rule, in `lib/sending.ts`: read Substack's archive (the newest 50 posts), keep the posts titled "Brain Food: ", and
+call it sending while the newest is 7 days old or less. An archive that cannot be read, or answers with no posts, is
+unknown, never a pass.
+
+- `/.well-known/publication.json` serves it live, refreshed every 15 minutes: `last_brain_food_sent`, `sending`,
+  `state`. Mindmake's Read line and CTRL's /start read it and show their Brain Food link only while `sending` is true.
+- `npm run check-sending` prints the verdict (exit 0 sending, 1 late or none, 2 unknown). `--file` judges an exported
+  archive answer, `--json` prints the publication.json body, `--out` writes it.
+- The `brain-food-sent` job in `.github/workflows/check.yml` turns a pull request's Check red while Brain Food is not
+  sending, but only when the pull request builds a feature: the files named in `lib/send-gate.ts`, or a new mount of
+  Ask or Listen. Any other pull request passes at once. It is in Check, the workflow the stray guard merges on, so a
+  held pull request is never merged as green. There is no label or other bypass; the way to green is to send Brain Food.

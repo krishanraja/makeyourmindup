@@ -1,4 +1,5 @@
 import { SectionPage } from '@/components/edition/SectionPage'
+import { Tally } from '@/components/Tally'
 import { MarketTable } from '@/components/edition/MarketTable'
 import { absolute, indexDescription, pageMeta, publication, publisher } from '@/lib/discovery'
 import { latestEdition } from '@/lib/published'
@@ -20,6 +21,7 @@ export default async function Page() {
     ...(live && { dateModified: live.generated_at, keywords: Object.keys(live.ticker.stocks) }),
   }
   return <SectionPage title="Creative business shares" crumb={{ name: 'Creative business shares', path }} nodes={[dataset]}>
+    <Tally />
     <p className="section-dek">How the share prices of 24 big creative companies moved, from Disney and Netflix to Spotify and Nintendo.</p>
     <section className="method"><h2>How the average works</h2>
       <p>Each of the 24 companies counts the same, so a small company moves the average as much as a giant. The average starts at 100 a month ago, so 102 means prices are up 2% on a month ago. On a day a market is shut, a company keeps its last price.</p>

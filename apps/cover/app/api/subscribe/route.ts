@@ -1,9 +1,11 @@
 import { CONFIG, subscribeUrl } from '@/lib/content'
+import { fromOf, recordCount, srcOf } from '@/lib/tally'
 
 // One-step subscribe: the reader's email goes straight to the publication's Substack free sign-up, so nobody has to
 // type it twice on a second page. Substack has no official sign-up API; this is the same request its own form makes.
 // If Substack refuses or changes it, the reply says so and the page falls back to Substack's own subscribe page with
-// the email prefilled, which is how the site worked before. Nothing is stored here.
+// the email prefilled, which is how the site worked before. Nothing about the reader is stored here; a sign-up
+// Substack accepted adds one to a count by from and src.
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/
 
 const SITE = new URL(CONFIG.siteUrl)
@@ -59,7 +61,12 @@ export async function POST(request: Request) {
     // the publication with showWelcome=true; a refusal is a 400 with its reasons. Anything else is not counted as a
     // sign-up, and the reader goes to Substack's own page instead, so nobody is told they are in when they are not.
     const location = res.headers.get('location') || ''
-    if (res.status >= 300 && res.status < 400 && /[?&]showWelcome=true\b/.test(location)) return Response.json({ ok: true })
+    if (res.status >= 300 && res.status < 400 && /[?&]showWelcome=true\b/.test(location)) {
+      // Only a sign-up Substack accepted is counted, by the from and src the reader landed with (lib/tally.ts).
+      // Counts only: the email is never passed on.
+      await recordCount({ event: 'signup', from: fromOf(from.searchParams.get('from')), src: srcOf(from.searchParams.get('src')) })
+      return Response.json({ ok: true })
+    }
     if (res.status === 400) return Response.json({ ok: false, reason: 'email', fallback }, { status: 400 })
     return Response.json({ ok: false, reason: 'upstream', fallback }, { status: 502 })
   } catch {

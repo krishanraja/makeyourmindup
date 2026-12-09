@@ -5,6 +5,7 @@ import type { Desk, Piece, Snapshot } from '@/lib/hub'
 import { editionPath } from '@/lib/desks'
 import { openSubscribe } from './edition/Subscribe'
 import { Pac } from './Pac'
+import { SITE } from '@/lib/content'
 import { useElastic, useScrollLock } from './elastic'
 import './glance.css'
 
@@ -144,9 +145,9 @@ export function Glance({ snapshot, piece, days, isFixture, desk = 'all' }: { sna
             </section>
 
             <section className="g-tile g-bf" style={{ ['--i' as string]: 1 }}>
-              <h3><Pac /> Brain Food: Weekly Digest</h3>
+              <h3><Pac /> {SITE.brainFood.name}</h3>
               <p className="g-big">{saturday === null ? 'Saturday' : saturday === 0 ? 'Out today' : saturday === 1 ? 'Out tomorrow' : 'Out in ' + saturday + ' days'}</p>
-              <p className="g-sm">The week's best stories in one free email, every Saturday.</p>
+              <p className="g-sm">{SITE.brainFood.glance}</p>
               <button className="g-go" type="button" tabIndex={open ? 0 : -1} onClick={() => { close(); openSubscribe() }}>Subscribe</button>
             </section>
 

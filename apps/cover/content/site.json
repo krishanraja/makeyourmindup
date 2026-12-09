@@ -13,8 +13,22 @@
     "terms": "Terms",
     "privacy": "Privacy"
   },
+  "brainFood": {
+    "name": "Brain Food: Weekly Digest",
+    "short": "Brain Food",
+    "when": "Every Saturday",
+    "sheet": "The week's best, in one email every Saturday. Free, and nothing else lands in your inbox.",
+    "end": "the week's best in one email every Saturday. Free.",
+    "glance": "The week's best stories in one free email, every Saturday.",
+    "note": "Free · One email a week · Unsubscribe in one tap",
+    "done": "You're in. Your first Brain Food: Weekly Digest lands on Saturday."
+  },
+  "membersLine": {
+    "text": "Members get the working files behind our pieces.",
+    "href": "/go/upgrade?from=mym&src=members"
+  },
   "legal": {
-    "updated": "Last updated: 19 October 2026",
+    "updated": "Last updated: 9 December 2026",
     "who": "Who we are",
     "operator": "{brand} is operated by {llc}, a United States company, and {ltd}, a United Kingdom company (together, \"we\" and \"us\").",
     "terms": {
@@ -67,14 +81,14 @@
         {
           "heading": "What this site collects",
           "body": [
-            "Nothing that we keep. This site has no accounts, no analytics, no advertising and no tracking, and it sets no cookies.",
+            "Nothing about you that we keep. This site has no accounts, no advertising and no tracking, and it sets no cookies. It counts visits, saves, sign-ups and presses on its links by day and by the page or channel they came from; a count holds no name, address, identifier or anything else about you.",
             "Our host, Vercel, keeps standard server logs, such as your IP address and the page you asked for, so it can run the site and keep it safe."
           ]
         },
         {
           "heading": "The subscribe box",
           "body": [
-            "If you type your email address into the subscribe box, your browser sends it straight to Substack to fill in its subscribe form. This site never receives it or stores it."
+            "If you type your email address into the subscribe box, this site passes it straight to Substack to fill in its subscribe form and keeps no copy."
           ]
         },
         {

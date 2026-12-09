@@ -8,7 +8,8 @@ import { storyPath } from '@/lib/desks'
 import { ROOM_IMAGE, DEFAULT_IMAGE, roomImage } from '@/lib/room-images'
 import { Pac } from '../Pac'
 import { Picture } from './Story'
-import { SubscribeForm, OPEN_SUBSCRIBE } from './Subscribe'
+import { SubscribeForm, MembersLine, OPEN_SUBSCRIBE } from './Subscribe'
+import { SITE } from '@/lib/content'
 import { GlanceButton } from '../Glance'
 import { useElastic } from '../elastic'
 import { Wordmark } from '../Wordmark'
@@ -303,7 +304,7 @@ export function CardsEdition({
       <div className="k-fade" aria-hidden="true" />
       <button className="k-fab" type="button" onClick={() => setOpen({ kind: 'bf' })}>
         <Pac />
-        Brain Food
+        {SITE.brainFood.short}
       </button>
 
       <div className={'k-scrim' + (open ? ' on' : '')} onClick={close} aria-hidden="true" />
@@ -383,17 +384,18 @@ export function CardsEdition({
 
       <section ref={bfPanel} className={'k-top' + (open?.kind === 'bf' ? ' on' : '')} role="dialog" aria-modal="true" aria-labelledby="k-bf-h" aria-hidden={open?.kind !== 'bf'}>
         <div className="k-top-bar">
-          <span className="k-top-k"><Pac className="pac-sm" /> Every Saturday</span>
+          <span className="k-top-k"><Pac className="pac-sm" /> {SITE.brainFood.when}</span>
           <button type="button" className="k-x" aria-label="Close" onClick={close}>
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round" />
             </svg>
           </button>
         </div>
-        <h2 id="k-bf-h" className="k-bf-h">Brain Food: Weekly Digest</h2>
-        <p className="k-bf-p">The week's best, in one email every Saturday. Free, and nothing else lands in your inbox.</p>
+        <h2 id="k-bf-h" className="k-bf-h">{SITE.brainFood.name}</h2>
+        <p className="k-bf-p">{SITE.brainFood.sheet}</p>
         {open?.kind === 'bf' && <SubscribeForm tone="dark" />}
-        <div className="k-bf-week" aria-label={THIS_WEEK + ' in Brain Food: Weekly Digest'}>
+        <MembersLine className="k-bf-p" />
+        <div className="k-bf-week" aria-label={THIS_WEEK + ' in ' + SITE.brainFood.name}>
           {three.map((s) => (
             <span key={s.item.id} className="k-bf-q">
               <Thumb src={pictureOf(s)} fallback={roomImage(s.item.subsector)} size={48} />

@@ -1,5 +1,6 @@
 import Edition from '@/components/edition/Edition'
 import { Splash } from '@/components/Splash'
+import { Tally } from '@/components/Tally'
 import { loadEdition, fixturePieces } from '@/lib/hub'
 import { latestPosts, postKey } from '@/lib/rss'
 
@@ -37,6 +38,7 @@ export default async function Page() {
   return (
     <>
       <Splash />
+      <Tally />
       <Edition {...edition} pieces={pieces} own={ownPick(pieces, edition.snapshot)} days={(dates || []).slice(0, 14)} />
     </>
   )
