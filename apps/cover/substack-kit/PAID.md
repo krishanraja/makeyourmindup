@@ -80,7 +80,7 @@ You're one of a handful of people paying for a publication where every word is f
 
 Every paid plan:
 
-- The diagrams and artifacts from every piece, as files you can take and reuse, at makeyourmindup.ai/members with the code [MEMBERS CODE].
+- The diagrams and artifacts from our pieces, as files you can take and reuse, at makeyourmindup.ai/members with the code [MEMBERS CODE].
 - The audio editions.
 - One brain module of your choice: a small piece of working software that checks a number, a board update or an email against your own files before you rely on it.
 

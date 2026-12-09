@@ -3,6 +3,7 @@
 import { afterEach, beforeEach, describe, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { POST } from '../app/api/tally/route'
+import { GET as beat } from '../app/api/beat/route'
 import { dayOf, fromOf, isCrawler, recordCount, srcOf, summarise, tallyToken, tokenFresh, type Row } from '../lib/tally'
 
 const SECRET = 'an-invented-secret-for-tests-only'
@@ -31,7 +32,7 @@ beforeEach(() => {
 })
 afterEach(() => {
   globalThis.fetch = realFetch
-  for (const k of ['TALLY_SECRET', 'MYM_COUNTER_URL', 'MYM_COUNTER_KEY', 'MYM_COUNTER_APIKEY']) {
+  for (const k of ['TALLY_SECRET', 'MYM_COUNTER_URL', 'MYM_COUNTER_KEY', 'MYM_COUNTER_APIKEY', 'CRON_SECRET']) {
     if (saved[k] === undefined) delete process.env[k]; else process.env[k] = saved[k]
   }
 })
@@ -79,9 +80,33 @@ describe('the tally route', () => {
   })
 })
 
+describe('the daily beat', () => {
+  const CRON = 'an-invented-cron-secret-for-tests'
+  const call = (auth?: string) => beat(new Request('https://www.makeyourmindup.ai/api/beat', { headers: auth ? { authorization: auth } : {} }))
+  test('the cron with its secret adds one beat, from mym and src cron', async () => {
+    process.env.CRON_SECRET = CRON
+    const res = await call(`Bearer ${CRON}`)
+    assert.equal(res.status, 200)
+    assert.equal(calls.length, 1)
+    assert.deepEqual(JSON.parse(String(calls[0].init.body)), { p_event: 'beat', p_from: 'mym', p_src: 'cron' })
+  })
+  test('anyone else is refused, and with no secret set nothing is counted', async () => {
+    process.env.CRON_SECRET = CRON
+    assert.equal((await call()).status, 401)
+    assert.equal((await call('Bearer not-the-secret')).status, 401)
+    delete process.env.CRON_SECRET
+    assert.equal((await call('Bearer ')).status, 503)
+    assert.equal(calls.length, 0)
+  })
+  test('a page can never post a beat', async () => {
+    assert.equal((await post({ event: 'beat', from: 'mym', src: 'cron', token: today() })).status, 400)
+    assert.equal(calls.length, 0)
+  })
+})
+
 describe('the counter rules', () => {
   test('from is one of the shared set; src is a short lower-case slug', () => {
-    for (const f of ['mym', 'mm', 'ctrl', 'ask', 'bf', 'li', 'ig', 'fb', 'yt', 'tt', 'welcome']) assert.equal(fromOf(f), f)
+    for (const f of ['mym', 'mm', 'ctrl', 'ask', 'bf', 'li', 'ig', 'fb', 'yt', 'tt', 'sn', 'welcome']) assert.equal(fromOf(f), f)
     assert.equal(fromOf('x'), 'mym'); assert.equal(fromOf(undefined), 'mym')
     assert.equal(srcOf('members'), 'members'); assert.equal(srcOf('a'.repeat(33)), 'none'); assert.equal(srcOf('Saved'), 'none')
   })
@@ -102,23 +127,34 @@ describe('the counter rules', () => {
 
 describe('reading the counts back', () => {
   const row = (day: string, n: number, event = 'visit', from_door = 'mym', src = 'none'): Row => ({ day, event, from_door, src, n })
-  test('a day with no row is missing; the first week is early, never suspect', () => {
-    const rows = [row('2026-12-01', 40), row('2026-12-02', 35), row('2026-12-04', 50), row('2026-12-04', 2, 'signup', 'li', 'week-post')]
+  const beat = (day: string) => row(day, 1, 'beat', 'mym', 'cron')
+  test('a day with no beat is missing; the first week is early, never suspect', () => {
+    const rows = [beat('2026-12-01'), beat('2026-12-02'), beat('2026-12-04'), row('2026-12-01', 40), row('2026-12-02', 35), row('2026-12-03', 9), row('2026-12-04', 50), row('2026-12-04', 2, 'signup', 'li', 'week-post')]
     const s = summarise(rows, 4, '2026-12-04')
+    // 3 Dec has visits but no beat: the counter's own proof is missing, so the day is not judged complete.
     assert.deepEqual(s.days.map((d) => d.flag), ['early', 'early', 'missing', 'early'])
     assert.equal(s.missing, 1); assert.equal(s.suspect, 0)
-    assert.equal(s.visits, 125); assert.equal(s.signups, 2)
+    assert.equal(s.visits, 134); assert.equal(s.signups, 2)
+    // The beat is the counter's own row, never a reader: it is in no total.
+    assert.equal(s.byEvent.beat, undefined); assert.equal(s.days[0].total, 40)
     assert.deepEqual(s.byFrom.li, { signup: 2 })
     assert.deepEqual(s.bySrc['week-post'], { signup: 2 })
   })
+  test('a quiet day with a beat is zero, never missing', () => {
+    const rows = [beat('2026-12-01'), beat('2026-12-02'), row('2026-12-01', 4)]
+    const s = summarise(rows, 2, '2026-12-02')
+    assert.deepEqual(s.days.map((d) => [d.flag, d.visits]), [['early', 4], ['early', 0]])
+    assert.equal(s.missing, 0)
+  })
   test('a day above 10 times its 7-day median is suspect', () => {
     const rows = Array.from({ length: 14 }, (_, i) => row(dayOf(new Date(Date.UTC(2026, 10, 20 + i))), 30))
+    for (let i = 0; i < 16; i++) rows.push(beat(dayOf(new Date(Date.UTC(2026, 10, 20 + i)))))
     rows.push(row('2026-12-04', 301), row('2026-12-05', 299))
     const s = summarise(rows, 2, '2026-12-05')
     assert.deepEqual(s.days.map((d) => d.flag), ['suspect', 'ok'])
   })
   test('clicks add up every go event', () => {
-    const s = summarise([row('2026-12-04', 3, 'go:upgrade', 'mym', 'members'), row('2026-12-04', 2, 'go:subscribe', 'mm', 'talk')], 1, '2026-12-04')
+    const s = summarise([beat('2026-12-04'), row('2026-12-04', 3, 'go:upgrade', 'mym', 'members'), row('2026-12-04', 2, 'go:subscribe', 'mm', 'talk')], 1, '2026-12-04')
     assert.equal(s.clicks, 5)
   })
 })

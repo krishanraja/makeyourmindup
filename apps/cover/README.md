@@ -79,6 +79,7 @@ unknown, never a pass.
   `state`. Mindmake's Read line and CTRL's /start read it and show their Brain Food link only while `sending` is true.
 - `npm run check-sending` prints the verdict (exit 0 sending, 1 late or none, 2 unknown). `--file` judges an exported
   archive answer, `--json` prints the publication.json body, `--out` writes it.
-- `.github/workflows/send-gate.yml` turns a pull request red while Brain Food is not sending, but only when the pull
-  request builds a feature: the files named in `lib/send-gate.ts`, or a new mount of Ask or Listen. Any other pull
-  request passes at once. There is no label or other bypass; the way to green is to send Brain Food.
+- The `brain-food-sent` job in `.github/workflows/check.yml` turns a pull request's Check red while Brain Food is not
+  sending, but only when the pull request builds a feature: the files named in `lib/send-gate.ts`, or a new mount of
+  Ask or Listen. Any other pull request passes at once. It is in Check, the workflow the stray guard merges on, so a
+  held pull request is never merged as green. There is no label or other bypass; the way to green is to send Brain Food.

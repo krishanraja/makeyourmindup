@@ -1,3 +1,4 @@
+import { BRAIN_FOOD_PREFIX, isBrainFood } from './brain-food'
 import { CONFIG } from './content'
 import { readArchive } from './rss'
 
@@ -7,7 +8,7 @@ import { readArchive } from './rss'
 // the newest one is 7 days old or less. An archive that cannot be read, or that answers with no posts at all, is
 // unknown, never a pass: missing evidence holds the gate the same way a late edition does.
 
-export const BRAIN_FOOD_PREFIX = 'Brain Food: '
+export { BRAIN_FOOD_PREFIX }
 export const MAX_AGE_DAYS = 7
 export const ARCHIVE_LIMIT = 50
 const DAY = 86_400_000
@@ -27,8 +28,6 @@ export type Sending = {
 export function archiveUrl(): string {
   return `${CONFIG.substackUrl}/api/v1/archive?sort=new&limit=${ARCHIVE_LIMIT}`
 }
-
-const isBrainFood = (title: string) => title.startsWith(BRAIN_FOOD_PREFIX)
 
 /** The verdict on one archive answer. raw is the archive's JSON; read is false when the archive did not answer. */
 export function judge(raw: unknown, now: Date, read = true): Sending {

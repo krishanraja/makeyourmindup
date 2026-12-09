@@ -59,6 +59,13 @@ describe('videos', () => {
     assert.equal(select(posts, readCatalogue(catalogue([{ article_url: posts[1].link, video: null, short: null }])), 3)[1].video, undefined)
     assert.equal(select(posts, readCatalogue(catalogue([{ article_url: posts[1].link, video: { url: 'https://www.youtube.com/watch?v=CCCCCCCCCCC', id: 'CCCCCCCCCCC' }, short: null }])), 3)[1].video?.id, 'CCCCCCCCCCC')
   })
+  test('Brain Food, the Saturday email, never takes a piece\'s slot', () => {
+    const withEmail = readArchive({ posts: [post('brain-food-12-dec', '2026-12-12T13:00:00Z', { title: 'Brain Food: Who signs off the AI?' }), ...[post('a', '2026-11-09T17:31:17Z'), post('b', '2026-11-06T17:00:00Z')]] })
+    assert.deepEqual(select(withEmail, new Map(), 3).map(p => p.title), ['Title a', 'Title b'])
+    // A piece that only mentions Brain Food in its title is still a piece.
+    const piece = readArchive({ posts: [post('c', '2026-12-10T13:00:00Z', { title: 'Why Brain Food: a note' })] })
+    assert.equal(select(piece, new Map(), 3).length, 1)
+  })
   test('addresses match whatever their casing, slash or query', () => {
     assert.equal(postKey('https://Home.makeyourmindup.ai/p/a/?utm=1'), postKey('https://home.makeyourmindup.ai/p/a'))
   })

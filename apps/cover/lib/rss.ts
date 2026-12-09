@@ -1,3 +1,4 @@
+import { isBrainFood } from './brain-food'
 import { CONFIG } from './content'
 
 export type Video = { url: string; id: string }
@@ -94,6 +95,8 @@ export function select(posts: Post[], videos: Map<string, Entry>, limit: number)
     // Articles only. Krish posted each piece's video on Substack too, titled "VIDEO: ..." (2026-10-07: "I updated some
     // of the titles on my Substack posts to distinguish between video and article"); those took the newsstand's slots.
     .filter(p => !/^video\s*:/i.test(p.title))
+    // Nor Brain Food, the Saturday email, which goes out on Substack as a post of its own: it is not a piece.
+    .filter(p => !isBrainFood(p.title))
     .filter(p => p.title && p.link && new Date(p.date).getTime() >= since)
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     .slice(0, limit)
@@ -121,7 +124,7 @@ async function archivePosts(enough: number): Promise<Post[]> {
     const raw = await twice(() => getJson(`${CONFIG.archiveApi}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`)) as { nextCursor?: string }
     out.push(...readArchive(raw))
     cursor = raw?.nextCursor
-    if (!cursor || out.filter(p => !/^video\s*:/i.test(p.title)).length >= enough) break
+    if (!cursor || out.filter(p => !/^video\s*:/i.test(p.title) && !isBrainFood(p.title)).length >= enough) break
   }
   return out
 }

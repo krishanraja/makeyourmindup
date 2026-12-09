@@ -71,7 +71,7 @@ describe('the members code', () => {
 
 describe('the members line', () => {
   test('site.json holds it once, with the agreed words and the /go exit', () => {
-    assert.equal(site.membersLine.text, 'Members get the working files behind every piece.')
+    assert.equal(site.membersLine.text, 'Members get the working files behind our pieces.')
     const href = new URL(site.membersLine.href, 'https://www.makeyourmindup.ai')
     assert.equal(href.pathname, '/go/upgrade')
     assert.equal(href.searchParams.get('from'), 'mym')

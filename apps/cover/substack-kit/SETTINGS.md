@@ -73,7 +73,7 @@ Brain Food: the week's best, in one email every Saturday. Free.
 ## 9. Gift message
 
 ```
-A gift of makeyourmindup: the AI stories that change how work is made, sold and paid for, each taken apart why by why. Every written piece is free; a paid plan adds the working files behind every piece.
+A gift of makeyourmindup: the AI stories that change how work is made, sold and paid for, each taken apart why by why. Every written piece is free; a paid plan adds the working files behind our pieces.
 ```
 
 ## 11. Pending: the perks that are not delivered yet
@@ -126,7 +126,7 @@ The founding paragraph stays as it is in `PAID.md`.
 Settings, Emails, the footer for free subscribers:
 
 ```
-Paid members get the working files behind every piece and a brain module. Upgrade any time.
+Paid members get the working files behind our pieces. Upgrade any time.
 ```
 
 `content/members.json`, the second line under "Also included":

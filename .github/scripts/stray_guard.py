@@ -10,6 +10,7 @@ Run every hour by .github/workflows/stray-guard.yml. For every branch except the
 - its pull request is a draft not touched for DRAFT_HOURS: it is marked ready;
 - a ready pull request whose CI is green at its head commit is merged; with no CI run yet, CI is started where the
   repository allows it (workflow_dispatch);
+- a pull request labelled `keep` is never marked ready or merged: it waits on Krish (the Krish canon's merge rule);
 - anything still open after that (red CI, a conflict, a draft still young) is listed in one issue, "Stray branches
   and pull requests", which is closed when nothing is left.
 
@@ -60,6 +61,11 @@ def ci_state(sha):
     return 'success' if all(r['conclusion'] == 'success' for r in runs) else 'failure'
 
 
+def kept(pr):
+    """True when the pull request carries the label keep, which no automation merges past."""
+    return any((label.get('name') or '').lower() == 'keep' for label in pr.get('labels') or [])
+
+
 def act(note, *args):
     print(('would: ' if DRY else 'do: ') + note)
     if not DRY and args:
@@ -82,7 +88,7 @@ def main():
             continue
         last = cmp['last'] or NOW.isoformat()
         prs = json.loads(gh('pr', 'list', '-R', REPO, '--head', name, '--state', 'all', '--json',
-                            'number,state,isDraft,updatedAt,headRefOid,mergedAt,isCrossRepository'))
+                            'number,state,isDraft,updatedAt,headRefOid,mergedAt,isCrossRepository,labels'))
         prs = [p for p in prs if not p['isCrossRepository']]
         open_prs = [p for p in prs if p['state'] == 'OPEN']
         if not open_prs:
@@ -104,12 +110,15 @@ def main():
                 left.append(f'- `{name}`: no pull request yet ({cmp["ahead_by"]} commits)')
                 continue
             open_prs = json.loads(gh('pr', 'list', '-R', REPO, '--head', name, '--state', 'open', '--json',
-                                     'number,isDraft,updatedAt,headRefOid') or '[]')
+                                     'number,isDraft,updatedAt,headRefOid,labels') or '[]')
             if not open_prs:
                 left.append(f'- `{name}`: a pull request could not be opened ({(out or "").strip()[:120]})')
                 continue
         pr = open_prs[0]
         num = pr['number']
+        if kept(pr):
+            left.append(f'- #{num} `{name}`: labelled keep, waits on Krish')
+            continue
         if pr['isDraft']:
             if age_hours(pr['updatedAt']) < DRAFT_HOURS:
                 left.append(f'- #{num} `{name}`: draft, touched {age_hours(pr["updatedAt"]):.0f} h ago')

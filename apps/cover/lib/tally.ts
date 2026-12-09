@@ -6,14 +6,18 @@
 //
 // Shared contract with Mindmake and CTRL (the plan approved on 8 Dec 2026): from= names the door or channel a
 // reader came from, src= names the surface. Only these values travel; anything else is counted as from=mym, src=none.
+// src is open by design: Growth's counted route puts one post key in it per post (growth-makeyourmindup
+// specs/subscribe-route.json), so the shape is checked here and the database caps a day at 500 rows, filing any new
+// src past that under overflow. sn is Substack Notes, the door Growth's counted route names for it.
 import { createHmac, timingSafeEqual } from 'node:crypto'
 
 /** The doors and channels a reader can come from. The database refuses any other. */
-export const FROM = ['mym', 'mm', 'ctrl', 'ask', 'bf', 'li', 'ig', 'fb', 'yt', 'tt', 'welcome'] as const
+export const FROM = ['mym', 'mm', 'ctrl', 'ask', 'bf', 'li', 'ig', 'fb', 'yt', 'tt', 'sn', 'welcome'] as const
 export type From = (typeof FROM)[number]
 
-/** Every event the database admits. q_open is reserved for the week's question card (Build 5). */
-export const EVENTS = ['visit', 'save', 'signup', 'q_open', 'go:upgrade', 'go:subscribe', 'go:ctrl-start'] as const
+/** Every event the database admits. beat is the site's own daily proof that the counter wrote (app/api/beat, run by
+ *  a Vercel cron), so a quiet day with no reader is never read as a day the counter was down. q_open is reserved for the week's question card (Build 5). */
+export const EVENTS = ['visit', 'save', 'signup', 'q_open', 'beat', 'go:upgrade', 'go:subscribe', 'go:ctrl-start'] as const
 export type TallyEvent = (typeof EVENTS)[number]
 
 /** The events a page may post to /api/tally. A sign-up and a /go click are counted by the server only. */
@@ -97,7 +101,8 @@ const addDays = (day: string, n: number) => dayOf(new Date(Date.parse(day + 'T00
 
 /**
  * The last `days` days up to and including `today`, from rows that may reach back further (the read asks for 7 more,
- * so each day has its 7-day median). A day with no row at all is missing. A day whose visits are more than 10 times
+ * so each day has its 7-day median). A day with no beat is missing: the counter did not write that day, so its
+ * counts are unknown. A day with a beat and no other row is a quiet day, counted as zero. A day whose visits are more than 10 times
  * the median of the 7 days before it is suspect. A day without 7 days of the counter's life before it is early: it
  * is shown but not judged, so the first week is never called suspect for having no history.
  */
@@ -105,7 +110,12 @@ export function summarise(rows: readonly Row[], days: number, today: string) {
   const first = rows.reduce<string | null>((a, r) => (a === null || r.day < a ? r.day : a), null)
   const visitsOn = new Map<string, number>()
   const totalOn = new Map<string, number>()
+  const beatOn = new Set<string>()
   for (const r of rows) {
+    if (r.event === 'beat') {
+      beatOn.add(r.day)
+      continue
+    }
     totalOn.set(r.day, (totalOn.get(r.day) || 0) + r.n)
     if (r.event === 'visit') visitsOn.set(r.day, (visitsOn.get(r.day) || 0) + r.n)
   }
@@ -116,7 +126,7 @@ export function summarise(rows: readonly Row[], days: number, today: string) {
     const visits = visitsOn.get(day) || 0
     const total = totalOn.get(day) || 0
     let flag: DayLine['flag'] = 'ok'
-    if (!totalOn.has(day)) flag = 'missing'
+    if (!beatOn.has(day)) flag = 'missing'
     else if (!first || addDays(first, 7) > day) flag = 'early'
     else {
       const before = Array.from({ length: 7 }, (_, k) => visitsOn.get(addDays(day, -(k + 1))) || 0)
@@ -124,7 +134,7 @@ export function summarise(rows: readonly Row[], days: number, today: string) {
     }
     lines.push({ day, visits, total, flag })
   }
-  const inRange = rows.filter((r) => r.day >= start && r.day <= today)
+  const inRange = rows.filter((r) => r.day >= start && r.day <= today && r.event !== 'beat')
   const byEvent: Record<string, number> = {}
   const byFrom: Record<string, Record<string, number>> = {}
   const bySrc: Record<string, Record<string, number>> = {}

@@ -1,4 +1,4 @@
-// Which pull requests the send gate holds (.github/workflows/send-gate.yml). Ship before build: while Brain Food is
+// Which pull requests the send gate holds (the brain-food-sent job in .github/workflows/check.yml). Ship before build: while Brain Food is
 // not sending, a pull request that builds a reader feature shows red. The gate is scoped to a named list of feature
 // files, never whole folders, so repair builds (the counter, honest copy, this gate) are never blocked by it. There is
 // no label or other bypass: the one way to turn a held pull request green is to send Brain Food.

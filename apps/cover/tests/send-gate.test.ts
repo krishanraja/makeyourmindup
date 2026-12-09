@@ -1,5 +1,5 @@
 // The send gate and the one "Brain Food sent" value (lib/sending.ts, lib/send-gate.ts, scripts/check-sending.mjs,
-// app/.well-known/publication.json/route.ts, .github/workflows/send-gate.yml). Run: npm test.
+// app/.well-known/publication.json/route.ts, the brain-food-sent job in .github/workflows/check.yml). Run: npm test.
 import { describe, test, afterEach } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs'
@@ -180,7 +180,7 @@ describe('which pull requests the gate holds (lib/send-gate.ts)', () => {
   })
 
   test('this gate itself is not blocked by itself', () => {
-    const files = ['.github/workflows/send-gate.yml', 'apps/cover/lib/sending.ts', 'apps/cover/lib/send-gate.ts', 'apps/cover/scripts/check-sending.mjs', 'apps/cover/app/.well-known/publication.json/route.ts', 'apps/cover/tests/send-gate.test.ts']
+    const files = ['.github/workflows/check.yml', 'apps/cover/lib/sending.ts', 'apps/cover/lib/send-gate.ts', 'apps/cover/scripts/check-sending.mjs', 'apps/cover/app/.well-known/publication.json/route.ts', 'apps/cover/tests/send-gate.test.ts']
     assert.equal(gated({ files }).gated, false)
   })
 
@@ -221,16 +221,26 @@ describe('which pull requests the gate holds (lib/send-gate.ts)', () => {
     assert.deepEqual(addedLines(patch), { 'apps/cover/app/page.tsx': ['      <Ask items={i} />'] })
   })
 
-  test('the workflow runs on every feature file, has no bypass, and calls the gate with the pull request range', () => {
-    const yml = readFileSync(join(__dirname, '../../../.github/workflows/send-gate.yml'), 'utf8')
-    const paths = [...yml.matchAll(/^\s+- '([^']+)'$/gm)].map((m) => m[1].replace(/\\([[\]])/g, '$1'))
-    for (const f of FEATURE_FILES) assert.ok(paths.includes(f), `send-gate.yml paths miss ${f}`)
-    // GitHub reads [ ] as a character class: the desk folder's brackets must be escaped to match the real path.
-    assert.match(yml, /apps\/cover\/app\/\\\[desk\\\]\/feed\.xml\/\*\*/)
-    assert.doesNotMatch(yml.replace(/^\s*#.*$/gm, ''), /label|continue-on-error|\bif:/i)
-    assert.match(yml, /pull_request\.base\.sha/)
-    assert.match(yml, /pull_request\.head\.sha/)
-    assert.match(yml, /check-sending -- --gate "\$BASE_SHA" --head "\$HEAD_SHA"/)
+  test('the gate is a job in Check, runs on every pull request, has no bypass, and calls the gate with the pull request range', () => {
+    // In Check, the workflow the stray guard merges on, so a held pull request can never be merged as green.
+    const yml = readFileSync(join(__dirname, '../../../.github/workflows/check.yml'), 'utf8')
+    assert.match(yml, /^name: Check$/m)
+    // Every pull request, with no paths filter to let a feature through unread.
+    const on = yml.slice(yml.indexOf('\non:'), yml.indexOf('\njobs:'))
+    assert.match(on, /pull_request:/)
+    assert.doesNotMatch(on, /paths/)
+    const job = yml.slice(yml.indexOf('\n  brain-food-sent:'))
+    assert.ok(job.length > 20, 'check.yml has no brain-food-sent job')
+    const code = job.replace(/^\s*#.*$/gm, '')
+    assert.doesNotMatch(code, /label|continue-on-error/i)
+    // Its one condition: a pull request (a push to main has no range to read).
+    assert.deepEqual([...code.matchAll(/\bif:\s*(.*)$/gm)].map((m) => m[1].trim()), ["github.event_name == 'pull_request'"])
+    assert.match(job, /fetch-depth: 0/)
+    assert.match(job, /pull_request\.base\.sha/)
+    assert.match(job, /pull_request\.head\.sha/)
+    assert.match(job, /check-sending -- --gate "\$BASE_SHA" --head "\$HEAD_SHA"/)
+    // With no paths filter, every named feature file reaches the gate, and the gate holds each one.
+    for (const f of FEATURE_FILES) assert.ok(gated({ files: [f.replace(/\/\*\*$/, '/page.tsx')] }).gated, f)
   })
 })
 

@@ -37,3 +37,30 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
+  # The send gate. Ship before build: a pull request that builds a reader feature shows red while the last Brain Food
+  # is more than 7 days old, or while Substack's archive cannot be read (unknown is never a pass). It runs on every
+  # pull request; check-sending.mjs --gate reads the diff and passes at once unless it builds a feature (the files
+  # apps/cover/lib/send-gate.ts names, or a new mount of Ask or Listen). It lives in this workflow so that "Check",
+  # the one the stray guard merges on, goes red. There is no label or other bypass; the one way to green is to send
+  # Brain Food. It does not run on a push to main, which has no pull request range to read.
+  brain-food-sent:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/cover
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Install
+        run: npm ci
+      - name: Brain Food sent in the last 7 days
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: npm run check-sending -- --gate "$BASE_SHA" --head "$HEAD_SHA"

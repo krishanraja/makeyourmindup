@@ -4,9 +4,10 @@
 //   npm run tally -- --days 7 --file rows.json  the same, from an exported list of rows
 //   npm run tally -- --days 7 --json           the summary as JSON
 //
-// A live read needs MYM_COUNTER_URL and MYM_TALLY_READ_KEY in your own shell: a key that can read the table, kept on
-// your machine and never in Vercel. Without them, and with no --file, it prints NOT READ and exits 2: unknown, never
-// zero. It exits 1 when a day in the range has no row or is suspect, so the seven-day test can be read by its code.
+// A live read needs MYM_COUNTER_URL and MYM_TALLY_READ_KEY in your own shell: a key for the role mym_site_reader,
+// which can select the counts and nothing else (never the service key), kept on your machine and never in Vercel.
+// Without them, and with no --file, it prints NOT READ and exits 2: unknown, never zero. It exits 1 when a day in the
+// range has no beat (the counter did not write that day) or is suspect, so the seven-day test can be read by its code.
 import { readFile } from 'node:fs/promises'
 import * as tally from '../lib/tally.ts'
 
@@ -63,6 +64,6 @@ if (flag('json')) {
   for (const [src, counts] of Object.entries(s.bySrc).sort()) console.log(`  ${src}: ${line(counts)}`)
   console.log('\nBy day (visits, all events, flag):')
   for (const d of s.days) console.log(`  ${d.day}  ${String(d.visits).padStart(5)}  ${String(d.total).padStart(5)}  ${d.flag}`)
-  console.log(`\nDays with no row: ${s.missing} of ${days}. Suspect days: ${s.suspect}.`)
+  console.log(`\nDays the counter did not write (no beat): ${s.missing} of ${days}. Suspect days: ${s.suspect}.`)
 }
 process.exit(s.missing || s.suspect ? 1 : 0)
