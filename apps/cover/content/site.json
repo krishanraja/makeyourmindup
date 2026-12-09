@@ -183,5 +183,34 @@
       }
     },
     "privacy": "If you press Keep these in your Brain in the Saved sheet, the link it opens carries a short identifier for each thing you saved, the desk you chose and a tag saying it came from this site, and nothing else: no headline, address or anything about you. The site it opens keeps them in your account there. This site keeps no copy."
+  },
+  "myDesks": {
+    "why": "My desks, Follow this desk, Ask about this week and Listen (lib/my-desks.ts, Build 6), drawn only while NEXT_PUBLIC_MY_DESKS is 1. Product chrome, never editorial.",
+    "pick": "Choose up to three industries",
+    "pickNote": "Your first choice leads today's three.",
+    "all": "All industries",
+    "follow": {
+      "heading": "Follow this desk",
+      "add": "Add to my desks",
+      "added": "On your desks",
+      "full": "You follow three desks. Remove one on the front page to add this one.",
+      "feed": "This desk's feed",
+      "feedNote": "Paste it into any feed reader. It has every {subject} story from the last 14 editions.",
+      "email": "Or get Brain Food, the week's stories in one email on Saturday.",
+      "archiveHeading": "Follow a desk",
+      "archiveNote": "Each industry has its own page and its own feed.",
+      "feedShort": "Feed"
+    },
+    "ask": {
+      "heading": "Ask about this week",
+      "sub": "Answers come only from the last seven editions: one line for each story, with its source.",
+      "none": "This week's stories do not answer that question.",
+      "label": "Your question"
+    },
+    "listen": {
+      "label": "Listen to today's three",
+      "unavailable": "Audio is unavailable in this browser."
+    },
+    "privacy": "While the page lets you choose your desks and ask about the week, it also counts how many desks a reader chose and whether a question found an answer. The question itself is never sent; it stays in your browser."
   }
 }

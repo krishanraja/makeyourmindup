@@ -12,7 +12,7 @@ import { readFile } from 'node:fs/promises'
 import * as tally from '../lib/tally.ts'
 
 // lib/tally.ts loads as CommonJS here (this package is not type: module), so its exports arrive on default.
-const { dayOf, qTest, summarise } = tally.default ?? tally
+const { dayOf, desksCounts, desksTest, qTest, summarise } = tally.default ?? tally
 
 const args = process.argv.slice(2)
 const flag = (name) => {
@@ -60,6 +60,9 @@ if (flag('json')) {
   console.log(`Visits ${s.visits}. Saves ${s.saves}. Sign-ups ${s.signups}. Clicks through /go ${s.clicks}.`)
   console.log(`The question card (/q): ${s.qOpens} opens, ${s.socialQOpens} from the social channels, which brought ${s.socialSignups} sign-ups.` +
     (days === 7 ? ` Seven-day test: ${qTest(s)}.` : ''))
+  const d = desksCounts(s)
+  console.log(`My desks: ${d.setters} desk choices, ${d.several} of them two or more desks; ${d.asked} questions asked, ${d.answered} answered; ${d.deskSignups} sign-ups from desk pages.` +
+    (days === 7 ? ` Seven-day test: ${desksTest(s)}.` : ''))
   console.log('\nBy from:')
   for (const [from, counts] of Object.entries(s.byFrom).sort()) console.log(`  ${from}: ${line(counts)}`)
   console.log('\nBy src:')

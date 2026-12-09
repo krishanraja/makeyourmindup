@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Desk, Item, Piece, Sector, Snapshot } from '@/lib/hub'
 import type { Story } from '@/lib/edition'
 import { recut, story as toStory, pieceStory, withPiece, type OwnPiece } from '@/lib/edition'
@@ -12,6 +12,7 @@ import { SubscribeForm, MembersLine, OPEN_SUBSCRIBE, openSubscribe } from './Sub
 import { SaveMark, SavedButton } from './Save'
 import { cardEntry } from '@/lib/saves'
 import { SITE } from '@/lib/content'
+import { MY_DESKS } from '@/lib/my-desks'
 import { GlanceButton } from '../Glance'
 import { useElastic } from '../elastic'
 import { Wordmark } from '../Wordmark'
@@ -65,6 +66,9 @@ export function CardsEdition({
   pieces,
   desk,
   select,
+  picks = [desk],
+  multi = false,
+  tools = null,
   own = null,
 }: {
   snapshot: Snapshot
@@ -72,6 +76,12 @@ export function CardsEdition({
   pieces: Piece[]
   desk: Desk
   select: (d: Desk) => void
+  /** The desks the reader holds, in the order chosen ("all" when none). One unless My desks is on (lib/my-desks.ts). */
+  picks?: Desk[]
+  /** My desks is on: the chips hold up to three desks, and a press adds or removes one. */
+  multi?: boolean
+  /** Listen and Ask about this week (components/edition/MyDesks.tsx), drawn under today's three while My desks is on. */
+  tools?: ReactNode
   own?: { piece: OwnPiece; at: number } | null
 }) {
   const [open, setOpen] = useState<Open>(null)
@@ -79,7 +89,8 @@ export function CardsEdition({
   const sheet = useRef<HTMLDivElement>(null)
   const mark = useRef<HTMLDivElement>(null)
 
-  const cut = recut(snapshot, desk, isFixture)
+  const cut = recut(snapshot, picks, isFixture)
+  const on = (k: string) => picks.includes(k as Desk)
   const labels = Object.fromEntries(snapshot.subsectors.map((r) => [r.key, r.label]))
   const three = withPiece([cut.lead, ...cut.things], own ? { story: pieceStory(own.piece, labels), at: own.at } : null)
   const shown = new Set(three.map((s) => s.item.id))
@@ -226,10 +237,10 @@ export function CardsEdition({
           <p className="k-intro-k">Today's edition</p>
           <h1 className="k-intro-d" id="k-day">{day(snapshot.edition_date, true)}</h1>
           <p className="k-intro-m">Creativity, AI and money, simplified.</p>
-          <h2 className="k-intro-l">Choose your industry</h2>
-          <div className="k-chips" role="group" aria-label="Choose your industry">
+          <h2 className="k-intro-l">{multi ? MY_DESKS.pick : 'Choose your industry'}</h2>
+          <div className="k-chips" role="group" aria-label={multi ? MY_DESKS.pick : 'Choose your industry'}>
           {[{ key: 'all', label: 'All industries' }, ...snapshot.subsectors].map((r) => (
-            <button key={r.key} type="button" className={'k-chip' + (desk === r.key ? '' : ' off')} aria-pressed={desk === r.key} onClick={() => select(r.key as Desk)}>
+            <button key={r.key} type="button" className={'k-chip' + (on(r.key) ? '' : ' off')} aria-pressed={on(r.key)} onClick={() => select(r.key as Desk)}>
               <i />
               {r.label}
             </button>
@@ -263,6 +274,7 @@ export function CardsEdition({
           </button>
         ))}
 
+        {tools}
         <WeekCards snapshot={snapshot} desk={desk} variant="phone" saves={!isFixture} />
 
         {rest.length > 0 && (
@@ -422,16 +434,19 @@ export function CardsEdition({
       <section ref={menuCard} className={'k-card k-menu' + (open?.kind === 'menu' ? ' on' : '')} role="dialog" aria-modal="true" aria-label="Industries and pages" aria-hidden={open?.kind !== 'menu'}>
         <Grab onClose={close} />
         <div className="k-card-body">
-          <h2 className="k-label">Choose your industry</h2>
+          <h2 className="k-label">{multi ? MY_DESKS.pick : 'Choose your industry'}</h2>
           {[{ key: 'all', label: 'All industries' }, ...snapshot.subsectors].map((r) => {
             const n = r.key === 'all' ? snapshot.items.length : snapshot.items.filter((s) => s.subsector === r.key).length
             return (
               <button
                 key={r.key}
                 type="button"
-                className={'k-mrow' + (desk === r.key ? ' on' : '')}
+                className={'k-mrow' + (on(r.key) ? ' on' : '')}
+                aria-pressed={multi ? on(r.key) : undefined}
                 onClick={() => {
                   select(r.key as Desk)
+                  // With My desks on, the menu stays open so a reader can hold several; All industries still closes it.
+                  if (multi && r.key !== 'all') return
                   close()
                   window.scrollTo({ top: 0 })
                 }}
@@ -446,7 +461,7 @@ export function CardsEdition({
                   <Thumb src={ROOM_IMAGE[r.key as Sector]} size={52} />
                 )}
                 <span className="k-nm">{r.label}</span>
-                <small>{desk === r.key ? 'Reading' : n + ' today'}</small>
+                <small>{on(r.key) ? 'Reading' : n + ' today'}</small>
               </button>
             )
           })}

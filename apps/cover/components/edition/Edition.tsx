@@ -1,12 +1,14 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { keys, type Desk, type Lens, type Piece, type Snapshot } from '@/lib/hub'
+import type { Desk, Lens, Piece, Sector, Snapshot } from '@/lib/hub'
 import { EditionMotion } from './EditionMotion'
 import { EditionLinks } from './EditionLinks'
 import { StoryList } from './StoryList'
 import { storyPath } from '@/lib/desks'
-import { recut, pieceStory, withPiece, type OwnPiece } from '@/lib/edition'
+import { recut, pieceStory, withPiece, type AskItem, type OwnPiece } from '@/lib/edition'
+import { chosen, deskLimit, loadDesks, myDesksOn, saveDesks, toggleDesk } from '@/lib/my-desks'
+import { DeskTools, useDeskSetCount } from './MyDesks'
 import { FullFeed } from './Reading'
 import { Pac } from '../Pac'
 import { Credit, Picture, Source } from './Story'
@@ -119,30 +121,41 @@ export default function Edition({
   dated = false,
   days = [],
   own = null,
+  week = [],
 }: {
   snapshot: Snapshot
   isFixture: boolean
   pieces: Piece[]
+  /** The last seven editions' stories for Ask about this week (lib/edition.ts weekItems). Empty while My desks is off. */
+  week?: AskItem[]
   dated?: boolean
   /** Dates with a published edition, newest first, for the week strip in At a glance. */
   days?: string[]
   /** The publication's own piece for today's three, and its place (lib/edition.ts ownPick). */
   own?: { piece: OwnPiece; at: number } | null
 }) {
-  const [desk, setDesk] = useState<Desk>('all'),
+  // The reader's desks (lib/my-desks.ts): one, as before, unless My desks is on, when up to three reorder today's three.
+  // Kept under mymu-desks, read from the old mymu-desk once. A dated edition opens on all industries, as it always has.
+  const multi = myDesksOn(),
+    limit = deskLimit(multi)
+  const [list, setList] = useState<Sector[]>([]),
     [feed, setFeed] = useState(false)
+  const desk: Desk = list[0] ?? 'all',
+    picks = chosen(list)
   const origin = useRef({ y: 0 })
+  const countDesks = useDeskSetCount()
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('mymu-desk')
-      if (!dated && keys.some((k) => k === saved)) setDesk(saved as Desk)
+      if (!dated) setList(loadDesks(localStorage, limit))
     } catch {}
-  }, [dated])
+  }, [dated, limit])
   function select(d: Desk) {
-    setDesk(d)
+    const next = toggleDesk(list, d, limit)
+    setList(next)
     try {
-      localStorage.setItem('mymu-desk', d)
+      saveDesks(localStorage, next)
     } catch {}
+    if (multi) countDesks(next.length)
   }
   function openFeed() {
     origin.current = { y: window.scrollY }
@@ -156,19 +169,22 @@ export default function Edition({
       window.scrollTo({ top: origin.current.y, behavior: 'instant' })
     })
   }, [])
-  const cut = recut(snapshot, desk, isFixture)
+  const cut = recut(snapshot, picks, isFixture)
   // Today's three: two news stories and one of the publication's own pieces, in the same card (Krish, 2 Dec 2026).
   const labels = Object.fromEntries(snapshot.subsectors.map((r) => [r.key, r.label]))
   const three = withPiece([cut.lead, ...cut.things], own ? { story: pieceStory(own.piece, labels), at: own.at } : null)
   const shown = new Set(three.map((s) => s.item.id))
   const remaining = snapshot.items.filter((n) => !shown.has(n.id))
-  const whyIn = cut.room ? cut.whyIn : 'across the creative industries'
+  const whyIn = cut.whyIn
   return (
     <>
     <SubscribeSheet />
     <SavedSheet />
     <Glance snapshot={snapshot} piece={pieces[0]} days={days} isFixture={isFixture} desk={desk} />
-    {!feed && <CardsEdition snapshot={snapshot} isFixture={isFixture} pieces={pieces} own={own} desk={desk} select={select} />}
+    {!feed && (
+      <CardsEdition snapshot={snapshot} isFixture={isFixture} pieces={pieces} own={own} desk={desk} select={select} picks={picks} multi={multi}
+        tools={multi ? <DeskTools three={three} dateLabel={dayLabel(snapshot.edition_date)} week={week} fixture={isFixture} /> : null} />
+    )}
     <div className="edition-page calm evening calm-desktop">
       {feed ? (
         <>
@@ -198,10 +214,11 @@ export default function Edition({
             </div>
           </header>
           <main className="c-wrap" id="today">
-            <Opener three={three} snapshot={snapshot} desk={desk} select={select} dateLabel={dayLabel(snapshot.edition_date)} />
+            <Opener three={three} snapshot={snapshot} desk={desk} select={select} dateLabel={dayLabel(snapshot.edition_date)} picks={picks} multi={multi} />
             {three.map((s, i) => (
               <Three key={s.item.id} story={s} n={i + 1} snapshot={snapshot} dated={!isFixture} whyIn={whyIn} />
             ))}
+            {multi && <DeskTools three={three} dateLabel={dayLabel(snapshot.edition_date)} week={week} fixture={isFixture} />}
             <WeekCards snapshot={snapshot} desk={desk} variant="desk" saves={!isFixture} />
             <section className="c-done" id="subscribe" aria-labelledby="doneH">
               <div>

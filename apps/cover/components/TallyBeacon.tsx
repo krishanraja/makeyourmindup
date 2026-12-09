@@ -8,7 +8,7 @@ let pageToken: string | null = null
 /** Post one count to /api/tally. The server checks the event, the token, from and src; counts only, no id. from is
  *  always the door the reader came in by (the page's ?from=); src is the page's ?src=, unless the count names the
  *  surface itself, as a save does (the card, the row, the Brain Food link). */
-export function sendTally(event: 'visit' | 'save' | 'q_open', token: string, src?: string) {
+export function sendTally(event: 'visit' | 'save' | 'q_open' | 'desk_set' | 'ask_answered', token: string, src?: string) {
   if (typeof navigator === 'undefined' || navigator.webdriver) return
   const q = new URLSearchParams(location.search)
   fetch('/api/tally', {
@@ -22,6 +22,12 @@ export function sendTally(event: 'visit' | 'save' | 'q_open', token: string, src
 /** One save, counted by the surface it was pressed on. Nothing at all where the counter is off. */
 export function countSave(src: string) {
   if (pageToken) sendTally('save', pageToken, src)
+}
+
+/** One My desks count (lib/my-desks.ts): desk_set with how many desks, ask_answered with whether an answer was found.
+ *  Never a desk name or a question. Nothing at all where the counter is off. */
+export function countEvent(event: 'desk_set' | 'ask_answered', src: string) {
+  if (pageToken) sendTally(event, pageToken, src)
 }
 
 /** One arrival per page load: a visit, or q_open on the week's question card, which names its own surface (src=q).

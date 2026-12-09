@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CONFIG, SITE } from '@/lib/content'
 import { handoffView } from '@/lib/handoff'
+import { loadDesks } from '@/lib/my-desks'
 import { noteDate, notesText, parseSaveId, saveSignupUrl, type SaveEntry, type Saveable } from '@/lib/saves'
 import { SubscribeForm } from './Subscribe'
 import { OPEN_SAVED, SaveGlyph, save, unsave, useSaves, type SavedMode } from './Save'
@@ -79,7 +80,7 @@ export function SavedSheet() {
 
   if (!mode) return null
   const notes = notesText(list, SITE.saves.notesHeading, CONFIG.siteUrl)
-  const keep = handoffView(list, { desks: [readDesk()] })
+  const keep = handoffView(list, { desks: readDesks() })
   async function copy() {
     try {
       await navigator.clipboard.writeText(notes)
@@ -178,13 +179,14 @@ export function SavedSheet() {
   )
 }
 
-/** The desk the reader chose on the edition (Edition.tsx keeps it), or nothing. lib/handoff.ts drops anything that is
- *  not a known desk, so "all" travels as nothing. */
-function readDesk(): string | null {
+/** The desks the reader chose on the edition (Edition.tsx keeps them, lib/my-desks.ts), in the order chosen, or none.
+ *  Up to three while My desks is on; they travel with the saves as the reader's first clusters. lib/handoff.ts drops
+ *  anything that is not a known desk, so "all" travels as nothing. */
+function readDesks(): string[] {
   try {
-    return localStorage.getItem('mymu-desk')
+    return loadDesks(localStorage)
   } catch {
-    return null
+    return []
   }
 }
 

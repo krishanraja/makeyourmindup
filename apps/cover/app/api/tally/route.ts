@@ -1,4 +1,5 @@
 import { CLIENT_EVENTS, fromOf, isCrawler, recordCount, srcOf, tallySecret, tokenFresh, type TallyEvent } from '@/lib/tally'
+import { myDesksOn } from '@/lib/my-desks'
 
 // The page beacon's one door to the counter (lib/tally.ts). It takes { event, from, src, token } and nothing else:
 // an event the pages may post, the token the server render embedded for today or yesterday, and the shared from and
@@ -20,7 +21,9 @@ export async function POST(request: Request) {
   }
   if (!(CLIENT_EVENTS as readonly unknown[]).includes(body.event)) return Response.json({ ok: false, reason: 'event' }, { status: 400 })
   const secret = tallySecret()
-  if (!secret || isCrawler(request.headers.get('user-agent')) || !tokenFresh(body.token, secret, new Date())) return quiet()
+  // My desks' counts (lib/my-desks.ts) are dropped while it is off, the same quiet answer as a count.
+  const dark = (body.event === 'desk_set' || body.event === 'ask_answered') && !myDesksOn()
+  if (dark || !secret || isCrawler(request.headers.get('user-agent')) || !tokenFresh(body.token, secret, new Date())) return quiet()
   await recordCount({ event: body.event as TallyEvent, from: fromOf(body.from), src: srcOf(body.src) })
   return quiet()
 }

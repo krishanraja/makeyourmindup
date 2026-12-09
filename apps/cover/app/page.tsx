@@ -6,8 +6,9 @@ import { latestPosts, postKey } from '@/lib/rss'
 
 import { pageMeta, publication } from '@/lib/discovery'
 import { SITE } from '@/lib/content'
-import { archiveDates, latestLead } from '@/lib/published'
-import { ownPick } from '@/lib/edition'
+import { archiveDates, latestLead, recentEditions } from '@/lib/published'
+import { ownPick, weekItems } from '@/lib/edition'
+import { myDesksOn } from '@/lib/my-desks'
 
 export const revalidate = 900
 
@@ -22,6 +23,10 @@ export async function generateMetadata() {
 // (it is labelled with its own date). The fallback never links to a dated page, because it has none.
 export default async function Page() {
   const [edition, posts, dates] = await Promise.all([loadEdition(), latestPosts(12).catch(() => []), archiveDates()])
+  // Ask about this week (Build 6) answers from the last seven editions; nothing is read or sent while My desks is off.
+  const week = myDesksOn()
+    ? weekItems([edition.snapshot, ...(await recentEditions().catch(() => []))], edition.snapshot.edition_date)
+    : []
   const catalogue = new Map(edition.snapshot.pieces.map((p) => [postKey(p.link), p]))
   const pieces = posts.length
     ? posts.map((p) => {
@@ -40,7 +45,7 @@ export default async function Page() {
     <>
       <Splash />
       <Tally />
-      <Edition {...edition} pieces={pieces} own={ownPick(pieces, edition.snapshot)} days={(dates || []).slice(0, 14)} />
+      <Edition {...edition} pieces={pieces} own={ownPick(pieces, edition.snapshot)} days={(dates || []).slice(0, 14)} week={week} />
     </>
   )
 }

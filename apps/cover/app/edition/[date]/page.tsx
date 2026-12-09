@@ -8,7 +8,9 @@ import { Tally } from '@/components/Tally'
 import { editionPath, fullDate } from '@/lib/desks'
 import { breadcrumbs, editionSchema, pageMeta, publication } from '@/lib/discovery'
 import { recut } from '@/lib/edition'
-import { archiveDates, datedEdition } from '@/lib/published'
+import { archiveDates, datedEdition, recentEditions } from '@/lib/published'
+import { weekItems } from '@/lib/edition'
+import { myDesksOn } from '@/lib/my-desks'
 import { latestPosts, withPosts } from '@/lib/rss'
 
 export const revalidate = 3600
@@ -38,12 +40,14 @@ export default async function Page({ params }: Props) {
   // The hub's pieces carry no summary or cover: Substack's own post fills them, and a Substack outage leaves the page as it was.
   const posts = await latestPosts(12).catch(() => [])
   const pieces = snapshot.pieces.length ? withPosts(snapshot.pieces, posts) : fixturePieces
+  // Ask about this week reads the seven days up to this edition (Build 6), only while My desks is on.
+  const week = myDesksOn() ? weekItems([snapshot, ...(await recentEditions().catch(() => []))], snapshot.edition_date) : []
   return <>
     <Tally />
     <StructuredData nodes={[
       breadcrumbs({ name: 'Edition archive', path: '/editions' }, { name: fullDate(date), path: editionPath(date) }),
       editionSchema(snapshot),
     ]} />
-    <Edition snapshot={snapshot} isFixture={false} pieces={pieces} own={ownPick(pieces, snapshot)} dated days={(await archiveDates() || []).slice(0, 14)} />
+    <Edition snapshot={snapshot} isFixture={false} pieces={pieces} own={ownPick(pieces, snapshot)} week={week} dated days={(await archiveDates() || []).slice(0, 14)} />
   </>
 }

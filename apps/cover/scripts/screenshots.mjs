@@ -12,7 +12,7 @@ async function pageAt(width, height) {
   const page = process.env.CHROME_CDP_URL ? await browser.contexts()[0].newPage() : await browser.newPage()
   await page.setViewportSize({ width, height })
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.addInitScript(() => localStorage.removeItem('mymu-desk'))
+  await page.addInitScript(() => (localStorage.removeItem('mymu-desk'), localStorage.removeItem('mymu-desks')))
   return page
 }
 async function discoveryShots() {

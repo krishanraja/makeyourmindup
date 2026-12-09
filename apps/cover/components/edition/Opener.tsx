@@ -6,6 +6,7 @@ import type { Story } from '@/lib/edition'
 import { roomImage } from '@/lib/room-images'
 import { Pac } from '../Pac'
 import { Picture } from './Story'
+import { DeskChips } from './MyDesks'
 import './opener.css'
 
 /**
@@ -21,12 +22,18 @@ export function Opener({
   desk,
   select,
   dateLabel,
+  picks = [desk],
+  multi = false,
 }: {
   three: Story[]
   snapshot: Snapshot
   desk: Desk
   select: (d: Desk) => void
   dateLabel: string
+  /** The desks the reader holds ("all" when none). One unless My desks is on (lib/my-desks.ts). */
+  picks?: Desk[]
+  /** My desks is on: chips that hold up to three desks take the place of the one-desk picker. */
+  multi?: boolean
 }) {
   const run = useRef<HTMLElement>(null)
   const stage = useRef<HTMLDivElement>(null)
@@ -156,17 +163,21 @@ export function Opener({
           <span className="op-k">{dateLabel}</span>
           <h2>Today&apos;s three stories</h2>
           <p>Each picked because it gives you an idea, another angle or a question to think about. We check the facts against the original source.</p>
-          <label className="c-for">
-            <span>Industry</span>
-            <select value={desk} onChange={(e) => select(e.target.value as Desk)} aria-label="Choose your industry">
-              <option value="all">All industries</option>
-              {snapshot.subsectors.map((r) => (
-                <option key={r.key} value={r.key}>
-                  {r.label}
-                </option>
-              ))}
-            </select>
-          </label>
+          {multi ? (
+            <DeskChips snapshot={snapshot} picks={picks} select={select} />
+          ) : (
+            <label className="c-for">
+              <span>Industry</span>
+              <select value={desk} onChange={(e) => select(e.target.value as Desk)} aria-label="Choose your industry">
+                <option value="all">All industries</option>
+                {snapshot.subsectors.map((r) => (
+                  <option key={r.key} value={r.key}>
+                    {r.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
         </div>
         <div className="op-cards">
           {three.map((s, i) => (
