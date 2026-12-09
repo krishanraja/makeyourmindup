@@ -10,7 +10,7 @@ import { readArchive } from './rss'
 
 export { BRAIN_FOOD_PREFIX }
 export const MAX_AGE_DAYS = 7
-export const ARCHIVE_LIMIT = 50
+export const ARCHIVE_LIMIT = 25
 const DAY = 86_400_000
 
 export type SendingState = 'sending' | 'stale' | 'unknown'
@@ -24,7 +24,7 @@ export type Sending = {
   reason: string
 }
 
-/** The archive read with room for a month of pieces between two editions: the newest 50 posts. */
+/** The newest 25 posts, the most Substack's archive answers: it refuses limit=30 or more with HTTP 400 (read 9 Dec 2026), which left the gate unknown. */
 export function archiveUrl(): string {
   return `${CONFIG.substackUrl}/api/v1/archive?sort=new&limit=${ARCHIVE_LIMIT}`
 }
