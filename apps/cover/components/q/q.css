@@ -14,15 +14,16 @@
 .q-page.calm .c-done { margin: 32px 0 48px; }
 
 @media (max-width: 640px) {
-  .q-page .q-open { padding-top: 20px; }
+  .q-page .q-open { padding-top: 12px; }
   .q-page .q-open h1 { font-size: 25px; }
-  .q-page .q-lede { font-size: 15px; margin-top: 8px; }
-  .q-page .c-story.is-compact { margin-top: 14px; padding-top: 14px; }
-  .q-page .c-story.is-compact h2 { margin-top: 6px; font-size: 18px; }
+  .q-page .q-lede { font-size: 15px; margin-top: 6px; }
+  .q-page .c-story.is-compact { margin-top: 10px; padding-top: 10px; }
+  .q-page .c-story.is-compact .c-n { font-size: 24px; line-height: 24px; }
+  .q-page .c-story.is-compact h2 { margin-top: 4px; font-size: 18px; }
   .q-page .c-story.is-compact .sv { padding: 0 10px; }
   .q-page .c-story.is-compact .sv span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .q-page.calm .c-done { margin: 18px 0 24px; padding: 20px 18px; }
-  .q-page.calm .c-done h2 { font-size: 24px; }
+  .q-page.calm .c-done { margin: 12px 0 24px; padding: 16px 18px 20px; }
+  .q-page.calm .c-done h2 { font-size: 22px; }
   /* On a phone the heading names Brain Food, so its sentence waits for a wider screen, and the email and the button
      share one row. */
   .q-page.calm .c-done > div > p { display: none; }

@@ -104,9 +104,9 @@ const addDays = (day: string, n: number) => dayOf(new Date(Date.parse(day + 'T00
 /**
  * The last `days` days up to and including `today`, from rows that may reach back further (the read asks for 7 more,
  * so each day has its 7-day median). A day with no beat is missing: the counter did not write that day, so its
- * counts are unknown. A day with a beat and no other row is a quiet day, counted as zero. A day whose visits are more than 10 times
- * the median of the 7 days before it is suspect. A day without 7 days of the counter's life before it is early: it
- * is shown but not judged, so the first week is never called suspect for having no history.
+ * counts are unknown. A day with a beat and no other row is a quiet day, counted as zero. A day whose visits are
+ * more than 10 times the median of the 7 days before it is suspect. A day without 7 days of the counter's life
+ * before it is early: it is shown but not judged, so the first week is never called suspect for having no history.
  */
 export function summarise(rows: readonly Row[], days: number, today: string) {
   const first = rows.reduce<string | null>((a, r) => (a === null || r.day < a ? r.day : a), null)

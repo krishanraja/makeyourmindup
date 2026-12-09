@@ -113,7 +113,9 @@ describe('q_open is counted by from, through the tally route', () => {
   test('the seven-day test reads social q_open and social sign-ups, and a missing day is unknown', () => {
     const today = '2026-12-28'
     const rows = Array.from({ length: 7 }, (_, k) => ({ day: dayOf(new Date(Date.parse(today) - k * DAY)), event: 'q_open', from_door: k % 2 ? 'ig' : 'li', src: 'q', n: 5 }))
-    const s = summarise([...rows, { day: today, event: 'signup', from_door: 'ig', src: 'q', n: 3 }, { day: today, event: 'q_open', from_door: 'bf', src: 'q', n: 40 }], 7, today)
+    const beats = rows.map((r) => ({ day: r.day, event: 'beat', from_door: 'mym', src: 'cron', n: 1 }))
+    const s = summarise([...beats, ...rows, { day: today, event: 'signup', from_door: 'ig', src: 'q', n: 3 }, { day: today, event: 'q_open', from_door: 'bf', src: 'q', n: 40 }], 7, today)
+    assert.equal(s.missing, 0)
     assert.equal(s.qOpens, 75)
     assert.equal(s.socialQOpens, 35)
     assert.equal(s.socialSignups, 3)
