@@ -29,6 +29,7 @@ export default async function Page() {
         return {
           ...p,
           series: p.series || match?.series,
+          piece_id: p.piece_id || (edition.isFixture ? undefined : match?.piece_id),
           image: edition.isFixture && match?.image ? match.image : p.image || match?.image,
         }
       })

@@ -8,7 +8,9 @@ import { storyPath } from '@/lib/desks'
 import { ROOM_IMAGE, DEFAULT_IMAGE, roomImage } from '@/lib/room-images'
 import { Pac } from '../Pac'
 import { Picture } from './Story'
-import { SubscribeForm, MembersLine, OPEN_SUBSCRIBE } from './Subscribe'
+import { SubscribeForm, MembersLine, OPEN_SUBSCRIBE, openSubscribe } from './Subscribe'
+import { SaveMark, SavedButton } from './Save'
+import { cardEntry } from '@/lib/saves'
 import { SITE } from '@/lib/content'
 import { GlanceButton } from '../Glance'
 import { useElastic } from '../elastic'
@@ -112,11 +114,17 @@ export function CardsEdition({
     }
   }, [isOpen, close])
 
-  // makeyourmindup.ai/?subscribe opens Brain Food straight away (other pages link here).
+  // makeyourmindup.ai/?subscribe opens Brain Food straight away (other pages link here). This panel is the phone's
+  // only: on a wider screen it is hidden, so opening it there pinned the page under an invisible card and showed no
+  // form. A wider screen opens the Subscribe sheet instead, once that sheet is listening (after this paint).
   useEffect(() => {
-    if (new URLSearchParams(location.search).has('subscribe')) setOpen({ kind: 'bf' })
+    const phone = () => matchMedia('(max-width: 760px)').matches
+    if (new URLSearchParams(location.search).has('subscribe')) {
+      if (phone()) setOpen({ kind: 'bf' })
+      else requestAnimationFrame(() => openSubscribe())
+    }
     // At a glance asks for Brain Food the same way on every screen; on a phone this panel answers it.
-    const bf = () => matchMedia('(max-width: 760px)').matches && setOpen({ kind: 'bf' })
+    const bf = () => phone() && setOpen({ kind: 'bf' })
     addEventListener(OPEN_SUBSCRIBE, bf)
     return () => removeEventListener(OPEN_SUBSCRIBE, bf)
   }, [])
@@ -255,7 +263,7 @@ export function CardsEdition({
           </button>
         ))}
 
-        <WeekCards snapshot={snapshot} desk={desk} variant="phone" />
+        <WeekCards snapshot={snapshot} desk={desk} variant="phone" saves={!isFixture} />
 
         {rest.length > 0 && (
           <>
@@ -302,10 +310,13 @@ export function CardsEdition({
       </main>
 
       <div className="k-fade" aria-hidden="true" />
-      <button className="k-fab" type="button" onClick={() => setOpen({ kind: 'bf' })}>
-        <Pac />
-        {SITE.brainFood.short}
-      </button>
+      <div className="k-fabs">
+        <SavedButton className="k-fab k-saved" />
+        <button className="k-fab" type="button" onClick={() => setOpen({ kind: 'bf' })}>
+          <Pac />
+          {SITE.brainFood.short}
+        </button>
+      </div>
 
       <div className={'k-scrim' + (open ? ' on' : '')} onClick={close} aria-hidden="true" />
 
@@ -360,6 +371,8 @@ export function CardsEdition({
               <button type="button" className="ghost" onClick={close}>
                 Close
               </button>
+              {/* In the foot, under the thumb, so a story is saved without scrolling to the end of its card. */}
+              {!isFixture && <SaveMark entry={cardEntry(current, snapshot.edition_date)} surface="phone-card" />}
               {inThree ? (
                 <button
                   type="button"

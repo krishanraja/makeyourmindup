@@ -1,4 +1,6 @@
 import type { Desk, Snapshot, WeekCard } from '@/lib/hub'
+import { weekEntry } from '@/lib/saves'
+import { SaveMark } from './Save'
 import './week.css'
 
 /**
@@ -11,7 +13,7 @@ import './week.css'
 const day = (iso: string) =>
   new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'))
 
-export function WeekCards({ snapshot, desk = 'all', variant }: { snapshot: Snapshot; desk?: Desk; variant: 'phone' | 'desk' | 'page' }) {
+export function WeekCards({ snapshot, desk = 'all', variant, saves = true }: { snapshot: Snapshot; desk?: Desk; variant: 'phone' | 'desk' | 'page'; saves?: boolean }) {
   const cards = snapshot.week_cards.filter((c) => desk === 'all' || c.subsector === desk)
   if (!cards.length) return null
   const label = (c: WeekCard) => snapshot.subsectors.find((r) => r.key === c.subsector)?.label || ''
@@ -45,6 +47,7 @@ export function WeekCards({ snapshot, desk = 'all', variant }: { snapshot: Snaps
                   Source: {c.source}, {day(c.date)}
                 </a>
               </p>
+              {saves && <SaveMark entry={weekEntry(snapshot, c)} surface="week" />}
             </article>
           )
         })}

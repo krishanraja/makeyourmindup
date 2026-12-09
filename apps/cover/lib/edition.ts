@@ -23,7 +23,7 @@ export type Story = {
   material: Material
   /** Set when the story is one of the publication's own pieces: its Substack address, its date, the label its card
    *  carries (the industry it is about, else "In depth") and its cover. */
-  own?: { link: string; date: string; label: string; image?: string; cover?: boolean }
+  own?: { link: string; date: string; label: string; image?: string; cover?: boolean; piece_id?: string }
 }
 
 function portraitSubject(photo: HubImage, content: string) {
@@ -189,7 +189,7 @@ export function answer(items: Item[], desk: Desk, question: string, fixture = fa
    experience"). The three are two news stories and one piece, in the same card. A piece published in the last three days
    leads; otherwise the piece closest to today's stories takes second place, and with nothing close the pieces take turns
    by day, so a returning reader meets a different one. */
-export type OwnPiece = { link: string; title: string; date: string; blurb: string; image?: string; question?: string; voices?: Voice[] }
+export type OwnPiece = { link: string; title: string; date: string; blurb: string; image?: string; question?: string; voices?: Voice[]; piece_id?: string }
 const STOP = new Set('about after again also because been before being both from have here into just like more most much only other over said says some such than that their them then there these they this those through very what when where which while will with would your'.split(' '))
 const stem = (w: string) => w.replace(/(?:ing|ers|er|ed|es|s)$/, '')
 const words = (t: string) => new Set(t.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter((w) => w.length > 3 && !STOP.has(w)).map(stem))
@@ -256,7 +256,7 @@ export function pieceStory(p: OwnPiece, labels: Partial<Record<Sector, string>>)
     portrait: null,
     material: { evidence: p.blurb },
     // A piece's picture is its Substack cover: artwork with its words in it, shown whole, never cropped like a photograph.
-    own: { link: p.link, date: p.date, label: (sector && labels[sector]) || 'In depth', image: p.image, cover: !!p.image },
+    own: { link: p.link, date: p.date, label: (sector && labels[sector]) || 'In depth', image: p.image, cover: !!p.image, ...(p.piece_id ? { piece_id: p.piece_id } : {}) },
   }
 }
 
@@ -271,7 +271,7 @@ export function withPiece(news: Story[], own: { story: Story; at: number } | nul
 /** The piece for today's three, from the latest pieces and the edition's stories, with its question when content-engine
  *  has written one. Serialisable, so the page picks once and the client builds the card in the reader's industry cut. */
 export function ownPick(pieces: Piece[], snapshot: Snapshot): { piece: OwnPiece; at: number } | null {
-  const list = pieces.map((p) => ({ link: p.link, title: p.title, date: p.date, blurb: p.blurb, image: p.image,
+  const list = pieces.map((p) => ({ link: p.link, title: p.title, date: p.date, blurb: p.blurb, image: p.image, ...(p.piece_id ? { piece_id: p.piece_id } : {}),
     ...(snapshot.piece_questions?.[pieceKey(p.link)] ? { question: snapshot.piece_questions[pieceKey(p.link)] } : {}),
     ...(snapshot.piece_voices?.[pieceKey(p.link)] ? { voices: snapshot.piece_voices[pieceKey(p.link)] } : {}) }))
   return pickPiece(list, snapshot.items, snapshot.edition_date)

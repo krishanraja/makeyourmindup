@@ -11,6 +11,9 @@ import { FullFeed } from './Reading'
 import { Pac } from '../Pac'
 import { Credit, Picture, Source } from './Story'
 import { MembersLine, SubscribeForm, SubscribeSheet, openSubscribe } from './Subscribe'
+import { SaveMark, SavedButton } from './Save'
+import { SavedSheet } from './Saved'
+import { cardEntry } from '@/lib/saves'
 import { SITE } from '@/lib/content'
 import { CardsEdition } from './CardsEdition'
 import { Opener } from './Opener'
@@ -90,6 +93,8 @@ function Three({ story: s, n, snapshot, dated, whyIn }: { story: Story; n: numbe
         ) : (
           <Source n={s.item} snapshot={snapshot} />
         )}
+        {/* The fallback edition has no dated page, so nothing on it can be saved. */}
+        {dated && <SaveMark entry={cardEntry(s, snapshot.edition_date)} surface="card" />}
       </div>
     </article>
   )
@@ -149,6 +154,7 @@ export default function Edition({
   return (
     <>
     <SubscribeSheet />
+    <SavedSheet />
     <Glance snapshot={snapshot} piece={pieces[0]} days={days} isFixture={isFixture} desk={desk} />
     {!feed && <CardsEdition snapshot={snapshot} isFixture={isFixture} pieces={pieces} own={own} desk={desk} select={select} />}
     <div className="edition-page calm evening calm-desktop">
@@ -172,6 +178,7 @@ export default function Edition({
                 <span className="sm">{dayLabel(snapshot.edition_date, true)}</span>
               </span>
               <GlanceButton className="c-glance" />
+              <SavedButton className="c-saved" />
               <button className="c-sub" type="button" onClick={openSubscribe}>
                 <Pac />
                 {SITE.brainFood.short}
@@ -183,7 +190,7 @@ export default function Edition({
             {three.map((s, i) => (
               <Three key={s.item.id} story={s} n={i + 1} snapshot={snapshot} dated={!isFixture} whyIn={whyIn} />
             ))}
-            <WeekCards snapshot={snapshot} desk={desk} variant="desk" />
+            <WeekCards snapshot={snapshot} desk={desk} variant="desk" saves={!isFixture} />
             <section className="c-done" id="subscribe" aria-labelledby="doneH">
               <div>
                 <h2 id="doneH">That's all of today's stories</h2>

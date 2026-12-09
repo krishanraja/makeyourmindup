@@ -1,5 +1,5 @@
 import fixture from '../content/edition-snapshot.json'
-import type { Post } from './rss'
+import { pieceIdOf, type Post } from './rss'
 
 export const keys = ['music', 'film_tv', 'gaming', 'sport', 'publishing_media', 'art_design'] as const
 export type Sector = (typeof keys)[number]
@@ -180,6 +180,7 @@ function piece(x: unknown): Piece[] {
       image: media(x.image) ? String(x.image) : undefined,
       series: string(x.series) ? x.series : undefined,
       seconds: num(x.seconds) ? x.seconds : undefined,
+      piece_id: pieceIdOf(x.piece_id),
       video:
         obj(x.video) && https(x.video.url) ? { url: x.video.url, id: String(x.video.id ?? '') } : undefined,
     },

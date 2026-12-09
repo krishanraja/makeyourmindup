@@ -83,3 +83,19 @@ unknown, never a pass.
   sending, but only when the pull request builds a feature: the files named in `lib/send-gate.ts`, or a new mount of
   Ask or Listen. Any other pull request passes at once. It is in Check, the workflow the stray guard merges on, so a
   held pull request is never merged as green. There is no label or other bypass; the way to green is to send Brain Food.
+
+## Save and the Saved sheet
+
+A Save mark sits on each of today's three cards, the phone's story card, each list row and each weekly card. A save is
+kept in the browser's own storage (`lib/saves.ts`, up to 50, newest first) and counted once as `save` by from and src
+(`components/TallyBeacon.tsx` `countSave`, src naming the surface: `card`, `phone-card`, `list`, `week`, `bf-link`).
+The ids are the shared grammar CTRL admits later: `piece:<catalogue piece_id>` and `story:<YYYY-MM-DD>/<item id>`.
+
+- "Saved 3" beside the Brain Food button opens the Saved sheet (`components/edition/Saved.tsx`), the Subscribe
+  sheet's dialog, with Remove and Copy as notes (a plain numbered list with each source, date and address).
+- The first save on a device opens the sheet once with the email ask, which says saves stay on the device; its
+  sign-up carries src=save, so the counter files it as a save's.
+- `/?save=<id>&from=bf` (Brain Food's Save link, content-engine `config/weekly-edition.json` `save_links`, off until
+  Krish approves the format change) finds the story through `/api/save`, which reads the last 14 daily editions
+  (`recentEditions`) and the catalogue-joined pieces, keeps it and opens the sheet with Undo.
+- Save is a feature the send gate holds (`lib/send-gate.ts`).

@@ -10,6 +10,8 @@ export const FEATURE_FILES = [
   'apps/cover/components/edition/Save.tsx',
   'apps/cover/components/edition/Saved.tsx',
   'apps/cover/lib/saves.ts',
+  'apps/cover/components/edition/saves.css',
+  'apps/cover/app/api/save/**',
   'apps/cover/lib/handoff.ts',
   'apps/cover/app/q/**',
   'apps/cover/app/[desk]/feed.xml/**',

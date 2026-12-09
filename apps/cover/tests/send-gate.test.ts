@@ -187,6 +187,8 @@ describe('which pull requests the gate holds (lib/send-gate.ts)', () => {
   test('the feature builds are held: Save, the question card, the desk feeds and the hand-off', () => {
     assert.ok(gated({ files: ['apps/cover/components/edition/Save.tsx', 'apps/cover/lib/saves.ts'] }).gated)
     assert.ok(gated({ files: ['apps/cover/components/edition/Saved.tsx'] }).gated)
+    assert.ok(gated({ files: ['apps/cover/app/api/save/route.ts'] }).gated)
+    assert.ok(gated({ files: ['apps/cover/components/edition/saves.css'] }).gated)
     assert.ok(gated({ files: ['apps/cover/app/q/page.tsx'] }).gated)
     assert.ok(gated({ files: ['apps/cover/app/q/[date]/opengraph-image.tsx'] }).gated)
     assert.ok(gated({ files: ['apps/cover/app/[desk]/feed.xml/route.ts'] }).gated)
