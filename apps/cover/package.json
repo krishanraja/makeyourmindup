@@ -15,7 +15,8 @@
     "verify": "npm run kill-list && npm run typecheck && npm run build",
     "test": "node --import tsx --test tests/*.test.ts",
     "tally": "node --import tsx scripts/tally-read.mjs",
-    "check-sending": "node --import tsx scripts/check-sending.mjs"
+    "check-sending": "node --import tsx scripts/check-sending.mjs",
+    "q-draft": "node --import tsx scripts/q-draft.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.23.0",

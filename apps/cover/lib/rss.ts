@@ -42,7 +42,7 @@ function tag(xml: string, name: string) {
   return m[1].replace(/^<!\[CDATA\[/, '').replace(/\]\]>$/, '').trim()
 }
 
-function decode(s: string) {
+export function decode(s: string) {
   return s
     .replace(/<[^>]+>/g, '')
     .replace(/&amp;/g, '&')

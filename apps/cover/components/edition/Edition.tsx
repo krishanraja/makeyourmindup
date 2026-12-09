@@ -40,22 +40,34 @@ function dayLabel(date: string, short = false) {
 
 const LENS_LABEL: Record<Lens, string> = { idea: 'An idea', angle: 'Another angle', question: 'A question' }
 
-/** One of today's three: the same shape every time, so the page is predictable to read. */
-function Three({ story: s, n, snapshot, dated, whyIn }: { story: Story; n: number; snapshot: Snapshot; dated: boolean; whyIn: string }) {
+/** One of today's three: the same shape every time, so the page is predictable to read. The week's question card (/q)
+ *  draws it compact, so the question, the three and the sign-up fit one phone screen: no picture, comments, summary,
+ *  why it matters, source line or question of its own (the card's question stands above all three; the headline still
+ *  opens the story with its source). `surface` names where a Save
+ *  was pressed, for the count. */
+export function Three({ story: s, n, snapshot, dated, whyIn, compact = false, surface = 'card' }: {
+  story: Story
+  n: number
+  snapshot: Snapshot
+  dated: boolean
+  whyIn: string
+  compact?: boolean
+  surface?: string
+}) {
   const art = s.art?.url ? s.art : s.portrait
   const room = s.own?.label ?? snapshot.subsectors.find((r) => r.key === s.item.subsector)?.label
   const href = s.own ? s.own.link : dated ? storyPath(snapshot.edition_date, s.item.id) : s.item.url
   return (
-    <article className={'c-story' + (s.item.voices ? ' has-vx' : '')} id={s.item.id}>
+    <article className={'c-story' + (s.item.voices && !compact ? ' has-vx' : '') + (compact ? ' is-compact' : '')} id={s.item.id}>
       {/* The left column is what the story looks like and what people say about it; the right is what happened and what
           to think. Each column has one job, so a card with comments stays as tidy as one without. */}
-      <div className="c-side">
+      {!compact && <div className="c-side">
         <figure className={'c-fig' + (s.own?.cover ? ' is-cover' : '')}>
           <Picture src={art?.url || roomImage(s.item.subsector)} fallback={roomImage(s.item.subsector)} priority={n === 1} />
           {s.own ? null : art?.kind === 'person' ? <Credit photo={art} /> : <figcaption className="c-cap">{art ? 'Illustration' : room}</figcaption>}
         </figure>
         {s.item.voices && <Voices voices={s.item.voices} className="c-vx" />}
-      </div>
+      </div>}
       <div className="c-body">
         <div className="c-kicker">
           <span className="c-n">{n}</span>
@@ -67,13 +79,13 @@ function Three({ story: s, n, snapshot, dated, whyIn }: { story: Story; n: numbe
         <h2>
           <a href={href}>{s.item.headline}</a>
         </h2>
-        <p className="c-dek">{s.item.dek}</p>
-        {s.why && (
+        {!compact && <p className="c-dek">{s.item.dek}</p>}
+        {!compact && s.why && (
           <p className="c-why">
             <b>Why it matters {whyIn}.</b> {s.why}
           </p>
         )}
-        {s.item.question && (
+        {!compact && s.item.question && (
           <div className="c-sit">
             <span className="c-sit-k">A question to think about</span>
             <p className="c-q">{s.item.question}</p>
@@ -86,7 +98,7 @@ function Three({ story: s, n, snapshot, dated, whyIn }: { story: Story; n: numbe
             )}
           </div>
         )}
-        {s.own ? (
+        {compact ? null : s.own ? (
           <p className="prov">
             <a href={s.own.link}>Read the piece on Substack</a> · {dayLabel(s.own.date, true)}
           </p>
@@ -94,7 +106,7 @@ function Three({ story: s, n, snapshot, dated, whyIn }: { story: Story; n: numbe
           <Source n={s.item} snapshot={snapshot} />
         )}
         {/* The fallback edition has no dated page, so nothing on it can be saved. */}
-        {dated && <SaveMark entry={cardEntry(s, snapshot.edition_date)} surface="card" />}
+        {dated && <SaveMark entry={cardEntry(s, snapshot.edition_date)} surface={surface} />}
       </div>
     </article>
   )

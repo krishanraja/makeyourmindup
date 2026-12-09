@@ -99,3 +99,22 @@ The ids are the shared grammar CTRL admits later: `piece:<catalogue piece_id>` a
   Krish approves the format change) finds the story through `/api/save`, which reads the last 14 daily editions
   (`recentEditions`) and the catalogue-joined pieces, keeps it and opens the sheet with Undo.
 - Save is a feature the send gate holds (`lib/send-gate.ts`).
+
+## The week's question card (/q)
+
+`makeyourmindup.ai/q` is the one link for every social bio, the video close and the weekly LinkedIn post: the week's
+Brain Food question over its three stories (the front page's Three card, drawn compact, each with Save) and the
+sign-up, on one phone screen (measured at 390 by 844; at 360 by 780 the button sits just below the fold). Each week
+has its own `/q/<date>`, the Saturday Brain Food went out, with its own share image (`lib/share-card.tsx`). Both are
+noindex and never in the sitemap (`lib/discovery.ts` `SITEMAP_PAGES`).
+
+- The question is format 2's thread question, read from the Brain Food post on Substack sent in the 7 days up to the
+  card's date: the first heading in its body that is a question, else its subject when that is the question
+  (`lib/q.ts`). With none, the first of the three stories' own questions stands in, labelled as today's edition's.
+- The links are `/q?from=<channel>` and `/q/<date>?from=<channel>`, with the channels in `lib/utm.ts` (`li`, `ig`,
+  `fb`, `yt`, `tt`), the one from set the counter shares. An arrival counts `q_open` (in place of `visit`) by from,
+  src=q; a Save there counts `save` with src=q; a sign-up there counts `signup` with the reader's from and src=q.
+- `npm run tally -- --days 7` prints the card's seven-day test (`lib/tally.ts` `qTest`): pass at 30 or more social
+  q_open and 3 or more social sign-ups, kill below 10 q_open or at no sign-up.
+- `npm run q-draft -- --date <Saturday>` prints the weekly LinkedIn draft for Krish to post himself: the question,
+  one line, and the link in the first comment. It drafts only from a question Brain Food actually asked.

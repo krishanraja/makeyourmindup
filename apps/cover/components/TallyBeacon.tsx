@@ -8,7 +8,7 @@ let pageToken: string | null = null
 /** Post one count to /api/tally. The server checks the event, the token, from and src; counts only, no id. from is
  *  always the door the reader came in by (the page's ?from=); src is the page's ?src=, unless the count names the
  *  surface itself, as a save does (the card, the row, the Brain Food link). */
-export function sendTally(event: 'visit' | 'save', token: string, src?: string) {
+export function sendTally(event: 'visit' | 'save' | 'q_open', token: string, src?: string) {
   if (typeof navigator === 'undefined' || navigator.webdriver) return
   const q = new URLSearchParams(location.search)
   fetch('/api/tally', {
@@ -24,11 +24,12 @@ export function countSave(src: string) {
   if (pageToken) sendTally('save', pageToken, src)
 }
 
-/** One visit per page load. Draws nothing. */
-export function TallyBeacon({ token }: { token: string }) {
+/** One arrival per page load: a visit, or q_open on the week's question card, which names its own surface (src=q).
+ *  Draws nothing. */
+export function TallyBeacon({ token, event = 'visit', src }: { token: string; event?: 'visit' | 'q_open'; src?: string }) {
   useEffect(() => {
     pageToken = token
-    sendTally('visit', token)
-  }, [token])
+    sendTally(event, token, src)
+  }, [token, event, src])
   return null
 }

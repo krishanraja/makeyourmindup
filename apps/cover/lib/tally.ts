@@ -10,18 +10,20 @@
 // specs/subscribe-route.json), so the shape is checked here and the database caps a day at 500 rows, filing any new
 // src past that under overflow. sn is Substack Notes, the door Growth's counted route names for it.
 import { createHmac, timingSafeEqual } from 'node:crypto'
+import { CHANNELS, FROM, type From } from './utm'
 
-/** The doors and channels a reader can come from. The database refuses any other. */
-export const FROM = ['mym', 'mm', 'ctrl', 'ask', 'bf', 'li', 'ig', 'fb', 'yt', 'tt', 'sn', 'welcome'] as const
-export type From = (typeof FROM)[number]
+// The doors and channels a reader can come from live in lib/utm.ts, the one shared set; they are re-exported here.
+export { FROM, type From }
 
 /** Every event the database admits. beat is the site's own daily proof that the counter wrote (app/api/beat, run by
- *  a Vercel cron), so a quiet day with no reader is never read as a day the counter was down. q_open is reserved for the week's question card (Build 5). */
+ *  a Vercel cron), so a quiet day with no reader is never read as a day the counter was down. q_open is an arrival on
+ *  the week's question card (/q, Build 5). */
 export const EVENTS = ['visit', 'save', 'signup', 'q_open', 'beat', 'go:upgrade', 'go:subscribe', 'go:ctrl-start'] as const
 export type TallyEvent = (typeof EVENTS)[number]
 
-/** The events a page may post to /api/tally. A sign-up and a /go click are counted by the server only. */
-export const CLIENT_EVENTS: readonly TallyEvent[] = ['visit', 'save']
+/** The events a page may post to /api/tally. A sign-up and a /go click are counted by the server only. The question
+ *  card posts q_open in place of visit, so one arrival is one count. */
+export const CLIENT_EVENTS: readonly TallyEvent[] = ['visit', 'save', 'q_open']
 
 /** A surface: lower case letters, digits and hyphens, at most 32 characters. */
 export const SRC = /^[a-z0-9][a-z0-9-]{0,31}$/
@@ -144,10 +146,14 @@ export function summarise(rows: readonly Row[], days: number, today: string) {
     ;(bySrc[r.src] ||= {})[r.event] = (bySrc[r.src][r.event] || 0) + r.n
   }
   const go = Object.entries(byEvent).filter(([e]) => e.startsWith('go:')).reduce((n, [, v]) => n + v, 0)
+  const social = (event: string) => CHANNELS.reduce((n, c) => n + (byFrom[c]?.[event] || 0), 0)
   return {
     from: start,
     to: today,
     visits: byEvent.visit || 0,
+    qOpens: byEvent.q_open || 0,
+    socialQOpens: social('q_open'),
+    socialSignups: social('signup'),
     saves: byEvent.save || 0,
     signups: byEvent.signup || 0,
     clicks: go,
@@ -158,4 +164,17 @@ export function summarise(rows: readonly Row[], days: number, today: string) {
     missing: lines.filter((l) => l.flag === 'missing').length,
     suspect: lines.filter((l) => l.flag === 'suspect').length,
   }
+}
+
+/**
+ * The question card's seven-day test (Build 5 of the plan approved on 8 Dec 2026), on a summary of 7 days. Pass: 30 or
+ * more q_open from the social channels and 3 or more sign-ups from them (an assumption, never measured). Kill: fewer
+ * than 10 q_open or no sign-up at all; the bios then go back to the subscribe page. Anything between is held. A range
+ * with a missing day is not read: unknown, never a pass.
+ */
+export function qTest(s: Pick<ReturnType<typeof summarise>, 'socialQOpens' | 'socialSignups' | 'missing'>): 'pass' | 'kill' | 'hold' | 'unknown' {
+  if (s.missing) return 'unknown'
+  if (s.socialQOpens >= 30 && s.socialSignups >= 3) return 'pass'
+  if (s.socialQOpens < 10 || s.socialSignups === 0) return 'kill'
+  return 'hold'
 }

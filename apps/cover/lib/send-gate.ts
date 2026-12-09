@@ -14,6 +14,8 @@ export const FEATURE_FILES = [
   'apps/cover/app/api/save/**',
   'apps/cover/lib/handoff.ts',
   'apps/cover/app/q/**',
+  'apps/cover/lib/q.ts',
+  'apps/cover/components/q/**',
   'apps/cover/app/[desk]/feed.xml/**',
   // Where Ask and Listen live. They are mounted nowhere today; a mount anywhere is caught by MOUNT below.
   'apps/cover/components/edition/Reading.tsx',

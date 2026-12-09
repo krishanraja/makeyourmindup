@@ -1,0 +1,31 @@
+/* The week's question card (/q, Build 5 of 8 Dec 2026). The calm page's own parts, closer together, so the question,
+   the three stories and the sign-up fit one phone screen. Spacing and size only: no new colour, face or component. */
+.q-page .q-open { padding: 48px 0 4px; }
+.q-page .q-k { margin: 0; font: 400 12px/1.4 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-soft); }
+.q-page .q-open h1 { margin: 12px 0 0; font: 400 clamp(28px, 4.6vw, 48px)/1.08 var(--font-fraunces), Georgia, serif; letter-spacing: -0.015em; }
+.q-page .q-lede { margin: 12px 0 0; color: var(--c-soft); }
+
+/* A compact story: its number and room, the headline, and Save beside them. */
+.q-page .c-story.is-compact { margin-top: 24px; padding-top: 24px; }
+.q-page .c-story.is-compact .c-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: center; }
+.q-page .c-story.is-compact .c-kicker, .q-page .c-story.is-compact h2 { grid-column: 1; }
+.q-page .c-story.is-compact h2 { margin-top: 8px; font-size: clamp(20px, 2.6vw, 26px); line-height: 1.2; }
+.q-page .c-story.is-compact .sv { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.q-page.calm .c-done { margin: 32px 0 48px; }
+
+@media (max-width: 640px) {
+  .q-page .q-open { padding-top: 20px; }
+  .q-page .q-open h1 { font-size: 25px; }
+  .q-page .q-lede { font-size: 15px; margin-top: 8px; }
+  .q-page .c-story.is-compact { margin-top: 14px; padding-top: 14px; }
+  .q-page .c-story.is-compact h2 { margin-top: 6px; font-size: 18px; }
+  .q-page .c-story.is-compact .sv { padding: 0 10px; }
+  .q-page .c-story.is-compact .sv span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .q-page.calm .c-done { margin: 18px 0 24px; padding: 20px 18px; }
+  .q-page.calm .c-done h2 { font-size: 24px; }
+  /* On a phone the heading names Brain Food, so its sentence waits for a wider screen, and the email and the button
+     share one row. */
+  .q-page.calm .c-done > div > p { display: none; }
+  .q-page .bf-form { margin-top: 14px; }
+  .q-page .bf-form input { flex-basis: 140px; }
+}
