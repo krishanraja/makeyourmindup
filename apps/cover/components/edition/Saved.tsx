@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { CONFIG, SITE } from '@/lib/content'
+import { handoffView } from '@/lib/handoff'
 import { noteDate, notesText, parseSaveId, saveSignupUrl, type SaveEntry, type Saveable } from '@/lib/saves'
 import { SubscribeForm } from './Subscribe'
 import { OPEN_SAVED, SaveGlyph, save, unsave, useSaves, type SavedMode } from './Save'
@@ -13,6 +14,10 @@ import './saves.css'
  * sources and dates). It opens three ways: "Saved 3" beside the Brain Food button, the first save ever (with the one
  * email ask, its sign-up carrying src=save so it is counted as a save's), and a Brain Food Save link
  * (makeyourmindup.ai/?save=<id>&from=bf), which lands with the story already saved and an Undo.
+ *
+ * The hand-off (Build 7, lib/handoff.ts) is drawn only from handoffView, which is null while NEXT_PUBLIC_BRAIN_HANDOFF
+ * is off. When it is on, its press is the sheet's one primary action and Copy as notes steps back to an outlined pill.
+ * This file holds no word of the hand-off's copy: every word comes from site.json brainHandoff through handoffView.
  */
 export function SavedSheet() {
   const list = useSaves()
@@ -74,6 +79,7 @@ export function SavedSheet() {
 
   if (!mode) return null
   const notes = notesText(list, SITE.saves.notesHeading, CONFIG.siteUrl)
+  const keep = handoffView(list, { desks: [readDesk()] })
   async function copy() {
     try {
       await navigator.clipboard.writeText(notes)
@@ -135,7 +141,19 @@ export function SavedSheet() {
                 <Row key={e.id} e={e} />
               ))}
             </ol>
-            <div className="sv-acts">
+            {keep && (
+              <div className="sv-keep">
+                <p>{keep.line}</p>
+                <div className="sv-acts">
+                  <a href={keep.href} data-primary="">
+                    {keep.action}
+                  </a>
+                  <span className="bf-note">{keep.count}</span>
+                </div>
+                <p className="bf-note">{keep.note}</p>
+              </div>
+            )}
+            <div className={'sv-acts' + (keep ? ' sv-second' : '')}>
               <button type="button" onClick={copy}>
                 {SITE.saves.copy}
               </button>
@@ -158,6 +176,16 @@ export function SavedSheet() {
       </section>
     </div>
   )
+}
+
+/** The desk the reader chose on the edition (Edition.tsx keeps it), or nothing. lib/handoff.ts drops anything that is
+ *  not a known desk, so "all" travels as nothing. */
+function readDesk(): string | null {
+  try {
+    return localStorage.getItem('mymu-desk')
+  } catch {
+    return null
+  }
 }
 
 function Row({ e }: { e: SaveEntry }) {

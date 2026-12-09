@@ -78,7 +78,7 @@ describe('the members line', () => {
     assert.equal(href.searchParams.get('src'), 'members')
   })
   test('the link is counted as go:upgrade from mym, members and lands on the plans page', () => {
-    assert.equal(TARGETS.upgrade.open, true)
+    assert.equal(TARGETS.upgrade.open(), true)
     const href = new URL(site.membersLine.href, 'https://www.makeyourmindup.ai')
     const go = goTarget('upgrade', href.searchParams)!
     assert.equal(go.event, 'go:upgrade')

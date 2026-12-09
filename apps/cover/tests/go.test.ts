@@ -48,8 +48,8 @@ describe('/go/<target>', () => {
     assert.equal(to.searchParams.get('src'), 'talk')
     assert.deepEqual(calls.map((c) => c.body), [{ p_event: 'go:subscribe', p_from: 'mm', p_src: 'talk' }])
   })
-  test('ctrl-start answers 404 until Build 7 opens it, and counts nothing', async () => {
-    assert.equal(TARGETS['ctrl-start'].open, false)
+  test('ctrl-start answers 404 while the hand-off switch is off, and counts nothing', async () => {
+    assert.equal(TARGETS['ctrl-start'].open(), false)
     assert.equal((await go('ctrl-start', '?from=mym&src=saved')).status, 404)
     assert.equal(calls.length, 0)
   })

@@ -100,6 +100,26 @@ The ids are the shared grammar CTRL admits later: `piece:<catalogue piece_id>` a
   (`recentEditions`) and the catalogue-joined pieces, keeps it and opens the sheet with Undo.
 - Save is a feature the send gate holds (`lib/send-gate.ts`).
 
+## The hand-off from the Saved sheet (built dark)
+
+`lib/handoff.ts` (Build 7 of the plan approved on 8 Dec 2026). Off until the Vercel setting `NEXT_PUBLIC_BRAIN_HANDOFF`
+is `1`; Next writes it into the build, so switching it takes a redeploy. It is switched on only in the same sitting as
+the destination's own flag, and only after Krish amends `brand-kit/README.md` rule 4. While it is off the Saved sheet
+draws nothing new, the privacy page is unchanged and `/go/ctrl-start` answers 404 and counts nothing.
+
+- On, the Saved sheet's one primary action opens `/go/ctrl-start?from=mym&src=saved&saves=<ids>&desks=<slugs>`, and
+  Copy as notes steps back to an outlined pill. The sheet says how many saves go (`Your newest 12 of 15 ...`).
+- `/go/ctrl-start` counts `go:ctrl-start` by from and src, then sends the reader to the destination's `/start` with
+  `from=mym` (whichever door shared the link), `src`, the save ids and the desk. Only ids in the save grammar travel,
+  each once, at most 12 (`HANDOFF_MAX`), and only known desk slugs; no title, address, email or note ever does.
+- Every word is in `content/site.json` `brainHandoff`, in two variants (`buyer`, in force by the 8 Dec buyer ruling,
+  and `broad`), plus one privacy sentence the privacy page adds while it is on. None of it names the product, the
+  company or a person; `tests/handoff.test.ts` holds that, and runs the kill list over it.
+- A story id is `story:<edition date>/<item id>`. The item id is the edition's own slug, written by content-engine's
+  hub ledger into `trend_observations.raw.item_id` on the row observed that day, not `trend_observations.id`. The
+  destination admits a story by `observed_on` and `raw->>item_id`.
+- Like every string in `site.json`, the copy is in the page's script even while it is off; it is never drawn.
+
 ## The week's question card (/q)
 
 `makeyourmindup.ai/q` is the one link for every social bio, the video close and the weekly LinkedIn post: the week's

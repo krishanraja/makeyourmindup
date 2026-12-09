@@ -160,5 +160,28 @@
     "signup": "Get next week's question in Brain Food",
     "description": "The question in this week's Brain Food, with the three stories behind it. Save any of them, or get Brain Food free every Saturday.",
     "unavailable": "This week's card is not available right now. Brain Food still comes every Saturday."
+  },
+  "brainHandoff": {
+    "why": "The Saved sheet's hand-off (lib/handoff.ts), drawn only while NEXT_PUBLIC_BRAIN_HANDOFF is 1. Product chrome, never editorial. variant picks the copy: buyer is the one buyer ruled on 8 Dec 2026, broad is kept for Brain Food's wider readers.",
+    "variant": "buyer",
+    "variants": {
+      "buyer": {
+        "action": "Keep these in your Brain",
+        "countOne": "Your one save goes with you.",
+        "countAll": "All {n} of your saves go with you.",
+        "countSome": "Your newest {n} of {all} saves go with you. The rest stay here.",
+        "line": "Your Brain keeps them beside the AI calls your business has to make, so the position you take to your board starts from what you read. Free for everything you save here.",
+        "note": "This opens another site. It takes the list of what you saved and nothing else about you."
+      },
+      "broad": {
+        "action": "Keep these in your Brain",
+        "countOne": "Your one save goes with you.",
+        "countAll": "All {n} of your saves go with you.",
+        "countSome": "Your newest {n} of {all} saves go with you. The rest stay here.",
+        "line": "Your Brain keeps them beside your own work, so what you read is there when you decide what to do about it. Free for everything you save here.",
+        "note": "This opens another site. It takes the list of what you saved and nothing else about you."
+      }
+    },
+    "privacy": "If you press Keep these in your Brain in the Saved sheet, the link it opens carries a short identifier for each thing you saved, and nothing else: no headline, address or anything about you. The site it opens keeps them in your account there. This site keeps no copy."
   }
 }

@@ -50,3 +50,13 @@
   font-weight: 600; }
 .k-fabs .k-fab.k-saved .sv-g { width: 18px; height: 18px; }
 @media (prefers-reduced-motion: reduce) { .sv { transition: none; } }
+
+/* The hand-off (Build 7, drawn only while NEXT_PUBLIC_BRAIN_HANDOFF is 1): its link wears the sheet's own filled pill,
+   and Copy as notes steps back to the outlined pill "Saved 3" already wears, so the sheet keeps one primary action. */
+.sv-keep { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(12, 21, 18, 0.14); }
+.sv-keep > p:first-child { color: #0c1512 !important; }
+.sv-keep .sv-acts { margin-top: 14px; }
+.sv-keep > .bf-note { margin-top: 10px; }
+.sv-acts a[data-primary] { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #0c1512;
+  color: #f4efe4; font: 600 16px/1 var(--font-sans), sans-serif; text-decoration: none; }
+.sv-acts.sv-second button { background: none; color: #0c1512; border: 1.5px solid #0c1512; }
