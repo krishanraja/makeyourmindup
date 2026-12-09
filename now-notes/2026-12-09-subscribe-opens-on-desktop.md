@@ -1,3 +1,0 @@
-Status: makeyourmindup.ai/go/subscribe and /?subscribe now open Brain Food on a wide screen. Before, they opened the phone's panel on every screen; above 760px that panel is hidden, so a desktop reader saw no form and the page was pinned under an invisible card (reproduced live in Chromium on 9 Dec at 1440x900 and 1280x800, with and without the splash). A wider screen now opens the Subscribe sheet; a phone opens its panel as before. Same lines as the fix inside PR #110, which merges over them cleanly.
-Next: once deployed, open makeyourmindup.ai/go/subscribe?from=tt&src=bio in a clean desktop window and confirm the sheet opens with the email field ready, then on a phone.
-North Star check (2026-12-09): holds.
