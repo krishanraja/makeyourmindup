@@ -1,14 +1,14 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { Desk, Snapshot } from '@/lib/hub'
 import { answer, suggestions, type AskItem, type Story } from '@/lib/edition'
-import { MY_DESKS } from '@/lib/my-desks'
+import { MY_DESKS, typedQuestion } from '@/lib/my-desks'
 import { storyPath } from '@/lib/desks'
 import { Credit, dateOf, Note, Picture, Source } from './Story'
 
 /** Ask: answers come only from the stories given, one cited line per story, or say the sources do not answer. Today's
  *  stories by default; Ask about this week (Build 6, lib/my-desks.ts) passes the last seven editions (weekItems) and
- *  `scope="week"`. `onAsked` hears whether a question the reader asked found an answer (never the question); the
- *  example answer shown on arrival is not a question asked. No model call. */
+ *  `scope="week"`. `onAsked` hears whether a question the reader typed found an answer (never the question); the
+ *  example answer shown on arrival and a suggestion pressed are not questions asked. No model call. */
 export function Ask({
   items,
   desk,
@@ -34,13 +34,15 @@ export function Ask({
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, ''),
     inputId = 'ask-' + uid,
     citeId = (k: number) => 'cite-' + uid + '-' + k
+  // Only a question the reader typed is counted: a suggestion, pressed or sent as the box opens with it, is answered
+  // but never counted (lib/my-desks.ts typedQuestion).
   function ask(v: string) {
     submit(v)
-    onAsked?.(answer(items, desk, v, fixture).length > 0)
+    if (typedQuestion(v, prompts)) onAsked?.(answer(items, desk, v, fixture).length > 0)
   }
   function choose(v: string) {
     setQuestion(v)
-    ask(v)
+    submit(v)
   }
   return (
     <div className={'ask' + (week ? ' ask-week' : '')}>

@@ -194,16 +194,23 @@ export function desksCounts(s: Pick<ReturnType<typeof summarise>, 'bySrc'>) {
   return { setters, several, asked, answered, deskSignups }
 }
 
+type Verdict = 'pass' | 'kill' | 'hold' | 'unknown'
+
 /**
  * My desks' seven-day test (Build 6 of the plan approved on 8 Dec 2026), on a summary of 7 days. It starts only once
- * Save has passed. Pass: 10% or more of desk setters hold two or more desks, half or more of Ask questions are answered,
- * and 3 or more sign-ups come from desk pages. Kill: fewer than 5 questions (Ask is unmounted) or no sign-up from a desk
- * page (the chips go back to one desk). Anything between is held. A range with a missing day is unknown, never a pass.
+ * Save has passed, and it has two parts with two different kills, so each gets its own verdict:
+ * - ask: kill below 5 questions (Ask is unmounted); pass when half or more of 5 or more questions are answered.
+ * - chips: kill with no sign-up from a desk page (the chips go back to one desk); pass when 10% or more of desk setters
+ *   hold two or more desks and 3 or more sign-ups come from desk pages.
+ * Anything between is held. `all` passes only when both pass, and is kill when either is. A range with a missing day is
+ * unknown for every part, never a pass. desk_set is counted once per visit that changed the desks (MyDesks.tsx
+ * useDeskSetCount), so setters are visits, not readers: a reader who comes back and changes again is counted again.
  */
-export function desksTest(s: Pick<ReturnType<typeof summarise>, 'bySrc' | 'missing'>): 'pass' | 'kill' | 'hold' | 'unknown' {
-  if (s.missing) return 'unknown'
+export function desksTest(s: Pick<ReturnType<typeof summarise>, 'bySrc' | 'missing'>): { ask: Verdict; chips: Verdict; all: Verdict } {
+  if (s.missing) return { ask: 'unknown', chips: 'unknown', all: 'unknown' }
   const c = desksCounts(s)
-  if (c.asked < 5 || c.deskSignups === 0) return 'kill'
-  if (c.setters > 0 && c.several / c.setters >= 0.1 && c.answered / c.asked >= 0.5 && c.deskSignups >= 3) return 'pass'
-  return 'hold'
+  const ask: Verdict = c.asked < 5 ? 'kill' : c.answered / c.asked >= 0.5 ? 'pass' : 'hold'
+  const chips: Verdict = c.deskSignups === 0 ? 'kill' : c.setters > 0 && c.several / c.setters >= 0.1 && c.deskSignups >= 3 ? 'pass' : 'hold'
+  const all: Verdict = ask === 'kill' || chips === 'kill' ? 'kill' : ask === 'pass' && chips === 'pass' ? 'pass' : 'hold'
+  return { ask, chips, all }
 }

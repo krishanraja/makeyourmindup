@@ -85,6 +85,11 @@ async function checkCards(width) {
     await page.locator('.k-menu.on').waitFor()
     await page.locator('.k-menu .k-mrow').nth(1).click()
     assert.equal(await page.locator('.k-chip[aria-pressed="true"]').textContent().then((t) => t.trim() !== 'All industries'), true, 'menu recuts the edition')
+    // With My desks on the menu stays open so a reader can hold several desks; close it as a reader would.
+    if (await page.locator('.k-menu.on').count()) {
+      await page.keyboard.press('Escape')
+      await page.locator('.k-menu.on').waitFor({ state: 'detached' })
+    }
     await page.locator('.k-fab').click()
     await page.locator('.k-top.on input[type=email]').waitFor()
     assert.notEqual(await page.evaluate(() => document.activeElement?.type), 'email', 'Brain Food never grabs focus on its own')
@@ -103,6 +108,18 @@ async function toFrontPage(page) {
   await page.waitForTimeout(250)
 }
 
+// The desktop picker: the select, or with My desks on (NEXT_PUBLIC_MY_DESKS=1) the chips, where one desk is chosen by
+// clearing them with All industries and pressing the one.
+async function deskValues(page) {
+  if (await page.locator('.md-pick').count()) return page.locator('.md-chip').evaluateAll((els) => els.map((el) => el.dataset.desk))
+  return page.locator('.c-for select option').evaluateAll((els) => els.map((el) => el.value))
+}
+async function chooseDesk(page, value) {
+  if (!(await page.locator('.md-pick').count())) return page.locator('.c-for select').selectOption(value)
+  await page.locator('.md-chip[data-desk="all"]').click()
+  if (value !== 'all') await page.locator(`.md-chip[data-desk="${value}"]`).click()
+}
+
 async function checkFront(width) {
   if (width <= 760) return checkCards(width)
   const context = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 800 } })
@@ -117,7 +134,7 @@ async function checkFront(width) {
     // Choose an industry the lead is not from, so the cut has to change on any day's edition (3 Dec 2026: the lead was a
     // music story, and choosing music rightly kept it).
     const [value, name] = /music/i.test(lead) ? ['gaming', /gaming/i] : ['music', /music/i]
-    await page.locator('.c-for select').selectOption(value)
+    await chooseDesk(page, value)
     assert.equal(await page.locator('.c-story .c-kicker').first().textContent().then(t => name.test(t)), true, value + ' cut leads with ' + value)
     assert.notEqual(await page.locator('.c-story h2').first().textContent(), first)
     await page.locator('.c-sub').click()
@@ -244,7 +261,7 @@ async function checkOpener(width, height) {
       const cards = await measure()
       cards.forEach((c, i) => assert.ok(c.top >= 4 && c.bottom >= 4, `${width}x${height} ${state}: card ${i + 1} words run past the card (${Math.round(c.top)}px top, ${Math.round(c.bottom)}px bottom)`))
       if (state === 'front page') {
-        const [pick, card] = await page.evaluate(() => [document.querySelector('.op-head .c-for').getBoundingClientRect().bottom, document.querySelector('.op-c2').getBoundingClientRect().top])
+        const [pick, card] = await page.evaluate(() => [document.querySelector('.op-head .c-for, .op-head .md-pick').getBoundingClientRect().bottom, document.querySelector('.op-c2').getBoundingClientRect().top])
         assert.ok(pick <= card, `${width}x${height}: the second card covers the industry picker (${Math.round(pick - card)}px)`)
       }
       if (state === 'introduction') assert.equal(new Set(cards.map((c) => c.left)).size, 1, `${width}x${height}: the three cards' words start at different distances from the left`)
@@ -348,8 +365,8 @@ try {
         await page.keyboard.press('Escape')
       } else {
         await toFrontPage(page)
-        for (const option of await page.locator('.c-for select option').evaluateAll((els) => els.map((el) => el.value))) {
-          await page.locator('.c-for select').selectOption(option)
+        for (const option of await deskValues(page)) {
+          await chooseDesk(page, option)
           await check('for ' + option)
         }
         await page.locator('.c-sub').click()

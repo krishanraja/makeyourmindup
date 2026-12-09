@@ -15,6 +15,7 @@ import {
   deskFeedPath,
   deskLimit,
   deskSetSrc,
+  deskSetToSend,
   deskSignupSrc,
   joinLabels,
   loadDesks,
@@ -23,7 +24,9 @@ import {
   parseDesks,
   saveDesks,
   toggleDesk,
+  typedQuestion,
 } from '../lib/my-desks'
+import { handoffPrivacy } from '../lib/handoff'
 import { CLIENT_EVENTS, EVENTS, SRC, dayOf, desksCounts, desksTest, summarise, tallyToken } from '../lib/tally'
 import { GET as feed } from '../app/[desk]/feed.xml/route'
 import { POST as tally } from '../app/api/tally/route'
@@ -79,6 +82,16 @@ describe('the desk list', () => {
     assert.deepEqual(loadDesks(s), [], 'an empty list wins over the old key once written')
     assert.deepEqual(loadDesks(store({ [DESKS_KEY]: '["music","gaming"]' }), 1), ['music'], 'off, only the first desk is read')
   })
+  test('after a rollback and a roll forward, the old build\'s newer choice wins over the stale list', () => {
+    const list = '["music","gaming","sport"]'
+    assert.deepEqual(loadDesks(store({ [DESKS_KEY]: list, [OLD_DESK_KEY]: 'music' })), ['music', 'gaming', 'sport'], 'keys that agree change nothing')
+    assert.deepEqual(loadDesks(store({ [DESKS_KEY]: list, [OLD_DESK_KEY]: 'film_tv' })), ['film_tv', 'music', 'gaming'], 'a desk chosen on the old build leads')
+    assert.deepEqual(loadDesks(store({ [DESKS_KEY]: list, [OLD_DESK_KEY]: 'sport' })), ['sport', 'music', 'gaming'], 'a desk already held moves to the front')
+    assert.deepEqual(loadDesks(store({ [DESKS_KEY]: list, [OLD_DESK_KEY]: 'all' })), [], 'all industries on the old build clears the list')
+    assert.deepEqual(loadDesks(store({ [DESKS_KEY]: '[]', [OLD_DESK_KEY]: 'gaming' })), ['gaming'])
+    assert.deepEqual(loadDesks(store({ [DESKS_KEY]: list, [OLD_DESK_KEY]: 'film_tv' }), 1), ['film_tv'], 'off, the old build\'s desk is the desk')
+    assert.deepEqual(loadDesks(store({ [DESKS_KEY]: list, [OLD_DESK_KEY]: 'nowhere' })), ['music', 'gaming', 'sport'], 'junk under the old key is ignored')
+  })
   test('a press adds or removes a desk, a fourth replaces the oldest, "all" clears; off it is the old one-desk picker', () => {
     assert.deepEqual(toggleDesk([], 'music'), ['music'])
     assert.deepEqual(toggleDesk(['music'], 'gaming'), ['music', 'gaming'])
@@ -110,6 +123,18 @@ describe('the counts: a number and a yes or no, never a desk name or a question'
     assert.equal(deskSetSrc(9), 'desks-3')
     assert.equal(deskSetSrc(-1), 'desks-0')
     assert.equal(deskSignupSrc('publishing_media'), 'desk-publishing-media')
+  })
+  test('Ask counts only a question the reader typed: a suggestion, pressed or sent as the box opens, is never counted', () => {
+    const prompts = ['What happened with a studio?', 'Who raised money this week?']
+    for (const v of [...prompts, ' what happened with a STUDIO? ', '', '   ']) assert.equal(typedQuestion(v, prompts), false, JSON.stringify(v))
+    assert.equal(typedQuestion('Which labels signed an AI deal?', prompts), true)
+    assert.equal(typedQuestion('What happened with a studio', prompts), true, 'an edited suggestion is the reader\'s own question')
+  })
+  test('desk_set is one count per visit that changed the desks, by where the reader settled', () => {
+    assert.equal(deskSetToSend(null, null), null, 'no change, no count')
+    assert.equal(deskSetToSend(3, null), 3, 'three presses on the way to three desks send one count, of 3')
+    assert.equal(deskSetToSend(3, 3), null, 'hidden again with nothing new sends nothing')
+    assert.equal(deskSetToSend(1, 3), 1)
   })
   test('/api/tally drops both quietly while My desks is off, and counts them once it is on', async () => {
     const realFetch = globalThis.fetch,
@@ -151,14 +176,16 @@ describe('the counts: a number and a yes or no, never a desk name or a question'
     const pass = summarise([...beats, row('desk_set', 'desks-1', 18), row('desk_set', 'desks-2', 2), row('ask_answered', 'ask', 6),
       row('ask_answered', 'ask-none', 4), row('signup', 'desk-music', 2), row('signup', 'desk-sport', 1), row('signup', 'q', 9)], 7, today)
     assert.deepEqual(desksCounts(pass), { setters: 20, several: 2, asked: 10, answered: 6, deskSignups: 3 })
-    assert.equal(desksTest(pass), 'pass')
-    const few = summarise([...beats, row('ask_answered', 'ask', 4), row('signup', 'desk-music', 3)], 7, today)
-    assert.equal(desksTest(few), 'kill', 'fewer than 5 questions unmounts Ask')
+    assert.deepEqual(desksTest(pass), { ask: 'pass', chips: 'pass', all: 'pass' })
+    const few = summarise([...beats, row('desk_set', 'desks-2', 5), row('ask_answered', 'ask', 4), row('signup', 'desk-music', 3)], 7, today)
+    assert.deepEqual(desksTest(few), { ask: 'kill', chips: 'pass', all: 'kill' }, 'fewer than 5 questions unmounts Ask and leaves the chips')
     const none = summarise([...beats, row('ask_answered', 'ask', 9), row('signup', 'q', 3)], 7, today)
-    assert.equal(desksTest(none), 'kill', 'no sign-up from a desk page returns the chips to one desk')
+    assert.deepEqual(desksTest(none), { ask: 'pass', chips: 'kill', all: 'kill' }, 'no sign-up from a desk page returns the chips to one desk and leaves Ask')
     const between = summarise([...beats, row('desk_set', 'desks-1', 20), row('ask_answered', 'ask', 6), row('signup', 'desk-music', 3)], 7, today)
-    assert.equal(desksTest(between), 'hold')
-    assert.equal(desksTest({ ...pass, missing: 1 }), 'unknown')
+    assert.deepEqual(desksTest(between), { ask: 'pass', chips: 'hold', all: 'hold' })
+    const halfAnswered = summarise([...beats, row('ask_answered', 'ask', 2), row('ask_answered', 'ask-none', 4), row('signup', 'desk-music', 1)], 7, today)
+    assert.deepEqual(desksTest(halfAnswered), { ask: 'hold', chips: 'hold', all: 'hold' })
+    assert.deepEqual(desksTest({ ...pass, missing: 1 }), { ask: 'unknown', chips: 'unknown', all: 'unknown' })
   })
 })
 
@@ -185,6 +212,18 @@ describe('a desk feed', () => {
     const res = await feed(new Request('https://www.makeyourmindup.ai/music/feed.xml'), { params: Promise.resolve({ desk: 'music' }) })
     assert.equal(res.status, 404)
   })
+})
+
+test('the privacy page never says "the desk you chose" while the hand-off can carry up to three desks', () => {
+  assert.equal(handoffPrivacy(false, true), null, 'no hand-off, no sentence')
+  assert.equal(handoffPrivacy(true, false), site.brainHandoff.privacy, 'My desks off: one desk at most travels')
+  assert.equal(handoffPrivacy(true, true), site.brainHandoff.privacyDesks)
+  assert.ok(!/the desk you chose/.test(handoffPrivacy(true, true) || ''))
+  assert.match(handoffPrivacy(true, true) || '', /the desks you chose \(up to three\)/)
+  delete process.env.NEXT_PUBLIC_MY_DESKS
+  assert.equal(handoffPrivacy(true), site.brainHandoff.privacy, 'the default reads the switch')
+  process.env.NEXT_PUBLIC_MY_DESKS = '1'
+  assert.equal(handoffPrivacy(true), site.brainHandoff.privacyDesks)
 })
 
 test('the reader copy My desks adds passes the kill list', () => {

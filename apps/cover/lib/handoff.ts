@@ -15,6 +15,7 @@
 import site from '../content/site.json'
 import { desks } from './desks'
 import { keys, type Sector } from './hub'
+import { myDesksOn } from './my-desks'
 import { parseSaveId, type SaveEntry } from './saves'
 
 /** The most save ids one hand-off carries. The newest go first; the rest stay on the device. */
@@ -90,5 +91,8 @@ export function handoffView(list: readonly Pick<SaveEntry, 'id'>[], opts: { on?:
   return { href: handoffHref(list, opts.desks ?? []), action: c.action, count, line: c.line, note: c.note }
 }
 
-/** The privacy page's extra sentence about the hand-off, only while it is on. */
-export const handoffPrivacy = (on = handoffOn()) => (on ? site.brainHandoff.privacy : null)
+/** The privacy page's extra sentence about the hand-off, only while it is on. While My desks is on too the link can carry
+ *  up to three desks, so the sentence says desks; the singular one is true only while My desks is off, when the Saved
+ *  sheet sends one desk at most (Saved.tsx reads the desks with lib/my-desks.ts deskLimit). */
+export const handoffPrivacy = (on = handoffOn(), severalDesks = myDesksOn()) =>
+  on ? (severalDesks ? site.brainHandoff.privacyDesks : site.brainHandoff.privacy) : null

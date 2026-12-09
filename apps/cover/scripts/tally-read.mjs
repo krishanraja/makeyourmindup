@@ -62,7 +62,7 @@ if (flag('json')) {
     (days === 7 ? ` Seven-day test: ${qTest(s)}.` : ''))
   const d = desksCounts(s)
   console.log(`My desks: ${d.setters} desk choices, ${d.several} of them two or more desks; ${d.asked} questions asked, ${d.answered} answered; ${d.deskSignups} sign-ups from desk pages.` +
-    (days === 7 ? ` Seven-day test: ${desksTest(s)}.` : ''))
+    (days === 7 ? (({ ask, chips, all }) => ` Seven-day test: ${all} (Ask ${ask}, the chips ${chips}).`)(desksTest(s)) : ''))
   console.log('\nBy from:')
   for (const [from, counts] of Object.entries(s.byFrom).sort()) console.log(`  ${from}: ${line(counts)}`)
   console.log('\nBy src:')

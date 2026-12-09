@@ -9,6 +9,13 @@
 .md-chip.off i { background: transparent; box-shadow: inset 0 0 0 1.5px var(--th-faint); }
 .md-chip:focus-visible, .md-add:focus-visible { outline: 2px solid var(--th-accent-text); outline-offset: 2px; }
 .md-note { margin: 8px 0 0; font: 400 11px/1.4 var(--font-mono), monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--th-faint); }
+/* In the live desktop opener the chips share the heading's column with two cards, so they sit tighter, still well over
+   the 24px a pointer target needs (a phone never sees this opener), and a short screen drops the note as it drops the
+   heading's explanation. Without this the seven chips took the room the second card's words need at 1024x640. */
+.calm .op-live .op-head .md-pick { margin-top: 6px; }
+.calm .op-live .op-head .md-chips { gap: 6px; }
+.calm .op-live .op-head .md-chip { min-height: 32px; padding: 0 11px; gap: 6px; font-size: 13px; }
+.calm .op-short .op-head .md-note { display: none; }
 
 .md-tools { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--th-line); display: grid; gap: 24px; }
 .md-listen .listen { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 8px; border-radius: 999px;

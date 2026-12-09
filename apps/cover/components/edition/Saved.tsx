@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CONFIG, SITE } from '@/lib/content'
 import { handoffView } from '@/lib/handoff'
-import { loadDesks } from '@/lib/my-desks'
+import { deskLimit, loadDesks } from '@/lib/my-desks'
 import { noteDate, notesText, parseSaveId, saveSignupUrl, type SaveEntry, type Saveable } from '@/lib/saves'
 import { SubscribeForm } from './Subscribe'
 import { OPEN_SAVED, SaveGlyph, save, unsave, useSaves, type SavedMode } from './Save'
@@ -180,11 +180,12 @@ export function SavedSheet() {
 }
 
 /** The desks the reader chose on the edition (Edition.tsx keeps them, lib/my-desks.ts), in the order chosen, or none.
- *  Up to three while My desks is on; they travel with the saves as the reader's first clusters. lib/handoff.ts drops
+ *  Up to three while My desks is on and one while it is off, whatever an earlier build kept, so the privacy page's
+ *  sentence (lib/handoff.ts handoffPrivacy) stays true; they travel with the saves as the reader's first clusters. lib/handoff.ts drops
  *  anything that is not a known desk, so "all" travels as nothing. */
 function readDesks(): string[] {
   try {
-    return loadDesks(localStorage)
+    return loadDesks(localStorage, deskLimit())
   } catch {
     return []
   }

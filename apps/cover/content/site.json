@@ -182,7 +182,8 @@
         "note": "This opens another site. It takes the list of what you saved and nothing else about you."
       }
     },
-    "privacy": "If you press Keep these in your Brain in the Saved sheet, the link it opens carries a short identifier for each thing you saved, the desk you chose and a tag saying it came from this site, and nothing else: no headline, address or anything about you. The site it opens keeps them in your account there. This site keeps no copy."
+    "privacy": "If you press Keep these in your Brain in the Saved sheet, the link it opens carries a short identifier for each thing you saved, the desk you chose and a tag saying it came from this site, and nothing else: no headline, address or anything about you. The site it opens keeps them in your account there. This site keeps no copy.",
+    "privacyDesks": "If you press Keep these in your Brain in the Saved sheet, the link it opens carries a short identifier for each thing you saved, the desks you chose (up to three) and a tag saying it came from this site, and nothing else: no headline, address or anything about you. The site it opens keeps them in your account there. This site keeps no copy."
   },
   "myDesks": {
     "why": "My desks, Follow this desk, Ask about this week and Listen (lib/my-desks.ts, Build 6), drawn only while NEXT_PUBLIC_MY_DESKS is 1. Product chrome, never editorial.",

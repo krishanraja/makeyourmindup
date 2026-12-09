@@ -24,7 +24,8 @@ export async function generateMetadata() {
 export default async function Page() {
   const [edition, posts, dates] = await Promise.all([loadEdition(), latestPosts(12).catch(() => []), archiveDates()])
   // Ask about this week (Build 6) answers from the last seven editions; nothing is read or sent while My desks is off.
-  const week = myDesksOn()
+  // The fallback edition is weeks old and its prompts are canned, so when the hub is down there is no week to ask.
+  const week = myDesksOn() && !edition.isFixture
     ? weekItems([edition.snapshot, ...(await recentEditions().catch(() => []))], edition.snapshot.edition_date)
     : []
   const catalogue = new Map(edition.snapshot.pieces.map((p) => [postKey(p.link), p]))

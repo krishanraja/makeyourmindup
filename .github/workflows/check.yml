@@ -37,6 +37,8 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
+      - name: My desks matches its switch in the built pages
+        run: npm run check-desks
   # The send gate. Ship before build: a pull request that builds a reader feature shows red while the last Brain Food
   # is more than 7 days old, or while Substack's archive cannot be read (unknown is never a pass). It runs on every
   # pull request; check-sending.mjs --gate reads the diff and passes at once unless it builds a feature (the files

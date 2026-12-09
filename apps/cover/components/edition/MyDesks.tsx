@@ -10,6 +10,7 @@ import {
   askSrc,
   deskFeedPath,
   deskSetSrc,
+  deskSetToSend,
   deskSignupSrc,
   loadDesks,
   saveDesks,
@@ -24,21 +25,31 @@ import './desks.css'
 // My desks (Build 6, lib/my-desks.ts). Everything here is drawn only while NEXT_PUBLIC_MY_DESKS is 1: the pages that
 // mount these components check myDesksOn() first.
 
-/** Count how many desks a reader holds, once their choice has settled: a reader pressing three chips in a row is one
- *  desk_set, and the same number twice in one visit is counted once. */
+/** Count how many desks a reader holds, once per visit that changed them: the number they left with is sent when the
+ *  page is hidden (lib/my-desks.ts deskSetToSend), so a reader pressing three chips on the way to three desks is one
+ *  desk_set, not three, and the share of setters holding two or more is a share of visits, not of presses. */
 export function useDeskSetCount() {
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null),
-    last = useRef<number | null>(null)
-  useEffect(() => () => {
-    if (timer.current) clearTimeout(timer.current)
+  const pending = useRef<number | null>(null),
+    sent = useRef<number | null>(null)
+  useEffect(() => {
+    const send = () => {
+      const n = deskSetToSend(pending.current, sent.current)
+      if (n === null) return
+      sent.current = n
+      countEvent('desk_set', deskSetSrc(n))
+    }
+    const hidden = () => {
+      if (document.visibilityState === 'hidden') send()
+    }
+    document.addEventListener('visibilitychange', hidden)
+    window.addEventListener('pagehide', send)
+    return () => {
+      document.removeEventListener('visibilitychange', hidden)
+      window.removeEventListener('pagehide', send)
+    }
   }, [])
   return (n: number) => {
-    if (timer.current) clearTimeout(timer.current)
-    timer.current = setTimeout(() => {
-      if (last.current === n) return
-      last.current = n
-      countEvent('desk_set', deskSetSrc(n))
-    }, 3000)
+    pending.current = n
   }
 }
 
@@ -50,7 +61,7 @@ export function DeskChips({ snapshot, picks, select }: { snapshot: Snapshot; pic
         {[{ key: 'all', label: MY_DESKS.all }, ...snapshot.subsectors].map((r) => {
           const on = picks.includes(r.key as Desk)
           return (
-            <button key={r.key} type="button" className={'md-chip' + (on ? '' : ' off')} aria-pressed={on} onClick={() => select(r.key as Desk)}>
+            <button key={r.key} type="button" className={'md-chip' + (on ? '' : ' off')} data-desk={r.key} aria-pressed={on} onClick={() => select(r.key as Desk)}>
               <i aria-hidden="true" />
               {r.label}
             </button>

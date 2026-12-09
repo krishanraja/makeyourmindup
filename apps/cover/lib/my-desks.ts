@@ -51,11 +51,20 @@ export function parseDesks(raw: unknown, max = MAX_DESKS): Sector[] {
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>
 
-/** The reader's desks: the list if one is kept, else the old single desk (migrated on the next save), else none. */
+/**
+ * The reader's desks: the list if one is kept, else the old single desk (migrated on the next save), else none.
+ * saveDesks writes the old key as the list's first desk, or "all", so the two keys only disagree when an older build
+ * wrote the old key alone, after a rollback. That choice is the newest one, so it wins: a known desk missing from the
+ * list goes first, and "all" clears the list.
+ */
 export function loadDesks(store: Pick<Storage, 'getItem'>, max = MAX_DESKS): Sector[] {
-  const list = store.getItem(DESKS_KEY)
-  if (list !== null) return parseDesks(list, max)
-  return parseDesks(store.getItem(OLD_DESK_KEY), max)
+  const list = store.getItem(DESKS_KEY),
+    old = store.getItem(OLD_DESK_KEY)
+  if (list === null) return parseDesks(old, max)
+  const kept = parseDesks(list, MAX_DESKS)
+  if (old === 'all' && kept.length) return []
+  if (isSector(old) && kept[0] !== old) return [old, ...kept.filter((k) => k !== old)].slice(0, max)
+  return kept.slice(0, max)
 }
 
 /** Keep the list, and the first desk under the old key so an older build still opens on it. */
@@ -91,6 +100,20 @@ export const deskSetSrc = (n: number) => 'desks-' + Math.max(0, Math.min(MAX_DES
 
 /** The src a sign-up from a desk page carries, as Build 1's rates read it: desk-music, desk-film-tv. */
 export const deskSignupSrc = (d: Sector) => 'desk-' + desks[d].slug
+
+/** Whether an Ask press is a question the reader asked. A suggestion pressed, or the suggestion the box opens with sent
+ *  unchanged, is not: those come from the week's own stories and always find an answer, so counting them would pass
+ *  the seven-day test with no reader typing anything. Compared without case or outer spaces. */
+export function typedQuestion(v: string, prompts: readonly string[]): boolean {
+  const q = v.trim().toLowerCase()
+  return q.length > 0 && !prompts.some((p) => p.trim().toLowerCase() === q)
+}
+
+/** The desk count a page sends when it is hidden: the number of desks the reader left with, if they changed it and it
+ *  differs from the last one this page sent, else nothing. One count per visit that changed the desks, by where the
+ *  reader settled, so three presses on the way to three desks are one count, not three. */
+export const deskSetToSend = (pending: number | null, sent: number | null): number | null =>
+  pending === null || pending === sent ? null : pending
 
 /** The src an Ask count carries: answered, or found nothing. The question itself is never sent. */
 export const askSrc = (answered: boolean) => (answered ? 'ask' : 'ask-none')
