@@ -1,6 +1,6 @@
 import { CONFIG, SITE } from '@/lib/content'
-import { deskKeys, desks } from '@/lib/desks'
-import { absolute } from '@/lib/discovery'
+import { deskKeys, desks, editionPath, fullDate } from '@/lib/desks'
+import { absolute, markdownPath } from '@/lib/discovery'
 import { latestEdition } from '@/lib/published'
 import { editionText } from '@/lib/edition-text'
 import { latestPosts } from '@/lib/rss'
@@ -12,6 +12,9 @@ import { latestPosts } from '@/lib/rss'
 // (the ruling of 28 October 2026 in project-documentation/01_MEDIA_KIT.md, Voice).
 export const dynamic = 'force-static'
 export const revalidate = 900
+
+// Each page's Markdown copy, beside its HTML address: the same words, for agents that read Markdown.
+const md = (path: string) => ' (Markdown: ' + absolute(markdownPath(path)) + ')'
 
 export async function GET() {
   const [snapshot, latest] = await Promise.all([latestEdition(), latestPosts(20).catch(() => [])])
@@ -25,11 +28,16 @@ export async function GET() {
     ...editionText(snapshot),
     '',
     '## Desks and data',
-    ...deskKeys.map(k => '- [' + desks[k].label + '](' + absolute('/' + desks[k].slug) + ')'),
-    '- Creative 24: ' + absolute('/creative-24'),
-    '- Edition archive: ' + absolute('/editions'),
+    ...deskKeys.map(k => '- [' + desks[k].label + '](' + absolute('/' + desks[k].slug) + ')' + md('/' + desks[k].slug)),
+    '- Creative 24: ' + absolute('/creative-24') + md('/creative-24'),
+    '- Edition archive: ' + absolute('/editions') + md('/editions'),
     '- Edition RSS: ' + absolute('/edition/feed.xml'),
     '- Full edition and index: ' + absolute('/llms-full.txt'),
+    '',
+    '## Pages',
+    '- Today\'s edition: ' + absolute('/') + md('/'),
+    ...(snapshot ? ['- The Edition, ' + fullDate(snapshot.edition_date) + ': ' + absolute(editionPath(snapshot.edition_date)) + md(editionPath(snapshot.edition_date))] : []),
+    '- Why makeyourmindup exists: ' + absolute('/why') + md('/why'),
     '',
     '## Read and cite',
     '',
