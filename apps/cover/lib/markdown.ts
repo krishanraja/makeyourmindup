@@ -95,16 +95,18 @@ export function visibleText(nodes: Node[]): string {
 
 const squash = (s: string) => s.replace(/\s+/g, ' ').trim()
 
-// Text that runs straight on from one element into the next ("Music" then "This week") is laid out apart on the page,
-// so a space goes between them. Only a space: the words and their order do not change.
-const glue = (a: string, b: string) => /[\p{L}\p{N}?!.:)’”%]$/u.test(a) && /^[\p{L}\p{N}$£€(‘“[*]/u.test(b) ? a + ' ' + b : a + b
+// Text that runs straight on from one element into the next ("Music" then "This week", or a bold lead-in set as its own
+// line and then its text) is laid out apart on the page, so a space goes between them. Only a space: the words and
+// their order do not change.
+const glue = (a: string, b: string) => /[\p{L}\p{N}?!.:)’”%*]$/u.test(a) && /^[\p{L}\p{N}$£€(‘“[*]/u.test(b) ? a + ' ' + b : a + b
 
 function inline(n: Node | string, base: string): string {
   if (typeof n === 'string') return n
   if (hidden(n)) return ''
   if (n.tag === 'br') return '\n'
   let text = ''
-  for (const c of n.children) text = typeof c === 'string' ? text + c : glue(text, inline(c, base))
+  let after = false
+  for (const c of n.children) { text = typeof c === 'string' ? (after ? glue(text, c) : text + c) : glue(text, inline(c, base)); after = typeof c !== 'string' }
   if (n.tag === 'a' && n.attrs.href && squash(text)) {
     let href = n.attrs.href
     try { href = new URL(href, base).href } catch { /* keep it as written */ }
@@ -124,6 +126,7 @@ function blocks(n: Node, base: string, list?: 'ul' | 'ol'): string[] {
     run = ''
   }
   let item = 0
+  let after = false
   for (const c of n.children) {
     if (typeof c !== 'string' && hidden(c)) continue
     if (typeof c !== 'string' && BLOCK.has(c.tag)) {
@@ -143,7 +146,8 @@ function blocks(n: Node, base: string, list?: 'ul' | 'ol'): string[] {
         out.push(...inner.filter(b => !b.startsWith('| ')), inner.filter(b => b.startsWith('| ')).join('\n'))
       } else if (c.tag === 'blockquote') out.push(...inner.map(b => b.replace(/^/gm, '> ')))
       else out.push(...inner)
-    } else run = typeof c === 'string' ? run + c : glue(run, inline(c, base))
+    } else run = typeof c === 'string' ? (after ? glue(run, c) : run + c) : glue(run, inline(c, base))
+    after = typeof c !== 'string'
   }
   flush()
   return out

@@ -136,6 +136,13 @@ test('the Markdown copy marks headings, lists, links and tables, and adds no wor
   assert.equal(flat(markdownText(md)), flat(visibleText(readable(pageHtml('The Edition')))))
 })
 
+test('a bold lead-in set on its own line keeps a space before the text after it', () => {
+  const html = '<main><ul><li><b>Our pieces</b>One story taken apart.</li></ul></main>'
+  const md = htmlToMarkdown(html, 'https://makeyourmindup.ai/why')
+  assert.match(md, /^- \*\*Our pieces\*\* One story taken apart\.$/m)
+  assert.equal(markdownText(md), 'Our pieces One story taken apart.')
+})
+
 test('llms.txt lists each page\'s Markdown copy beside its HTML address', async () => {
   globalThis.fetch = async input => String(input).includes('substack') ? new Response('', { status: 503 }) : new Response(JSON.stringify(raw))
   const text = await (await llmsTxt()).text()
