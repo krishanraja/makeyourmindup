@@ -1,4 +1,0 @@
-Status: every page in the cover's sitemap now has a Markdown copy at its own path with .md on the end (/index.md for the home page), made mechanically from the HTML readers get, linked from each page as its text/markdown alternate and listed in llms.txt beside its HTML address; a Next middleware counts AI crawler visits (host, path and slug only) to Control Center once AEO_CRAWLER_TOKEN is set on the cover's Vercel project.
-Changed: answer engines can read each page in the same words readers see, and crawler visits become a count, so whether the AI assistants read makeyourmindup can be measured rather than guessed.
-Next: the coordinator sets AEO_CRAWLER_TOKEN on the cover's Vercel project and redeploys, then reads makeyourmindup.ai/why.md and the first crawler counts in Control Center.
-North Star check (2026-12-15): holds.

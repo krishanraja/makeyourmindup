@@ -2,7 +2,7 @@
 kill_list_scope: canon
 repo: krishanraja/makeyourmindup
 product: makeyourmindup
-as_of: 2026-12-09
+as_of: 2026-12-15
 head: 45f76de
 lifecycle: building
 production_url: https://makeyourmindup.ai
@@ -48,7 +48,7 @@ optimises this channel for click-through. Its second job is public proof that
 the operator opens the machine rather than talking about it. Its third is its
 own revenue through paid subscriptions.
 
-## Where it is right now (as of 2026-12-09)
+## Where it is right now (as of 2026-12-15)
 
 <!-- north-star-state {"week_of": "2026-11-30", "week_target": null, "current": 497, "current_as_of": "2026-12-02", "current_source": "the Substack dashboard (its default date range), read in Krish's own signed-in browser by his Cowork session on 2 Dec 2026: 497 subscribers, 6 paid and about 491 free", "urgency": 4, "urgency_reason": "first reading taken on 2 Dec 2026 (497, the same as on 16 Nov); the weekly ladder is not drawn from it yet, so there is no target to judge it against"} --> **North Star number: U4, far behind.** Publication subscribers: 497 on 2 Dec 2026 (6 paid), read from the Substack dashboard, flat since 16 Nov through three silent weeks; this is week one, and the front-loaded weekly ladder to 50,000 by 27 December 2027 is drawn from it next. A bold swing every day; work that does not move the number waits.
 
@@ -111,12 +111,14 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- every page in the cover's sitemap now has a Markdown copy at its own path with .md on the end (/index.md for the home page), made mechanically from the HTML readers get, linked from each page as its text/markdown alternate and listed in llms.txt beside its HTML address; a Next middleware counts AI crawler visits (host, path and slug only) to Control Center once AEO_CRAWLER_TOKEN is set on the cover's Vercel project. (2026-12-15)
 - makeyourmindup.ai/go/subscribe and /?subscribe now open Brain Food on a wide screen. Before, they opened the phone's panel on every screen; above 760px that panel is hidden, so a desktop reader saw no form and the page was pinned under an invisible card (reproduced live in Chromium on 9 Dec at 1440x900 and 1280x800, with and without the splash). A wider screen now opens the Subscribe sheet; a phone opens its panel as before. Same lines as the fix inside PR #110, which merges over them cleanly. (2026-12-09)
 - /.well-known/publication.json read "unknown" because Substack's archive refuses limit=50 with HTTP 400 (25 answers, 30 or more does not; read 9 Dec 2026). The send gate now reads the newest 25 posts: a live read answers "stale" (no Brain Food yet), and the live archive with one injected "Brain Food:" post answers "sending" with its date, so the value updates by itself once an edition is posted. (2026-12-09)
 - Substack reading of 8 Dec 2026 (dashboard, 90 days), the baseline every later bar is set against: 497 subscribers (522 before, net -25, so about -2 a week), 6 paid, 33 new in 90 days, a click rate of 0.15% of delivered, and from makeyourmindup.ai 37 views and 2 sign-ups. Until the site counter has run 7 days these are the only numbers; its first week of visits becomes the denominator for every later bar, set as a rate per visit or per 100 opens. (2026-12-08)
 
 ## What changed recently
 
+- 2026-12-15 answer engines can read each page in the same words readers see, and crawler visits become a count, so whether the AI assistants read makeyourmindup can be measured rather than guessed.
 - 2026-12-08 the members page said the code was in the paid welcome email, the email told readers to reply for it, and the site had no way to the paid plans; now both say the same thing and the site points at the plans once.
 - 2026-12-08 three doors read three different send checks; now there is one value and a gate that keeps feature builds behind the Saturday send.
 - 2026-12-08 the cover's tests never ran in CI, and the site's own sign-ups and clicks were counted nowhere that lasts.
@@ -124,7 +126,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 ## What is next and what is waiting on Krish
 
 
-- Next (2026-12-09): once deployed, open makeyourmindup.ai/go/subscribe?from=tt&src=bio in a clean desktop window and confirm the sheet opens with the email field ready, then on a phone.
+- Next (2026-12-15): the coordinator sets AEO_CRAWLER_TOKEN on the cover's Vercel project and redeploys, then reads makeyourmindup.ai/why.md and the first crawler counts in Control Center.
 Waiting on Krish, none of which a tool should answer:
 
 - **Change Substack's byline, author, copyright, footer, sender and second
@@ -147,7 +149,7 @@ Waiting on Krish, none of which a tool should answer:
 - **The story shape collision.** Five names are retired publication formats in
   the fleet brief and live story shapes in content-engine's `api/_formats.ts`.
   Listed in `project-documentation/02_REPO_BRIEF.md`.
-- North Star check (2026-12-09): holds.
+- North Star check (2026-12-15): holds.
 
 ## Read next
 
