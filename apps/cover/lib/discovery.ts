@@ -8,10 +8,13 @@ export const absolute = (path: string) => new URL(path, CONFIG.siteUrl).href
 export const publisher = { '@id': absolute('/#publication') }
 export const indexDescription = 'The Creative 24 tracks listed companies across six creative industries. See the constituents, index level and daily and monthly price changes.'
 
+/** The Markdown copy of a page (lib/markdown.ts): `/why` is `/why.md`, the home page is `/index.md`. */
+export const markdownPath = (page: string) => (page === '/' ? '/index' : page) + '.md'
+
 export function pageMeta(path: string, title: string, description: string, card?: string, alt?: string, twitterCard?: string): Metadata {
   const image = (url: string) => [{ url: absolute(url), width: 1200, height: 630, type: 'image/png', alt: alt || (card ? title : publication) }]
   return {
-    title, description, alternates: { canonical: path },
+    title, description, alternates: { canonical: path, types: { 'text/markdown': absolute(markdownPath(path)) } },
     openGraph: { type: 'website', siteName: publication, url: path, title, description, images: image(card || '/opengraph-image') },
     twitter: { card: 'summary_large_image', title, description, images: image(twitterCard || card || '/twitter-image') },
   }
