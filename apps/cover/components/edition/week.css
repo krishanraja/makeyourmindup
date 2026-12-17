@@ -27,3 +27,9 @@
 
 /* Section pages cap every paragraph's measure; a card sets its own. */
 .wk .wk-ind, .wk .wk-chg, .wk .wk-you, .wk .wk-src { max-width: none; }
+
+/* Big tech moves (BigMoves.tsx): the week's cards' look, the headline a link to the company's own page. */
+.bm-line { margin: 8px 0 0; font-size: 15px; line-height: 1.45; color: var(--th-soft); max-width: 60ch; }
+.wk-phone .bm-line { padding: 0 8px; }
+.bm-a { color: inherit; text-decoration: none; }
+.bm-a:hover, .bm-a:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }

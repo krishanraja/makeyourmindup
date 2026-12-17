@@ -202,6 +202,16 @@ export function trends(raw: unknown): Trend[] {
   return out
 }
 
+/** The big tech moves lane (content-engine config/hub-sources.json radar_lane; Ruling, Krish, 2026-12-17: big tech
+ *  moves also appear on the daily hub as headlines linking their official source). Its stories are the AI observatory's
+ *  radar, primary sources only, each the source's own title and words: the site prints the headline, who published it
+ *  and when, linked to that page, and nothing a model wrote. Null when the edition has no such lane. */
+export const BIG_MOVES = 'big_tech'
+export function bigMoves(snapshot: Pick<Snapshot, 'trends'>): Trend | null {
+  const lane = snapshot.trends.find((t) => t.key === BIG_MOVES)
+  return lane && lane.items.length ? lane : null
+}
+
 /** A piece's own address as content-engine keys it: origin and path, lower case, no query or trailing slash. */
 export function pieceKey(url: string) {
   try {
