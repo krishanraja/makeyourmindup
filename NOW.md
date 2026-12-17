@@ -123,7 +123,6 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 - 2026-12-15 answer engines can read each page in the same words readers see, and crawler visits become a count, so whether the AI assistants read makeyourmindup can be measured rather than guessed.
 - 2026-12-08 the members page said the code was in the paid welcome email, the email told readers to reply for it, and the site had no way to the paid plans; now both say the same thing and the site points at the plans once.
 - 2026-12-08 three doors read three different send checks; now there is one value and a gate that keeps feature builds behind the Saturday send.
-- 2026-12-08 the cover's tests never ran in CI, and the site's own sign-ups and clicks were counted nowhere that lasts.
 
 ## What is next and what is waiting on Krish
 

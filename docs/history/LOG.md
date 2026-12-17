@@ -6,6 +6,11 @@ kill_list_scope: canon
 Older entries rolled out of `NOW.md`. Newest first.
 
 
+## 2026-12-17 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
+
+- 2026-12-08 the cover's tests never ran in CI, and the site's own sign-ups and clicks were counted nowhere that lasts.
+
+
 ## 2026-12-12 (moved from NOW.md by hand, to keep it under its size trim target)
 
 - Built and committed on a branch, not merged, deployed or live: Brain Food's words on the site have one home, content/site.json brainFood, read by Edition, CardsEdition, Subscribe, Glance and SectionPage; the Brain Food sheet, the phone sheet and the end of the edition carry "Members get the working files behind our pieces." to /go/upgrade?from=mym&src=members (counted as go:upgrade), with no price; the members page hint and wrong-code line no longer send a reader round in a circle, and a non-member gets "Not a paid member yet? See the paid plans." through /go; PAID.md puts the members code into the paid welcome email as [MEMBERS CODE] and labels each plan benefit line by the plans it is true for; apps/cover/substack-kit/SETTINGS.md is the numbered Substack checklist with a read-back column; tests/paid-promise.test.ts holds PAID.md, members.json, site.json and the media kit to the same promise with no price; "three pieces a week" is a retired line. Waits on Krish, with the exact words in SETTINGS.md: (1) rows 1 to 10 in Substack (section defaults on, section descriptions, the paid and founding welcome emails with the members code typed in from Vercel, the plan benefits, the expired 25% buttons, the subscribe line on the 19 Oct to 13 Nov posts, the gift message, the one-cadence read), each read back with a date; (2) his ruling on the audio editions and the monthly live session, with its Ruling line, before the pending copy in row 11 replaces anything; (3) whether the release email to existing paid readers goes out. (2026-12-08)
