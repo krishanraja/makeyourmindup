@@ -6,6 +6,7 @@ import { POST } from '../app/api/subscribe/route'
 
 const realFetch = globalThis.fetch
 let counted: unknown[] = []
+let posted: { first_url: string; current_url: string }
 let substack: () => Response
 
 const subscribe = (url = 'https://www.makeyourmindup.ai/?from=mm&src=talk', email = 'reader@example.org') =>
@@ -24,6 +25,7 @@ beforeEach(() => {
       return new Response(null, { status: 204 })
     }
     assert.equal(String(url), 'https://home.makeyourmindup.ai/api/v1/free?nojs=true')
+    posted = JSON.parse(String(init.body))
     return substack()
   }) as typeof fetch
 })
@@ -34,6 +36,17 @@ afterEach(() => {
 })
 
 describe('/api/subscribe', () => {
+  test('the same story reaches Substack on acceptance and fallback without a second sign-up count', async () => {
+    const tag = 'piece-12345678-1234-4234-9234-123456789abc-youtube'
+    const url = 'https://www.makeyourmindup.ai/?subscribe&from=yt&src=mon-1214-12345678&utm_content=' + tag
+    await subscribe(url)
+    assert.equal(posted.first_url, url)
+    assert.equal(posted.current_url, url)
+    substack = () => new Response(null, { status: 503 })
+    const fallback = await (await subscribe(url)).json()
+    assert.equal(new URL(fallback.fallback).searchParams.get('utm_content'), tag)
+    assert.deepEqual(counted, [{ p_event: 'signup', p_from: 'yt', p_src: 'mon-1214-12345678' }])
+  })
   test('an accepted sign-up is counted once, by from and src, with no email', async () => {
     const res = await subscribe()
     assert.deepEqual(await res.json(), { ok: true })
