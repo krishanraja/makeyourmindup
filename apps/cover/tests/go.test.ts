@@ -28,6 +28,17 @@ afterEach(() => {
 })
 
 describe('/go/<target>', () => {
+  test('the story tag survives the subscription redirect while the counter keeps only the existing surface', async () => {
+    const tag = 'piece-12345678-1234-4234-9234-123456789abc-youtube'
+    const res = await go('subscribe', '?from=yt&src=mon-1214-12345678&utm_content=' + tag)
+    const to = new URL(res.headers.get('location')!)
+    assert.equal(to.searchParams.get('utm_content'), tag)
+    assert.equal(to.searchParams.get('src'), 'mon-1214-12345678')
+    assert.deepEqual(calls.map(c => c.body), [{ p_event: 'go:subscribe', p_from: 'yt', p_src: 'mon-1214-12345678' }])
+    for (const bad of ['name%40example.org', 'a'.repeat(65), 'one&utm_content=two', '', '../bad']) {
+      assert.equal(new URL(goTarget('subscribe', new URLSearchParams('utm_content=' + bad))!.location).searchParams.has('utm_content'), false)
+    }
+  })
   test('upgrade counts go:upgrade by from and src and sends the reader to the plans page with utm tags', async () => {
     const res = await go('upgrade', '?from=mym&src=members')
     assert.equal(res.status, 302)

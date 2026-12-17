@@ -29,6 +29,12 @@ export function goTarget(target: string, query: URLSearchParams): Go | null {
     url.searchParams.set('from', from)
     url.searchParams.set('src', src)
   }
+  // Preserve the scheduler's post tag in the form's first_url and Substack fallback.
+  // Keep the original from/src pair for the anonymous click and accepted sign-up counts.
+  const content = query.getAll('utm_content')
+  if (target === 'subscribe' && content.length === 1 && /^[a-z0-9][a-z0-9_-]{0,63}$/.test(content[0])) {
+    url.searchParams.set('utm_content', content[0])
+  }
   url.searchParams.set('utm_source', from)
   url.searchParams.set('utm_medium', src)
   url.searchParams.set('utm_campaign', 'go-' + target)
