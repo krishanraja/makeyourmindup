@@ -18,6 +18,7 @@ import { DEFAULT_IMAGE, roomImage } from '@/lib/room-images'
 import { Glance, GlanceButton } from '../Glance'
 import { Wordmark } from '../Wordmark'
 import { WeekCards } from './WeekCards'
+import { BigMoves } from './BigMoves'
 import { Voices } from './Voices'
 import type { Story } from '@/lib/edition'
 import './edition.css'
@@ -184,6 +185,7 @@ export default function Edition({
               <Three key={s.item.id} story={s} n={i + 1} snapshot={snapshot} dated={!isFixture} whyIn={whyIn} />
             ))}
             <WeekCards snapshot={snapshot} desk={desk} variant="desk" />
+            {desk === 'all' && <BigMoves snapshot={snapshot} variant="desk" />}
             <section className="c-done" id="subscribe" aria-labelledby="doneH">
               <div>
                 <h2 id="doneH">That's all of today's stories</h2>

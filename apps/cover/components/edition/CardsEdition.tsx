@@ -14,6 +14,7 @@ import { GlanceButton } from '../Glance'
 import { useElastic } from '../elastic'
 import { Wordmark } from '../Wordmark'
 import { WeekCards } from './WeekCards'
+import { BigMoves } from './BigMoves'
 import { Voices } from './Voices'
 import './cards.css'
 
@@ -262,6 +263,7 @@ export function CardsEdition({
         ))}
 
         <WeekCards snapshot={snapshot} desk={desk} variant="phone" />
+        {desk === 'all' && <BigMoves snapshot={snapshot} variant="phone" />}
 
         {rest.length > 0 && (
           <>
