@@ -174,8 +174,8 @@ export function markdownText(md: string): string {
     .replace(/^ +/gm, '')
     .replace(/^(?:#{1,6} |> |- |\d+\. )/gm, '')
     .replace(/^\|(?: --- \|)+$/gm, '')
-    .replace(/^\| | \|$/gm, '')
-    .replace(/ \| /g, ' ')
+    // A vertical bar in a headline is visible copy. Only a complete table row has cell separators.
+    .replace(/^\| (.*) \|$/gm, (_, cells: string) => cells.replace(/ \| /g, ' '))
     .replace(/\\\|/g, '|')
     .replace(/\*\*/g, '')
     .replace(/\s+/g, ' ').trim()
