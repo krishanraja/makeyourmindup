@@ -136,6 +136,13 @@ test('the Markdown copy marks headings, lists, links and tables, and adds no wor
   assert.equal(flat(markdownText(md)), flat(visibleText(readable(pageHtml('The Edition')))))
 })
 
+test('a vertical bar in a story survives beside table separators and escaped cell text', () => {
+  const html = '<main><p>Film | Music | Sport</p><table><tr><td>Film | Music</td><td>Sport</td></tr></table></main>'
+  const md = htmlToMarkdown(html, 'https://makeyourmindup.ai/')
+  assert.equal(markdownText(md), 'Film | Music | Sport Film | Music Sport')
+  assert.equal(flat(markdownText(md)), flat(visibleText(readable(html))))
+})
+
 test('a bold lead-in set on its own line keeps a space before the text after it', () => {
   const html = '<main><ul><li><b>Our pieces</b>One story taken apart.</li></ul></main>'
   const md = htmlToMarkdown(html, 'https://makeyourmindup.ai/why')
