@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react'
 import { SITE, subscribeUrl } from '@/lib/content'
+import { doneLine } from '@/lib/brain-food'
 import { Pac } from '../Pac'
 
 /** Any element can open the sheet: dispatch this event (the header's Subscribe button does). */
@@ -15,6 +16,7 @@ export function SubscribeForm({ autoFocus = false, tone = 'light' }: { autoFocus
   const id = useId()
   const input = useRef<HTMLInputElement>(null)
   const [status, setStatus] = useState<Status>('idle')
+  const [sending, setSending] = useState(false)
   useEffect(() => {
     if (autoFocus) input.current?.focus()
   }, [autoFocus])
@@ -29,8 +31,11 @@ export function SubscribeForm({ autoFocus = false, tone = 'light' }: { autoFocus
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ email, url: location.href, referrer: document.referrer }),
       })
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; fallback?: string; reason?: string }
-      if (data.ok) return setStatus('done')
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; sending?: boolean; fallback?: string; reason?: string }
+      if (data.ok) {
+        setSending(data.sending === true)
+        return setStatus('done')
+      }
       if (data.reason === 'email') return setStatus('error')
       window.location.href = data.fallback || subscribeUrl(email)
     } catch {
@@ -40,7 +45,7 @@ export function SubscribeForm({ autoFocus = false, tone = 'light' }: { autoFocus
   if (status === 'done')
     return (
       <p className={'bf-done ' + tone} role="status">
-        {SITE.brainFood.done}
+        {doneLine(sending)}
       </p>
     )
   return (

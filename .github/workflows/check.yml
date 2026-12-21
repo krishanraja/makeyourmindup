@@ -16,6 +16,11 @@ jobs:
           package-manager-cache: false
       - name: Kill list self-test and the NOW.md byte cap
         run: npm test
+      # The canon documents and NOW.md against the kill list, and the taste backstop's own tests.
+      - name: Kill list on the canon documents
+        run: npm run gate:canon
+      - name: Taste backstop tests
+        run: npm run test:backstop
   # The cover at makeyourmindup.ai: its own lint (the kill list on its copy and the typecheck), its tests and its
   # build, so a pull request that breaks any of them shows a red check. Before this job CI never ran them.
   cover:

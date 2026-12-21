@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { absolute } from '@/lib/discovery'
 import { deskKeys, desks, editionPath } from '@/lib/desks'
+import { legalUpdated } from '@/lib/content'
 import { archiveDates, latestEdition } from '@/lib/published'
 
 export const revalidate = 900
@@ -13,6 +14,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: absolute(path), lastModified: modified,
     })),
     ...dates.map(date => ({ url: absolute(editionPath(date)), lastModified: latest?.edition_date === date ? latest.generated_at : date })),
-    ...['/terms', '/privacy'].map(path => ({ url: absolute(path), lastModified: '2026-10-19' })),
+    ...['/terms', '/privacy'].map(path => ({ url: absolute(path), lastModified: legalUpdated() })),
   ]
 }
