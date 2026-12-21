@@ -6,7 +6,7 @@ import { parseSnapshot } from '../lib/hub'
 import { archiveDates, datedEdition, latestEdition, recentEditions } from '../lib/published'
 import { absolute, editionSchema, markdownPath, pageMeta } from '../lib/discovery'
 import { newsXml, editionRss } from '../lib/edition-feed'
-import { CONFIG } from '../lib/content'
+import { CONFIG, legalUpdated, SITE } from '../lib/content'
 import { editionPath } from '../lib/desks'
 import { htmlToMarkdown, markdownText, pageFor, readable, visibleText } from '../lib/markdown'
 import sitemap from '../app/sitemap'
@@ -157,4 +157,19 @@ test('llms.txt lists each page\'s Markdown copy beside its HTML address', async 
     assert.ok(text.includes(absolute(page) + ' (Markdown: ' + absolute(markdownPath(page)) + ')') ||
       text.includes(absolute(page) + ') (Markdown: ' + absolute(markdownPath(page)) + ')'), page)
   }
+})
+
+test('the sitemap dates the terms and privacy pages from the line those pages show', async () => {
+  assert.equal(legalUpdated('Last updated: 9 December 2026'), '2026-12-09')
+  assert.throws(() => legalUpdated('Last updated: soon'))
+  hub(() => raw)
+  for (const page of (await sitemap()).filter(e => /\/(terms|privacy)$/.test(e.url))) assert.equal(page.lastModified, legalUpdated())
+})
+
+test('the privacy page names the one cookie the members page sets', () => {
+  const unlock = readFileSync(new URL('../app/members/unlock/route.ts', import.meta.url), 'utf8')
+  const privacy = SITE.legal.privacy.sections.flatMap(s => s.body).join(' ')
+  assert.match(unlock, /cookies\.set\(COOKIE[\s\S]*maxAge: 60 \* 60 \* 24 \* 365/)
+  assert.doesNotMatch(privacy, /sets no cookies/)
+  assert.match(privacy, /sets one cookie, and only when a member enters the members code/)
 })

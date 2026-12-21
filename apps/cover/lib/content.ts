@@ -28,3 +28,11 @@ export const ACCENT: Record<string, { bg: string; text: string; hoverText: strin
   follow_the_money: { bg: 'bg-butter', text: 'text-butter', hoverText: 'group-hover:text-butter', hex: '#FFD84D' },
   under_the_hood: { bg: 'bg-lilac', text: 'text-lilac', hoverText: 'group-hover:text-lilac', hex: '#B7A6FF' },
 }
+
+/** The day the terms and privacy pages last changed, as YYYY-MM-DD, read from the line both pages show, so the sitemap
+ * and the pages can never disagree. */
+export function legalUpdated(line: string = SITE.legal.updated): string {
+  const day = new Date(line.replace(/^Last updated: /, '') + ' UTC')
+  if (Number.isNaN(day.getTime())) throw new Error('content/site.json legal.updated has no readable date')
+  return day.toISOString().slice(0, 10)
+}

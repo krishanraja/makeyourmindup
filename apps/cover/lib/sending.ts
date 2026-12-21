@@ -79,6 +79,19 @@ export async function readSending(now: Date = new Date(), fetcher: typeof fetch 
   return judge(raw, now)
 }
 
+/** Whether Brain Food is sending, for a reader who is waiting: read through the same 15 minute cache as
+ * /.well-known/publication.json, and false when the answer is unknown or takes longer than the limit. */
+export async function sendingNow(limitMs = 2500): Promise<boolean> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const late = new Promise<boolean>((resolve) => { timer = setTimeout(() => resolve(false), limitMs) })
+  const read = readSending(new Date(), fetch, { next: { revalidate: 900 } } as RequestInit).then((s) => s.state === 'sending', () => false)
+  try {
+    return await Promise.race([read, late])
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
 /** The body of /.well-known/publication.json: the one public "Brain Food sent" value. */
 export function publication(s: Sending) {
   return {

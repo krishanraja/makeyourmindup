@@ -1,4 +1,5 @@
 import { CONFIG, subscribeUrl } from '@/lib/content'
+import { sendingNow } from '@/lib/sending'
 import { fromOf, recordCount, srcOf } from '@/lib/tally'
 
 // One-step subscribe: the reader's email goes straight to the publication's Substack free sign-up, so nobody has to
@@ -64,8 +65,12 @@ export async function POST(request: Request) {
     if (res.status >= 300 && res.status < 400 && /[?&]showWelcome=true\b/.test(location)) {
       // Only a sign-up Substack accepted is counted, by the from and src the reader landed with (lib/tally.ts).
       // Counts only: the email is never passed on.
-      await recordCount({ event: 'signup', from: fromOf(from.searchParams.get('from')), src: srcOf(from.searchParams.get('src')) })
-      return Response.json({ ok: true })
+      // The reply also says whether Brain Food is sending, so the page promises Saturday only while that is true.
+      const [sending] = await Promise.all([
+        sendingNow(),
+        recordCount({ event: 'signup', from: fromOf(from.searchParams.get('from')), src: srcOf(from.searchParams.get('src')) }),
+      ])
+      return Response.json({ ok: true, sending })
     }
     if (res.status === 400) return Response.json({ ok: false, reason: 'email', fallback }, { status: 400 })
     return Response.json({ ok: false, reason: 'upstream', fallback }, { status: 502 })

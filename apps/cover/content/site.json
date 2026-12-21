@@ -21,14 +21,15 @@
     "end": "the week's best in one email every Saturday. Free.",
     "glance": "The week's best stories in one free email, every Saturday.",
     "note": "Free · One email a week · Unsubscribe in one tap",
-    "done": "You're in. Your first Brain Food: Weekly Digest lands on Saturday."
+    "done": "You're in. Your first Brain Food: Weekly Digest lands on Saturday.",
+    "doneWaiting": "You're in. We'll email you when the next Brain Food: Weekly Digest goes out."
   },
   "membersLine": {
     "text": "Members get the working files behind our pieces.",
     "href": "/go/upgrade?from=mym&src=members"
   },
   "legal": {
-    "updated": "Last updated: 9 December 2026",
+    "updated": "Last updated: 21 December 2026",
     "who": "Who we are",
     "operator": "{brand} is operated by {llc}, a United States company, and {ltd}, a United Kingdom company (together, \"we\" and \"us\").",
     "terms": {
@@ -38,7 +39,7 @@
         {
           "heading": "What this site is",
           "body": [
-            "This site is the home page of a publication. It is one page that shows what we publish and sends you to our Substack, where the writing lives."
+            "This site is the home of a publication. It carries the daily Edition, a page for each industry we cover and past editions, and it sends you to our Substack for our longer pieces and our email."
           ]
         },
         {
@@ -81,7 +82,7 @@
         {
           "heading": "What this site collects",
           "body": [
-            "Nothing about you that we keep. This site has no accounts, no advertising and no tracking, and it sets no cookies. It counts visits, saves, sign-ups and presses on its links by day and by the page or channel they came from; a count holds no name, address, identifier or anything else about you.",
+            "Nothing about you that we keep. This site has no accounts, no advertising and no tracking. It sets one cookie, and only when a member enters the members code: it holds a scrambled copy of that code and nothing about you, and it keeps the members page open in that browser for a year. It counts visits, saves, sign-ups and presses on its links by day and by the page or channel they came from; a count holds no name, address, identifier or anything else about you.",
             "Our host, Vercel, keeps standard server logs, such as your IP address and the page you asked for, so it can run the site and keep it safe."
           ]
         },
