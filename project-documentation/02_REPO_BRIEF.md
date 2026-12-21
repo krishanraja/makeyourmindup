@@ -64,14 +64,16 @@ on 2026-09-25.
 
 ## Open conflicts. None of these is a tool's to close.
 
-**1. The story shape collision.** Five of the retired names above are
-*simultaneously* live entries in a different vocabulary: the nine story shapes
-in `content-engine/apps/control-plane/api/_formats.ts`, whose own header says it
-records *"form, not subject"*. `The Artifact`, `Follow the Money`, `Money
-Trace`, `First Version` and `The Third Why` are all in both lists, and `The
-Artifact` was itself the 2026-08-29 rename **away** from a retired name. Two
-vocabularies collide on five strings. `control-center/scripts/check-content-taxonomy.mts`
-deliberately does not enforce those five and says so.
+One to three are open. Krish closes each with a dated ruling, recorded here.
+
+**1. The story shape collision: one name left.** `The Artifact` is retired above
+and is still one of the nine live story shapes in
+`content-engine/apps/control-plane/api/_formats.ts`, whose own header says it
+records *"form, not subject"*. It was itself the 2026-08-29 rename **away** from
+a retired name. On 2026-09-19 five strings were in both lists; read on
+2026-12-21, `Money Trace`, `First Version` and `The Third Why` are not in that
+list, and `Follow the Money` became `The Money Trail` on 2026-09-25. Krish
+closes this by renaming the shape or allowing the name.
 
 **2. `arc_cards.format` is a story shape, not a format slug.** The fleet brief
 calls it a dead taxonomy that should carry `follow_the_money` or `mind_the_gap`.
@@ -85,24 +87,25 @@ an arc is real. `quality/panel/rubric.v1.json` asks whether an idea is worth a
 slot. `panel/judges.json` asks whether the work is good enough to ship.
 **Three different questions.** Run them in order. Never average them.
 
-**4. The apex domain.** A Substack custom domain takes the whole host, so the
-cover and the publication cannot share `makeyourmindup.ai`. The recommendation
-is cover on the apex and publication on `read.`, and the counterpoint is real:
-every link ever shared then points at the subdomain. Not decided, and the CTRL
-naming gate is open alongside it.
+**4. The apex domain. Settled.** Ruling (Krish, 2026-09-25): the cover takes the
+domain. `makeyourmindup.ai` redirects to `www.makeyourmindup.ai`, which serves
+the cover, and the Substack publication is at `home.makeyourmindup.ai` (both
+read live on 2026-12-21). It keeps its number here so older references still
+land.
 
 ## Fleet-wide staleness
 
-The 17 September relaunch reached no sibling repository. A tool reading one of
+On 19 September 2026 the relaunch had reached no sibling repository. The last
+column says what a check on 2026-12-21 found. A tool reading one of
 them in good faith produces retired-brand work, and the deterministic gate then
 blocks that work without explaining where it came from.
 
-| Where | What | State as of 2026-09-19 |
-|---|---|---|
-| `control-center` | Eight labels still carry the two retired publication names, in `VENTURE_FORMATS`, `LANES`, `FACTORY_CHANNELS` and `PUBLIC_SERIES` | **reported**, by `check-content-taxonomy.mts` |
-| `control-center/NOW.md` | "the publication with its Paid and Built formats"; "Independent Money of AI and Built with AI lenses" | stale |
-| `content-engine` repo description and `NOW.md` | names both retired formats | stale |
-| Substack About page and social preview | themindmaker.ai, 30 Under 30, and a retired wordmark on a live public surface | stale, and public |
+| Where | What | State as of 2026-09-19 | Checked 2026-12-21 |
+|---|---|---|---|
+| `control-center` | Eight labels still carry the two retired publication names, in `VENTURE_FORMATS`, `LANES`, `FACTORY_CHANNELS` and `PUBLIC_SERIES` | **reported**, by `check-content-taxonomy.mts` | not re-counted; `src/lib/publicSeries.ts` still holds the old wordmark label and says it is retired |
+| `control-center/NOW.md` | "the publication with its Paid and Built formats"; "Independent Money of AI and Built with AI lenses" | stale | corrected; neither phrase is in the file |
+| `content-engine` repo description and `NOW.md` | names both retired formats | stale | corrected; `NOW.md` names them only to warn against them |
+| Substack About page and social preview | themindmaker.ai, 30 Under 30, and a retired wordmark on a live public surface | stale, and public | About and description corrected; the preview image was not checked |
 
 **How to fix it.** Not by hand and not from one file. Route the corrections
 through `harness-maintainer` with **17 September 2026** as the finding date.

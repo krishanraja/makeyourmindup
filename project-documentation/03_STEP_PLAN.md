@@ -3,16 +3,23 @@ kill_list_scope: canon
 ---
 # The step plan
 
+**Where this stands (2026-12-21).** The order below was set in September 2026.
+The cover is live and carries a daily Edition. The machine and the Control
+Center screens (phases 5 and 6) are superseded. The step that moves the
+subscriber number is the first Saturday email, Brain Food: none has gone out
+yet, so every subscribe box promises an email that has never been sent. `NOW.md` holds that step, who can do it and the proof; it outranks the
+phase order here. States below keep the date they were read.
+
 Rules before plumbing, and the format settles before the machine that serves it
 gets built. **Integrations written today are obsolete the moment the dry runs
 change the template.** That is the single most expensive mistake available here,
 and an eager session told to build the machine will build straight past it.
 
-## Phase 0: four decisions, and they block everything
+## Phase 0: four decisions, all settled
 
 | Decision | State |
 |---|---|
-| The apex domain | **open.** Cover on the apex, publication on `read.` is the recommendation |
+| The apex domain | **settled 2026-09-25** (Ruling, Krish). The cover takes the domain; the publication is on `home.makeyourmindup.ai` |
 | Does under.the.hood survive | **settled 2026-09-19.** Yes. Three standing subchannels, and under.the.hood owns product surfaces |
 | Is your.call the device | **settled.** Yes |
 | Where the panel lives | **settled 2026-09-19.** Here, `panel/`. Shares the publish bar with the award panel so one standard runs across the business |
@@ -46,6 +53,10 @@ the whole reason it sits here.**
 
 ## Phase 3: the migration
 
+**State 2026-12-21:** the domain part is done. The cover is on
+`www.makeyourmindup.ai` and Substack is on `home.makeyourmindup.ai`, not the
+`read.` planned below. The rest was not re-checked.
+
 Point brain at CTRL and verify before removing the old domain. Park the
 diagnostic, dated and marked not live. Point `read.` at Substack. Redirect the
 old links. Write the domain constraint into the CTRL naming gate so nobody reads
@@ -61,6 +72,8 @@ dead back end never takes it down.
 
 **Gate:** Krish's material approval, shown without commentary, plus Art
 Director 8 or above.
+
+**State 2026-12-21:** live, with the daily Edition as its front page.
 
 ## Phase 5: the machine
 
@@ -85,6 +98,10 @@ switch, and the panel's findings surfaced where the work is.
 **Gate:** phase 5. Screens with nothing behind them teach nothing.
 
 ## Phase 7: Substack housekeeping
+
+**State 2026-12-21:** the public description and About page carry the v5 words.
+The rest is the numbered checklist in `apps/cover/substack-kit/SETTINGS.md`,
+and a row there with no read-back is not done.
 
 Rename the sections, create the new one, rewrite About as the manifesto, replace
 the preview image still carrying a retired wordmark, unpublish the weak archive,
