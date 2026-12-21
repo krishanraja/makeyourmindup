@@ -8,6 +8,8 @@ Older entries rolled out of `NOW.md`. Newest first.
 
 ## 2026-12-21 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
 
+- makeyourmindup.ai/go/subscribe and /?subscribe now open Brain Food on a wide screen. Before, they opened the phone's panel on every screen; above 760px that panel is hidden, so a desktop reader saw no form and the page was pinned under an invisible card (reproduced live in Chromium on 9 Dec at 1440x900 and 1280x800, with and without the splash). A wider screen now opens the Subscribe sheet; a phone opens its panel as before. Same lines as the fix inside PR #110, which merges over them cleanly. (2026-12-09)
+- 2026-12-08 three doors read three different send checks; now there is one value and a gate that keeps feature builds behind the Saturday send.
 - /.well-known/publication.json read "unknown" because Substack's archive refuses limit=50 with HTTP 400 (25 answers, 30 or more does not; read 9 Dec 2026). The send gate now reads the newest 25 posts: a live read answers "stale" (no Brain Food yet), and the live archive with one injected "Brain Food:" post answers "sending" with its date, so the value updates by itself once an edition is posted. (2026-12-09)
 
 
