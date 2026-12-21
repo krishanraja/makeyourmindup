@@ -63,7 +63,7 @@ at all; content-engine runs its kill list.
 **Live.** Since 2026-09-25 `makeyourmindup.ai` redirects to
 `www.makeyourmindup.ai`, which serves the cover from `apps/cover/` (`73735f5`,
 ruling Krish 2026-09-25: the cover takes the domain, and the Cannes funnel stays
-offline until CTRL's app hosts it). `apps/cover/README.md` says how it deploys and
+offline until mm-ctrl hosts it; mm-ctrl has since been retired, see below). `apps/cover/README.md` says how it deploys and
 what regenerates its assets. The v5 brand kit is
 `brand-kit/makeyourmindup-brand-kit.zip`, built by `python
 scripts/brand-kit-v5/build.py --content-engine <checkout>`. This
@@ -111,7 +111,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
-- **No Brain Food has ever been sent.** `/.well-known/publication.json`, read live today, says `last_brain_food_sent: null, sending: false`; the newest Substack post is from 13 November, and the planned first Saturdays, 12 and 19 December, both passed. The daily Edition is live. The subscriber reading above is 19 days old. (2026-12-21)
+- **No Brain Food has ever been sent.** `/.well-known/publication.json`, read live today, says `last_brain_food_sent: null, sending: false`; the newest Substack post is from 13 November, and the 12 December first send that was planned was missed, as was 19 December. The daily Edition is live. The subscriber reading above is 19 days old. (2026-12-21)
 - The local cover subscription check exercises a refusal then success with synthetic input and a mocked endpoint on desktop and mobile. It can run with npm run check-subscribe-journey from apps/cover against a local cover server on port 3100. (2026-12-20)
 - The subscribe exit carries a single validated post tag to the form, Substack request and fallback. Clicks and accepted sign-ups keep the same anonymous channel and surface. (2026-12-17)
 - The daily edition shows content-engine's Big tech moves lane (BigMoves.tsx, bigMoves in lib/hub.ts) under the week's cards on phone and desktop, whole edition only: each card is the source's own headline, who published it and the day, linked to the company's own page, nothing a model wrote. An edition with no lane shows nothing. (2026-12-17)
@@ -143,8 +143,10 @@ Waiting on Krish, none of which a tool should answer. Each says what closes it:
   read-back.
 - **Name the Cannes funnel's home, or close the move.** The mm-ctrl app it was
   going to was retired on 16 November; CTRL is now the `ctrl` repository.
-  `parked/cannes-2026/PARKED.md` holds the facts. It has been offline since 2026-09-25, when the cover took the domain; its last
-  deployment is the cover's rollback (`apps/cover/README.md`).
+  `parked/cannes-2026/PARKED.md` holds the facts. It has been offline since
+  2026-09-25, when the cover took the domain; its last deployment is the cover's
+  rollback (`apps/cover/README.md`). Closes when Krish names the home or says it
+  stays parked.
 - **Rotate the credentials** shared in chat on 2026-09-19 plus the five the VPS
   audit named. No code change substitutes for it. Closes when each is replaced
   at its provider and the old one is refused.

@@ -7,8 +7,8 @@ kill_list_scope: canon
 The cover is live and carries a daily Edition. The machine and the Control
 Center screens (phases 5 and 6) are superseded. The step that moves the
 subscriber number is the first Saturday email, Brain Food: none has gone out
-yet, so every subscribe box promises an email that has never been sent. `NOW.md` holds that step, who can do it and the proof; it outranks the
-phase order here. States below keep the date they were read.
+yet, so the Saturday email readers are promised has never been sent. `NOW.md`
+holds that step, who can do it and the proof; it outranks the phase order here. States below keep the date they were read.
 
 Rules before plumbing, and the format settles before the machine that serves it
 gets built. **Integrations written today are obsolete the moment the dry runs
