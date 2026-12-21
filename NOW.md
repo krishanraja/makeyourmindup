@@ -2,7 +2,7 @@
 kill_list_scope: canon
 repo: krishanraja/makeyourmindup
 product: makeyourmindup
-as_of: 2026-12-20
+as_of: 2026-12-21
 head: 45f76de
 lifecycle: building
 production_url: https://makeyourmindup.ai
@@ -48,7 +48,7 @@ optimises this channel for click-through. Its second job is public proof that
 the operator opens the machine rather than talking about it. Its third is its
 own revenue through paid subscriptions.
 
-## Where it is right now (as of 2026-12-20)
+## Where it is right now (as of 2026-12-21)
 
 <!-- north-star-state {"week_of": "2026-11-30", "week_target": null, "current": 497, "current_as_of": "2026-12-02", "current_source": "the Substack dashboard (its default date range), read in Krish's own signed-in browser by his Cowork session on 2 Dec 2026: 497 subscribers, 6 paid and about 491 free", "urgency": 4, "urgency_reason": "first reading taken on 2 Dec 2026 (497, the same as on 16 Nov); the weekly ladder is not drawn from it yet, so there is no target to judge it against"} --> **North Star number: U4, far behind.** Publication subscribers: 497 on 2 Dec 2026 (6 paid), read from the Substack dashboard, flat since 16 Nov through three silent weeks; this is week one, and the front-loaded weekly ladder to 50,000 by 27 December 2027 is drawn from it next. A bold swing every day; work that does not move the number waits.
 
@@ -63,7 +63,7 @@ at all; content-engine runs its kill list.
 **Live.** Since 2026-09-25 `makeyourmindup.ai` redirects to
 `www.makeyourmindup.ai`, which serves the cover from `apps/cover/` (`73735f5`,
 ruling Krish 2026-09-25: the cover takes the domain, and the Cannes funnel stays
-offline until mm-ctrl hosts it). `apps/cover/README.md` says how it deploys and
+offline until mm-ctrl hosts it; mm-ctrl has since been retired, see below). `apps/cover/README.md` says how it deploys and
 what regenerates its assets. The v5 brand kit is
 `brand-kit/makeyourmindup-brand-kit.zip`, built by `python
 scripts/brand-kit-v5/build.py --content-engine <checkout>`. This
@@ -111,6 +111,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- **No Brain Food has ever been sent.** `/.well-known/publication.json`, read live today, says `last_brain_food_sent: null, sending: false`; the newest Substack post is from 13 November, and the 12 December first send that was planned was missed, as was 19 December. The daily Edition is live. The subscriber reading above is 19 days old. (2026-12-21)
 - The local cover subscription check exercises a refusal then success with synthetic input and a mocked endpoint on desktop and mobile. It can run with npm run check-subscribe-journey from apps/cover against a local cover server on port 3100. (2026-12-20)
 - The subscribe exit carries a single validated post tag to the form, Substack request and fallback. Clicks and accepted sign-ups keep the same anonymous channel and surface. (2026-12-17)
 - The daily edition shows content-engine's Big tech moves lane (BigMoves.tsx, bigMoves in lib/hub.ts) under the week's cards on phone and desktop, whole edition only: each card is the source's own headline, who published it and the day, linked to the company's own page, nothing a model wrote. An edition with no lane shows nothing. (2026-12-17)
@@ -126,31 +127,37 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
 ## What is next and what is waiting on Krish
 
+- Next (2026-12-21): Send the first Brain Food on Saturday 26 December. Krish approves this week's piece on Control Centre's Content tab, so it is live by Friday 25 December (content-engine files no edition without a live piece), then approves the Brain Food card once `python3 growth.py run edition readiness` in growth-makeyourmindup answers 4 of 4. Proof: `/.well-known/publication.json` reads `"sending": true`.
+- Then recount subscribers (the 20 December Next, still open): Krish, or a session in their signed-in browser, reads the total on the Substack dashboard. Proof: a new dated reading on the North Star line above.
 
-- Next (2026-12-20): Recheck the real subscriber count separately before judging growth.
-Waiting on Krish, none of which a tool should answer:
+Waiting on Krish, none of which a tool should answer. Each says what closes it:
 
 - **Change Substack's byline, author, copyright, footer, sender and second
-  admin settings.** The cover is already redeployed and names nobody; until
-  then Substack's pages still name him.
-- **Paste the swapped days into Substack.** The short description, the About
-  page and the welcome email in `apps/cover/substack-kit/COPY.md`, and the
-  free-tier benefits in `PAID.md`, changed on 2026-10-05; Substack has no API.
-
-- **Move the Cannes funnel to mm-ctrl.** A migration, not a Vercel setting.
-  `parked/cannes-2026/PARKED.md` holds the destination and the facts. It has
-  been offline since 2026-09-25, when the cover took the domain; its last
-  deployment is the cover's rollback (`apps/cover/README.md`).
+  admin settings.** The cover is already redeployed and names nobody. Closes
+  when the title of `home.makeyourmindup.ai` no longer names them (it did on
+  2026-12-21).
+- **Finish the Substack settings checklist**,
+  `apps/cover/substack-kit/SETTINGS.md`; Substack has no API. The description
+  and About page already carry the new words (read live 2026-12-21). The welcome
+  emails and plan benefits are unverified. Closes when every row has a dated
+  read-back.
+- **Name the Cannes funnel's home, or close the move.** The mm-ctrl app it was
+  going to was retired on 16 November; CTRL is now the `ctrl` repository.
+  `parked/cannes-2026/PARKED.md` holds the facts. It has been offline since
+  2026-09-25, when the cover took the domain; its last deployment is the cover's
+  rollback (`apps/cover/README.md`). Closes when Krish names the home or says it
+  stays parked.
 - **Rotate the credentials** shared in chat on 2026-09-19 plus the five the VPS
-  audit named. No code change substitutes for it.
+  audit named. No code change substitutes for it. Closes when each is replaced
+  at its provider and the old one is refused.
 - **Whether the dry runs still have a job.** They gated the machine's
   template; the machine is superseded. They could still calibrate the panel
   against his picks, or be retired. follow.the.money and mind.the.gap are
-  unpicked.
-- **The story shape collision.** Five names are retired publication formats in
-  the fleet brief and live story shapes in content-engine's `api/_formats.ts`.
-  Listed in `project-documentation/02_REPO_BRIEF.md`.
-- North Star check (2026-12-20): holds.
+  unpicked. Closes with a one-line ruling: keep or retire.
+- **The story shape collision.** One name is left, `The Artifact`: a retired
+  publication format and a live story shape in content-engine's `_formats.ts`.
+  Listed in `project-documentation/02_REPO_BRIEF.md`; closes with a ruling there.
+- North Star check (2026-12-21): recalibration proposed. The number has no weekly ladder: the first reading was taken on 2 December and the ladder was never drawn from it, so no week can be judged.
 
 ## Read next
 

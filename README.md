@@ -3,6 +3,13 @@ kill_list_scope: canon
 ---
 # makeyourmindup
 
+**The outcome: the publication the creative industries pay to read** on what AI
+is doing to how their work makes money. The number that says whether it is
+working is publication subscribers. The target is in
+[`docs/NORTH_STAR.md`](docs/NORTH_STAR.md), and the latest reading and the one
+next step are in [`NOW.md`](NOW.md). Work that wins no reader and keeps no
+reader waits behind work that does.
+
 The cover and the editorial canon of the publication. content-engine produces
 the publication's content and runs this repository's kill list; the machine
 this repository was to hold (watch, score, assemble, dispatch) is superseded
@@ -17,7 +24,8 @@ how every actor uses the board is content-engine's `docs/PUBLISH_BOARDS.md`.
 
 ## Start here
 
-1. `NOW.md` for where it actually is, and what is waiting on Krish.
+1. `NOW.md` for where it actually is, the one next step, and what is waiting on
+   Krish. Do that step, or clear what blocks it, before starting anything else.
 2. `AGENTS.md` for the operating rules and where authority stops.
 3. `project-documentation/01_MEDIA_KIT.md` for editorial truth.
 

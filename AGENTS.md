@@ -15,6 +15,11 @@ This repository's North Star is [`docs/NORTH_STAR.md`](docs/NORTH_STAR.md): an a
 
 # Operating rules for this repository
 
+**What every session is for:** more people subscribing to makeyourmindup, and
+staying. Start with the Next line in `NOW.md`: do it, or clear what blocks it.
+When the blocker is Krish's, name the exact press or setting and the proof that
+closes it. Finish with what moved the subscriber count, or say that nothing did.
+
 This repo hosts the cover site of the publication `makeyourmindup` and its
 editorial canon: the kill list and the judges. content-engine makes the
 publication from it. Read `NOW.md` first. Editorial truth is
@@ -45,7 +50,7 @@ superseded scaffold and will not be built). The full split is
 |---|---|
 | **makeyourmindup** (here) | The cover site and the editorial canon (kill list, judges), which content-engine runs from a pinned copy. |
 | **content-engine** | Ideation (`plan-week`), every asset (the article, both cuts, thumbnails and covers, and every derived post: carousels, memes, Notes images and copy, the off-day posts, captions and titles per channel, the weekly edition package), handed to Growth finished and approved with captions in the piece manifest (Ruling, Krish, 2026-11-26: "I want everything to be one harmonious engine"), and the publish board's view, the weekly content calendar, drawn live in Control Centre's Content tab (Ruling, Krish, 2026-11-11: one live board, in Control Centre; the old board is a read-only archive); content.krishraja.com/board is the read-only archive, and content-engine's `docs/PUBLISH_BOARDS.md` says how to use the board. |
-| **Growth-MakeYourMindUp** | Grows the channel: posts content-engine's finished assets through its approved route, schedules them in Buffer, places the weekly edition, Brain Food, on Substack, distributes, runs the subscribe route, measures and learns, owns `mix.json` and experiments, and reports performance back. It makes no assets (Ruling, Krish, 2026-11-26). |
+| **growth-makeyourmindup** | Grows the channel: posts content-engine's finished assets through its approved route, schedules them in Buffer, places the weekly edition, Brain Food, on Substack, distributes, runs the subscribe route, measures and learns, owns `mix.json` and experiments, and reports performance back. It makes no assets (Ruling, Krish, 2026-11-26). |
 | **control-center** | Krish's approvals, on the one live publish board in its Content tab: each idea ends in one of five outcomes (Approve, File for later, Reject and learn, Save as a trend, Improve), and only his Approve puts an idea on a day (Ruling, Krish, 2026-11-11). Every press goes through content-engine's routes. |
 
 One more writer sits beside them: **ghostwriter** (private), Krish's first-person writer. It writes his book, which carries his byline in its own section of makeyourmindup.ai, apart from the editorial: the one ruled exception to the no-name rule (Ruling, Krish, 2026-12-03). Once one ghostwriter script has passed every content-engine gate and Krish has approved it, it becomes the writer content-engine's Scripts step calls for the video scripts (Ruling, Krish, 2026-12-03). Its row is in `02_REPO_BRIEF.md`.

@@ -8,12 +8,14 @@ kill_list_scope: canon
 Everything in this folder is the single-screen "future memory" lead-capture
 funnel built for Cannes Lions 2026. It is a finished thing that did its job.
 
-**Why it is parked here rather than deleted.** It is the source for the move
-to mm-ctrl. A tool reading this repo in two months would otherwise revive it as
+**Why it is parked here rather than deleted.** It was kept as the source for the
+move to mm-ctrl (see below). A tool reading this repo in two months would otherwise revive it as
 a current feature of the publication, which it is not and never was.
 
-**Where it is going.** Into the mm-ctrl app, as the next job after the
-publication machine lands. It belongs with CTRL: it already shares CTRL's
+**Where it is going.** Nowhere until Krish names a new home. The plan was the
+mm-ctrl app, but that app was retired on 16 November 2026 and its repository is
+now `OLD-ctrl-mindmake`; CTRL today is the `ctrl` repository. Until Krish picks
+`ctrl` or closes the move, the funnel stays offline. The reason it was CTRL's: it already shares CTRL's
 Supabase project and reads CTRL's `live_headlines_cache`.
 
 **What it is not.** It is not the publication. `makeyourmindup` as a

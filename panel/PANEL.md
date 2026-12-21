@@ -57,13 +57,14 @@ conversation worth having.
 
 ## The faces on the cover are costume
 
-The cover introduces the ten, and the Chair, as drawn faces with a prop and a
-one-line joke each (`apps/cover/content/site.json`, under `panel`, drawn in
-`apps/cover/lib/avatars.ts`). They are never the felt robot, which stays the
-publication's one photograph. That is
+The cover shows no faces today: the panel cards and their drawings
+(`apps/cover/lib/avatars.ts`) were removed on 2 December 2026. Until then it
+introduced the ten, and the Chair, as drawn faces with a prop and a one-line
+joke each. The rule stands for any that return. They are never the felt robot,
+and they are
 costume for readers and nothing else. **It never enters `panel/judges.json` or
 any judge's prompt**, for the reason above: a persona returns a caricature, and
-a comic persona returns a worse one. The jokes are allowed only because each is
+a comic persona returns a worse one. A joke is allowed only when it is
 a real rule from this roster, taken literally. When the roster changes, the
 cards change with it. The cards never change the roster.
 

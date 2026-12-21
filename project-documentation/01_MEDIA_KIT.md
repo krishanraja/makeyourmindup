@@ -334,7 +334,7 @@ Nobody should invent an answer to these.
 | The mind-change data model | A strategic conversation he asked for |
 | The contact address on the channel | Not guessed here |
 | Whether shorts carry a name per format | The dry runs |
-| The apex domain | See `NOW.md`. Cover and Substack cannot share a host |
+| The apex domain | **Settled** (Ruling, Krish, 2026-09-25: the cover takes the domain). The cover is at `www.makeyourmindup.ai`, and the Substack publication is at `home.makeyourmindup.ai` |
 
 ## The bad week rule
 
