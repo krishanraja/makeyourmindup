@@ -8,6 +8,8 @@ Older entries rolled out of `NOW.md`. Newest first.
 
 ## 2026-12-22 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
 
+- The daily edition shows content-engine's Big tech moves lane (BigMoves.tsx, bigMoves in lib/hub.ts) under the week's cards on phone and desktop, whole edition only: each card is the source's own headline, who published it and the day, linked to the company's own page, nothing a model wrote. An edition with no lane shows nothing. (2026-12-17)
+- 2026-12-15 answer engines can read each page in the same words readers see, and crawler visits become a count, so whether the AI assistants read makeyourmindup can be measured rather than guessed.
 - every page in the cover's sitemap now has a Markdown copy at its own path with .md on the end (/index.md for the home page), made mechanically from the HTML readers get, linked from each page as its text/markdown alternate and listed in llms.txt beside its HTML address; a Next middleware counts AI crawler visits (host, path and slug only) to Control Center once AEO_CRAWLER_TOKEN is set on the cover's Vercel project. (2026-12-15)
 - 2026-12-08 the members page said the code was in the paid welcome email, the email told readers to reply for it, and the site had no way to the paid plans; now both say the same thing and the site points at the plans once.
 
