@@ -48,9 +48,9 @@ jobs:
   # The send gate. Ship before build: a pull request that builds a reader feature shows red while the last Brain Food
   # is more than 7 days old, or while Substack's archive cannot be read (unknown is never a pass). It runs on every
   # pull request; check-sending.mjs --gate reads the diff and passes at once unless it builds a feature (the files
-  # apps/cover/lib/send-gate.ts names, or a new mount of Ask or Listen). It lives in this workflow so that "Check",
-  # the one the stray guard merges on, goes red. There is no label or other bypass; the one way to green is to send
-  # Brain Food. It does not run on a push to main, which has no pull request range to read.
+  # apps/cover/lib/send-gate.ts names, or a new mount of Ask or Listen). It lives in this workflow so that "Check"
+  # goes red, and the stray guard merges past no red check. There is no label or other bypass; the one way to green is
+  # to send Brain Food. It does not run on a push to main, which has no pull request range to read.
   brain-food-sent:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
