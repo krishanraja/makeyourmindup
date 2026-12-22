@@ -6,6 +6,12 @@ kill_list_scope: canon
 Older entries rolled out of `NOW.md`. Newest first.
 
 
+## 2026-12-22 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
+
+- every page in the cover's sitemap now has a Markdown copy at its own path with .md on the end (/index.md for the home page), made mechanically from the HTML readers get, linked from each page as its text/markdown alternate and listed in llms.txt beside its HTML address; a Next middleware counts AI crawler visits (host, path and slug only) to Control Center once AEO_CRAWLER_TOKEN is set on the cover's Vercel project. (2026-12-15)
+- 2026-12-08 the members page said the code was in the paid welcome email, the email told readers to reply for it, and the site had no way to the paid plans; now both say the same thing and the site points at the plans once.
+
+
 ## 2026-12-21 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
 
 - makeyourmindup.ai/go/subscribe and /?subscribe now open Brain Food on a wide screen. Before, they opened the phone's panel on every screen; above 760px that panel is hidden, so a desktop reader saw no form and the page was pinned under an invisible card (reproduced live in Chromium on 9 Dec at 1440x900 and 1280x800, with and without the splash). A wider screen now opens the Subscribe sheet; a phone opens its panel as before. Same lines as the fix inside PR #110, which merges over them cleanly. (2026-12-09)

@@ -117,14 +117,12 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 - The local cover subscription check exercises a refusal then success with synthetic input and a mocked endpoint on desktop and mobile. It can run with npm run check-subscribe-journey from apps/cover against a local cover server on port 3100. (2026-12-20)
 - The subscribe exit carries a single validated post tag to the form, Substack request and fallback. Clicks and accepted sign-ups keep the same anonymous channel and surface. (2026-12-17)
 - The daily edition shows content-engine's Big tech moves lane (BigMoves.tsx, bigMoves in lib/hub.ts) under the week's cards on phone and desktop, whole edition only: each card is the source's own headline, who published it and the day, linked to the company's own page, nothing a model wrote. An edition with no lane shows nothing. (2026-12-17)
-- every page in the cover's sitemap now has a Markdown copy at its own path with .md on the end (/index.md for the home page), made mechanically from the HTML readers get, linked from each page as its text/markdown alternate and listed in llms.txt beside its HTML address; a Next middleware counts AI crawler visits (host, path and slug only) to Control Center once AEO_CRAWLER_TOKEN is set on the cover's Vercel project. (2026-12-15)
 
 ## What changed recently
 
 - 2026-12-22 The guard counted only the run named Check, so on 29 November it merged #72 while its Repository operating context check was red. That is the only such merge in the last 60 closed pull requests. A new workflow on pull requests must now be named in the guard's list, and a test fails until it is.
 - 2026-12-21 a sweep on 21 December found the site promising every sign-up an email on Saturday that has never been sent, and a privacy page that said no cookies.
 - 2026-12-15 answer engines can read each page in the same words readers see, and crawler visits become a count, so whether the AI assistants read makeyourmindup can be measured rather than guessed.
-- 2026-12-08 the members page said the code was in the paid welcome email, the email told readers to reply for it, and the site had no way to the paid plans; now both say the same thing and the site points at the plans once.
 
 ## What is next and what is waiting on Krish
 
