@@ -2,7 +2,7 @@
 kill_list_scope: canon
 repo: krishanraja/makeyourmindup
 product: makeyourmindup
-as_of: 2026-12-22
+as_of: 2026-12-23
 head: 45f76de
 lifecycle: building
 production_url: https://makeyourmindup.ai
@@ -48,7 +48,7 @@ optimises this channel for click-through. Its second job is public proof that
 the operator opens the machine rather than talking about it. Its third is its
 own revenue through paid subscriptions.
 
-## Where it is right now (as of 2026-12-22)
+## Where it is right now (as of 2026-12-23)
 
 <!-- north-star-state {"week_of": "2026-11-30", "week_target": null, "current": 497, "current_as_of": "2026-12-02", "current_source": "the Substack dashboard (its default date range), read in Krish's own signed-in browser by his Cowork session on 2 Dec 2026: 497 subscribers, 6 paid and about 491 free", "urgency": 4, "urgency_reason": "first reading taken on 2 Dec 2026 (497, the same as on 16 Nov); the weekly ladder is not drawn from it yet, so there is no target to judge it against"} --> **North Star number: U4, far behind.** Publication subscribers: 497 on 2 Dec 2026 (6 paid), read from the Substack dashboard, flat since 16 Nov through three silent weeks; this is week one, and the front-loaded weekly ladder to 50,000 by 27 December 2027 is drawn from it next. A bold swing every day; work that does not move the number waits.
 
@@ -111,6 +111,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- The Instagram profile link and https://www.makeyourmindup.ai/subscribe serve the Brain Food form without relying on scripts. The first site response on www contains the form. A stall at l.instagram.com can happen before the site receives a request. Dated stories retain their sources and stale newsletter evidence no longer promises a Saturday delivery. A refused address remains editable. Synthetic checks establish no subscriber or delivery count. The held features in #110 stay separate. (2026-12-23)
 - GitHub sometimes leaves a finished check saying it is still in progress. The hourly stray guard now treats a check run that has a result and an end time as finished, and judges it by that result, so a fully green pull request is no longer held for ever. A failed one still holds the merge, and one with no result yet is still running. (2026-12-22)
 - The hourly stray guard merges a pull request only when every check on its head commit is finished and green, whatever its name, and both Check and Repository operating context have run there. A pull request labelled keep is still never touched. (2026-12-22)
 - The cover runs Next 15.5.31 and sharp 0.35.6, and npm audit finds nothing (the version before carried a critical advisory). A new subscriber is promised Saturday only while Brain Food is sending; until then the page says we will email them when the next one goes out. The privacy page names the one cookie the members page sets, the terms describe the site as it is now, and the sitemap takes both dates from the page itself. The Check workflow now runs the canon kill list and the taste backstop tests. (2026-12-21)
@@ -126,7 +127,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-22): Send the first Brain Food on Saturday 26 December. Krish approves this week's piece on Control Centre's Content tab, so it is live by Friday 25 December (content-engine files no edition without a live piece), then approves the Brain Food card once `python3 growth.py run edition readiness` in growth-makeyourmindup answers 4 of 4. Proof: `/.well-known/publication.json` reads `"sending": true`.
+- Next (2026-12-23): Review this week’s piece in Control Centre’s Content tab for publication by Friday 25 December. The proposed first Brain Food on Saturday 26 December needs a live piece, all four Growth readiness checks and separate approval of the edition. The public publication status will show whether it went out.
 - Then recount subscribers (the 20 December Next, still open): Krish, or a session in their signed-in browser, reads the total on the Substack dashboard. Proof: a new dated reading on the North Star line above.
 
 Waiting on Krish, none of which a tool should answer. Each says what closes it:
@@ -156,7 +157,7 @@ Waiting on Krish, none of which a tool should answer. Each says what closes it:
 - **The story shape collision.** One name is left, `The Artifact`: a retired
   publication format and a live story shape in content-engine's `_formats.ts`.
   Listed in `project-documentation/02_REPO_BRIEF.md`; closes with a ruling there.
-- North Star check (2026-12-22): holds.
+- North Star check (2026-12-23): holds.
 
 ## Read next
 
