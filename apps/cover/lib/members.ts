@@ -1,5 +1,6 @@
 import { createHash, timingSafeEqual } from 'node:crypto'
 import members from '@/content/members.json'
+import { https } from './publication-data'
 
 // The members page sits behind one shared code (Ruling, Krish, 2026-11-19: the reusable files sit on a code-gated
 // page). The code lives only in the MEMBERS_CODE environment variable. The browser keeps a hash of it in a cookie,
@@ -43,10 +44,9 @@ export function isMember(cookie: string | undefined, code: string | null): boole
 
 /** Only https links, or this site's own gated file paths, are shown, so a bad manifest entry cannot become a script link. */
 export function safePieces(pieces: MemberPiece[]): MemberPiece[] {
-  const ok = (u: string) => { try { return new URL(u).protocol === 'https:' } catch { return false } }
   return pieces
-    .filter(p => ok(p.url))
-    .map(p => ({ ...p, files: p.files.filter(f => ok(f.href) || memberFilePath(f.href) !== null) }))
+    .filter(p => https(p.url))
+    .map(p => ({ ...p, files: p.files.filter(f => https(f.href) || memberFilePath(f.href) !== null) }))
 }
 
 // The files themselves sit in members-files/, outside public/, so nothing serves them except the gated route.
@@ -60,4 +60,10 @@ export function memberFilePath(href: string): { piece: string; file: string } | 
 
 export const CONTENT_TYPES: Record<string, string> = {
   png: 'image/png', pdf: 'application/pdf', svg: 'image/svg+xml', zip: 'application/zip',
+}
+
+/** A filename in the download directory is not itself an entitlement. */
+export function listedFile(href: string) {
+  const path = memberFilePath(href)
+  return path && safePieces(MEMBERS.pieces).some(piece => piece.files.some(file => file.href === href)) ? path : null
 }

@@ -5,7 +5,7 @@ html.splash-on .splash {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(22px, 4vh, 40px);
   padding: 24px; box-sizing: border-box; will-change: transform;
   /* if the script never runs, the splash gets out of the way by itself */
-  animation: splash-failsafe 0s linear 7s forwards;
+  animation: splash-failsafe 0s linear 2.5s forwards;
 }
 @keyframes splash-failsafe { to { visibility: hidden; pointer-events: none; } }
 .splash::before { content: ""; position: absolute; inset: 0; opacity: .07; pointer-events: none;
@@ -32,9 +32,9 @@ html.splash-on .splash {
 .splash .sp-for .line > span { display: inline-block; transform: translateY(110%); }
 .splash .sp-for b { color: var(--cream, #f4efe4); font-weight: 450; }
 
-.splash.go .sp-bf .w { animation: sp-soak 1.15s cubic-bezier(.22,1,.36,1) calc(.45s + var(--i) * .28s) both, sp-sweep 1.15s cubic-bezier(.3,.7,.3,1) calc(.45s + var(--i) * .28s) both; }
-.splash.go .sp-stroke path { animation: sp-draw .7s cubic-bezier(.65,0,.35,1) 1.45s both; }
-.splash.go .sp-for .line > span { animation: sp-rise .8s cubic-bezier(.22,1,.36,1) calc(1.35s + var(--i) * .08s) both; }
+.splash.go .sp-bf .w { animation: sp-soak .58s cubic-bezier(.22,1,.36,1) calc(.2s + var(--i) * .14s) both, sp-sweep .58s cubic-bezier(.3,.7,.3,1) calc(.2s + var(--i) * .14s) both; }
+.splash.go .sp-stroke path { animation: sp-draw .35s cubic-bezier(.65,0,.35,1) .72s both; }
+.splash.go .sp-for .line > span { animation: sp-rise .4s cubic-bezier(.22,1,.36,1) calc(.67s + var(--i) * .04s) both; }
 @keyframes sp-soak { 0% { opacity: 0; --sp-blur: 9px; } 35% { opacity: 1; } 100% { opacity: 1; --sp-blur: 0px; } }
 @keyframes sp-sweep { from { --sp-reveal: -30%; } to { --sp-reveal: 105%; } }
 @keyframes sp-draw { 0% { opacity: 0; stroke-dashoffset: 1; } 2% { opacity: 1; } 100% { opacity: 1; stroke-dashoffset: 0; } }
@@ -48,8 +48,5 @@ html.splash-on .splash {
 .splash .sp-skip:hover, .splash .sp-skip:focus-visible { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
-  .splash .sp-bf .w { filter: none !important; -webkit-mask-image: none; mask-image: none; }
-  .splash.go .sp-bf .w { animation: sp-soak .6s ease both; }
-  .splash.go .sp-stroke path { animation: none; stroke-dashoffset: 0; opacity: 1; }
-  .splash.go .sp-for .line > span { animation: none; transform: none; }
+  html.splash-on .splash { display: none; }
 }

@@ -78,6 +78,23 @@ async function checkCards(width) {
     await page.locator('.k-tcard').first().click()
     await page.locator('.k-card.on .k-card-h').waitFor()
     assert.match(await page.locator('.k-card.on .k-kick').textContent(), /^1 of /, 'first card says 1 of n')
+    // In a short window rounded corners can cut off a label even when scrollWidth fits.
+    const original = page.viewportSize()
+    await page.setViewportSize({ width: 320, height: 256 })
+    const large = await page.addStyleTag({ content: '.k-card-foot > * { font-size: 32px !important } .k-card-h { font-size: 56px !important }' })
+    const readable = await page.locator('.k-card.on').evaluate(card => {
+      const line = parseFloat(getComputedStyle(card.querySelector('.k-card-h')).lineHeight)
+      const controls = [...card.querySelectorAll('.k-card-foot > *')]
+      return card.querySelector('.k-card-body').clientHeight >= line && controls.length === 2 && controls.every(button => {
+        const text = document.createRange()
+        text.selectNodeContents(button)
+        const r = text.getBoundingClientRect(), b = button.getBoundingClientRect()
+        return text.getClientRects().length === 1 && r.left - b.left >= 12 && b.right - r.right >= 12 && button.offsetHeight >= 44
+      })
+    })
+    assert.ok(readable, 'at double text size a full line and the whole button labels must fit')
+    await large.evaluate(style => style.remove())
+    await page.setViewportSize(original)
     await page.locator('.k-card.on .go').click()
     assert.match(await page.locator('.k-card.on .k-kick').textContent(), /^2 of /, 'Next story moves on')
     await page.keyboard.press('Escape')

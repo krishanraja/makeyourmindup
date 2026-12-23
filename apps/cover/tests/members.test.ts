@@ -3,7 +3,7 @@
 import { describe, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
-import { codeMatches, configuredCode, isMember, memberFilePath, memberToken, MEMBERS, safePieces } from '../lib/members'
+import { codeMatches, configuredCode, isMember, memberFilePath, listedFile, memberToken, MEMBERS, safePieces } from '../lib/members'
 
 const CODE = 'theatre-stuffing-42'
 
@@ -50,4 +50,41 @@ describe('members gate', () => {
       assert.ok(existsSync(`members-files/${t!.piece}/${t!.file}`), f.href)
     }
   })
+})
+
+describe('what a member can reach', () => {
+  test('each existing set of files links back to its published article, including the full slug', () => {
+    const addresses = new Map([
+      ['2026-11-13', 'meta-staff-were-ranked-by-ai-use'],
+      ['2026-11-11', 'a-reiki-master-wrote-a-uk-number'],
+      ['2026-11-04', 'ai-used-to-reply-now-it-acts-first'],
+      ['2026-11-02', 'claudes-ai-is-eating-the-jobs-of'],
+    ])
+    for (const [date, slug] of addresses) {
+      const issue = MEMBERS.pieces.find(p => p.files.some(f => f.href.startsWith('/members/files/' + date + '-')))
+      assert.equal(issue?.url, 'https://home.makeyourmindup.ai/p/' + slug)
+    }
+  })
+  test('only the files named in the member list can be downloaded', () => {
+    assert.equal(listedFile('/members/files/2026-11-13-meta-staff-ranked/unlisted.png'), null)
+    for (const file of MEMBERS.pieces.flatMap(p => p.files)) assert.ok(listedFile(file.href))
+  })
+  test('no credentials in file or article links', () => {
+    const good = MEMBERS.pieces[0]
+    const bad = 'https://name@files.example/file'
+    const list = safePieces([{ ...good, url: bad }, { ...good, files: [...good.files, { href:bad, label:'private' }] }])
+    assert.deepEqual(list, [good])
+  })
+  test('the monthly module qualification reaches the member too', () => {
+    assert.match(MEMBERS.also[0], /monthly plan.*second payment/i)
+    assert.match(MEMBERS.closed, /reply to any of our emails/i)
+    assert.match(MEMBERS.lead, /written pieces (stay|are) free/i)
+  })
+})
+
+test('a paid reader who never got an email has a recovery path without paying again', () => {
+  assert.match(MEMBERS.recovery, /spam/i)
+  assert.match(MEMBERS.recovery, /address you paid with/i)
+  assert.match(MEMBERS.recovery, /help/i)
+  assert.match(MEMBERS.recovery, /pay again/i)
 })

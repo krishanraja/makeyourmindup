@@ -1,3 +1,4 @@
+import { publicationLink } from './articles'
 import { BRAIN_FOOD_PREFIX, isBrainFood } from './brain-food'
 import { CONFIG } from './content'
 import { readArchive } from './rss'
@@ -36,11 +37,11 @@ export function judge(raw: unknown, now: Date, read = true): Sending {
   if (!read) return unknown('the Substack archive could not be read')
   let posts
   try {
-    posts = readArchive(raw)
+    posts = readArchive(raw).filter(p => publicationLink(p.link) && Date.parse(p.date) <= now.getTime())
   } catch {
     return unknown('the Substack archive did not answer with a list of posts')
   }
-  if (!posts.length) return unknown('the Substack archive answered with no posts')
+  if (!posts.length) return unknown('the Substack archive returned no verifiable posts')
   const editions = posts.filter((p) => isBrainFood(p.title)).sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
   const last = editions[0]
   if (!last) {
@@ -60,7 +61,7 @@ export async function readSending(now: Date = new Date(), fetcher: typeof fetch 
     const res = await fetcher(archiveUrl(), {
       ...init,
       headers: { 'user-agent': 'makeyourmindup-cover', accept: 'application/json' },
-      signal: AbortSignal.timeout(10_000),
+      signal: init.signal ? AbortSignal.any([init.signal, AbortSignal.timeout(10_000)]) : AbortSignal.timeout(10_000),
     })
     if (!res.ok) throw new Error(`archive: ${res.status}`)
     return res.json()
@@ -70,7 +71,9 @@ export async function readSending(now: Date = new Date(), fetcher: typeof fetch 
     try {
       raw = await once()
     } catch {
+      if (init.signal?.aborted) return judge(null, now, false)
       await new Promise((r) => setTimeout(r, 1000))
+      if (init.signal?.aborted) return judge(null, now, false)
       raw = await once()
     }
   } catch {
@@ -79,17 +82,29 @@ export async function readSending(now: Date = new Date(), fetcher: typeof fetch 
   return judge(raw, now)
 }
 
-/** Whether Brain Food is sending, for a reader who is waiting: read through the same 15 minute cache as
- * /.well-known/publication.json, and false when the answer is unknown or takes longer than the limit. */
-export async function sendingNow(limitMs = 2500): Promise<boolean> {
+/** A cached offer can outlive its evidence. Pass the first unconfirmed
+ * millisecond to the reader, or zero on failure. The seven-day gate is inclusive. */
+export async function sendingUntil(limitMs = 2500): Promise<number> {
+  const controller = new AbortController()
   let timer: ReturnType<typeof setTimeout> | undefined
-  const late = new Promise<boolean>((resolve) => { timer = setTimeout(() => resolve(false), limitMs) })
-  const read = readSending(new Date(), fetch, { next: { revalidate: 900 } } as RequestInit).then((s) => s.state === 'sending', () => false)
+  const late = new Promise<number>((resolve) => {
+    timer = setTimeout(() => { controller.abort(); resolve(0) }, limitMs)
+  })
+  const read = readSending(new Date(), fetch, { next: { revalidate: 900 }, signal: controller.signal } as RequestInit)
+    .then(s => {
+      if (s.state !== 'sending' || !s.last_brain_food_sent) return 0
+      const end = Date.parse(s.last_brain_food_sent) + DAY * MAX_AGE_DAYS + 1
+      return end > Date.now() ? end : 0
+    }, () => 0)
   try {
     return await Promise.race([read, late])
   } finally {
     clearTimeout(timer)
   }
+}
+
+export async function sendingNow(limitMs = 2500) {
+  return (await sendingUntil(limitMs)) > 0
 }
 
 /** The body of /.well-known/publication.json: the one public "Brain Food sent" value. */

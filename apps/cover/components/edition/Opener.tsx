@@ -1,11 +1,11 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import type { Desk, Snapshot } from '@/lib/hub'
-import type { Story } from '@/lib/edition'
+import { storyHeading, type Story } from '@/lib/edition'
 import { roomImage } from '@/lib/room-images'
 import { Pac } from '../Pac'
-import { Picture } from './Story'
+import { dateOf, Picture } from './Story'
 import './opener.css'
 
 /**
@@ -18,12 +18,14 @@ import './opener.css'
 export function Opener({
   three,
   snapshot,
+  current,
   desk,
   select,
   dateLabel,
 }: {
   three: Story[]
   snapshot: Snapshot
+  current: boolean
   desk: Desk
   select: (d: Desk) => void
   dateLabel: string
@@ -31,17 +33,22 @@ export function Opener({
   const run = useRef<HTMLElement>(null)
   const stage = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
+  const keyboard = useRef(false)
+
+  // Changing or restoring an industry can replace and reorder the links
+  // without changing their count. Position the current nodes before paint.
+  useLayoutEffect(() => {
     const el = run.current,
       st = stage.current
     if (!el || !st) return
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
     const ok = () =>
-      matchMedia('(min-width: 1024px) and (min-height: 640px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches
+      !keyboard.current && three.length === 3 && matchMedia('(min-width: 1024px) and (min-height: 640px)').matches && !motion.matches
     const intro = st.querySelector<HTMLElement>('.op-intro')!
     const head = st.querySelector<HTMLElement>('.op-head')!
     const cards = [...st.querySelectorAll<HTMLElement>('.op-card')]
     const lerp = (a: number, b: number, t: number) => a + (b - a) * t
-    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+    const ease = (t: number) => t * t * (3 - 2 * t)
     let frame = 0
 
     function layout() {
@@ -49,6 +56,7 @@ export function Opener({
       if (!ok()) {
         el!.classList.remove('op-live', 'op-short')
         for (const n of [intro, head, ...cards]) n.removeAttribute('style')
+        for (const card of cards) card.classList.remove('op-noq')
         return
       }
       el!.classList.add('op-live')
@@ -56,7 +64,16 @@ export function Opener({
       const W = st!.clientWidth,
         H = st!.clientHeight
       const travel = Math.max(1, el!.offsetHeight - H)
-      const t = ease(Math.min(1, Math.max(0, -el!.getBoundingClientRect().top / (travel * 0.75))))
+      const progress = -el!.getBoundingClientRect().top / (travel * 0.75)
+      const phase = (start: number, end: number) =>
+        ease(Math.min(1, Math.max(0, (progress - start) / (end - start))))
+      // Clear the introduction, slide across the top, then grow into
+      // the left column. The reader can stop at any point in the scroll.
+      const exit = phase(0, 0.18)
+      const slide = phase(0.13, 0.48)
+      const grow = phase(0.38, 0.94)
+      const grid = phase(0.29, 0.92)
+      const enter = phase(0.39, 0.55)
       // D: the introduction on the left, the three stacked on the right
       const dw = W * 0.45,
         dx = W - dw,
@@ -91,16 +108,18 @@ export function Opener({
         const a = D[i],
           b = A[i]
         if (!a || !b) return
-        c.style.left = lerp(a.x, b.x, t) + 'px'
-        c.style.top = lerp(a.y, b.y, t) + 'px'
+        const position = i === 0 ? slide : grid
+        const t = i === 0 ? grow : grid
+        c.style.left = lerp(a.x, b.x, position) + 'px'
+        c.style.top = lerp(a.y, b.y, position) + 'px'
         c.style.width = lerp(a.w, b.w, t) + 'px'
         c.style.height = lerp(a.h, b.h, t) + 'px'
         c.style.setProperty('--f', lerp(a.f, b.f, t) + 'px')
         c.style.setProperty('--qf', (i === 0 ? lerp(13.5, 21, t) : 13.5) + 'px')
-        const qo = i === 0 ? lerp(roomy, 1, t) : roomy * Math.max(0, 1 - t * 1.6)
+        const qo = i === 0 ? lerp(roomy, 1, phase(0.45, 0.55)) : roomy * (1 - phase(0.43, 0.53))
         c.style.setProperty('--qo', String(qo))
         // A question that has faded out gives its lines back to the headline.
-        c.classList.toggle('op-noq', qo === 0)
+        c.classList.toggle('op-noq', qo < 0.05)
         // Stacked, every card starts its words at the same inset and keeps its headline to three lines across a wider
         // measure; grown, the lead takes its larger inset and room for four.
         c.style.setProperty('--tl', (i === 0 ? lerp(22, 40, t) : 22) + 'px')
@@ -112,26 +131,47 @@ export function Opener({
         c.style.setProperty('--pad', (i === 0 ? lerp(dw * 0.16, 40, t) : lerp(dw * 0.16, 22, t)) + 'px')
         c.style.setProperty('--ql', i === 0 ? (t > 0.5 ? '4' : '2') : '2')
       })
-      intro.style.opacity = String(Math.max(0, 1 - t * 1.8))
-      intro.style.transform = `translateY(calc(-50% - ${t * 90}px))`
-      intro.style.visibility = t > 0.6 ? 'hidden' : ''
+      intro.style.opacity = String(1 - exit)
+      intro.style.transform = `translateY(calc(-50% - ${exit * 32}px))`
+      intro.style.visibility = exit > 0.94 ? 'hidden' : ''
       head.style.left = lw + gap + 4 + 'px'
       head.style.top = top + 'px'
-      head.style.opacity = String(Math.max(0, (t - 0.55) / 0.45))
-      head.style.visibility = t < 0.5 ? 'hidden' : ''
+      head.style.opacity = String(enter)
+      head.style.visibility = enter < 0.06 ? 'hidden' : ''
     }
     const queue = () => {
       if (!frame) frame = requestAnimationFrame(layout)
     }
+    // The two openings have different heights. A change to the system motion
+    // setting must not move the story someone is already reading below them.
+    const onMotion = () => {
+      if (frame) cancelAnimationFrame(frame)
+      const end = el.getBoundingClientRect().bottom
+      layout()
+      if (end > 0 || !el.offsetHeight) return
+      const shift = el.getBoundingClientRect().bottom - end
+      if (shift) window.scrollBy({ top: shift, behavior: 'instant' })
+    }
+    // A keyboard user can reach the industry picker without triggering
+    // the scroll animation. Use the existing static layout from the top.
+    const onKey = (event: KeyboardEvent) => {
+      if (keyboard.current || event.key !== 'Tab' || head.style.visibility !== 'hidden' || window.scrollY > 80) return
+      keyboard.current = true
+      layout()
+    }
     layout()
+    addEventListener('keydown', onKey)
+    motion.addEventListener('change', onMotion)
     addEventListener('scroll', queue, { passive: true })
     addEventListener('resize', queue)
     return () => {
+      removeEventListener('keydown', onKey)
+      motion.removeEventListener('change', onMotion)
       removeEventListener('scroll', queue)
       removeEventListener('resize', queue)
       if (frame) cancelAnimationFrame(frame)
     }
-  }, [three.length])
+  }, [three])
 
   const room = (k: string) => snapshot.subsectors.find((r) => r.key === k)?.label || ''
   return (
@@ -141,7 +181,7 @@ export function Opener({
           <h1 id="op-h">
             Who gets paid when <span>AI makes the&nbsp;work?</span>
           </h1>
-          <p>AI news for the creative industries, every morning. Three stories, each with a question to take into your day.</p>
+          <p>AI news for the creative industries, every morning.{three.length === 3 && three.every(s => s.item.question) && ' Three stories, each with a question to take into your day.'}</p>
           <div className="op-row">
             <a className="op-go" href={three[0] ? '#' + three[0].item.id : '#today'}>
               <Pac />
@@ -154,11 +194,11 @@ export function Opener({
         </div>
         <div className="op-head">
           <span className="op-k">{dateLabel}</span>
-          <h2>Today&apos;s three stories</h2>
+          <h2>{storyHeading(three.length, current)}</h2>
           <p>Each picked because it gives you an idea, another angle or a question to think about. We check the facts against the original source.</p>
           <label className="c-for">
-            <span>Industry</span>
-            <select value={desk} onChange={(e) => select(e.target.value as Desk)} aria-label="Choose your industry">
+            <span>Prioritise</span>
+            <select value={desk} onChange={(e) => select(e.target.value as Desk)} aria-label="Prioritise an industry">
               <option value="all">All industries</option>
               {snapshot.subsectors.map((r) => (
                 <option key={r.key} value={r.key}>
@@ -174,7 +214,7 @@ export function Opener({
               <Picture src={s.art?.url || s.portrait?.url || roomImage(s.item.subsector)} fallback={roomImage(s.item.subsector)} priority={i === 0} large={i === 0} />
               <span className="op-t">
                 <span className="op-n">
-                  {i + 1} · {s.own?.label ?? room(s.item.subsector)}
+                  {i + 1} · {s.own ? 'In depth · ' + dateOf(s.item.date) : room(s.item.subsector)}
                 </span>
                 <span className="op-h3">{s.item.headline}</span>
                 {s.item.question && <span className="op-q">{s.item.question}</span>}

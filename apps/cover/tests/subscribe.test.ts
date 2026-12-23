@@ -97,3 +97,84 @@ describe('/api/subscribe', () => {
     assert.equal(await sendingNow(20), false)
   })
 })
+
+describe('an acceptance is explicit and private', () => {
+  const origin = 'https://home.makeyourmindup.ai'
+  test('a single exact welcome from the publication, including a relative redirect, is required', async () => {
+    for (const location of [
+      'https://other.invalid/?showWelcome=true', origin + '/?showWelcome=true-pending',
+      origin + '/?showWelcome=true&showWelcome=false', origin + '/#/?showWelcome=true',
+      'https://name@home.makeyourmindup.ai/?showWelcome=true', 'http://home.makeyourmindup.ai/?showWelcome=true',
+    ]) {
+      substack = () => new Response(null, { status: 302, headers: { location } })
+      assert.equal((await subscribe()).status, 502, location)
+    }
+    assert.equal(counted.length, 0)
+    substack = () => new Response(null, { status: 303, headers: { location: '/?showWelcome=true' } })
+    assert.equal((await subscribe()).status, 200)
+    assert.equal(counted.length, 1)
+  })
+  test('a redirect to retry a POST, a query on the API itself or an unrelated path is unconfirmed', async () => {
+    for (const [status, location] of [
+      [301, '/?showWelcome=true'], [307, '/?showWelcome=true'], [308, '/?showWelcome=true'],
+      [302, '?showWelcome=true'], [302, '/sign-in?showWelcome=true'], [303, '/p/help?showWelcome=true'],
+    ] as const) {
+      substack = () => new Response(null, { status, headers: { location } })
+      assert.equal((await subscribe()).status, 502, status + ' ' + location)
+    }
+    assert.equal(counted.length, 0)
+  })
+  test('an address or private query never appears in the landing, referrer or fallback', async () => {
+    const url = 'https://www.makeyourmindup.ai/?subscribe&from=yt&src=qa&utm_content=piece-123-yt&utm_source=yt&utm_medium=qa&utm_campaign=go-subscribe&utm_free=private&email=reader%40example.org#private'
+    substack = () => new Response(null, { status: 503 })
+    const request = new Request('https://www.makeyourmindup.ai/api/subscribe', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: 'reader@example.org', url, referrer: 'https://example.org/private?token=private' }),
+    })
+    const result = await POST(request)
+    const { fallback } = await result.json()
+    assert.equal(result.status, 502)
+    assert.match(result.headers.get('cache-control') || '', /no-store/)
+    assert.equal(posted.first_url, url.split('&utm_free')[0])
+    assert.equal(posted.current_url, posted.first_url)
+    assert.doesNotMatch(JSON.stringify({ ...posted, email: undefined, fallback }), /reader|private|token|%40/i)
+    assert.equal(new URL(fallback).origin, origin)
+    assert.equal(new URL(fallback).searchParams.get('utm_content'), 'piece-123-yt')
+    assert.equal(counted.length, 0)
+  })
+  test('ambiguous or private campaign fields are removed and never copied to the handoff', async () => {
+    substack = () => new Response(null, { status: 400 })
+    for (const suffix of ['?utm_content=dup&utm_content=dup', '?utm_content=reader%40example.org', '?utm_source=reader%40example.org']) {
+      const { fallback } = await (await subscribe('https://www.makeyourmindup.ai/' + suffix)).json()
+      assert.equal(posted.first_url, 'https://www.makeyourmindup.ai/')
+      assert.equal(fallback, origin + '/subscribe')
+    }
+    assert.equal(counted.length, 0)
+  })
+  test('offsite, insecure, credentialled and private paths do not travel', async () => {
+    for (const url of ['https://elsewhere.invalid/?from=yt', 'http://www.makeyourmindup.ai/?from=yt',
+      'https://private@www.makeyourmindup.ai/?from=yt', 'https://www.makeyourmindup.ai/members/private']) {
+      await subscribe(url)
+      assert.equal(posted.first_url, 'https://www.makeyourmindup.ai/')
+    }
+  })
+  test('an outage is unconfirmed, never retried automatically or counted', async () => {
+    let attempts = 0
+    substack = () => { attempts++; throw new Error('offline') }
+    const response = await subscribe()
+    assert.equal(response.status, 502)
+    assert.deepEqual(await response.json(), { ok: false, reason: 'unavailable', fallback: origin + '/subscribe' })
+    assert.equal(attempts, 1)
+    assert.equal(counted.length, 0)
+  })
+})
+
+test('a welcome can update the open page only until its seven-day evidence expires', async () => {
+  const last = Date.now() - 3 * 86_400_000
+  archive = () => Response.json([{ title: 'Brain Food: Test', post_date: new Date(last).toISOString(),
+    canonical_url: 'https://home.makeyourmindup.ai/p/issue' }])
+  const response = await subscribe()
+  assert.equal(Number(response.headers.get('x-brain-food-until')), last + 7 * 86_400_000 + 1)
+  archive = brainFood(8)
+  assert.equal((await subscribe()).headers.get('x-brain-food-until'), null)
+})

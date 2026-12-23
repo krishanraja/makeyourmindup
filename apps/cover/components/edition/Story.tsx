@@ -1,3 +1,4 @@
+import React from 'react'
 import { SafeImage } from './SafeImage'
 import { storyPath } from '@/lib/desks'
 import type { HubImage, Item, Snapshot } from '@/lib/hub'
@@ -18,10 +19,11 @@ export function Picture({
   fallback?: string
 }) {
   // Stills and publication covers can arrive from the producer's own CDN.
-  // Only local fixtures and Commons go through the image optimisation proxy.
+  // House pictures have static sizes. Keep the image service for other local files and Commons.
   const remote = src.startsWith('https://')
   return (
     <SafeImage
+      key={src}
       fallback={fallback}
       src={src}
       alt={alt}
@@ -34,8 +36,7 @@ export function Picture({
   )
 }
 
-export function dateOf(date: string, today?: string) {
-  if (date === today) return 'Today'
+export function dateOf(date: string) {
   const partial = date.length === 7
   return new Intl.DateTimeFormat('en-GB', {
     month: 'short',
@@ -64,7 +65,7 @@ export function Source({ n, snapshot }: { n: Item; snapshot: Snapshot }) {
       <a href={n.url} target="_blank" rel="noopener">
         {n.source} ↗
       </a>{' '}
-      · {dateOf(n.date, snapshot.edition_date)}
+      · <time dateTime={n.date}>{dateOf(n.date)}</time>
     </p>
   )
 }
@@ -211,7 +212,7 @@ export function Lead({
             {date} · {edition} ·{' '}
           </span>
           The lead · {snapshot.subsectors.find((r) => r.key === n.subsector)?.label} ·{' '}
-          {dateOf(n.date, snapshot.edition_date)}
+          {dateOf(n.date)}
         </div>
         <h1><a href={dated ? storyPath(snapshot.edition_date, n.id) : n.url}>{n.headline}</a><span className="headline-wipes" aria-hidden="true" /></h1>
       </div>

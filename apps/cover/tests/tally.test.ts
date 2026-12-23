@@ -158,3 +158,27 @@ describe('reading the counts back', () => {
     assert.equal(s.clicks, 5)
   })
 })
+
+test('the browser discards unknown, duplicate and address-bearing campaign fields before the counter request', async () => {
+  const { sendTally } = await import('../components/TallyBeacon')
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'location')
+  try {
+    for (const [search, from, src] of [
+      ['?from=yt&src=video-1', 'yt', 'video-1'],
+      ['?from=person%40example.invalid&src=person%40example.invalid', 'mym', 'none'],
+      ['?from=yt&from=li&src=first&src=another', 'mym', 'none'],
+      ['?from=unknown&src=12345%3Fprivate', 'mym', 'none'],
+    ]) {
+      Object.defineProperty(globalThis, 'location', { configurable: true, value: { search } })
+      sendTally('visit', 'local-token')
+      const last = calls.at(-1)!
+      assert.equal(last.url, '/api/tally')
+      assert.deepEqual(JSON.parse(last.init.body as string), { event: 'visit', from, src, token: 'local-token' })
+      assert.equal(last.init.referrerPolicy, 'no-referrer')
+    }
+    assert.equal(calls.length, 4)
+  } finally {
+    if (previous) Object.defineProperty(globalThis, 'location', previous)
+    else Reflect.deleteProperty(globalThis, 'location')
+  }
+})

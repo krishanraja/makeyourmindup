@@ -1,32 +1,34 @@
 {
   "meta": {
     "title": "Members",
-    "description": "The working behind every makeyourmindup piece, for paid subscribers."
+    "description": "Diagrams and files from makeyourmindup pieces, for paid members."
   },
   "title": "Members",
-  "lead": "The working behind our pieces: the diagrams and artifacts, as files you can take and reuse.",
+  "lead": "The written pieces are free. Paid members can download the diagrams and working files to use in their own work.",
   "form": {
     "label": "Your members code",
     "button": "Open files",
-    "hint": "It is in your paid welcome email. Not there, or lost it? Reply to any of our emails and we will send it.",
-    "wrong": "That code does not open anything. Reply to any of our emails and we will send you the right one."
+    "hint": "Your code is in your paid welcome email. If you can’t find it, reply to any of our emails and we will send it.",
+    "wrong": "That code didn’t work. Try again or reply to any of our emails for help."
   },
   "upgrade": {
     "text": "Not a paid member yet? See the paid plans.",
     "href": "/go/upgrade?from=mym&src=members-page"
   },
-  "closed": "The members page is not open yet. It opens the day the first files are ready.",
-  "empty": "The first files will appear here with the next piece.",
+  "closed": "The files are temporarily unavailable. Try again later or reply to any of our emails for help. You don’t need to pay again.",
+  "recovery": "No email from us? Check your spam folder and sign in with the address you paid with. Ask Substack for help with missing emails. You don’t need to pay again.",
+  "recoveryLink": "Sign in on Substack",
+  "empty": "There are no files here yet. If you were expecting one, reply to any of our emails for help.",
   "alsoHeading": "Also included",
   "also": [
-    "One brain module of your choice. Reply to any of our emails and we will send you a code for it.",
+    "One brain module of your choice. On the monthly plan it arrives with your second payment. Reply to any of our emails and we will send you a code for it.",
     "On the annual plan: the monthly live session, and the Real-or-Theatre Desk. Reply with one AI claim a month and it comes back as a written teardown.",
     "Founding members: every brain module, and a check-in with us once a month, whenever you want one. Reply to book it."
   ],
   "pieces": [
     {
       "title": "Meta staff were ranked by AI use. They gamed it.",
-      "url": "https://home.makeyourmindup.ai/p/meta-staff-were-ranked-by-a",
+      "url": "https://home.makeyourmindup.ai/p/meta-staff-were-ranked-by-ai-use",
       "files": [
         {
           "label": "The token leaderboards (PNG)",
@@ -48,7 +50,7 @@
     },
     {
       "title": "A Reiki master wrote a UK number two, and it's both AI and human",
-      "url": "https://home.makeyourmindup.ai/p/a-reiki-master-wrote-a-uk-n",
+      "url": "https://home.makeyourmindup.ai/p/a-reiki-master-wrote-a-uk-number",
       "files": [
         {
           "label": "Easy to make. Hard to get heard. (PNG)",
@@ -70,7 +72,7 @@
     },
     {
       "title": "AI used to reply. Now it acts first. Claude Duet is the start.",
-      "url": "https://home.makeyourmindup.ai/p/ai-used-to-reply-now-it-act",
+      "url": "https://home.makeyourmindup.ai/p/ai-used-to-reply-now-it-acts-first",
       "files": [
         {
           "label": "From asking to approving (PNG)",
@@ -80,7 +82,7 @@
     },
     {
       "title": "Claude's AI is eating the jobs of its own humans. What does that signal?",
-      "url": "https://home.makeyourmindup.ai/p/claudes-ai-is-eating-the-jo",
+      "url": "https://home.makeyourmindup.ai/p/claudes-ai-is-eating-the-jobs-of",
       "files": [
         {
           "label": "Twice the job came back bigger (PNG)",

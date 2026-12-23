@@ -5,7 +5,7 @@ import { StoryList } from '@/components/edition/StoryList'
 import { deskEdition } from '@/lib/desk-edition'
 import { deskKeys, desks } from '@/lib/desks'
 import { pageMeta, publication } from '@/lib/discovery'
-import { latestEdition } from '@/lib/published'
+import { latestEdition, today } from '@/lib/published'
 
 export const revalidate = 900
 export const dynamicParams = false
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function Page({ params }: Props) {
-  const [{ desk, key, stories, latest }, current] = await Promise.all([deskEdition((await params).desk), latestEdition()])
+  const [{ desk, key, stories, latest, incomplete }, current] = await Promise.all([deskEdition((await params).desk), latestEdition()])
   const snapshot = current || latest
   const room = snapshot?.subsectors.find(r => r.key === key)
   // Share prices left the reader's path on 3 Dec 2026 (Krish: "Nobody cares about share prices, they care about what
@@ -31,9 +31,10 @@ export default async function Page({ params }: Props) {
   return <SectionPage title={'AI in ' + desk.subject} crumb={{ name: desk.label, path: '/' + desk.slug }}>
     <Tally />
     {room?.line && <p className="section-dek">{room.line}</p>}
-    {snapshot && <WeekCards snapshot={snapshot} desk={key} variant="page" />}
+    {snapshot && <WeekCards current={snapshot.edition_date === today()} snapshot={snapshot} desk={key} variant="page" />}
     <section><h2>From the last 14 editions</h2>
-      {stories.length ? <StoryList stories={stories} /> : <p>No published stories are available for this desk.</p>}
+      {incomplete && <p className="section-empty">Some editions could not be checked. <a href={'/' + desk.slug}>Try again</a>.</p>}
+      {stories.length ? <StoryList stories={stories} /> : !incomplete && <p>No stories for this industry in these editions. <a href="/">Read all industries</a>.</p>}
     </section>
   </SectionPage>
 }

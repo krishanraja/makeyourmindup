@@ -1,4 +1,6 @@
-import { isBrainFood } from './brain-food'
+import { https, isTimestamp } from './publication-data'
+import { articles, articleTime, postKey } from './articles'
+export { postKey } from './articles'
 import { CONFIG } from './content'
 
 export type Video = { url: string; id: string }
@@ -22,30 +24,20 @@ export type Post = {
 export class FeedUnavailable extends Error {}
 
 const UA = { 'user-agent': 'makeyourmindup-cover' }
-const https = (u: unknown): u is string => typeof u === 'string' && /^https:\/\/[^\s"<>]+$/.test(u)
-
-/** One address for one post, whatever the casing, query or trailing slash it was recorded with. */
-export function postKey(url: string): string {
-  try {
-    const u = new URL(url)
-    return `${u.hostname.toLowerCase().replace(/^www\./, '')}${u.pathname.replace(/\/+$/, '')}`
-  } catch {
-    return url
-  }
-}
-
 function tag(xml: string, name: string) {
   const m = new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`).exec(xml)
   if (!m) return ''
   return m[1].replace(/^<!\[CDATA\[/, '').replace(/\]\]>$/, '').trim()
 }
 
+const character = (code: number) => code >= 0 && code <= 0x10ffff ? String.fromCodePoint(code) : ''
+
 function decode(s: string) {
   return s
     .replace(/<[^>]+>/g, '')
     .replace(/&amp;/g, '&')
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&#(\d+);/g, (_, n) => character(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => character(parseInt(n, 16)))
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
@@ -61,8 +53,9 @@ export function readArchive(raw: unknown): Post[] {
   const list = Array.isArray(raw) ? raw : (raw as { posts?: unknown })?.posts
   if (!Array.isArray(list)) throw new Error('archive: not a list of posts')
   return list.flatMap((p: Record<string, unknown>) => {
+    if (!p || typeof p !== 'object') return []
     const link = p.canonical_url, date = p.post_date
-    if (!https(link) || typeof p.title !== 'string' || typeof date !== 'string' || Number.isNaN(Date.parse(date))) return []
+    if (!https(link) || typeof p.title !== 'string' || !p.title.trim() || !isTimestamp(date)) return []
     const blurb = [p.subtitle, p.description].find(s => typeof s === 'string' && s.trim()) as string | undefined
     const seconds = typeof p.podcast_duration === 'number' && p.podcast_duration > 0 ? Math.round(p.podcast_duration) : undefined
     return [{ title: p.title.trim(), link, date, blurb: (blurb || '').trim(), image: https(p.cover_image) ? p.cover_image : undefined, ...(seconds ? { seconds } : {}) }]
@@ -74,7 +67,9 @@ export function readRss(xml: string): Post[] {
   if (!xml.includes('<rss')) throw new Error('rss: not a feed')
   return xml.split('<item>').slice(1).map(chunk => chunk.split('</item>')[0]).map(item => {
     const enclosure = /<enclosure[^>]*url="([^"]+)"[^>]*type="image\//.exec(item) ?? /<enclosure[^>]*type="image\/[^"]*"[^>]*url="([^"]+)"/.exec(item)
-    return { title: decode(tag(item, 'title')), link: decode(tag(item, 'link')), date: tag(item, 'pubDate'), blurb: decode(tag(item, 'description')), image: enclosure ? enclosure[1] : undefined }
+    const stamp = articleTime(tag(item, 'pubDate'))
+    const date = Number.isFinite(stamp) ? new Date(stamp).toISOString() : ''
+    return { title: decode(tag(item, 'title')), link: decode(tag(item, 'link')), date, blurb: decode(tag(item, 'description')), image: https(enclosure?.[1]) ? enclosure[1] : undefined }
   })
 }
 
@@ -90,15 +85,7 @@ export function readCatalogue(raw: unknown): Map<string, Entry> {
 
 /** Which posts the newsstand shows: articles only, from the relaunch on, newest first, with their videos joined by address. */
 export function select(posts: Post[], videos: Map<string, Entry>, limit: number): Post[] {
-  const since = new Date(`${CONFIG.relaunchDate}T00:00:00Z`).getTime()
-  return posts
-    // Articles only. Krish posted each piece's video on Substack too, titled "VIDEO: ..." (2026-10-07: "I updated some
-    // of the titles on my Substack posts to distinguish between video and article"); those took the newsstand's slots.
-    .filter(p => !/^video\s*:/i.test(p.title))
-    // Nor Brain Food, the Saturday email, which goes out on Substack as a post of its own: it is not a piece.
-    .filter(p => !isBrainFood(p.title))
-    .filter(p => p.title && p.link && new Date(p.date).getTime() >= since)
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+  return articles(posts)
     .slice(0, limit)
     .map(p => {
       const e = videos.get(postKey(p.link))
@@ -106,57 +93,71 @@ export function select(posts: Post[], videos: Map<string, Entry>, limit: number)
     })
 }
 
-async function getJson(url: string): Promise<unknown> {
-  const res = await fetch(url, { next: { revalidate: 900 }, headers: { ...UA, accept: 'application/json' }, signal: AbortSignal.timeout(10_000) })
-  if (!res.ok) throw new Error(`${url}: ${res.status}`)
-  return res.json()
-}
-
-/** Two tries, a second apart: a passing hiccup is not an outage. */
-async function twice<T>(f: () => Promise<T>): Promise<T> {
-  try { return await f() } catch { await new Promise(r => setTimeout(r, 1000)); return f() }
+// Limit the entire archive walk, including pagination and the one retry. Enrichment
+// must not delay a complete issue for the sum of several separate provider timeouts.
+async function getJson(url: string, budget: AbortSignal): Promise<unknown> {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    budget.throwIfAborted()
+    let res
+    try {
+      res = await fetch(url, {
+        next: { revalidate: 900 }, headers: { ...UA, accept: 'application/json' },
+        signal: AbortSignal.any([budget, AbortSignal.timeout(1100)]),
+      })
+    } catch {
+      if (attempt) throw new FeedUnavailable('Catalogue connection failed')
+    }
+    if (res?.ok) return res.json()
+    if (res && res.status < 500) break
+    if (!attempt) await new Promise(resolve => setTimeout(resolve, 150))
+  }
+  throw new FeedUnavailable('Catalogue unavailable')
 }
 
 async function archivePosts(enough: number): Promise<Post[]> {
+  const budget = AbortSignal.timeout(2500)
   const out: Post[] = []
-  let cursor: string | undefined
+  const seen = new Set<string>()
+  let cursor = ''
   for (let page = 0; page < 6; page++) {
-    const raw = await twice(() => getJson(`${CONFIG.archiveApi}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`)) as { nextCursor?: string }
-    out.push(...readArchive(raw))
-    cursor = raw?.nextCursor
-    if (!cursor || out.filter(p => !/^video\s*:/i.test(p.title) && !isBrainFood(p.title)).length >= enough) break
+    try {
+      const url = CONFIG.archiveApi + (cursor ? '&cursor=' + encodeURIComponent(cursor) : '')
+      const raw = await getJson(url, budget) as { nextCursor?: string }
+      out.push(...readArchive(raw))
+      const next = raw?.nextCursor
+      if (!next || typeof next !== 'string' || seen.has(next) || articles(out).length >= enough) break
+      cursor = next
+      seen.add(cursor)
+    } catch (error) {
+      if (!articles(out).length) throw error
+      break
+    }
   }
+  if (!articles(out).length) throw new FeedUnavailable('Archive has no eligible pieces')
   return out
 }
 
-/**
- * The newest pieces, refreshed every 15 minutes: covers from Substack's archive (RSS if the archive is down), videos
- * from the content engine's catalogue, joined by the post's address. A catalogue that fails leaves the articles
- * without their videos, and says so in the log. If no source answers this throws: Next keeps serving the last good
- * page, and a build stops, rather than either showing an empty newsstand as if nothing had been published.
- */
+/** Published articles, enriched only when the catalogue answers. The server
+ * can still use verified pieces from the same edition if both sources fail. */
 export async function latestPosts(limit: number = CONFIG.latestCount): Promise<Post[]> {
+  const catalogue = getJson(CONFIG.catalogueUrl, AbortSignal.timeout(2500))
+    .then(readCatalogue).catch(() => new Map<string, Entry>())
   let posts: Post[]
   try {
     posts = await archivePosts(limit + 4)
-  } catch (archiveError) {
+  } catch {
     try {
-      const res = await fetch(CONFIG.feedUrl, { next: { revalidate: 900 }, headers: UA, signal: AbortSignal.timeout(10_000) })
-      if (!res.ok) throw new Error(`rss: ${res.status}`)
+      const res = await fetch(CONFIG.feedUrl, {
+        next: { revalidate: 900 }, headers: UA, signal: AbortSignal.timeout(1100),
+      })
+      if (!res.ok) throw new FeedUnavailable('RSS unavailable')
       posts = readRss(await res.text())
-      console.warn(`newsstand: archive unavailable (${String(archiveError)}); using RSS, whose video posts carry no cover`)
-    } catch (rssError) {
-      throw new FeedUnavailable(`newsstand: no source answered (archive: ${String(archiveError)}; rss: ${String(rssError)})`)
+    } catch {
+      throw new FeedUnavailable('Newsstand unavailable')
     }
   }
-  let videos = new Map<string, Entry>()
-  try {
-    videos = readCatalogue(await twice(() => getJson(CONFIG.catalogueUrl)))
-  } catch (e) {
-    console.warn(`newsstand: engine catalogue unavailable (${String(e)}); articles show without their videos`)
-  }
-  const out = select(posts, videos, limit)
-  if (!out.length) throw new FeedUnavailable('newsstand: the sources answered with no pieces')
+  const out = select(posts, await catalogue, limit)
+  if (!out.length) throw new FeedUnavailable('No eligible pieces')
   return out
 }
 
@@ -165,7 +166,7 @@ export async function latestPosts(limit: number = CONFIG.latestCount): Promise<P
  *  summary over a stock photo (3 Dec 2026: "so the mobile experience is just a headline, with an abstract question and
  *  some youtube comments?"). Only an empty summary or a missing cover is filled; everything the hub sent stays. */
 export function withPosts<T extends { link: string; blurb: string; image?: string }>(pieces: T[], posts: Post[]): T[] {
-  const byKey = new Map(posts.map(p => [postKey(p.link), p]))
+  const byKey = new Map(articles(posts).map(p => [postKey(p.link), p]))
   return pieces.map(piece => {
     const post = byKey.get(postKey(piece.link))
     if (!post) return piece

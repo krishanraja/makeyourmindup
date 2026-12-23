@@ -31,7 +31,7 @@ export function BigMoves({ snapshot, variant }: { snapshot: Snapshot; variant: '
                 {m.headline}
               </a>
             </p>
-            {m.dek && m.dek !== m.headline && <p className="wk-you">{m.dek}</p>}
+            {m.dek && <p className="wk-you">{m.dek}</p>}
             <p className="wk-src">
               <a href={m.url} rel="noopener">
                 From {m.source}&rsquo;s own page

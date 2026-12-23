@@ -34,7 +34,7 @@ test('desks load the most recent 14 published days, once each, across gaps', asy
     if (q.has('archive')) return { ok: true, dates: [...days, days[0], '2999-12-31'] }
     const day = q.get('date')!
     seen.push(day)
-    return { ...raw, edition_date: day }
+    return { ...raw, edition_date: day, items: raw.items.map(item => ({ ...item, date: day })) }
   })
   assert.deepEqual(await archiveDates(), [...days].reverse())
   const issues = await recentEditions()

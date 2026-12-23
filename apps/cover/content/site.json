@@ -20,16 +20,20 @@
     "sheet": "The week's best, in one email every Saturday. Free, and nothing else lands in your inbox.",
     "end": "the week's best in one email every Saturday. Free.",
     "glance": "The week's best stories in one free email, every Saturday.",
-    "note": "Free · One email a week · Unsubscribe in one tap",
-    "done": "You're in. Your first Brain Food: Weekly Digest lands on Saturday.",
-    "doneWaiting": "You're in. We'll email you when the next Brain Food: Weekly Digest goes out."
+    "whenWaiting": "Next issue",
+    "sheetWaiting": "Get the week's best stories in one free email. There's no confirmed date for the next issue.",
+    "endWaiting": "the week's best in one free email. There's no confirmed date for the next issue.",
+    "glanceWaiting": "The week's best stories in one free email. The date is still to be confirmed.",
+    "note": "Sent by Substack. Unsubscribe at any time.",
+    "done": "Substack accepted your request. Brain Food lands on Saturday.",
+    "doneWaiting": "Substack accepted your request. We'll email you when the next Brain Food goes out."
   },
   "membersLine": {
     "text": "Members get the working files behind our pieces.",
     "href": "/go/upgrade?from=mym&src=members"
   },
   "legal": {
-    "updated": "Last updated: 21 December 2026",
+    "updated": "Last updated: 22 December 2026",
     "who": "Who we are",
     "operator": "{brand} is operated by {llc}, a United States company, and {ltd}, a United Kingdom company (together, \"we\" and \"us\").",
     "terms": {
@@ -82,14 +86,16 @@
         {
           "heading": "What this site collects",
           "body": [
-            "Nothing about you that we keep. This site has no accounts, no advertising and no tracking. It sets one cookie, and only when a member enters the members code: it holds a scrambled copy of that code and nothing about you, and it keeps the members page open in that browser for a year. It counts visits, saves, sign-ups and presses on its links by day and by the page or channel they came from; a count holds no name, address, identifier or anything else about you.",
+            "This site has no reader accounts or advertising. Your browser remembers your choice of industry, appearance and the last day you saw the opening animation. You can remove these preferences by clearing site data.",
+            "This site sets one cookie, and only when a member enters the members code correctly. It holds a hash of the code and keeps the members page open for up to a year or until we change the code.",
+            "We count visits, sign-up requests accepted by Substack and certain link clicks by day, channel and page. These counts contain no name, email address or reader identifier.",
             "Our host, Vercel, keeps standard server logs, such as your IP address and the page you asked for, so it can run the site and keep it safe."
           ]
         },
         {
           "heading": "The subscribe box",
           "body": [
-            "If you type your email address into the subscribe box, this site passes it straight to Substack to fill in its subscribe form and keeps no copy."
+            "When you press Subscribe, we send your email address to Substack to request the free Brain Food email. We include the public page and any recognised campaign tags. We do not store your address on this site or put it in a link."
           ]
         },
         {
@@ -116,7 +122,7 @@
   },
   "notFound": {
     "title": "Page not found",
-    "body": "This page does not exist or has moved. Today's stories are on the home page.",
+    "body": "This page does not exist or has moved. The latest Edition is on the home page.",
     "cta": "Home"
   },
   "a11y": {

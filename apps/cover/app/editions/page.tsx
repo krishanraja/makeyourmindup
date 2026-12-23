@@ -2,6 +2,7 @@ import { SectionPage } from '@/components/edition/SectionPage'
 import { Tally } from '@/components/Tally'
 import { editionPath, fullDate, storyPath } from '@/lib/desks'
 import { pageMeta, publication } from '@/lib/discovery'
+import { archiveStories } from '@/lib/edition'
 import { archiveDates, readDates } from '@/lib/published'
 
 export const revalidate = 900
@@ -20,16 +21,17 @@ export default async function Page() {
   }
   return <SectionPage title="Edition archive" crumb={{ name: 'Edition archive', path: '/editions' }}>
     <Tally />
-    {!dates ? <p className="section-empty">The archive is unavailable right now. <a href="/">Read today's edition</a>.</p>
+    {!dates ? <p className="section-empty">The archive is unavailable right now. <a href="/">Read the latest edition</a>.</p>
       : !dates.length && <p className="section-empty">Each morning's edition is filed here as it publishes. None is filed yet. <a href="/">Read the latest edition</a>.</p>}
     {[...months].map(([month, days]) => <section key={month} className="archive-month">
       <h2>{new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(days[0]))}</h2>
       <ol className="archive-days">{days.map(day => {
         const e = recent.get(day)
+        const [lead, ...others] = e ? archiveStories(e) : []
         return <li key={day}>
-          <time dateTime={day}>{fullDate(day)}{e ? ' · ' + e.items.length + ' stories' : ''}</time>
-          <a className="a-day" href={editionPath(day)}>{e?.items[0]?.headline || 'Read the edition'}</a>
-          {e && e.items.length > 1 && <ul>{e.items.slice(1, 3).map(i => <li key={i.id}><a href={storyPath(day, i.id)}>{i.headline}</a></li>)}</ul>}
+          <time dateTime={day}><a href={editionPath(day)}>{fullDate(day)}</a>{e ? ' · ' + e.items.length + (e.items.length === 1 ? ' story' : ' stories') : ''}</time>
+          <a className="a-day" href={lead ? storyPath(day, lead.id) : editionPath(day)}>{lead?.headline || ((dates || []).indexOf(day) < 31 ? 'Check this edition again' : 'Read the edition')}</a>
+          {others.length > 0 && <ul>{others.map(i => <li key={i.id}><a href={storyPath(day, i.id)}>{i.headline}</a></li>)}</ul>}
         </li>
       })}</ol>
     </section>)}

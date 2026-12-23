@@ -53,7 +53,7 @@
 :where(.edition-page) .wrap{max-width:calc(var(--wrap) + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
 :where(.edition-page) .mono{font-family:var(--mono);font-size:0.75rem;letter-spacing:.08em;text-transform:uppercase}
 :where(.edition-page) .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-:where(.edition-page) :focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:2px}
+:where(.edition-page) :focus-visible{outline:3px solid var(--th-accent-text);outline-offset:3px;border-radius:2px}
 
 /* ---------- Masthead and ticker (always ink) ---------- */
 :where(.edition-page) .head{background:var(--ink);color:var(--cream);position:relative;z-index:20}

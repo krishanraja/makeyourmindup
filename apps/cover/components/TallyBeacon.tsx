@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { campaignSource } from '@/lib/attribution'
 
 /** Post one count to /api/tally. The server checks the event, the token, from and src; counts only, no id. */
 export function sendTally(event: 'visit' | 'save', token: string) {
@@ -10,7 +11,8 @@ export function sendTally(event: 'visit' | 'save', token: string) {
     method: 'POST',
     keepalive: true,
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ event, from: q.get('from'), src: q.get('src'), token }),
+    referrerPolicy: 'no-referrer',
+    body: JSON.stringify({ event, ...campaignSource(q), token }),
   }).catch(() => {})
 }
 

@@ -274,3 +274,20 @@ describe('scripts/check-sending.mjs', () => {
     assert.equal(body.sending, true)
   })
 })
+
+describe('only a verifiable archive date can open the gate', () => {
+  test('future, impossible or unzoned dates are not evidence', () => {
+    const now = new Date('2026-03-03T09:00:00Z')
+    for (const date of ['2026-03-03T09:00:01Z', '2026-02-30T09:00:00Z', '2026-03-02T09:00:00']) {
+      assert.equal(judge([post('Brain Food: The week', date)], now).state, 'unknown', date)
+    }
+  })
+  test('a bad row or future entry does not hide an older genuine one', () => {
+    const s = judge([null, post('Brain Food: Tomorrow', daysAgo(-1)), post('Brain Food: Last week', daysAgo(8))], NOW)
+    assert.equal(s.state, 'stale')
+    assert.equal(s.last_brain_food_sent, daysAgo(8))
+  })
+  test('a matching title on another site is not a send', () => {
+    assert.equal(judge([{ ...post('Brain Food: The week', daysAgo(1)), canonical_url: 'https://other.invalid/p/week' }], NOW).state, 'unknown')
+  })
+})

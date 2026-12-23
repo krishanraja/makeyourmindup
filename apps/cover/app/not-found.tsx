@@ -1,5 +1,8 @@
 import Link from 'next/link'
 import { SITE } from '@/lib/content'
+import { missingPage } from '@/lib/discovery'
+
+export const metadata = missingPage(SITE.notFound.title)
 
 export default function NotFound() {
   const t = SITE.notFound

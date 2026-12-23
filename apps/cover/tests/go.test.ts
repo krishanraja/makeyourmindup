@@ -83,3 +83,10 @@ describe('/go/<target>', () => {
     assert.equal((await go('upgrade', '?from=bf&src=footer')).status, 302)
   })
 })
+
+test('the counted exit treats repeated origin or surface as unknown', () => {
+  const link = goTarget('subscribe', new URLSearchParams('from=li&from=yt&src=video&src=other'))!
+  assert.equal(link.from, 'mym')
+  assert.equal(link.src, 'none')
+  assert.equal(new URL(link.location).searchParams.get('utm_medium'), 'none')
+})

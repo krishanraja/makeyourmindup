@@ -35,7 +35,7 @@ export async function GET() {
     '- Full edition and index: ' + absolute('/llms-full.txt'),
     '',
     '## Pages',
-    '- Today\'s edition: ' + absolute('/') + md('/'),
+    '- Latest edition: ' + absolute('/') + md('/'),
     ...(snapshot ? ['- The Edition, ' + fullDate(snapshot.edition_date) + ': ' + absolute(editionPath(snapshot.edition_date)) + md(editionPath(snapshot.edition_date))] : []),
     '- Why makeyourmindup exists: ' + absolute('/why') + md('/why'),
     '',

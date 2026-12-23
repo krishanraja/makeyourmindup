@@ -25,7 +25,7 @@
      held in localStorage 'mymu-theme' and set as data-theme on <html> before paint (layout.tsx), and with no choice the
      device setting decides. Every themed surface (the calm page, the phone cards, section pages) reads these. */
   --th-bg: #0c1512; --th-deep: #070d0b; --th-sheet: #101b17; --th-raised: #17241f; --th-raised-2: #111d19;
-  --th-fg: #f4efe4; --th-soft: rgba(244, 239, 228, 0.72); --th-faint: rgba(244, 239, 228, 0.56);
+  --th-fg: #f4efe4; --th-soft: rgba(244, 239, 228, 0.72); --th-faint: rgba(244, 239, 228, 0.66);
   --th-line: rgba(244, 239, 228, 0.1); --th-line-2: rgba(244, 239, 228, 0.18);
   --th-accent: #7ef0c0; --th-on-accent: #0c1512; --th-accent-text: #7ef0c0;
   --th-bar: rgba(7, 13, 11, 0.8); --th-ph: #1c2a24; --th-field: #f4efe4;
@@ -38,7 +38,7 @@
 :root[data-theme='light'] {
   color-scheme: light;
   --th-bg: #f4efe4; --th-deep: #ebe4d5; --th-sheet: #f9f6ef; --th-raised: #ffffff; --th-raised-2: #ece6d8;
-  --th-fg: #0c1512; --th-soft: rgba(12, 21, 18, 0.74); --th-faint: rgba(12, 21, 18, 0.58);
+  --th-fg: #0c1512; --th-soft: rgba(12, 21, 18, 0.74); --th-faint: rgba(12, 21, 18, 0.67);
   --th-line: rgba(12, 21, 18, 0.11); --th-line-2: rgba(12, 21, 18, 0.2);
   --th-accent-text: #0f7a53;
   --th-bar: rgba(244, 239, 228, 0.84); --th-ph: #e3dac7; --th-field: #ffffff;
@@ -77,7 +77,7 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid var(--mint);
+  outline: 3px solid var(--th-accent-text);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -203,8 +203,7 @@ body {
     animation-duration: 0.001ms !important;
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    transition-delay: 0s !important;
+    transition: none !important;
   }
 }
 
@@ -310,3 +309,10 @@ body {
 /* No italics anywhere on the site (Ruling, Krish, 2026-12-01: "the italic does not look good, anywhere").
    Emphasis, quotes and asides stay upright; this also stops the browser's default italic on em, i, q and cite. */
 *, *::before, *::after { font-style: normal !important; }
+
+.members :focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+.members button:focus-visible { outline-color: var(--ink, #0c1512); }
+.members input[aria-invalid] { border-width: 3px; }
+.members, .members + footer { overflow-wrap: anywhere; }
+.members h1 { hyphens: auto; }
+.members + footer .heavy { max-width: 100%; line-height: 1.15; }

@@ -3,13 +3,15 @@ kill_list_scope: canon
 ---
 # The Edition
 
-The front page at makeyourmindup.ai is a calm daily edition (approved by Krish, 1 Dec 2026): today in three stories, each with its why-line and, when content-engine supplies one, a question to sit with and the curation lenses it cleared (an idea, another angle, a question). Readers choose their industry from one control. Everything else today opens a full-page reading view and returns the reader to their place. The Creative 24 board lives at `/creative-24`.
+The front page at makeyourmindup.ai is a calm daily Edition (approved by Krish, 1 Dec 2026). It opens with up to three stories, each with its why-line and, when content-engine supplies one, a question. A dated piece from the publication can appear beside the news. Readers can prioritise an industry without losing access to the full Edition. All stories opens the reading view and returns the reader to their place. The Creative 24 board lives at `/creative-24`.
 
-On a phone (up to 760px) the same edition is the card edition (`components/edition/CardsEdition.tsx`, `cards.css`; approved by Krish, 1 Dec 2026): a fixed bar with a title that folds into it, one sheet holding today's three as picture cards and every other story as a row with its thumbnail (a story with no picture shows its source as type), a card per story that slides up with Next story, a menu of the industries with their pictures and counts, a Brain Food button, and a pull-down that splits the mark open. Above 760px the calm layout below shows instead.
+On a phone (up to 760px) the same Edition uses picture cards and rows with thumbnails (`components/edition/CardsEdition.tsx` and `cards.css`, approved by Krish, 1 Dec 2026). A shared story link opens its card. Next story moves through the issue. The industry menu shows pictures and counts. The fixed Brain Food control opens the subscription form.
 
-On a reader's first visit of the day the splash plays: ink rises inside the square mark and "Brain Food, for visionaries and creatives" soaks in beneath it, then the sheet lifts (`components/Splash.tsx`). It is hidden without scripts, under automation and for repeat visitors that day; `/?splash` forces it.
+On the first homepage visit of the day, ink rises inside the square mark and the sheet lifts (`components/Splash.tsx`). Direct story and subscription links, reduced motion, disabled scripts and repeat visits skip the intro. Use `/?splash` to test the animation under automation with motion enabled.
 
-Subscribe is one step from every screen: the header button opens the Brain Food sheet and the end of the edition carries the same form. Both post to `/api/subscribe`, which sends the email to the Substack free sign-up and, if Substack refuses, falls back to Substack's own subscribe page with the email prefilled.
+The Brain Food sheet and the desktop form at the end of the Edition share a single request. An unfinished email stays in this tab’s page memory until the reader clears it, Substack accepts the request or the page is discarded. A refusal keeps the address editable and an uncertain result asks the reader to check their inbox. The fallback opens Substack without the address in a URL.
+
+Instagram’s profile link, `/go/subscribe?from=ig&src=bio`, now serves the form in its first response on www. A reader can also open [the direct form](https://www.makeyourmindup.ai/subscribe). Both work without JavaScript, cookies or the news feed. If the address bar still shows `l.instagram.com`, the browser may still be waiting for Instagram. Opening the direct form in a browser skips that step.
 
 ## Run locally
 
@@ -33,13 +35,14 @@ The production server listens on port 3100. For development, use `npm run dev`. 
 | `content/edition-notes.json` | The mock's editorial choices, attributed portraits, treatments and sourced answers for this fixture. Live editions use their own items. |
 | `lib/edition.ts` | Chooses the sector lead and order, reserves images and assigns treatments. Matches reader questions against stories in the selected room. |
 | `lib/rss.ts` | Reads Substack's archive and feed, joins video and series metadata by article URL and selects the latest three pieces. A failed loader uses pieces supplied with the published snapshot. |
-| `components/edition/` | The calm front page (`Edition.tsx`, `calm.css`), the Brain Food subscribe sheet and form (`Subscribe.tsx`), the full feed, the desks' markets and the Listen control. Listen reads this cut aloud with the browser's speech synthesis when available. |
+| `components/edition/` | The calm front page (`Edition.tsx`, `calm.css`), the Brain Food subscribe sheet and form (`Subscribe.tsx`), the full feed, and the desks' markets. Ask and Listen stay unmounted. |
 | `public/hub/`, `app/fonts/` | Stills, credited Commons portraits, the wordmark and the self-hosted fonts served by next/font. |
 | `components/Splash.tsx`, `lib/square-mark.ts` | The first-visit splash and the v5 square mark it fills. |
-| `app/api/subscribe/` | One-step Brain Food sign-up through Substack's free sign-up, with the prefilled Substack page as fallback. |
+| `app/api/subscribe/`, `lib/free-signup.ts` | The Edition’s JSON route and the shared acceptance check for Substack’s free form. |
+| `app/go/[target]/`, `app/subscribe/`, `lib/signup-html.ts` | Validated Instagram arrivals and a native form. A successful POST redirects to inbox instructions so a refresh cannot send it again. |
 | `app/members/`, `members-files/` | The existing members gate and protected files. Files stay outside public. |
 
-The page revalidates every 900 seconds. The subscribe form sends only the email field with a GET to the publication's Substack. The publisher's structured data identifies the organisation. Legal pages, robots, sitemap and llms.txt retain their own routes.
+The page revalidates every 900 seconds. The Edition posts JSON and the direct form posts URL-encoded data to the same origin. The server passes the email and a public landing URL with validated campaign tags to Substack. An explicit welcome redirect from that publication counts as one accepted request. Delivery and confirmation require separate evidence. No callback, redirect or link carries an email. Brain Food copy checks the archive before it names Saturday. The publisher's structured data identifies the organisation. Legal pages, robots, sitemap and llms.txt retain their own routes.
 
 ## Finding and citing an edition
 
@@ -60,6 +63,8 @@ curl --fail-with-body --request POST \
 The route checks today's snapshot directly before submitting the edition, homepage and six desk URLs. A 401 means the bearer credential is missing or incorrect. Retry a 503 after the dated snapshot becomes available. A successful response records receipt by IndexNow. The root verification file contains the public key configured in `lib/content.ts`.
 
 ## Checks
+
+With a local server running, use `npm run check-subscribe-journey -- http://127.0.0.1:3100`. The browser sends a synthetic address to a mock and blocks other writes. The check dismisses a refusal, resumes the hidden draft, presses Enter twice and checks that focus returns and only one retry reached the mock. It also opens the Instagram and direct forms on a phone with scripts off and checks that refreshing the inbox page sends no second POST. It cannot establish delivery.
 
 The publication's kill list checks the existing copy and the Edition's fixture and interface text. Its number warnings still need editorial judgement. Tests cover the members gate, catalogue, snapshot validation, fallback, every sector cut, attribution, image reuse and cited retrieval.
 

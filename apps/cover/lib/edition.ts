@@ -1,5 +1,6 @@
 import notes from '../content/edition-notes.json'
 import type { Desk, HubImage, Item, Piece, Sector, Snapshot, Voice } from './hub'
+import { londonDay } from './publication-data'
 import { pieceKey } from './hub'
 
 export type Treatment = 'number' | 'quote' | 'portrait' | 'evidence' | 'photo' | 'type'
@@ -70,6 +71,13 @@ export function story(item: Item, fixture: boolean, why = item.why, sub = ''): S
     portrait: own ? { ...portrait, name: subject || portrait.name } : null,
     material,
   }
+}
+
+/** The archive lists the news selected for the edition, without inserting
+ * a publication piece from a different day or using transport order. */
+export function archiveStories(snapshot: Snapshot) {
+  const { lead, things } = recut(snapshot, 'all')
+  return [lead, ...things.slice(0, 2)].map(s => s.item)
 }
 
 export function recut(snapshot: Snapshot, desk: Desk, fixture = false) {
@@ -235,7 +243,7 @@ export function pieceStory(p: OwnPiece, labels: Partial<Record<Sector, string>>)
   const item: Item = {
     id: 'piece-' + (p.link.split('/').filter(Boolean).pop() || 'latest').replace(/[^a-z0-9-]/gi, '').slice(0, 80),
     subsector: sector ?? 'publishing_media',
-    date: p.date.slice(0, 10),
+    date: londonDay(new Date(p.date)),
     source: 'makeyourmindup',
     url: p.link,
     headline: p.title,
@@ -275,4 +283,21 @@ export function ownPick(pieces: Piece[], snapshot: Snapshot): { piece: OwnPiece;
     ...(snapshot.piece_questions?.[pieceKey(p.link)] ? { question: snapshot.piece_questions[pieceKey(p.link)] } : {}),
     ...(snapshot.piece_voices?.[pieceKey(p.link)] ? { voices: snapshot.piece_voices[pieceKey(p.link)] } : {}) }))
   return pickPiece(list, snapshot.items, snapshot.edition_date)
+}
+
+/** Both layouts share one cut, including short editions and an empty desk. */
+export function editionView(snapshot: Snapshot, desk: Desk, own: ReturnType<typeof ownPick>, fixture: boolean) {
+  const cut = recut(snapshot, desk, fixture)
+  const labels = Object.fromEntries(snapshot.subsectors.map(r => [r.key, r.label]))
+  const three = withPiece([cut.lead, ...cut.things], own ? { story: pieceStory(own.piece, labels), at: own.at } : null)
+  const shown = new Set(three.map(s => s.item.id))
+  const remaining = snapshot.items.filter(n => !shown.has(n.id))
+  const rest = cut.scoped.filter(n => !shown.has(n.id)).map(n => story(n, fixture))
+  return { cut, three, remaining, rest }
+}
+
+export function storyHeading(count: number, current: boolean) {
+  if (count === 3) return current ? "Today's three stories" : 'Three stories from this edition'
+  if (count === 2) return current ? "Today's two stories" : 'Two stories from this edition'
+  return current ? "Today's story" : 'One story from this edition'
 }
