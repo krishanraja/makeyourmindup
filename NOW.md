@@ -117,7 +117,6 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 - The cover runs Next 15.5.31 and sharp 0.35.6, and npm audit finds nothing (the version before carried a critical advisory). A new subscriber is promised Saturday only while Brain Food is sending; until then the page says we will email them when the next one goes out. The privacy page names the one cookie the members page sets, the terms describe the site as it is now, and the sitemap takes both dates from the page itself. The Check workflow now runs the canon kill list and the taste backstop tests. (2026-12-21)
 - **No Brain Food has ever been sent.** `/.well-known/publication.json`, read live today, says `last_brain_food_sent: null, sending: false`; the newest Substack post is from 13 November, and the 12 December first send that was planned was missed, as was 19 December. The daily Edition is live. The subscriber reading above is 19 days old. (2026-12-21)
 - The local cover subscription check exercises a refusal then success with synthetic input and a mocked endpoint on desktop and mobile. It can run with npm run check-subscribe-journey from apps/cover against a local cover server on port 3100. (2026-12-20)
-- The subscribe exit carries a single validated post tag to the form, Substack request and fallback. Clicks and accepted sign-ups keep the same anonymous channel and surface. (2026-12-17)
 
 ## What changed recently
 
