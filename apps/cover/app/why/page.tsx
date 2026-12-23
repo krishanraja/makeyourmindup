@@ -1,3 +1,6 @@
+import { sendingUntil } from '@/lib/sending'
+import { BrainFoodPromise } from '@/components/edition/Subscribe'
+import { SITE } from '@/lib/content'
 import { SectionPage } from '@/components/edition/SectionPage'
 import { pageMeta, publication } from '@/lib/discovery'
 import './why.css'
@@ -9,8 +12,11 @@ import './why.css'
 export const metadata = pageMeta('/why', 'Why makeyourmindup exists | ' + publication,
   'Who makeyourmindup is for, what makes it different and what you get: AI news for the creative industries, every morning.', '/opengraph-image', 'Why makeyourmindup exists')
 
-export default function Page() {
-  return <SectionPage title="Why makeyourmindup exists" crumb={{ name: 'Why us', path: '/why' }}>
+export const revalidate = 900
+
+export default async function Page() {
+  const until = await sendingUntil()
+  return <SectionPage title={<>Why <span className="mf-name">make<wbr />your<wbr />mind<wbr />up</span> exists</>} crumb={{ name: 'Why us', path: '/why' }}>
     <div className="mf">
       <p className="mf-lede">AI is changing how creative work gets made and paid for: who gets paid, what it costs, who wins the market. Most coverage either sells you the tools or warns you off them. We&apos;d rather show you how the money moves and let you decide.</p>
 
@@ -27,14 +33,14 @@ export default function Page() {
       <ul>
         <li><b>Every morning, three stories</b>AI news from the creative industries, each picked because it gives you an idea, another angle or a question worth thinking about. We check the facts in every headline and summary against the original source.</li>
         <li><b>Our pieces</b>One story taken apart, step by step, until you can see where the money goes. Each one comes with a diagram.</li>
-        <li><b>Every Saturday, Brain Food: Weekly Digest</b>The week&apos;s best in one free email. It&apos;s the only email we send.</li>
+        <li><b>{SITE.brainFood.name}</b><BrainFoodPromise until={until} /></li>
       </ul>
 
       <h2>What you won&apos;t get</h2>
       <p>Predictions, hype, a lecture at the end, numbers without a source we can name, or jargon we haven&apos;t explained.</p>
 
       <div className="mf-row">
-        <a className="mf-go" href="/">Today&apos;s stories</a>
+        <a className="mf-go" href="/">Latest edition</a>
         <a className="mf-ghost" href="/?subscribe">Brain Food</a>
       </div>
     </div>

@@ -11,9 +11,8 @@
 // src past that under overflow. sn is Substack Notes, the door Growth's counted route names for it.
 import { createHmac, timingSafeEqual } from 'node:crypto'
 
-/** The doors and channels a reader can come from. The database refuses any other. */
-export const FROM = ['mym', 'mm', 'ctrl', 'ask', 'bf', 'li', 'ig', 'fb', 'yt', 'tt', 'sn', 'welcome'] as const
-export type From = (typeof FROM)[number]
+import { fromOf, srcOf, type From } from './attribution'
+export { FROM, SRC, fromOf, srcOf, type From } from './attribution'
 
 /** Every event the database admits. beat is the site's own daily proof that the counter wrote (app/api/beat, run by
  *  a Vercel cron), so a quiet day with no reader is never read as a day the counter was down. q_open is reserved for the week's question card (Build 5). */
@@ -23,11 +22,6 @@ export type TallyEvent = (typeof EVENTS)[number]
 /** The events a page may post to /api/tally. A sign-up and a /go click are counted by the server only. */
 export const CLIENT_EVENTS: readonly TallyEvent[] = ['visit', 'save']
 
-/** A surface: lower case letters, digits and hyphens, at most 32 characters. */
-export const SRC = /^[a-z0-9][a-z0-9-]{0,31}$/
-
-export const fromOf = (raw: unknown): From => (FROM as readonly string[]).includes(String(raw)) ? (raw as From) : 'mym'
-export const srcOf = (raw: unknown): string => (typeof raw === 'string' && SRC.test(raw) ? raw : 'none')
 export const isEvent = (raw: unknown): raw is TallyEvent => (EVENTS as readonly string[]).includes(String(raw))
 
 /** The day a count lands on, in UTC, as the database files it. */

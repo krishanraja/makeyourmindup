@@ -23,7 +23,7 @@ export function editionText(s: Snapshot | null, full = false) {
     }
     lines.push('', '## Desk indices', ...s.subsectors.map(r =>
       [r.label, r.index.series.at(-1) ?? 'n/a', pct(r.index.day_pct), pct(r.index.month_pct)].join(' | ')))
-    lines.push('', '## This week\'s pieces', ...s.pieces.map(p => p.title + ' | ' + p.link + (p.blurb ? '\n' + p.blurb : '')))
+    lines.push('', '## Pieces in this edition', ...s.pieces.map(p => p.title + ' | ' + p.link + (p.blurb ? '\n' + p.blurb : '')))
   }
   return lines
 }

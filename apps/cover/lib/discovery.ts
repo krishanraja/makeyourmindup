@@ -11,6 +11,14 @@ export const indexDescription = 'The Creative 24 tracks listed companies across 
 /** The Markdown copy of a page (lib/markdown.ts): `/why` is `/why.md`, the home page is `/index.md`. */
 export const markdownPath = (page: string) => (page === '/' ? '/index' : page) + '.md'
 
+/** A 404 must not inherit the home page's title, canonical or share card. */
+export function missingPage(title: string): Metadata {
+  return {
+    title: title + ' | ' + publication, robots: { index: false },
+    alternates: { canonical: null }, description: null, openGraph: null, twitter: null,
+  }
+}
+
 export function pageMeta(path: string, title: string, description: string, card?: string, alt?: string, twitterCard?: string): Metadata {
   const image = (url: string) => [{ url: absolute(url), width: 1200, height: 630, type: 'image/png', alt: alt || (card ? title : publication) }]
   return {

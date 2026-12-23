@@ -15,10 +15,8 @@ type Config = Omit<typeof config, 'platforms'> & {
 }
 export const CONFIG = { ...config as unknown as Config, indexNowKey: '5809d83541444029b40fe4a7abd97333' }
 
-/** Substack's subscribe page accepts ?email= and prefills the field. */
-export function subscribeUrl(email?: string) {
-  const base = `${CONFIG.substackUrl}/subscribe`
-  return email ? `${base}?email=${encodeURIComponent(email)}` : base
+export function subscribeUrl() {
+  return CONFIG.substackUrl + '/subscribe'
 }
 
 /** One colour per subchannel, and nothing else uses these. */

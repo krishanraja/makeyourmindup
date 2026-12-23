@@ -21,12 +21,11 @@ export function Splash() {
     try {
       localStorage.setItem(SPLASH_KEY, new Date().toISOString().slice(0, 10))
     } catch {}
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
     const back = el.querySelector<SVGPathElement>('.sp-back')!,
       front = el.querySelector<SVGPathElement>('.sp-front')!,
       pct = el.querySelector<HTMLSpanElement>('.sp-pct')!
     const box = { x: 26, y: 35, w: 645, h: 631 }
-    const MIN = 2200
+    const MIN = 960
     let raf = 0,
       t0 = performance.now(),
       last = 0,
@@ -55,20 +54,19 @@ export function Splash() {
       }
       return d + `L${x1} ${box.y + H + 60}L${x0} ${box.y + H + 60}Z`
     }
-    Promise.all([document.fonts?.ready, new Promise((r) => (document.readyState === 'complete' ? r(0) : addEventListener('load', r, { once: true })))]).then(() => (ready = true))
-    const failsafe = setTimeout(() => (ready = true), 5000)
+    // The intro never waits for off-screen pictures or traps a direct visit.
+    document.fonts.ready.then(() => (ready = true))
+    const failsafe = setTimeout(() => (ready = true), 1100)
     el.classList.add('go')
-    if (!reduced)
-      el.querySelectorAll<SVGAnimateElement>('.sp-soak animate').forEach((a, i) => a.beginElementAt(0.45 + i * 0.28))
+    el.querySelectorAll<SVGAnimateElement>('.sp-soak animate').forEach((a, i) => a.beginElementAt?.(0.2 + i * 0.14))
     const finish = () => {
       cancelAnimationFrame(raf)
       clearTimeout(failsafe)
       html.classList.remove('splash-on')
-      html.style.overflow = ''
     }
-    html.style.overflow = 'hidden'
     const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - (last || now)) / 1000)
+      if (!html.classList.contains('splash-on')) return finish()
+      const dt = Math.min(0.08, (now - (last || now)) / 500)
       last = now
       if (state === 'count') {
         const time = Math.min(1, (now - t0) / MIN)
@@ -78,47 +76,44 @@ export function Splash() {
       }
       for (let h = 0; h < dt; h += 1 / 120) {
         const s = Math.min(1 / 120, dt - h)
-        if (reduced) {
-          L = p
-          Lv = 0
-        } else {
-          Lv += (70 * (p - L) - 9 * Lv) * s
-          L += Lv * s
-        }
+        Lv += (70 * (p - L) - 9 * Lv) * s
+        L += Lv * s
       }
-      amp += ((reduced ? 0 : box.h * 0.016 * (1 + Math.min(4, Math.abs(Lv) * 9))) - amp) * (1 - Math.exp(-dt * 5))
+      amp += (box.h * 0.016 * (1 + Math.min(4, Math.abs(Lv) * 9)) - amp) * (1 - Math.exp(-dt * 5))
       ph += dt * (2.2 + Math.abs(Lv) * 10)
       const lv = Math.min(1.03, Math.max(0, L))
       back.setAttribute('d', wave(lv + 0.014, amp * 1.25, ph * 0.8 + 2.1, 0.8))
       front.setAttribute('d', wave(lv, amp, ph, 1))
       pct.textContent = String(Math.round(p * 100)).padStart(3, '0')
-      el.setAttribute('aria-valuenow', String(Math.round(p * 100)))
       if (state === 'count' && p === 1 && L > 0.985 && Math.abs(Lv) < 0.35) {
         state = 'hold'
         holdAt = now
-      } else if (state === 'hold' && now - holdAt > 1100) state = 'exit'
+      } else if (state === 'hold' && now - holdAt > 380) state = 'exit'
       if (state === 'exit') {
         for (let h = 0; h < dt; h += 1 / 120) {
           const s = Math.min(1 / 120, dt - h)
           uv += (-80 * (u - 1) - 18 * uv) * s
           u += uv * s
         }
-        if (reduced) el.style.opacity = (1 - Math.min(1, u)).toFixed(3)
-        else el.style.transform = `translate3d(0,${(-Math.max(0, u) * 102).toFixed(3)}%,0)`
+        el.style.transform = `translate3d(0,${(-Math.max(0, u) * 102).toFixed(3)}%,0)`
         if (u > 0.992) return finish()
       }
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
     const skip = el.querySelector<HTMLButtonElement>('.sp-skip')!
-    const onSkip = () => {
-      p = 1
-      L = 1
-      state = 'exit'
+    const key = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' || e.key === 'Tab') finish()
     }
-    skip.addEventListener('click', onSkip)
+    skip.addEventListener('click', finish)
+    document.addEventListener('keydown', key)
+    document.addEventListener('wheel', finish, { once: true })
+    document.addEventListener('touchmove', finish, { once: true })
     return () => {
-      skip.removeEventListener('click', onSkip)
+      skip.removeEventListener('click', finish)
+      document.removeEventListener('keydown', key)
+      document.removeEventListener('wheel', finish)
+      document.removeEventListener('touchmove', finish)
       finish()
     }
   }, [])
@@ -126,11 +121,6 @@ export function Splash() {
     <div
       className="splash"
       ref={root}
-      role="progressbar"
-      aria-label="Loading today's edition"
-      aria-valuemin={0}
-      aria-valuemax={100}
-      aria-valuenow={0}
     >
       <button className="sp-skip" type="button">
         Skip
@@ -157,7 +147,7 @@ export function Splash() {
           <filter key={seed} id={'sp-soak' + i} className="sp-soak" x="-10%" y="-30%" width="120%" height="160%">
             <feTurbulence type="fractalNoise" baseFrequency=".011 .026" numOctaves={2} seed={seed} result="n" />
             <feDisplacementMap in="SourceGraphic" in2="n" scale={0} xChannelSelector="R" yChannelSelector="G">
-              <animate attributeName="scale" values="34;0" dur="1.15s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".22 1 .36 1" />
+              <animate attributeName="scale" values="34;0" dur="0.58s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".22 1 .36 1" />
             </feDisplacementMap>
           </filter>
         ))}

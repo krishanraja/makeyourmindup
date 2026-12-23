@@ -13,7 +13,9 @@ const HOLD_MS = 6500
  *  waits for the reader to choose (3 Dec 2026, the brief: "classy and minimalist, not intrusive and stressful to look at"). */
 export function Voices({ voices, className = '' }: { voices: Voice[]; className?: string }) {
   const [at, setAt] = useState(0)
-  const [resting, setResting] = useState(false)
+  const [paused, setPaused] = useState(false)
+  const [pointed, setPointed] = useState(false)
+  const [focused, setFocused] = useState(false)
   const [still, setStill] = useState(true)
   const [box, setBox] = useState<HTMLElement | null>(null)
   const [seen, setSeen] = useState(false)
@@ -31,7 +33,7 @@ export function Voices({ voices, className = '' }: { voices: Voice[]; className?
     io.observe(box)
     return () => io.disconnect()
   }, [box])
-  const moving = !still && !resting && seen && voices.length > 1
+  const moving = !still && !paused && !pointed && !focused && seen && voices.length > 1
   useEffect(() => {
     if (!moving) return
     const t = window.setTimeout(() => setAt((i) => (i + 1) % voices.length), HOLD_MS)
@@ -43,13 +45,20 @@ export function Voices({ voices, className = '' }: { voices: Voice[]; className?
       ref={setBox}
       className={'vx ' + className}
       aria-label="What people are saying"
-      onMouseEnter={() => setResting(true)}
-      onMouseLeave={() => setResting(false)}
-      onFocus={() => setResting(true)}
-      onBlur={() => setResting(false)}
+      onMouseEnter={() => setPointed(true)}
+      onMouseLeave={() => setPointed(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
     >
       <div className="vx-top">
-        <p className="vx-k">What people are saying</p>
+        <div className="vx-heading">
+          <p className="vx-k">What people are saying</p>
+          {!still && voices.length > 1 && (
+            <button type="button" className="vx-toggle" onClick={() => setPaused(!paused)}>
+              {paused ? 'Resume' : 'Pause'}
+            </button>
+          )}
+        </div>
         <div className="vx-dots" role="group" aria-label="Choose a comment">
           {voices.map((_, i) => (
             <button
@@ -65,7 +74,7 @@ export function Voices({ voices, className = '' }: { voices: Voice[]; className?
           ))}
         </div>
       </div>
-      <div className="vx-stage">
+      <div className="vx-stage" aria-live={moving ? 'off' : 'polite'}>
         {voices.map((v, i) => (
           <figure key={i} className={'vx-q' + (i === at ? ' vx-now' : '')} aria-hidden={i !== at}>
             <blockquote>

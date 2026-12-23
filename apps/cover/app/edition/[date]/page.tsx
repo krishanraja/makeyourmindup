@@ -1,17 +1,17 @@
-import { notFound } from 'next/navigation'
+import { MissingEdition } from '@/components/edition/MissingEdition'
+import { sendingUntil } from '@/lib/sending'
 import { SectionPage } from '@/components/edition/SectionPage'
 import Edition from '@/components/edition/Edition'
-import { fixturePieces } from '@/lib/hub'
 import { ownPick } from '@/lib/edition'
 import { StructuredData } from '@/components/StructuredData'
 import { Tally } from '@/components/Tally'
 import { editionPath, fullDate } from '@/lib/desks'
-import { breadcrumbs, editionSchema, pageMeta, publication } from '@/lib/discovery'
+import { breadcrumbs, editionSchema, missingPage, pageMeta, publication } from '@/lib/discovery'
 import { recut } from '@/lib/edition'
-import { archiveDates, datedEdition } from '@/lib/published'
+import { archiveDates, datedEdition, issueDays, today } from '@/lib/published'
 import { latestPosts, withPosts } from '@/lib/rss'
 
-export const revalidate = 3600
+export const revalidate = 900
 export async function generateStaticParams() {
   return (await archiveDates() || []).slice(0, 1).map(date => ({ date }))
 }
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props) {
   const s = await datedEdition(date).catch(() => undefined)
   if (s === undefined) return { ...pageMeta(editionPath(date), 'Edition unavailable | ' + publication,
     'The published edition is temporarily unavailable.'), robots: { index: false } }
-  if (!s) notFound()
+  if (!s) return missingPage('Edition not found')
   const lead = recut(s, 'all').lead.item
   const path = editionPath(date)
   return pageMeta(path, fullDate(date) + ': ' + lead.headline + ' | ' + publication, lead.dek, path + '/opengraph-image', lead.headline)
@@ -32,18 +32,18 @@ export default async function Page({ params }: Props) {
   const { date } = await params
   const snapshot = await datedEdition(date).catch(() => undefined)
   if (snapshot === undefined) return <SectionPage title={fullDate(date)} crumb={{ name: fullDate(date), path: editionPath(date) }}>
-    <p>This edition is temporarily unavailable.</p>
+    <p className="section-empty">This edition is temporarily unavailable. <a href={editionPath(date)}>Try again</a> or <a href="/editions">choose another edition</a>.</p>
   </SectionPage>
-  if (!snapshot) notFound()
+  if (!snapshot) return <MissingEdition />
   // The hub's pieces carry no summary or cover: Substack's own post fills them, and a Substack outage leaves the page as it was.
-  const posts = await latestPosts(12).catch(() => [])
-  const pieces = snapshot.pieces.length ? withPosts(snapshot.pieces, posts) : fixturePieces
+  const [posts, until, dates] = await Promise.all([latestPosts(12).catch(() => []), sendingUntil(), archiveDates()])
+  const pieces = withPosts(snapshot.pieces, posts)
   return <>
     <Tally />
     <StructuredData nodes={[
       breadcrumbs({ name: 'Edition archive', path: '/editions' }, { name: fullDate(date), path: editionPath(date) }),
       editionSchema(snapshot),
     ]} />
-    <Edition snapshot={snapshot} isFixture={false} pieces={pieces} own={ownPick(pieces, snapshot)} dated days={(await archiveDates() || []).slice(0, 14)} />
+    <Edition snapshot={snapshot} sendingUntil={until} isFixture={false} pieces={pieces} own={ownPick(pieces, snapshot)} dated current={date === today()} {...issueDays(dates, date)} />
   </>
 }

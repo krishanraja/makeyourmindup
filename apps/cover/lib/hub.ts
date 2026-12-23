@@ -1,5 +1,8 @@
 import fixture from '../content/edition-snapshot.json'
 import type { Post } from './rss'
+import { articles } from './articles'
+import { https, isEditionDate, isTimestamp, londonDay } from './publication-data'
+export { https, isEditionDate } from './publication-data'
 
 export const keys = ['music', 'film_tv', 'gaming', 'sport', 'publishing_media', 'art_design'] as const
 export type Sector = (typeof keys)[number]
@@ -91,7 +94,7 @@ export function weekCards(x: unknown): WeekCard[] {
     const sector = text(r.subsector)
     if (!(keys as readonly string[]).includes(sector) || seen.has(sector)) continue
     const change = text(r.change), you = text(r.you), url = text(r.url), date = text(r.date)
-    if (!change || change.length > 260 || !you.startsWith('If you ') || you.length > 260 || !url.startsWith('https://') || !isEditionDate(date)) continue
+    if (!change || change.length > 260 || !you.startsWith('If you ') || you.length > 260 || !https(url) || !isEditionDate(date)) continue
     seen.add(sector)
     out.push({ subsector: sector as Sector, story_id: text(r.story_id), date, headline: text(r.headline), change, you, source: text(r.source) || 'Source', url })
   }
@@ -106,24 +109,9 @@ const sector = (x: unknown): x is Sector => keys.includes(x as Sector)
 const series = (x: unknown) => Array.isArray(x) && x.every(num)
 const strings = (x: unknown) => Array.isArray(x) && x.every(string)
 const index = (x: unknown) => obj(x) && optionalNum(x.day_pct) && optionalNum(x.month_pct) && series(x.series)
-export const https = (x: unknown): x is string => {
-  if (!string(x)) return false
-  try {
-    const url = new URL(x)
-    return url.protocol === 'https:' && !url.username && !url.password
-  } catch {
-    return false
-  }
-}
 const media = (x: unknown) => https(x) || (string(x) && /^\/hub\/(?:people\/)?[\w-]+\.jpg$/.test(x))
 function validDay(value: unknown) {
-  if (!string(value) || !/^\d{4}-\d{2}(?:-\d{2})?$/.test(value)) return false
-  const day = value.length === 7 ? value + '-01' : value
-  const time = Date.parse(day)
-  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === day
-}
-export function isEditionDate(day: unknown): day is string {
-  return typeof day === 'string' && day.length === 10 && validDay(day)
+  return string(value) && isEditionDate(value.length === 7 ? value + '-01' : value)
 }
 function image(x: unknown): HubImage | null {
   if (!obj(x) || !media(x.url) || !['person', 'generated', 'company'].includes(String(x.kind))) return null
@@ -174,7 +162,7 @@ function piece(x: unknown): Piece[] {
   return [
     {
       link,
-      title,
+      title: title.trim(),
       date,
       blurb: String(x.blurb ?? ''),
       image: media(x.image) ? String(x.image) : undefined,
@@ -187,13 +175,20 @@ function piece(x: unknown): Piece[] {
 }
 
 /** The edition's trend lanes, read leniently: a lane or story that is not well formed is left out, never the edition. */
-export function trends(raw: unknown): Trend[] {
+export function trends(raw: unknown, through?: string): Trend[] {
   if (!Array.isArray(raw)) return []
   const out: Trend[] = []
   for (const t of raw) {
     if (!obj(t) || !string(t.key) || !string(t.label) || out.some((o) => o.key === t.key)) continue
+    const seen = new Set<string>()
     const items = (Array.isArray(t.items) ? t.items : [])
-      .filter((i): i is Record<string, unknown> => obj(i) && [i.id, i.source, i.headline, i.dek, i.why].every(string) && validDay(i.date) && https(i.url))
+      .filter((i): i is Record<string, unknown> => obj(i) && [i.id, i.source, i.headline, i.dek, i.why].every(string) && isEditionDate(i.date) && (!through || i.date <= through) && https(i.url))
+      .filter(i => {
+        const id = String(i.id)
+        if (seen.has(id)) return false
+        seen.add(id)
+        return true
+      })
       .slice(0, 3)
       .map((i) => ({ id: String(i.id), date: String(i.date), source: String(i.source), url: String(i.url), headline: String(i.headline), dek: String(i.dek), why: String(i.why) }))
     const line = items.length && string(t.moving) && string(t.why) ? { moving: t.moving, why: t.why } : null
@@ -209,7 +204,15 @@ export function trends(raw: unknown): Trend[] {
 export const BIG_MOVES = 'big_tech'
 export function bigMoves(snapshot: Pick<Snapshot, 'trends'>): Trend | null {
   const lane = snapshot.trends.find((t) => t.key === BIG_MOVES)
-  return lane && lane.items.length ? lane : null
+  if (!lane?.items.length) return null
+  // A radar extract may end mid-sentence or be a raw change list. Keep
+  // the official headline, date and link without implying a complete quote.
+  const items = lane.items.map(item => {
+    const text = item.dek.trim()
+    const partial = /(?:\.{3}|…)$/.test(text) || /^New:.*\bRemoved:/is.test(text)
+    return partial || text === item.headline.trim() ? { ...item, dek: '' } : item
+  })
+  return { ...lane, items }
 }
 
 /** A piece's own address as content-engine keys it: origin and path, lower case, no query or trailing slash. */
@@ -263,8 +266,7 @@ export function parseSnapshot(raw: unknown): Snapshot {
     !string(raw.edition_date) ||
     !/^\d{4}-\d{2}-\d{2}$/.test(raw.edition_date) ||
     !validDay(raw.edition_date) ||
-    !string(raw.generated_at) ||
-    !Number.isFinite(Date.parse(raw.generated_at)) ||
+    !isTimestamp(raw.generated_at) ||
     !Array.isArray(raw.items) ||
     !raw.items.length ||
     !Array.isArray(raw.subsectors) ||
@@ -274,6 +276,8 @@ export function parseSnapshot(raw: unknown): Snapshot {
     throw Error('Invalid edition')
   const items = raw.items.map(item)
   if (new Set(items.map((n) => n.id)).size !== items.length) throw Error('Duplicate story')
+  const edition = raw.edition_date
+  if (items.some(n => n.date > edition)) throw Error('Story dates cannot follow the edition')
   const rooms = raw.subsectors
   if (
     rooms.length !== keys.length ||
@@ -285,7 +289,7 @@ export function parseSnapshot(raw: unknown): Snapshot {
           string(r.label) &&
           typeof r.line === 'string' &&
           Number.isInteger(r.story_count) &&
-          Number(r.story_count) >= 0 &&
+          r.story_count === items.filter(n => n.subsector === k).length &&
           index(r.index),
       ),
     )
@@ -330,18 +334,19 @@ export function parseSnapshot(raw: unknown): Snapshot {
     items,
     ticker: t as Snapshot['ticker'],
     attention,
-    pieces: raw.pieces.flatMap(piece),
-    trends: trends(raw.trends),
+    pieces: articles(raw.pieces.flatMap(piece), edition),
+    trends: trends(raw.trends, edition),
     piece_questions: pieceQuestions(raw.piece_questions),
     piece_voices: pieceVoices(raw.piece_voices),
-    week_cards: weekCards(raw.week_cards),
+    week_cards: weekCards(raw.week_cards).filter(c => c.date <= edition),
   }
 }
 
-export const fixturePieces = fixture.pieces.flatMap(piece)
 export async function loadEdition(read: () => Promise<unknown> = readHub, backup: unknown = fixture) {
   try {
-    return { snapshot: parseSnapshot(await read()), isFixture: false }
+    const snapshot = parseSnapshot(await read())
+    if (snapshot.edition_date > londonDay() || Date.parse(snapshot.generated_at) > Date.now()) throw Error('Future issue')
+    return { snapshot, isFixture: false }
   } catch {
     return { snapshot: parseSnapshot(backup), isFixture: true }
   } // If both fail, ISR retains the last successful page.
@@ -349,8 +354,19 @@ export async function loadEdition(read: () => Promise<unknown> = readHub, backup
 export async function readHub(params: Record<string, string> = {}, revalidate = 900) {
   const url = new URL(process.env.HUB_URL || 'https://content-engine-flame-nu.vercel.app/api/hub/today')
   for (const [name, value] of Object.entries(params)) url.searchParams.set(name, value)
-  const res = await fetch(url, { next: { revalidate }, signal: AbortSignal.timeout(6500) })
-  if (res.status === 404) return null
-  if (!res.ok) throw Error('Hub unavailable')
-  return res.json()
+  // Two bounded GETs on transient failure. A definitive 404, a rate limit
+  // or a malformed payload is never retried as if it were a network hiccup.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    let res
+    try {
+      res = await fetch(url, { next: { revalidate }, signal: AbortSignal.timeout(1600) })
+    } catch {
+      if (attempt) throw Error('Hub connection failed')
+    }
+    if (res?.status === 404) return null
+    if (res?.ok) return res.json()
+    if (res && res.status < 500) break
+    if (!attempt) await new Promise(resolve => setTimeout(resolve, 150))
+  }
+  throw Error('Hub unavailable')
 }

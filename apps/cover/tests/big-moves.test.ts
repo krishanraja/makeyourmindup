@@ -19,5 +19,22 @@ test('the lane is read with its stories, each an https page', () => {
 test('an edition with no lane, or an empty one, shows none and still reads', () => {
   assert.equal(bigMoves(parseSnapshot(raw)), null)
   assert.equal(bigMoves({ trends: trends([{ ...lane, items: [] }]) }), null)
-  assert.equal(bigMoves(parseSnapshot({ ...raw, trends: [lane] })!)?.label, 'Big tech moves')
+  assert.equal(bigMoves(parseSnapshot({ ...raw, trends: [lane] })), null)
+  assert.equal(bigMoves(parseSnapshot({ ...raw, trends: [{ ...lane, items: [{ ...move, date: raw.edition_date }] }] }))?.label, 'Big tech moves')
+})
+
+test('a future, partial or repeated move never surfaces as current news', () => {
+  const saved = { ...move, date:raw.edition_date }
+  const partial = { ...move, date:raw.edition_date.slice(0,7), id:'month-only' }
+  const items = [move, partial, saved, saved]
+  const s = parseSnapshot({ ...raw, trends: [{ ...lane, items }] })
+  assert.deepEqual(bigMoves(s)?.items.map(m => [m.date,m.id]), [[raw.edition_date,move.id]])
+})
+
+test('official headlines stay linked without cut-off or repeated page extracts', () => {
+  const rows = ['New: Tool X | Removed: Tool Y ...', move.headline, move.dek]
+    .map((dek, i) => ({ ...move, id: 'move-' + i, url: move.url + '-' + i, dek }))
+  const stories = bigMoves({ trends: trends([{ ...lane, items: rows }]) })!.items
+  assert.deepEqual(stories.map(s => s.url), rows.map(r => r.url))
+  assert.deepEqual(stories.map(s => s.dek), ['', '', move.dek])
 })

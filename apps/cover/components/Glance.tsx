@@ -3,7 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Desk, Piece, Snapshot } from '@/lib/hub'
 import { editionPath } from '@/lib/desks'
-import { openSubscribe } from './edition/Subscribe'
+import { useDialog } from './useDialog'
+import { offer } from '@/lib/brain-food'
+import { useSubscription } from './edition/Subscribe'
+import { SafeImage } from './edition/SafeImage'
+import { DEFAULT_IMAGE } from '@/lib/room-images'
 import { Pac } from './Pac'
 import { SITE } from '@/lib/content'
 import { useElastic, useScrollLock } from './elastic'
@@ -26,7 +30,7 @@ function applyTheme(choice: Theme) {
 }
 
 const short = (d: string) =>
-  new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(d))
+  new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/London' }).format(new Date(d))
 const weekday = (d: string) =>
   new Intl.DateTimeFormat('en-GB', { weekday: 'narrow', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z'))
 
@@ -38,27 +42,19 @@ function week(end: string) {
   return out
 }
 
-/** Days until the next Saturday edition of Brain Food, by the reader's clock (0 means it lands today). */
-function untilSaturday() {
-  const d = new Date().getDay()
-  return (6 - d + 7) % 7
-}
-
-export function Glance({ snapshot, piece, days, isFixture, desk = 'all' }: { snapshot: Snapshot; piece?: Piece; days: string[]; isFixture: boolean; desk?: Desk }) {
+export function Glance({ current, snapshot, piece, days, isFixture, desk = 'all' }: { current: boolean; snapshot: Snapshot; piece?: Piece; days: string[]; isFixture: boolean; desk?: Desk }) {
   const [open, setOpen] = useState(false)
   const [theme, setTheme] = useState<Theme>('auto')
-  const [saturday, setSaturday] = useState<number | null>(null)
+  const { sending, show: subscribe } = useSubscription()
+  const copy = offer(sending)
   const panel = useRef<HTMLDivElement>(null)
-  const opener = useRef<Element | null>(null)
 
   useEffect(() => {
     try {
       const t = localStorage.getItem(KEY)
       if (t === 'light' || t === 'dark') setTheme(t)
     } catch {}
-    setSaturday(untilSaturday())
     const show = () => {
-      opener.current = document.activeElement
       setOpen((o) => !o)
     }
     addEventListener(OPEN_GLANCE, show)
@@ -88,44 +84,47 @@ export function Glance({ snapshot, piece, days, isFixture, desk = 'all' }: { sna
   useScrollLock(open)
   useEffect(() => {
     dispatchEvent(new CustomEvent(GLANCE_STATE, { detail: open }))
-    if (!open) return
-    const key = (e: KeyboardEvent) => e.key === 'Escape' && close()
-    document.addEventListener('keydown', key)
-    panel.current?.querySelector<HTMLElement>('[data-first]')?.focus({ preventScroll: true })
-    return () => {
-      document.removeEventListener('keydown', key)
-      ;(opener.current as HTMLElement | null)?.focus?.({ preventScroll: true })
-    }
-  }, [open, close])
+  }, [open])
+  useDialog(panel, open, close, '.g-handle')
 
   const filed = new Set(days)
   // What this week means for you, for the industry the reader chose, or the first card on the whole edition; none when
   // the cards below have none to show, so the line always leads somewhere.
   const mine = desk === 'all' ? snapshot.week_cards[0] : snapshot.week_cards.find((c) => c.subsector === desk)
   const mineLabel = mine ? snapshot.subsectors.find((r) => r.key === mine.subsector)?.label || '' : ''
-  const toWeek = () => {
+  function jump(selector: string) {
     close()
-    // After the panel lets the page scroll again, to whichever layout's cards are on screen.
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
-        const el = Array.from(document.querySelectorAll<HTMLElement>('.wk')).find((x) => x.offsetParent !== null)
-        el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      }),
-    )
+    // Wait for the panel to release focus and scroll. Keyboard reading
+    // continues at the destination on the visible layout.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const target = Array.from(document.querySelectorAll<HTMLElement>(selector)).find(el => el.getClientRects().length)
+      target?.focus({ preventScroll: true })
+      const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+      target?.scrollIntoView({ behavior, block: 'start' })
+    }))
   }
   const questions = snapshot.items.filter((i) => i.question).length
   const weekCount = week(snapshot.edition_date).filter((d) => filed.has(d)).length
 
   return (
     <>
-      <div className={'g-scrim' + (open ? ' on' : '')} onClick={close} aria-hidden="true" />
+      <div data-scrim className={'g-scrim' + (open ? ' on' : '')} onClick={close} aria-hidden="true" />
       <div ref={panel} id="glance" className={'g-panel' + (open ? ' on' : '')} role="dialog" aria-modal="true" aria-label="At a glance" aria-hidden={!open}>
         <div className="g-in">
           <div className="g-head">
             <span className="g-k">At a glance</span>
-            <div className="g-seg" role="radiogroup" aria-label="Appearance">
+            <div className="g-seg" role="radiogroup" aria-label="Appearance" onKeyDown={e => {
+              const step = ['ArrowRight', 'ArrowDown'].includes(e.key) ? 1 : ['ArrowLeft', 'ArrowUp'].includes(e.key) ? -1 : 0
+              if (!step && e.key !== 'Home' && e.key !== 'End') return
+              e.preventDefault()
+              const choices = Array.from(e.currentTarget.querySelectorAll('button'))
+              const index = (choices.indexOf(e.target as HTMLButtonElement) + step + choices.length) % choices.length
+              const next = e.key === 'Home' ? choices[0] : e.key === 'End' ? choices[choices.length - 1] : choices[index]
+              next.focus()
+              next.click()
+            }}>
               {(['auto', 'light', 'dark'] as Theme[]).map((t) => (
-                <button key={t} type="button" role="radio" aria-checked={theme === t} tabIndex={open ? 0 : -1} onClick={() => pick(t)}>
+                <button key={t} type="button" role="radio" aria-checked={theme === t} tabIndex={open && theme === t ? 0 : -1} onClick={() => pick(t)}>
                   {t === 'auto' ? 'Auto' : t === 'light' ? 'Light' : 'Dark'}
                 </button>
               ))}
@@ -138,49 +137,50 @@ export function Glance({ snapshot, piece, days, isFixture, desk = 'all' }: { sna
 
           <div className="g-grid">
             <section className="g-tile g-today" style={{ ['--i' as string]: 0 }}>
-              <h3>Today</h3>
-              <p className="g-big">{snapshot.items.length} stories</p>
-              <p className="g-sm">{questions === snapshot.items.length ? 'Each with a question to think about' : questions + ' with a question to think about'}</p>
-              <button className="g-go" type="button" tabIndex={open ? 0 : -1} data-first onClick={() => { close(); scrollTo({ top: 0, behavior: 'smooth' }) }}>Start reading</button>
+              <h3>{current ? 'Today' : short(snapshot.edition_date)}</h3>
+              <p className="g-big">{snapshot.items.length === 1 ? 'One story' : snapshot.items.length + ' stories'}</p>
+              <p className="g-sm">{questions === 0 ? 'Read the original sources' : questions === snapshot.items.length ? 'With a question for every story' : questions + ' with a question to think about'}</p>
+              <button className="g-go" type="button" tabIndex={open ? 0 : -1} data-first onClick={() => jump('.k-tcard, .c-story')}>Start reading</button>
             </section>
 
             <section className="g-tile g-bf" style={{ ['--i' as string]: 1 }}>
               <h3><Pac /> {SITE.brainFood.name}</h3>
-              <p className="g-big">{saturday === null ? 'Saturday' : saturday === 0 ? 'Out today' : saturday === 1 ? 'Out tomorrow' : 'Out in ' + saturday + ' days'}</p>
-              <p className="g-sm">{SITE.brainFood.glance}</p>
-              <button className="g-go" type="button" tabIndex={open ? 0 : -1} onClick={() => { close(); openSubscribe() }}>Subscribe</button>
+              <p className="g-big">{copy.when}</p>
+              <p className="g-sm">{copy.glance}</p>
+              <button className="g-go" type="button" tabIndex={open ? 0 : -1} onClick={() => { close(); requestAnimationFrame(subscribe) }}>Subscribe</button>
             </section>
 
             {piece && (
               <a className="g-tile g-piece" href={piece.link} style={{ ['--i' as string]: 2 }} tabIndex={open ? 0 : -1}>
-                <h3>Latest piece</h3>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={piece.image || '/hub/studio.jpg'} alt="" loading="lazy" onError={(e) => { if (!e.currentTarget.src.endsWith('/hub/studio.jpg')) e.currentTarget.src = '/hub/studio.jpg' }} />
+                <h3>{current ? 'Latest piece' : 'From this edition'}</h3>
+                <SafeImage key={piece.image || DEFAULT_IMAGE} src={piece.image || DEFAULT_IMAGE}
+                  width={640} height={400} style={{ height: 'auto' }} sizes="(max-width: 760px) 96px, 320px"
+                  alt="" loading="lazy" unoptimized />
                 <p className="g-title">{piece.title}</p>
                 <p className="g-sm">{short(piece.date)}</p>
               </a>
             )}
 
             <section className="g-tile g-week" style={{ ['--i' as string]: 3 }}>
-              <h3>This week <a className="g-all" href="/editions" tabIndex={open ? 0 : -1}>Archive</a></h3>
+              <h3>{current ? 'Past seven days' : 'Week to ' + short(snapshot.edition_date)} <a className="g-all" href="/editions" tabIndex={open ? 0 : -1}>Archive</a></h3>
               <ol className="g-days">
                 {week(snapshot.edition_date).map((d) => (
                   <li key={d}>
                     {filed.has(d) && !isFixture ? (
                       <a href={editionPath(d)} tabIndex={open ? 0 : -1} aria-label={'Edition of ' + short(d)}><b>{weekday(d)}</b><i className="on" /></a>
                     ) : (
-                      <span aria-label={short(d) + ', no edition'}><b>{weekday(d)}</b><i /></span>
+                      <span aria-label={short(d) + ', no edition listed'}><b>{weekday(d)}</b><i /></span>
                     )}
                   </li>
                 ))}
               </ol>
-              <p className="g-sm">{weekCount === 1 ? 'One edition' : weekCount + ' editions'} published this week. Tap a day to read it.</p>
+              <p className="g-sm">{weekCount ? (weekCount === 1 ? 'One edition' : weekCount + ' editions') + ' in seven days. Choose a date to read.' : 'The archive has no verified dates for this week.'}</p>
             </section>
 
             {mine && (
               <a className="g-tile g-mean" href="#" style={{ ['--i' as string]: 4 }} tabIndex={open ? 0 : -1}
-                onClick={(e) => { e.preventDefault(); toWeek() }}>
-                <h3>What this week means for you{mineLabel && <span className="g-ind">{mineLabel}</span>}</h3>
+                onClick={(e) => { e.preventDefault(); jump('.wk:not(.bm) .wk-h') }}>
+                <h3>{current ? 'What this week means for you' : 'What the week meant for you'}{mineLabel && <span className="g-ind">{mineLabel}</span>}</h3>
                 <p className="g-you">{mine.you}</p>
               </a>
             )}
@@ -201,7 +201,7 @@ export function GlanceButton({ className = '', label = 'Overview' }: { className
     return () => removeEventListener(GLANCE_STATE, t)
   }, [])
   return (
-    <button type="button" className={'g-handle ' + className} aria-controls="glance" aria-expanded={open} onClick={openGlance}>
+    <button type="button" className={'g-handle ' + className} aria-label={label} aria-haspopup="dialog" aria-controls="glance" aria-expanded={open} onClick={openGlance}>
       <span className="g-handle-t">{label}</span>
       <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round" /></svg>
     </button>

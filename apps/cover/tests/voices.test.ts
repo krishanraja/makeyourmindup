@@ -41,7 +41,7 @@ test('a news story carries its quotes; an edition without any reads exactly as b
   assert.deepEqual(snap.piece_voices, {})
   assert.ok(snap.items.every((i) => i.voices === undefined))
   const first = (raw as { items: Record<string, unknown>[] }).items[0]
-  const withQuotes = parseSnapshot({ ...raw, items: [{ ...first, voices: [v('One'), v('Two')] }] })
+  const withQuotes = parseSnapshot({ ...raw, items: [{ ...first, voices: [v('One'), v('Two')] }, ...raw.items.slice(1)] })
   assert.equal(withQuotes.items[0].voices?.length, 2)
 })
 

@@ -11,14 +11,14 @@ import './week.css'
 const day = (iso: string) =>
   new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'))
 
-export function WeekCards({ snapshot, desk = 'all', variant }: { snapshot: Snapshot; desk?: Desk; variant: 'phone' | 'desk' | 'page' }) {
+export function WeekCards({ snapshot, desk = 'all', variant, current = true }: { current?: boolean; snapshot: Snapshot; desk?: Desk; variant: 'phone' | 'desk' | 'page' }) {
   const cards = snapshot.week_cards.filter((c) => desk === 'all' || c.subsector === desk)
   if (!cards.length) return null
   const label = (c: WeekCard) => snapshot.subsectors.find((r) => r.key === c.subsector)?.label || ''
   const id = 'wk-' + variant
   return (
     <section className={'wk wk-' + variant} aria-labelledby={id}>
-      <h2 id={id} className="wk-h">What this week means for you</h2>
+      <h2 id={id} tabIndex={-1} className="wk-h">{current ? 'What this week means for you' : 'What the week meant for you'}</h2>
       <div className="wk-grid">
         {cards.map((c) => {
           // "If you release music made entirely with AI," reads as the lead; the consequence follows it.
@@ -27,7 +27,7 @@ export function WeekCards({ snapshot, desk = 'all', variant }: { snapshot: Snaps
             <article className="wk-card" key={c.subsector}>
               <p className="wk-ind">
                 <span>{label(c)}</span>
-                <span>This week</span>
+                <span>{current ? 'This week' : day(c.date)}</span>
               </p>
               <p className="wk-chg">{c.change}</p>
               <p className="wk-you">

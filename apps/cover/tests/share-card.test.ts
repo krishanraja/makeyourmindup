@@ -12,7 +12,7 @@ const png = async (response: Promise<Response>) => Buffer.from(await (await resp
 
 test('both homepage cards follow the published lead and use the brand when it is unavailable', async () => {
   const day = '2025-01-15'
-  const edition = { ...snapshot, edition_date: day }
+  const edition = { ...snapshot, edition_date: day, items: snapshot.items.map(item => ({ ...item, date: day })) }
   globalThis.fetch = async () => Response.json(edition)
   const first = await png(homepage())
   assert.deepEqual(await png(twitter()), first)

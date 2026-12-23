@@ -1,5 +1,5 @@
 .section-page { min-height: 100svh; }
-.section-page .section-body { padding-top: clamp(2rem, 5vw, 5rem); padding-bottom: 4rem; }
+.section-page .section-body { padding-top: clamp(2rem, 5vw, 5rem); padding-bottom: 4rem; overflow-wrap: anywhere; }
 .section-body h1, .section-body h2, .desk-stories h3 {
   font-family: var(--serif);
   line-height: 1.08;
@@ -56,7 +56,7 @@
 .section-page .section-body h2:not(.mf *) { font-weight: 700; font-variation-settings: 'opsz' 144; letter-spacing: -0.025em; }
 .section-page .market-date, .section-page .market-data small { color: var(--th-faint); }
 .section-empty { margin-top: 1.5rem; padding: 1.25rem 1.4rem; border-radius: 14px; background: var(--th-raised); color: var(--th-soft); max-width: 60ch; }
-.section-empty a { color: var(--th-accent-text); }
+.section-empty a { color: var(--th-accent-text); text-decoration: underline; text-underline-offset: 3px; }
 
 /* the narrowest phones: the market table keeps inside the screen at any text size */
 @media (max-width: 400px) {

@@ -70,6 +70,16 @@ try {
   }
   for (const path of ['/nothing.md', '/md/nothing', '/api/tally.md']) check((await fetch(base + path)).status === 404, path + ' is not found')
 
+  // Check the actual response, before scripts can replace an empty error page.
+  const missing = await fetch(base + '/edition/2026-02-30')
+  const source = await missing.text()
+  const body = source.match(/<body\b[^>]*>([\s\S]*?)<\/body>/)?.[1].replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '') || ''
+  check(missing.status === 404 && source.includes('content="noindex'), 'a missing date is a genuine non-indexable 404')
+  check(source.includes('<title>Edition not found') && !source.includes('rel="canonical"'),
+    'a missing edition does not claim the home page title or canonical')
+  check((body.match(/<h1\b/g) || []).length === 1 && body.includes('href="/editions"') && body.includes('href="/"'),
+    'missing edition has one heading and both recovery links without scripts')
+
   // The crawler hook: a crawler's visit is reported once, with host, path and slug; a reader's, an asset's and an API
   // call's are not, and the crawler gets the same page a reader gets.
   const ua = (s: string) => ({ headers: { 'user-agent': s } })

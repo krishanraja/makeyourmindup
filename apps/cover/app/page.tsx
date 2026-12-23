@@ -1,13 +1,15 @@
 import Edition from '@/components/edition/Edition'
+import { SectionPage } from '@/components/edition/SectionPage'
+import { InlineSubscription } from '@/components/edition/Subscribe'
 import { Splash } from '@/components/Splash'
 import { Tally } from '@/components/Tally'
-import { loadEdition, fixturePieces } from '@/lib/hub'
-import { latestPosts, postKey } from '@/lib/rss'
-
+import { articles } from '@/lib/articles'
+import { latestPosts, postKey, withPosts } from '@/lib/rss'
 import { pageMeta, publication } from '@/lib/discovery'
 import { SITE } from '@/lib/content'
-import { archiveDates, latestLead } from '@/lib/published'
+import { archiveDates, issueDays, latestEdition, latestLead, today } from '@/lib/published'
 import { ownPick } from '@/lib/edition'
+import { sendingUntil } from '@/lib/sending'
 
 export const revalidate = 900
 
@@ -18,28 +20,34 @@ export async function generateMetadata() {
     lead?.story.item.headline || publication + '. Creativity, AI and money, simplified.', '/twitter-image' + version)
 }
 
-// The homepage always shows an edition: the latest published one, or the dated fallback edition when the hub has none
-// (it is labelled with its own date). The fallback never links to a dated page, because it has none.
 export default async function Page() {
-  const [edition, posts, dates] = await Promise.all([loadEdition(), latestPosts(12).catch(() => []), archiveDates()])
-  const catalogue = new Map(edition.snapshot.pieces.map((p) => [postKey(p.link), p]))
-  const pieces = posts.length
-    ? posts.map((p) => {
-        const match = catalogue.get(postKey(p.link))
-        return {
-          ...p,
-          series: p.series || match?.series,
-          image: edition.isFixture && match?.image ? match.image : p.image || match?.image,
-        }
-      })
-    : edition.snapshot.pieces.length
-      ? edition.snapshot.pieces
-      : fixturePieces
+  const [snapshot, posts, dates, until] = await Promise.all([
+    latestEdition(), latestPosts(12).catch(() => []), archiveDates(), sendingUntil(),
+  ])
+  if (!snapshot) return (
+    <SectionPage title="The Edition is temporarily unavailable" subscribeHref="#subscribe">
+      <p className="section-dek">We couldn’t load a verified edition. <a href="/">Try again</a> or browse the <a href="/editions">Edition archive</a>.</p>
+      {posts.length > 0 && <section>
+        <h2>Recent pieces</h2>
+        <ul className="issue-links">{posts.slice(0, 3).map(p => <li key={p.link}><a href={p.link}>{p.title}</a></li>)}</ul>
+      </section>}
+      <InlineSubscription sendingUntil={until} />
+    </SectionPage>
+  )
+  const catalogue = new Map(snapshot.pieces.map(p => [postKey(p.link), p]))
+  // Join the newest eligible post to its own catalogue entry. A missed run cannot
+  // pull a piece from a later day into the older edition.
+  const eligible = articles(posts, snapshot.edition_date)
+  const pieces = eligible.length ? eligible.map(p => {
+    const match = catalogue.get(postKey(p.link))
+    return { ...p, series: p.series || match?.series, image: p.image || match?.image }
+  }) : withPosts(snapshot.pieces, eligible)
   return (
     <>
       <Splash />
       <Tally />
-      <Edition {...edition} pieces={pieces} own={ownPick(pieces, edition.snapshot)} days={(dates || []).slice(0, 14)} />
+      <Edition snapshot={snapshot} isFixture={false} sendingUntil={until} pieces={pieces} own={ownPick(pieces, snapshot)}
+        current={snapshot.edition_date === today()} {...issueDays(dates, snapshot.edition_date)} />
     </>
   )
 }

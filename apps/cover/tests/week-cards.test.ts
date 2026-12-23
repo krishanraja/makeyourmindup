@@ -24,5 +24,6 @@ test('anything else is dropped, and an industry has at most one card', () => {
 
 test('an edition without cards still reads, with none', () => {
   assert.deepEqual(parseSnapshot(raw).week_cards, [])
-  assert.deepEqual(parseSnapshot({ ...raw, week_cards: [good] }).week_cards, [good])
+  assert.deepEqual(parseSnapshot({ ...raw, week_cards: [good] }).week_cards, [])
+  assert.deepEqual(parseSnapshot({ ...raw, edition_date: good.date, generated_at: good.date + 'T06:00:00Z', week_cards: [good] }).week_cards, [good])
 })
