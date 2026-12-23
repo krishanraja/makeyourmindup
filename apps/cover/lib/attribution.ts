@@ -31,7 +31,7 @@ export function landing(raw: unknown): URL {
     const url = new URL(raw)
     if (url.protocol !== 'https:' || url.port || url.username || url.password ||
         ![SITE.hostname, SITE.hostname.replace(/^www\./, '')].includes(url.hostname)) return page
-    if (/^\/(?:why|edition\/\d{4}-\d{2}-\d{2})\/?$/.test(url.pathname)) page.pathname = url.pathname
+    if (/^\/(?:why|subscribe|edition\/\d{4}-\d{2}-\d{2})\/?$/.test(url.pathname)) page.pathname = url.pathname
     const query = url.searchParams
     const tags: string[] = query.has('subscribe') ? ['subscribe'] : []
     for (const key of ['from', 'src', ...UTM]) {

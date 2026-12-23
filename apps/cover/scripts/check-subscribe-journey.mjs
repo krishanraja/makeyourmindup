@@ -83,6 +83,58 @@ try {
     console.log(JSON.stringify({ width, height, attempts, mockedSubscription: 'refusal then success', horizontalOverflow: false }))
     await page.close()
   }
+
+  // The Instagram link should work with every subresource and script disabled.
+  // A crawler agent suppresses the server click. Intercept the native form so
+  // this check never sends the test address to a live provider or a counter.
+  for (const path of ['/go/subscribe?from=ig&src=bio', '/subscribe']) {
+    const page = await browser.newPage({
+      viewport: { width: 360, height: 658 }, isMobile: true, hasTouch: true,
+      javaScriptEnabled: false, userAgent: 'Headless local signup check', serviceWorkers: 'block',
+    })
+    const posts = []
+    await page.route('**/*', async route => {
+      const request = route.request()
+      const url = new URL(request.url())
+      if (url.origin !== origin || !request.isNavigationRequest()) return route.abort()
+      if (request.method() === 'POST' && url.pathname === '/subscribe' && !url.search) {
+        posts.push(new URLSearchParams(request.postData()))
+        return route.fulfill({ status: 303, headers: { location: '/subscribe?check-inbox' } })
+      }
+      if (request.method() === 'GET' && [path, '/subscribe?check-inbox'].includes(url.pathname + url.search)) {
+        return route.continue()
+      }
+      return route.abort()
+    })
+    const landing = await page.goto(origin + path)
+    assert.equal(landing.status(), 200)
+    assert.equal(landing.request().redirectedFrom(), null)
+    const email = page.getByRole('textbox', { name: 'Your email' })
+    const submit = page.getByRole('button', { name: 'Subscribe free' })
+    const bounds = await submit.boundingBox()
+    assert.ok(bounds && bounds.y + bounds.height <= 658, 'Signup must be visible on arrival')
+    // Reflow both controls when landscape and enlarged text leave no room
+    // for a useful email field beside the button.
+    await page.setViewportSize({ width: 500, height: 260 })
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%' })
+    const enlarged = await email.boundingBox()
+    assert.ok(enlarged && enlarged.width >= 250, 'The button squeezed the enlarged email field')
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
+    await page.evaluate(() => { document.documentElement.style.fontSize = '' })
+    await page.setViewportSize({ width: 360, height: 658 })
+    await email.fill('test@example.invalid')
+    await Promise.all([page.waitForURL(origin + '/subscribe?check-inbox'), submit.tap()])
+    await page.reload()
+    await page.getByRole('heading', { name: 'Check your inbox' }).waitFor()
+    assert.equal(posts.length, 1)
+    assert.equal(posts[0].get('email'), 'test@example.invalid')
+    const source = new URL(posts[0].get('url'))
+    assert.equal(source.searchParams.get('from'), path.startsWith('/go/') ? 'ig' : null)
+    assert.equal(source.searchParams.get('src'), path.startsWith('/go/') ? 'bio' : null)
+    assert.equal(source.href.includes('example.invalid'), false)
+    console.log(JSON.stringify({ path, javaScript: false, mockedPostsAfterRefresh: posts.length }))
+    await page.close()
+  }
 } finally {
   await browser.close()
 }

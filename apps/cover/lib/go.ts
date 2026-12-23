@@ -10,8 +10,8 @@ type Target = { open: boolean; to: () => string; event: TallyEvent; carryRef?: b
 export const TARGETS: Record<string, Target> = {
   // Substack's own plans page, where a free reader upgrades.
   upgrade: { open: true, to: () => subscribeUrl(), event: 'go:upgrade' },
-  // The cover with the Brain Food sheet open (CardsEdition opens it on ?subscribe), so the sign-up is counted by
-  // /api/subscribe with the same from and src.
+  // The Edition opens its Brain Food sheet on ?subscribe. Instagram gets a native
+  // form at the exit itself, with the same landing tags and acceptance checks.
   subscribe: { open: true, to: () => `${CONFIG.siteUrl}/?subscribe`, event: 'go:subscribe', carryRef: true },
   // CTRL's front door. Closed until Build 7 switches it on in the same sitting as CTRL's own flag.
   'ctrl-start': { open: false, to: () => 'https://ctrl.mindmake.co/start', event: 'go:ctrl-start', carryRef: true },
