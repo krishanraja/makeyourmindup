@@ -17,25 +17,27 @@ const wordmark = (() => {
   catch { return 'Make Your Mind Up' }
 })()
 
+// Older Android WebViews discard whole declarations containing clamp() or min().
+// Supply the simple values first so the field and page retain their margins.
 const style = `
 *{box-sizing:border-box}
 :root{color-scheme:dark;background:#0c1512;color:#f4efe4;font:100%/1.45 system-ui,sans-serif}
-body{margin:0;overflow-wrap:anywhere}
-main{max-width:32rem;margin:auto;padding:clamp(1.25rem,5vh,3.5rem) clamp(20px,6vw,32px) 2rem}
+body{margin:0;overflow-wrap:break-word;overflow-wrap:anywhere}
+main{max-width:32rem;margin:auto;padding:2rem 20px;padding:clamp(1.25rem,5vh,3.5rem) clamp(20px,6vw,32px) 2rem}
 a{color:inherit;text-underline-offset:.19em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid #7ef0c0;outline-offset:4px}
-header{border-bottom:1px solid #42534d;padding-bottom:1.15rem;margin-bottom:clamp(1.6rem,6vh,4.5rem)}
+header{border-bottom:1px solid #42534d;padding-bottom:1.15rem;margin-bottom:2.25rem;margin-bottom:clamp(1.6rem,6vh,4.5rem)}
 header a{display:flex;width:13rem;max-width:100%;min-height:44px;align-items:center}
 header svg{display:block;width:100%;height:auto}
 p,h1{margin:0}
 .kicker{color:#7ef0c0;font:600 .78rem/1.4 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}
 .kicker svg{vertical-align:-.18em;margin-right:.55rem}
-h1{margin:.6rem 0 .8rem;font:500 clamp(2.625rem,13.5vw,4rem)/1.06 Georgia,serif;letter-spacing:-.045em}
+h1{margin:.6rem 0 .8rem;font:500 3rem/1.06 Georgia,serif;font-size:clamp(2.625rem,13.5vw,4rem);letter-spacing:-.045em}
 .dek{font-size:1.125rem;color:#d5d9d3;text-wrap:pretty}
 form{margin-top:1.6rem}
 label{display:block;font-weight:550;margin-bottom:.45rem}
-input,button{width:100%;border-radius:2rem;min-height:3.35rem;padding:.75rem min(1.2rem,6vw);border:0;font:inherit;color:#0c1512}
+input,button{width:100%;border-radius:2rem;min-height:3.35rem;padding:.75rem 1.15rem;padding:.75rem min(1.2rem,6vw);border:0;font:inherit;color:#0c1512}
 input{color-scheme:light;background:#f4efe4;font-size:1.1rem}
 input::placeholder{color:#586359;opacity:1}
 button{margin-top:.75rem;background:#7ef0c0;font-weight:700;cursor:pointer}
@@ -55,6 +57,8 @@ input{flex:1 1 14rem;min-width:0}button{flex:1 1 auto;width:auto;margin:0}}
 
 // Leave the browser in charge of the POST. Guard a second tap in the same
 // document, then reset on Back, including a restore from the back-forward cache.
+// The counter reads text. Let fetch use its default text type so old WebViews
+// can send the anonymous visit without a keepalive preflight.
 const enhance = `(function(){
   var f=document.querySelector('form'),b=f.querySelector('button'),s=f.querySelector('[data-offline]');
   var label=b.textContent;
@@ -69,7 +73,7 @@ const enhance = `(function(){
   window.addEventListener('online',function(){if(!b.disabled){s.hidden=true;b.textContent=label}});
   var visit=f.getAttribute('data-visit');
   if(visit&&!navigator.webdriver&&window.fetch){
-    fetch('/api/tally',{method:'POST',headers:{'content-type':'application/json'},body:visit,
+    fetch('/api/tally',{method:'POST',mode:'same-origin',body:visit,
       credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',keepalive:true}).catch(function(){})
   }
 })();`
