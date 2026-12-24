@@ -42,18 +42,31 @@ before any model call.** Spending a draft-gate token on an em dash is waste.
 
 ## What is where
 
-| Path | What |
+Current:
+
+| Read | For |
 |---|---|
-| `project-documentation/` | Media kit, repo brief, step plan |
-| `panel/` | The ten judges, the publish bar, the machine-readable roster |
+| [`docs/QUALITY_MANUAL.md`](docs/QUALITY_MANUAL.md) | Before you change something to make it better: each live part's bar, its check, its judge and the last result |
+| [`project-documentation/01_MEDIA_KIT.md`](project-documentation/01_MEDIA_KIT.md) | Editorial truth: the reader, the voice, the formats, free and paid |
+| [`project-documentation/02_REPO_BRIEF.md`](project-documentation/02_REPO_BRIEF.md) | Who owns what across the repositories, the retired names, the open conflicts |
+| [`project-documentation/03_STEP_PLAN.md`](project-documentation/03_STEP_PLAN.md) | The order of the work, and what is superseded |
+| [`panel/PANEL.md`](panel/PANEL.md) | The ten judges and the publish bar; the roster is `panel/judges.json` |
 | `quality/panel/` | The commissioning rubric and the kill list, as data |
-| `scripts/qa/` | The kill list and its self-test |
-| `engine/` | What the machine is, and what it may not become |
-| `calibration/` | Krish's recorded votes and weights. The only calibration there is |
-| `dry-runs/` | The pitches, and the guard on their unverified numbers |
-| `apps/machine/` | Superseded scaffold; will not be built (Ruling, Krish, 2026-10-28) |
-| `apps/cover/` | **The cover**, the publication's front door at makeyourmindup.ai. The only screen in this repo, and it is a public page, never a dashboard. See its own `README.md` |
-| `parked/cannes-2026/` | **Not live work.** A finished Cannes Lions funnel, kept so nobody revives it by accident. See its own `PARKED.md` |
+| `scripts/qa/` | The kill list, its self-test, the quality manual's check and the `NOW.md` size tools |
+| [`apps/cover/README.md`](apps/cover/README.md) | **The cover**, the publication's front door at makeyourmindup.ai: how it is built and checked. It is a public page, never a dashboard |
+| [`apps/cover/substack-kit/README.md`](apps/cover/substack-kit/README.md) | What to paste into Substack: `COPY.md`, `PAID.md`, and `SETTINGS.md`, the checklist with its read-backs |
+| [`apps/cover/substack-kit/email-signature/README.md`](apps/cover/substack-kit/email-signature/README.md) | The email signature banner and how to redraw it |
+| [`brand-kit/README.md`](brand-kit/README.md) | The v5 marks, fonts, colours and Channel art, and how the zip is packaged |
+| `calibration/` | Krish's recorded votes and weights, from one day, 17 September 2026. The only calibration there is |
+| [`dry-runs/PITCHES.md`](dry-runs/PITCHES.md) | The pitches, one of three picked; `dry-runs/UNVERIFIED.md` guards their numbers. Whether they still have a job waits on Krish (`NOW.md`) |
+| [`docs/HARNESS_CONTEXT.md`](docs/HARNESS_CONTEXT.md) | The shared operating context, written by ai-harness |
+
+Records, for how things came to be and never for how they are now: `docs/history/LOG.md` (what left `NOW.md`),
+`docs/decisions/`, `docs/plans/`, `migrations/` (applied to the database on 19 September 2026) and `engine/runs/`.
+
+Superseded or retired, kept so that nobody revives them by accident: `engine/ENGINE_SPEC.md` and
+`engine/INTAKE_RUNNER_SPEC.md` (the machine), `apps/machine/`, `docs/brandbooknew/` (the v1.5 brand book) and
+`parked/cannes-2026/` (a finished Cannes Lions funnel; see its `PARKED.md`).
 
 ## Format mandates are not in this repo
 
