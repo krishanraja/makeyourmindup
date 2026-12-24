@@ -6,6 +6,12 @@ kill_list_scope: canon
 Older entries rolled out of `NOW.md`. Newest first.
 
 
+## 2026-12-24 (moved from NOW.md by hand, to keep it under its size cap)
+
+- The cover runs Next 15.5.31 and sharp 0.35.6, and npm audit finds nothing (the version before carried a critical advisory). A new subscriber is promised Saturday only while Brain Food is sending; until then the page says we will email them when the next one goes out. The privacy page names the one cookie the members page sets, the terms describe the site as it is now, and the sitemap takes both dates from the page itself. The Check workflow now runs the canon kill list and the taste backstop tests. (2026-12-21)
+- The local cover subscription check exercises a refusal then success with synthetic input and a mocked endpoint on desktop and mobile. It can run with npm run check-subscribe-journey from apps/cover against a local cover server on port 3100. (2026-12-20)
+
+
 ## 2026-12-23 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
 
 - The subscribe exit carries a single validated post tag to the form, Substack request and fallback. Clicks and accepted sign-ups keep the same anonymous channel and surface. (2026-12-17)
