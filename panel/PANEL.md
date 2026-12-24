@@ -110,8 +110,9 @@ Four judges score each story, alongside the fact gate:
 A story passes on one acceptance score (Ruling, Krish, 2026-12-02): the mean of the three lenses and 11 minus the
 prosecutor's score, at 6 or above. A failed fact gate, a kill from any judge or a judge that did not score stops it,
 whatever the mean. The lenses that scored 7 or more ship with the story and show on the site. The numbers live in
-`curationPasses` in that file; if they differ from this paragraph, the file is right. The writer, never a judge, adds one question to sit with; the kill list and the
-no-preaching check run on it, and a question that fails is dropped. The gate runs whole or not at all, like this panel.
+`curationPasses` in that file; if they differ from this paragraph, the file is right. The writer, never a judge, adds
+one question to sit with; the kill list and the no-preaching check run on it, and a question that fails is dropped. The
+gate runs whole or not at all, like this panel.
 
 ## A judge never authors
 

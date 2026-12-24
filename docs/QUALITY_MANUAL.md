@@ -24,7 +24,7 @@ To judge a piece, a script or a story, go to [content-engine's quality manual](h
 - **Bad.** 4 December 2026: the first live reader quotes were four Korean comments, one person was quoted twice, and one story's source was named in Korean (5f1b48a). Krish ruled out news that is not in English that day.
 - **Check.** Blocks the merge: `npm run check-reader` builds the site on a frozen Edition, with the longest text the site accepts, and starts the layout audit in a browser: five widths at two text sizes, every industry, the six industry pages, the archive and `/why`. `npm test` in `apps/cover` holds what an Edition must contain to be shown. Neither knows whether a story is worth reading. Run by hand: `node apps/cover/scripts/audit-layout.mjs https://www.makeyourmindup.ai`, which reads the live site on the day's own news.
 - **Judge.** Readers in the creative industries who did not make it. Krish approves every visible change.
-- **Last result.** 24 December 2026: the audit passes on the frozen Edition. Until that day it was run by hand and no pull request waited for it. Never measured with readers.
+- **Last result.** 24 December 2026: the audit passes on the frozen Edition. With the cream-on-cream words of 2 December put back, it fails and quotes them. Until that day it was run by hand and no pull request waited for it. Never measured with readers.
 - **Raise it.** Save ten real Editions beside the frozen one, have `apps/cover/scripts/check-reader.mjs` serve them as its archive, and add their dated pages to the audit. Then show one Edition and two rivals, unnamed, to twenty readers.
 - **Stop when.** Ten real Editions pass and readers put it first half the time. Do not restyle it before a reader has been asked.
 
@@ -66,7 +66,7 @@ To judge a piece, a script or a story, go to [content-engine's quality manual](h
 - **Bar.** Everything a plan promises exists, and a paying reader can reach it without asking. No price appears here: Substack holds the price.
 - **Good.** Ten diagrams from four pieces sit behind the members code, each labelled with its printed title (`apps/cover/content/members.json`).
 - **Bad.** 8 December 2026: the members page sent a reader to the welcome email for the code, and the email told them to reply for it (72632e5).
-- **Check.** Blocks the merge: `npm test` in `apps/cover` runs `apps/cover/tests/paid-promise.test.ts` and `apps/cover/tests/members.test.ts`: the plans, the members page and the media kit make the same promise, and every listed file exists. They cannot tell that a promised thing exists.
+- **Check.** Blocks the merge: `npm test` in `apps/cover` runs `apps/cover/tests/paid-promise.test.ts` and `apps/cover/tests/members.test.ts`: the plans, the members page and the media kit make the same promise, every listed file exists, and the site's one way to the plans (`/go/upgrade`, from the Brain Food sheets, the end of the Edition and the members page) points at Substack's plans page. They cannot tell that a promised thing exists.
 - **Judge.** A paying member who has never been told how it works.
 - **Last result.** 24 December 2026: passes, while two perks on the plans do not exist: the audio editions and the monthly live session ([SETTINGS.md](../apps/cover/substack-kit/SETTINGS.md), section 11). The newest file is from 13 November. Whether the live page is open: read live, at makeyourmindup.ai/members.
 - **Raise it.** Settle section 11, which is Krish's: take the two perks off, or make them. Taking them off reverses his ruling of 19 November and may lose a paying reader; the seven-day test for that is written there. Then add the files of the next piece on the day it is published.
@@ -88,9 +88,9 @@ To judge a piece, a script or a story, go to [content-engine's quality manual](h
 - **Bar.** Nothing public carries a dash the rules ban, a retired name, Krish's name, a product inside a piece, corporate filler or a closing moral. A clean piece passes in silence. Set by Krish in the media kit ([01_MEDIA_KIT.md](../project-documentation/01_MEDIA_KIT.md), "The kill list").
 - **Good.** The ruling of 28 October 2026, "Remember, no content refers to Krish, ever", was a rule with its own bad and clean cases the next day (dfc9b75).
 - **Bad.** 2 December 2026: the kill list was green while the site was full of knowing phrases Krish ruled out that day as "arrogant quips". They were rewritten by hand (2cf6464).
-- **Check.** Blocks the merge: `npm test` proves each rule in both directions, and `npm run gate:canon` reads this repository's own rules and documents. The `cover` job's lint step reads the site's words. It matches words and patterns, so it cannot hear tone.
+- **Check.** Blocks the merge: `npm test` proves each rule in both directions, and the `cover` job's lint step holds the site's own words to all of them. `npm run gate:canon` looks for banned dashes only, in this repository's rules and documents, because they have to name what they forbid. All of it matches words and patterns, so it cannot hear tone.
 - **Judge.** Krish, for tone.
-- **Last result.** 24 December 2026: 19 self-tests pass, and the 13 files `gate:canon` reads hold no refused line. content-engine runs the same rules file from a pinned copy.
+- **Last result.** 24 December 2026: the 19 self-tests pass, the site's words pass every rule, and the 13 documents `gate:canon` reads hold no banned dash. content-engine runs the same rules file from a pinned copy.
 - **Raise it.** When Krish next refuses a line, add the exact words to `scripts/qa/kill-list-self-test.mjs` as a bad case, with the rewrite beside it as a clean one. Then the rule. content-engine needs its copy refreshed after any change.
 - **Stop when.** A month passes with no line refused. Never add a rule without a real refused line behind it.
 
