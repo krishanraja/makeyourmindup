@@ -79,7 +79,7 @@ To judge a piece, a script or a story, go to [content-engine's quality manual](h
 - **Bad.** 3 December 2026: the dated page showed our own piece as a headline over a stock photograph, with no summary (e829059). Krish: "so the mobile experience is just a headline, with an abstract question and some youtube comments?"
 - **Check.** Blocks the merge: `npm test` in `apps/cover` runs `apps/cover/tests/discovery.test.ts` and `apps/cover/tests/share-card.test.ts`. The `cover` job then compares every copy with its built page (`apps/cover/scripts/check-mirrors.mts`). None of it shows that anybody arrives this way.
 - **Judge.** An assistant with no other knowledge of the site, asked what the publication is and who it is for.
-- **Last result.** 24 December 2026: the tests pass, and all 14 pages match their copies. Visits by assistants: never measured here; the count goes to Control Center once its setting is on (read live, in Vercel).
+- **Last result.** 24 December 2026: the tests pass, and every page matches its copy. Visits by assistants: never measured here; the count goes to Control Center once its setting is on (read live, in Vercel).
 - **Raise it.** Read a month of those visits. Then rewrite the opening lines of the page they fetch most.
 - **Stop when.** It passes. This needs no polish.
 
