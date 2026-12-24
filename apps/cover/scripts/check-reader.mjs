@@ -71,12 +71,12 @@ function run(command, args, env) {
 const offline = "const real=globalThis.fetch;globalThis.fetch=(input,init)=>{const url=new URL(input.url??input);" +
   "return ['localhost','127.0.0.1'].includes(url.hostname)?real(input,init):Promise.reject(new TypeError('check-reader: no outside network'))}"
 
-const london = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', dateStyle: 'short' })
-const today = () => london.format(new Date())
+// The day is read once, so a run that crosses midnight still serves the edition the site was built with.
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', dateStyle: 'short' }).format(new Date())
 const hub = createServer((req, res) => {
   const asked = new URL(req.url, 'http://hub').searchParams
-  const body = asked.has('archive') ? { ok: true, dates: [today()] } : edition(today())
-  if (asked.has('date') && asked.get('date') !== today()) return res.writeHead(404).end()
+  const body = asked.has('archive') ? { ok: true, dates: [today] } : edition(today)
+  if (asked.has('date') && asked.get('date') !== today) return res.writeHead(404).end()
   res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(body))
 })
 
