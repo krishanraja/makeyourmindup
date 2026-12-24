@@ -28,6 +28,11 @@ jobs:
         run: npm run gate:canon
       - name: Taste backstop tests
         run: npm run test:backstop
+      # docs/QUALITY_MANUAL.md: every path it names exists and every check it says blocks a merge really runs here.
+      - name: Quality manual is true
+        run: |
+          node scripts/qa/check-quality-manual.mjs --self-test
+          node scripts/qa/check-quality-manual.mjs
   # The cover at makeyourmindup.ai: its own lint (the kill list on its copy and the typecheck), its tests and its
   # build, so a pull request that breaks any of them shows a red check. Before this job CI never ran them.
   cover:

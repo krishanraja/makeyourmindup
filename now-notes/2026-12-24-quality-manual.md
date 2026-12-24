@@ -1,0 +1,4 @@
+Status: docs/QUALITY_MANUAL.md now gives each part of the site and its rules a bar, a good and a bad example, a check, a judge and a last result. The layout audit and the sign-up walk, which only ran by hand, now run in a browser on every pull request on a frozen Edition.
+Changed: 2026-12-24 the browser checks existed and no pull request waited for them, so faults a reader could see reached the site; the README is now an index that reaches every current document, and panel/PANEL.md no longer states a pass rule content-engine has replaced.
+Next: Review this week’s piece in Control Centre’s Content tab for publication by Friday 25 December. The proposed first Brain Food on Saturday 26 December needs a live piece, all four Growth readiness checks and separate approval of the edition. The public publication status will show whether it went out.
+North Star check (2026-12-24): holds.

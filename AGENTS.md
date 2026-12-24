@@ -27,6 +27,9 @@ publication from it. Read `NOW.md` first. Editorial truth is
 repo: they live in `venture_formats.mandate` in Mindmaker OS, in full prose,
 because a copy drifts and the table does not.
 
+Before you change something to make it better, read its part in [`docs/QUALITY_MANUAL.md`](docs/QUALITY_MANUAL.md):
+the bar, the check that proves it, who judges it and the last result.
+
 ## No branch is ever left unmerged (Ruling, Krish, 2026-11-26)
 
 Krish, 26 Nov 2026: "ensure stray branches may NEVER ever be left unmerged". Every session reads the open pull
@@ -48,7 +51,7 @@ superseded scaffold and will not be built). The full split is
 
 | Repo | Job |
 |---|---|
-| **makeyourmindup** (here) | The cover site and the editorial canon (kill list, judges), which content-engine runs from a pinned copy. |
+| **makeyourmindup** (here) | The cover site and the editorial canon: the kill list, which content-engine runs from a pinned copy, and the panel's judges, which no program runs (`panel/PANEL.md`). |
 | **content-engine** | Ideation (`plan-week`), every asset (the article, both cuts, thumbnails and covers, and every derived post: carousels, memes, Notes images and copy, the off-day posts, captions and titles per channel, the weekly edition package), handed to Growth finished and approved with captions in the piece manifest (Ruling, Krish, 2026-11-26: "I want everything to be one harmonious engine"), and the publish board's view, the weekly content calendar, drawn live in Control Centre's Content tab (Ruling, Krish, 2026-11-11: one live board, in Control Centre; the old board is a read-only archive); content.krishraja.com/board is the read-only archive, and content-engine's `docs/PUBLISH_BOARDS.md` says how to use the board. |
 | **growth-makeyourmindup** | Grows the channel: posts content-engine's finished assets through its approved route, schedules them in Buffer, places the weekly edition, Brain Food, on Substack, distributes, runs the subscribe route, measures and learns, owns `mix.json` and experiments, and reports performance back. It makes no assets (Ruling, Krish, 2026-11-26). |
 | **control-center** | Krish's approvals, on the one live publish board in its Content tab: each idea ends in one of five outcomes (Approve, File for later, Reject and learn, Save as a trend, Improve), and only his Approve puts an idea on a day (Ruling, Krish, 2026-11-11). Every press goes through content-engine's routes. |
