@@ -122,7 +122,6 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 - 2026-12-24 2026-12-24 the browser checks existed and no pull request waited for them, so faults a reader could see reached the site; the README is now an index that reaches every current document, and panel/PANEL.md no longer states a pass rule content-engine has replaced.
 - 2026-12-22 The fault was seen in content-engine (#1065), and this guard reads checks the same way.
 - 2026-12-22 The guard counted only the run named Check, so on 29 November it merged #72 while its Repository operating context check was red. That is the only such merge in the last 60 closed pull requests. A new workflow on pull requests must now be named in the guard's list, and a test fails until it is.
-- 2026-12-21 a sweep on 21 December found the site promising every sign-up an email on Saturday that has never been sent, and a privacy page that said no cookies.
 
 ## What is next and what is waiting on Krish
 
