@@ -28,6 +28,11 @@ jobs:
         run: npm run gate:canon
       - name: Taste backstop tests
         run: npm run test:backstop
+      # docs/QUALITY_MANUAL.md: every path it names exists and every check it says blocks a merge really runs here.
+      - name: Quality manual is true
+        run: |
+          node scripts/qa/check-quality-manual.mjs --self-test
+          node scripts/qa/check-quality-manual.mjs
   # The cover at makeyourmindup.ai: its own lint (the kill list on its copy and the typecheck), its tests and its
   # build, so a pull request that breaks any of them shows a red check. Before this job CI never ran them.
   cover:
@@ -52,6 +57,28 @@ jobs:
       # Every page's Markdown copy against the built page (same words, same order) and the AI crawler hook.
       - name: Markdown copies and crawler hook
         run: npm run check-mirrors
+  # The reader's screens in a real browser: the layout audit (overflow, clipped words, dead cards, contrast, buttons
+  # over two words, empty picture slots) and the sign-up journey on phone and desktop. Both existed and nothing ran
+  # them. The site is built on a frozen edition and refused every outside address, so the day's news, Substack and
+  # content-engine cannot turn this red. The runner is pinned because the browser is the one this playwright-core names.
+  reader:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: apps/cover
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Install
+        run: npm ci
+      - name: Install Chromium
+        run: npx playwright-core install --with-deps chromium
+      - name: Layout audit and sign-up journey
+        run: npm run check-reader
   # The send gate. Ship before build: a pull request that builds a reader feature shows red while the last Brain Food
   # is more than 7 days old, or while Substack's archive cannot be read (unknown is never a pass). It runs on every
   # pull request; check-sending.mjs --gate reads the diff and passes at once unless it builds a feature (the files

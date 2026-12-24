@@ -3,13 +3,14 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "The machine behind the makeyourmindup publication: watch, score, assemble, dispatch.",
+  "description": "The cover site and the editorial canon of makeyourmindup.",
   "scripts": {
     "test": "node scripts/qa/kill-list-self-test.mjs && node scripts/qa/now-size.mjs",
     "kill-list": "node scripts/qa/kill-list.mjs",
-    "gate:canon": "node scripts/qa/kill-list.mjs AGENTS.md NOW.md README.md docs/history/LOG.md engine/ENGINE_SPEC.md panel/PANEL.md project-documentation/*.md dry-runs/*.md parked/cannes-2026/PARKED.md",
+    "gate:canon": "node scripts/qa/kill-list.mjs AGENTS.md NOW.md README.md docs/QUALITY_MANUAL.md docs/history/LOG.md engine/ENGINE_SPEC.md panel/PANEL.md project-documentation/*.md dry-runs/*.md parked/cannes-2026/PARKED.md",
     "test:backstop": "python3 -m unittest discover -s tests -p \"test_*.py\"",
     "now-size": "node scripts/qa/now-size.mjs",
+    "check-reader": "npm --prefix apps/cover run check-reader --",
     "tally": "npm --prefix apps/cover run tally --"
   }
 }

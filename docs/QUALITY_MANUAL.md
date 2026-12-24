@@ -1,0 +1,169 @@
+---
+kill_list_scope: canon
+---
+# Quality manual
+
+This repository makes makeyourmindup.ai, the public front of the publication, and holds the rules its editorial must follow. content-engine makes the pieces and stories; [growth-makeyourmindup](https://github.com/krishanraja/growth-makeyourmindup) posts them.
+11 out of 10 means this: twenty people who work in the creative industries, shown the day's Edition and two rival newsletters with the names off, put ours first at least half the time, and ten real Editions in a row pass the layout audit on every phone size. Proposed on 24 December 2026; Krish has not ruled on it.
+On 24 December 2026 every check here passes on a frozen Edition. No reader has been asked, no Brain Food email had been sent when that was last read (21 December), and the North Star number is at U4, far behind ([NOW.md](../NOW.md)).
+
+## How to use this
+
+Pick one part, from the top unless you have a reason. Read its entry. Follow [The loop](#the-loop). Change one thing, prove it with the part's check, then write the new result and its date back into the entry. If something got through, add a row to the misses table.
+
+"Blocks the merge" means the check runs on every pull request, and the hourly stray guard merges nothing with a red check (`.github/workflows/stray-guard.yml`). Whether GitHub itself refuses a red merge is a setting: read live, in the repository's settings.
+
+To judge a piece, a script or a story, go to [content-engine's quality manual](https://github.com/krishanraja/content-engine/blob/main/docs/QUALITY_MANUAL.md): they are made and judged there.
+
+## The parts
+
+### The front page and the pages under it
+
+- **Bar.** On any phone from 320 pixels wide, and at 130% text, nothing overflows, no words run past their card and no text vanishes into its background. A button has at most two words and every picture slot has a picture (Krish, 2 December 2026: "buttons should never have 3 words, they sprawl to two lines on mobile"; "Everything must always have imagery even fallbacks").
+- **Good.** The Edition of 26 November 2026, from the mock Krish approved: fifteen stories in six industries, each linked to its source (`apps/cover/content/edition-snapshot.json`).
+- **Bad.** 4 December 2026: the first live reader quotes were four Korean comments, one person was quoted twice, and one story's source was named in Korean (5f1b48a). Krish ruled out news that is not in English that day.
+- **Check.** Blocks the merge: `npm run check-reader` builds the site on a frozen Edition, with the longest text the site accepts, and starts the layout audit in a browser: five widths at two text sizes, every industry, the six industry pages, the archive and `/why`. `npm test` in `apps/cover` holds what an Edition must contain to be shown. Neither knows whether a story is worth reading. Run by hand: `node apps/cover/scripts/audit-layout.mjs https://www.makeyourmindup.ai`, which reads the live site on the day's own news.
+- **Judge.** Readers in the creative industries who did not make it. Krish approves every visible change.
+- **Last result.** 24 December 2026: the audit passes on the frozen Edition. With the cream-on-cream words of 2 December put back, it fails and quotes them. Until that day it was run by hand and no pull request waited for it. Never measured with readers.
+- **Raise it.** Save ten real Editions beside the frozen one, have `apps/cover/scripts/check-reader.mjs` serve them as its archive, and add their dated pages to the audit. Then show one Edition and two rivals, unnamed, to twenty readers.
+- **Stop when.** Ten real Editions pass and readers put it first half the time. Do not restyle it before a reader has been asked.
+
+### Story cards on a phone
+
+- **Bar.** A story opens as a card. A swipe up reads on, a swipe down closes it, and the page is exactly where it was. Each button says what it does, once.
+- **Good.** The story card since 3 December 2026: it moves only from its handle, or when its words have no further to scroll (4b05682).
+- **Bad.** 3 December 2026, Krish: "sweeping down a card makes the page scroll randomly". Closing a card ran the page from the top each time. The next day: "this card has two close buttons"; the dark one opened the sign-up (13e2eea).
+- **Check.** Blocks the merge: `npm run check-reader` opens, swipes and closes a card with real touch input, and walks to the next story. It uses one phone size and Chromium. It does not try Safari, and it would not notice two buttons with the same name.
+- **Judge.** Somebody using their own phone with one thumb. The maker already knows where to press.
+- **Last result.** 24 December 2026: passes. With the scroll fault of 3 December put back, it fails: "closing a story moves the page".
+- **Raise it.** Add the two-buttons case to `apps/cover/scripts/audit-layout.mjs`: no open card or panel may show the same button label twice. Then try one Edition on a real iPhone.
+- **Stop when.** Five people each read three stories on their own phones and nobody loses their place.
+
+### The sign-up
+
+- **Bar.** From any screen a reader can give an email address in one step. The page does not move, the address is never stored or put in a link, and nobody is told they are in unless Substack said so. The plain form works with scripts off.
+- **Good.** `/subscribe` and the Instagram link serve the form in the first response, with no script and no news feed to wait for (0b5a3aa, `apps/cover/lib/signup-html.ts`).
+- **Bad.** 1 December 2026: any answer from Substack was read as success, so a refused address was thanked (2a903fb). The same day Krish ruled on the old form: "the Subscribe experience is awful and glitchy" (1fa2ab0).
+- **Check.** Blocks the merge: `npm run check-reader` walks the sign-up on a phone and a desktop: a refusal, a closed and resumed draft, two quick presses, then the form with scripts off. Substack is a stand-in. `npm test` in `apps/cover` covers each answer Substack can give (`apps/cover/tests/subscribe.test.ts`, `apps/cover/tests/signup-page.test.ts`). None of it proves that a real address reaches the list.
+- **Judge.** Substack's subscriber list, read after a real sign-up from an inbox the maker does not control.
+- **Last result.** 24 December 2026: passes. With the fault of 9 December put back, it fails: the form never appears on a desktop. A real sign-up since the rebuild of 23 December: never measured here.
+- **Raise it.** Sign up once from a real phone through the Instagram link, confirm it, and write the date here. Then read a week of `npm run tally` and fix the door with the most visits for the fewest sign-ups. The counter needs its settings and a key first: read live, in the cover's Vercel project.
+- **Stop when.** One real sign-up through each door has reached the list. After that, change it only for a measured loss.
+
+### What the site promises about Brain Food
+
+- **Bar.** The site names Saturday only while a Brain Food went out in the last seven days, and says nothing it cannot prove. Not knowing counts as no.
+- **Good.** One rule in `apps/cover/lib/sending.ts` answers every page, the send gate and `/.well-known/publication.json`, which other sites read.
+- **Bad.** Found 21 December 2026: every accepted sign-up was promised an email on Saturday, and none had ever been sent (12945d2).
+- **Check.** Blocks the merge: `npm test` in `apps/cover` runs `apps/cover/tests/send-gate.test.ts` and `apps/cover/tests/promise.test.ts`. The `brain-food-sent` job also holds a pull request that builds a new reader feature until one is sent. Substack's own welcome email and About page make the same promise and no test reads them live.
+- **Judge.** Substack's public archive.
+- **Last result.** 21 December 2026, read live: no Brain Food ever sent, so the site names no day ([NOW.md](../NOW.md)).
+- **Raise it.** Send the first one. Growth's readiness checks and Krish's approval come first. The gate then opens without a change here.
+- **Stop when.** Four Saturdays in a row have gone out.
+
+### The paid plans and the members page
+
+- **Bar.** Everything a plan promises exists, and a paying reader can reach it without asking. No price appears here: Substack holds the price.
+- **Good.** Ten diagrams from four pieces sit behind the members code, each labelled with its printed title (`apps/cover/content/members.json`).
+- **Bad.** 8 December 2026: the members page sent a reader to the welcome email for the code, and the email told them to reply for it (72632e5).
+- **Check.** Blocks the merge: `npm test` in `apps/cover` runs `apps/cover/tests/paid-promise.test.ts` and `apps/cover/tests/members.test.ts`: the plans, the members page and the media kit make the same promise, every listed file exists, and the site's one way to the plans (`/go/upgrade`, from the Brain Food sheets, the end of the Edition and the members page) points at Substack's plans page. They cannot tell that a promised thing exists.
+- **Judge.** A paying member who has never been told how it works.
+- **Last result.** 24 December 2026: passes, while two perks on the plans do not exist: the audio editions and the monthly live session ([SETTINGS.md](../apps/cover/substack-kit/SETTINGS.md), section 11). The newest file is from 13 November. Whether the live page is open: read live, at makeyourmindup.ai/members.
+- **Raise it.** Settle section 11, which is Krish's: take the two perks off, or make them. Taking them off reverses his ruling of 19 November and may lose a paying reader; the seven-day test for that is written there. Then add the files of the next piece on the day it is published.
+- **Stop when.** Every promised perk has been used once by a member.
+
+### Copies for search and assistants
+
+- **Bar.** A machine reads the same words as a person, in the same order, and each page's share card shows that page's own headline.
+- **Good.** Every page in the sitemap has a plain-text copy at its own address with `.md` on the end, made from the page itself (3a91d30, `apps/cover/lib/markdown.ts`).
+- **Bad.** 3 December 2026: the dated page showed our own piece as a headline over a stock photograph, with no summary (e829059). Krish: "so the mobile experience is just a headline, with an abstract question and some youtube comments?"
+- **Check.** Blocks the merge: `npm test` in `apps/cover` runs `apps/cover/tests/discovery.test.ts` and `apps/cover/tests/share-card.test.ts`. The `cover` job then compares every copy with its built page (`apps/cover/scripts/check-mirrors.mts`). None of it shows that anybody arrives this way.
+- **Judge.** An assistant with no other knowledge of the site, asked what the publication is and who it is for.
+- **Last result.** 24 December 2026: the tests pass, and every page matches its copy. Visits by assistants: never measured here; the count goes to Control Center once its setting is on (read live, in Vercel).
+- **Raise it.** Read a month of those visits. Then rewrite the opening lines of the page they fetch most.
+- **Stop when.** It passes. This needs no polish.
+
+### The kill list
+
+- **Bar.** Nothing public carries a dash the rules ban, a retired name, Krish's name, a product inside a piece, corporate filler or a closing moral. A clean piece passes in silence. Set by Krish in the media kit ([01_MEDIA_KIT.md](../project-documentation/01_MEDIA_KIT.md), "The kill list").
+- **Good.** The ruling of 28 October 2026, "Remember, no content refers to Krish, ever", was a rule with its own bad and clean cases the next day (dfc9b75).
+- **Bad.** 2 December 2026: the kill list was green while the site was full of knowing phrases Krish ruled out that day as "arrogant quips". They were rewritten by hand (2cf6464).
+- **Check.** Blocks the merge: `npm test` proves each rule in both directions, and the `cover` job's lint step holds the site's own words to all of them. `npm run gate:canon` looks for banned dashes only, in this repository's rules and documents, because they have to name what they forbid. All of it matches words and patterns, so it cannot hear tone.
+- **Judge.** Krish, for tone.
+- **Last result.** 24 December 2026: the 19 self-tests pass, the site's words pass every rule, and the 13 documents `gate:canon` reads hold no banned dash. content-engine runs the same rules file from a pinned copy.
+- **Raise it.** When Krish next refuses a line, add the exact words to `scripts/qa/kill-list-self-test.mjs` as a bad case, with the rewrite beside it as a clean one. Then the rule. content-engine needs its copy refreshed after any change.
+- **Stop when.** A month passes with no line refused. Never add a rule without a real refused line behind it.
+
+### The words and pictures on Substack
+
+- **Bar.** The About page, the welcome emails and the plan benefits say what the site says, with no person named and no retired name.
+- **Good.** The plain About page approved on 2 December 2026 (`apps/cover/substack-kit/COPY.md`).
+- **Bad.** On 25 September 2026 the live description still read "Build your edge in the AI era.", which our own kill list refuses (`apps/cover/substack-kit/README.md`).
+- **Check.** Blocks the merge: `npm test` in `apps/cover` runs `apps/cover/tests/promise.test.ts` and `apps/cover/tests/paid-promise.test.ts` on the words to paste. Nothing here can read what Substack shows: it has no API.
+- **Judge.** A test email opened in an inbox, and the live About page.
+- **Last result.** 21 December 2026, read live: the description and About page carry the approved words, and the publication's title still named Krish. No row of the [settings checklist](../apps/cover/substack-kit/SETTINGS.md) has a read-back.
+- **Raise it.** Do rows 3 and 4 first: a paying reader needs the code. Write the date and what you saw in the row.
+- **Stop when.** Every row has a dated read-back.
+
+### The brand kit
+
+- **Bar.** One download holds every mark, font and picture, byte for byte the same as Drive's Channel art. It draws nothing of its own.
+- **Good.** Since 3 December 2026 every mark has a version for dark and for light ([brand-kit/README.md](../brand-kit/README.md)).
+- **Bad.** 26 November 2026: the kit drew its own profile pictures and broke three rulings Krish had made the day before, among them banners with text ([LOG.md](history/LOG.md)).
+- **Check.** Run by hand: `python scripts/brand-kit-v5/build.py --content-engine <checkout> --channel-art <folder>`. It stops if a file differs from Drive's list. Nothing notices when Drive changes and the kit does not.
+- **Judge.** Krish, who locked the look on 25 November 2026.
+- **Last result.** 3 December 2026: rebuilt with the one-line mark (9d6195c). Not rebuilt on 24 December: it needs Drive.
+- **Raise it.** Nothing, until a mark changes.
+- **Stop when.** It matches Drive.
+
+## The loop
+
+1. Read the part's entry, then [NOW.md](../NOW.md) and the rules in [AGENTS.md](../AGENTS.md). For the site, [apps/cover/README.md](../apps/cover/README.md) says how to build and check it.
+2. Run the part's check and write down what it says before you change anything.
+3. Change one thing. If Krish's words started it, put a `Ruling (Krish, YYYY-MM-DD):` line in the commit.
+4. For the site, run `npm run check-reader` and look at it yourself on a phone width.
+5. Prove a new check by planting the fault it is for. If it stays green, it checks nothing.
+6. Update the entry's Last result, and Bad or the misses table if something got through. Then write the closeout note in `now-notes/`.
+7. A merge that touches `apps/cover` puts the site live. Read the page afterwards.
+
+## Focus on
+
+- Sending the first Brain Food. None had gone out by 21 December 2026, and until one does the reader features named in `apps/cover/lib/send-gate.ts` cannot merge ([NOW.md](../NOW.md)).
+- Asking readers. This manual holds no reading from one.
+- The two paid perks that do not exist ([SETTINGS.md](../apps/cover/substack-kit/SETTINGS.md), section 11).
+- One real sign-up through each door, seen to arrive.
+- Recording Krish's keep or refuse on finished pieces beside a judge's score. The only votes on record are from one day, 17 September 2026 (`calibration/2026-09-17-commissioning-round-1.json`).
+
+## Avoid
+
+- Quips, and phrases that show off (Krish, 2 December 2026, 2cf6464).
+- Predictions and scored calls: built, then removed (8120c0d, 98fb2c4). Krish, 18 November 2026: "i have abandoned the prediction format, it feels lame".
+- Furniture on the front page. The dateline, the lines under the sign-up button and the share prices were each added and taken off (51fccc8, c068dd4, 4b05682).
+- Italics, on any page (Krish, 1 December 2026, 959897b).
+- Running a check by hand and calling it a gate. The layout audit and the sign-up check existed before 24 December 2026 and no pull request waited for them.
+- Restating another repository's rule. Until 24 December 2026 `panel/PANEL.md` gave a pass rule that content-engine had replaced on 2 December.
+
+## Misses that became checks
+
+| Date | What got through | What stops it now |
+|---|---|---|
+| 1 Dec 2026 | A refused address was told it was in (2a903fb) | `apps/cover/tests/subscribe.test.ts` |
+| 2 Dec 2026 | Cream words on cream on the shares page (419ecfc) | The contrast check in `npm run check-reader` |
+| 2 Dec 2026 | Knowing phrases across the site (2cf6464) | no check yet |
+| 3 Dec 2026 | Closing a story moved the page (4b05682) | The touch check in `npm run check-reader` |
+| 4 Dec 2026 | Korean quotes, and one person quoted twice (5f1b48a) | `apps/cover/tests/voices.test.ts` |
+| 4 Dec 2026 | Two Close buttons on one card (13e2eea) | no check yet |
+| 8 Dec 2026 | The site's own tests ran in no workflow ([LOG.md](history/LOG.md)) | The `cover` job in `.github/workflows/check.yml` |
+| 9 Dec 2026 | A desktop reader saw no sign-up form (3d8e94b) | The sign-up walk in `npm run check-reader` |
+| 21 Dec 2026 | A promise of a Saturday email that was not going out (12945d2) | `apps/cover/tests/subscribe.test.ts` |
+| 22 Dec 2026 | The stray guard had merged #72 on 29 November with a red check (2e3ddeb) | `tests/test_stray_guard.py` |
+| 24 Dec 2026 | The two browser checks ran only when somebody remembered | The `reader` job in `.github/workflows/check.yml` |
+| 24 Dec 2026 | `panel/PANEL.md` described another repository's old rule | no check yet |
+
+## Open
+
+- **The ten judges.** [panel/PANEL.md](../panel/PANEL.md) sets the bar for a finished piece: every judge at least 7.5, a mean of 8.4, no veto. No program runs them, here or in content-engine, which uses its own judges. Krish's move: have content-engine run the ten, which costs model calls on every piece, or retire the roster in favour of the judges that already run.
+- **Whether a judge agrees with Krish.** Not measurable from fifteen votes on ideas. It needs his keep or refuse on about thirty finished pieces. His move.
+- **The 11 out of 10 test.** Proposed, not ruled. His move.
+- **Real phones.** The browser checks use Chromium. Nothing here has been read on Safari. Any session with an iPhone.
+- **The reader rows.** Who arrives, reads and signs up is counted on the site, and this repository holds no reading later than 8 December 2026 ([LOG.md](history/LOG.md)). Any session with the key.

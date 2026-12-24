@@ -5,6 +5,10 @@ kill_list_scope: canon
 
 Ten judges who never see the byline. Machine-readable roster in `panel/judges.json`.
 
+**Where this stands (2026-12-24).** The ten are a roster and no program runs them, here or in content-engine. A session
+applies them by hand. content-engine runs its own judges on the pieces and stories it makes
+(`apps/control-plane/api/_judges/roster.ts` there). Read the rules below as what the ten must do when they sit.
+
 The panel **runs on everything, unasked, and it can stop the work. It cannot
 approve anything.** Only Krish approves. A piece that clears the publish bar is
 eligible, not approved.
@@ -94,18 +98,21 @@ across the business. **A veto is never cleared by out-voting the judge.**
 The ten judges above clear signature pieces. The daily Edition's news stories pass a separate, permanent gate that
 content-engine runs (`apps/control-plane/api/_judges/roster.ts`, gate `curation`; `docs/HUB-PIPELINE.md`), because
 Krish asked that every story be "qualified for being helpful for creativity, neurodivergence, and critical thinking".
-Four judges score each story blind, after the fact gate:
+Four judges score each story, alongside the fact gate:
 
 | Judge | Asks |
 |---|---|
-| An idea | Does it give a creative reader something to make or try? |
+| An idea | Does it give a reader something to make, try or change in their own work or business? |
 | Another angle | Does it offer a lateral, non-obvious way to see it? |
 | A question | Does it leave an honest open question worth thinking through? |
 | The prosecutor | Is this just plain news, with nothing to think about? |
 
-A story passes when the prosecutor clears it and at least two lenses score 7 or more. The lenses it cleared ship with
-the story and show on the site. The writer, never a judge, adds one question to sit with; the kill list and the
-no-preaching check run on it, and a question that fails is dropped. The gate runs whole or not at all, like this panel.
+A story passes on one acceptance score (Ruling, Krish, 2026-12-02): the mean of the three lenses and 11 minus the
+prosecutor's score, at 6 or above. A failed fact gate, a kill from any judge or a judge that did not score stops it,
+whatever the mean. The lenses that scored 7 or more ship with the story and show on the site. The numbers live in
+`curationPasses` in that file; if they differ from this paragraph, the file is right. The writer, never a judge, adds
+one question to sit with; the kill list and the no-preaching check run on it, and a question that fails is dropped. The
+gate runs whole or not at all, like this panel.
 
 ## A judge never authors
 
@@ -115,9 +122,10 @@ Improvement is a separate role acting on the findings.
 
 ## When it runs without being asked
 
-The trigger table is in `panel/judges.json` under `gates`. Two gates are
-cheaper than the others and exist for that reason: the idea gate sits before a
-word is written, and the draft gate after. A finding after the writing is a
+The trigger table is in `panel/judges.json` under `gates`. Nothing reads it yet,
+so nothing is triggered. Two gates are cheaper than the others and exist for that
+reason, and content-engine runs both with its own judges: the idea gate sits
+before a word is written, and the draft gate after. A finding after the writing is a
 rewrite. The same finding before it is a brief.
 
 ## Calibration, and its one exception

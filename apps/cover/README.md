@@ -24,7 +24,7 @@ npm test
 npm start
 ```
 
-The production server listens on port 3100. For development, use `npm run dev`. Set `CHROME_PATH` to an installed Chromium executable before running `npm run audit` and `npm run shots`. Both scripts accept a local URL as their first argument. The screenshot script takes an optional output directory and defaults to `.shots/`. For a Chromium instance already running for this review, set `CHROME_CDP_URL` to its local debugging address.
+The production server listens on port 3100. For development, use `npm run dev`. Set `CHROME_PATH` to an installed Chromium executable before running `npm run audit` and `npm run shots`, and `PLAYWRIGHT_CHROMIUM` before `npm run check-subscribe-journey` if it is not at `/usr/bin/chromium`. The first two accept a local URL as their first argument. The screenshot script takes an optional output directory and defaults to `.shots/`. For a Chromium instance already running for this review, set `CHROME_CDP_URL` to its local debugging address.
 
 ## Where the page comes from
 
@@ -33,9 +33,9 @@ The production server listens on port 3100. For development, use `npm run dev`. 
 | `lib/hub.ts` | Fetches and checks one version 1 snapshot from `HUB_URL`, defaulting to `https://content-engine-flame-nu.vercel.app/api/hub/today`. The loader flags its dated fallback as a fixture. Public pages show an unavailable state when they have no published data. |
 | `content/edition-snapshot.json` | Dated 26 November 2026. The 15 source-linked stories, six rooms, price histories and three pieces come from the approved mock. Each original source in this fixture counts as one outlet. Month-only story dates retain the precision supplied by the source. |
 | `content/edition-notes.json` | The mock's editorial choices, attributed portraits, treatments and sourced answers for this fixture. Live editions use their own items. |
-| `lib/edition.ts` | Chooses the sector lead and order, reserves images and assigns treatments. Matches reader questions against stories in the selected room. |
+| `lib/edition.ts` | Chooses the sector lead and order, reserves images and assigns treatments. Its question matching serves only Ask, which is unmounted. |
 | `lib/rss.ts` | Reads Substack's archive and feed, joins video and series metadata by article URL and selects the latest three pieces. A failed loader uses pieces supplied with the published snapshot. |
-| `components/edition/` | The calm front page (`Edition.tsx`, `calm.css`), the Brain Food subscribe sheet and form (`Subscribe.tsx`), the full feed, and the desks' markets. Ask and Listen stay unmounted. |
+| `components/edition/` | The calm front page (`Edition.tsx`, `calm.css`), the phone edition (`CardsEdition.tsx`), the Brain Food subscribe sheet and form (`Subscribe.tsx`), the full feed and the `/creative-24` share table. Ask, Listen and the desks' markets (`Markets.tsx`, off the industry pages since 3 December 2026) stay unmounted. |
 | `public/hub/`, `app/fonts/` | Stills, credited Commons portraits, the wordmark and the self-hosted fonts served by next/font. |
 | `components/Splash.tsx`, `lib/square-mark.ts` | The first-visit splash and the v5 square mark it fills. |
 | `app/api/subscribe/`, `lib/free-signup.ts` | The Edition’s JSON route and the shared acceptance check for Substack’s free form. |
@@ -64,11 +64,13 @@ The route checks today's snapshot directly before submitting the edition, homepa
 
 ## Checks
 
+`npm run check-reader` builds the site on a frozen edition and runs the sign-up check and the layout audit, both described below, in a browser. The `reader` job in `.github/workflows/check.yml` runs it on every pull request, so either one failing turns Check red. The edition is `content/edition-snapshot.json` re-dated to today, with the longest questions, quotes, week cards and Big tech headlines the site accepts, and the site is refused every address outside the computer, so the day's news cannot change the result. It needs `CHROME_PATH`, or the browser from `npx playwright-core install chromium`.
+
 With a local server running, use `npm run check-subscribe-journey -- http://127.0.0.1:3100`. The browser sends a synthetic address to a mock and blocks other writes. The check dismisses a refusal, resumes the hidden draft, presses Enter twice and checks that focus returns and only one retry reached the mock. It also opens the Instagram and direct forms on a phone with scripts off and checks that refreshing the inbox page sends no second POST. It cannot establish delivery.
 
 The publication's kill list checks the existing copy and the Edition's fixture and interface text. Its number warnings still need editorial judgement. Tests cover the members gate, catalogue, snapshot validation, fallback, every sector cut, attribution, image reuse and cited retrieval.
 
-The layout audit checks 320, 360, 390, 412 and 1280 pixel widths at 100% and 130% text. It exercises every industry cut, the subscribe sheet, the full feed, the splash and its skip, the page without scripts and every public HTML route added for discovery. Run against a published or locally served fixture snapshot. The horizontal sector selector and feed filter bar scroll within their own bounds.
+The layout audit checks 320, 360, 390, 412 and 1280 pixel widths at 100% and 130% text. It exercises every industry cut, the subscribe sheet, the full feed, the splash and its skip, the page without scripts and every public HTML route added for discovery. To see how it does on the day's own news, run it against the published site or a local server. The horizontal sector selector and feed filter bar scroll within their own bounds.
 
 To save full-page fixture screenshots of the homepage, dated edition, six desks, index and archive at 390 and 1280 pixels, run `npm run shots -- http://localhost:3100 ../../.review/screenshots --discovery`.
 

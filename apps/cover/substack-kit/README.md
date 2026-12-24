@@ -13,6 +13,10 @@ marked canon because it quotes the old tagline in order to remove it.
 
 ## Why it exists
 
+Read live on 2026-12-21: the short description and the About page carry the v5 words, so steps 2 and 4 below are done.
+The image, colour, email and benefit steps have no dated read-back; `SETTINGS.md` holds the ones that matter to a
+reader. What follows is why the kit was made.
+
 As of 2026-09-25 the Substack is titled makeyourmindup, but its short
 description reads "Build your edge in the AI era.", which fails the repo kill
 list (`in the AI era` is a preach pattern). The About page still opens with the
@@ -111,6 +115,5 @@ website editor at `https://home.makeyourmindup.ai/publish/website-editor/home`.
 
 ## Custom domain
 
-Not part of this kit. The cover reads the Substack address from
-`content/config.json`, so moving Substack to its own subdomain later is a
-one-line change there.
+Not part of this kit. Substack is on `home.makeyourmindup.ai` since 2026-09-25. The cover reads that address from
+`content/config.json`, so another move starts with the three Substack addresses there.
