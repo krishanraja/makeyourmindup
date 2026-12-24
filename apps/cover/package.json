@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "kill-list": "node ../../scripts/qa/kill-list.mjs content/site.json content/members.json content/legal-entities.md substack-kit/COPY.md substack-kit/PAID.md app/layout.tsx app/llms.txt/route.ts 'app/md/[...path]/route.ts' && node scripts/check-edition-copy.mjs",
     "shots": "node scripts/screenshots.mjs",
+    "check-reader": "node scripts/check-reader.mjs",
     "audit": "node scripts/audit-layout.mjs",
     "verify": "npm run kill-list && npm run typecheck && npm run build && npm run check-mirrors",
     "test": "node --import tsx --test tests/*.test.ts",
