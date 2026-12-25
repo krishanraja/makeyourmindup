@@ -111,6 +111,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- The two lines in the North Star file that say which of Krish's goals this project helps, and what the project is for, are now plain sentences that make sense to someone who has never seen it. The North Star, its number, target and date are unchanged. (2026-12-25)
 - The North Star file now names the goal of Krish's that this repository serves, and says in one line what the repository is there to do. Its North Star, number, target and date are unchanged. (2026-12-25)
 - docs/QUALITY_MANUAL.md now gives each part of the site and its rules a bar, a good and a bad example, a check, a judge and a last result. The layout audit and the sign-up walk, which only ran by hand, now run in a browser on every pull request on a frozen Edition. (2026-12-24)
 - The Instagram profile link and https://www.makeyourmindup.ai/subscribe serve the Brain Food form without relying on scripts. The first site response on www contains the form. A stall at l.instagram.com can happen before the site receives a request. Dated stories retain their sources and stale newsletter evidence no longer promises a Saturday delivery. A refused address remains editable. Synthetic checks establish no subscriber or delivery count. The held features in #110 stay separate. (2026-12-23)
