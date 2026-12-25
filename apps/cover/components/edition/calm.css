@@ -1,90 +1,5 @@
-/* The calm front page (approved by Krish, 1 Dec 2026): today in three, one question to sit with on each,
-   and Brain Food one step away on every screen. Scoped to .calm so the feed, desks and archive keep their own styles. */
-.calm {
-  --c-line: var(--th-line);
-  --c-soft: var(--th-soft);
-  --c-faint: var(--th-faint);
-  --c-raised: var(--th-raised-2);
-  color: var(--th-fg);
-  font: 400 17px/1.6 var(--font-sans), system-ui, sans-serif;
-}
-.calm .c-head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--th-bg) 92%, transparent);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--c-line); }
-.calm .c-bar { max-width: 1120px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 16px; }
-.calm .c-home { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; flex: none; }
-.calm .c-home img { display: block; width: 204px; height: auto; }
-.calm .c-when { padding-left: 16px; border-left: 1px solid var(--c-line); container: dateline / inline-size; }
-.calm .c-when { flex: 1; min-width: 0; font: 400 12px/1.4 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--c-soft); overflow-wrap: anywhere; }
-.calm .c-when .sm { display: none; }
-@container dateline (width < 31em) {
-  .calm .c-when .lg { display: none; }
-  .calm .c-when .sm { display: inline; }
-}
-.calm .c-sub { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px 0 16px; border: 0; border-radius: 999px; background: var(--mint); color: var(--ink);
-  font: 600 15px/1 var(--font-sans), sans-serif; cursor: pointer; white-space: nowrap; }
-.calm .c-sub:hover { filter: brightness(1.05); }
-
-.calm .c-wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
-.calm .c-open { padding: 72px 0 8px; }
-.calm .c-open h1 { margin: 0; font: 400 clamp(44px, 7vw, 72px)/1.02 var(--font-fraunces), Georgia, serif; letter-spacing: -0.02em; }
-.calm .c-open h1 em { font-weight: 300; }
-.calm .c-open > p { margin: 18px 0 0; color: var(--c-soft); max-width: 52ch; }
-.calm .c-for { margin-top: 26px; display: inline-flex; align-items: center; flex-wrap: wrap; min-width: 0; gap: 10px;
-  font: 400 12px/1 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-faint); }
-.calm .c-for select { appearance: none; -webkit-appearance: none; min-height: 44px; max-width: 100%; padding: 0 38px 0 16px; border-radius: 999px;
-  border: 1px solid var(--c-line); color: var(--th-fg); font: inherit; letter-spacing: 0.1em; cursor: pointer;
-  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23f4efe4' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 16px center; }
-.calm .c-for select option { color: #0c1512; }
-
-.calm .c-story { margin-top: 44px; padding-top: 52px; border-top: 1px solid var(--c-line); }
-.calm .c-fig { margin: 0 0 26px; }
-.calm .c-fig img { width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover; display: block; border-radius: 4px; }
-/* A piece's cover is artwork with its words in it: shown whole at its own shape, never cropped like a photograph. */
-.calm .c-fig.is-cover img { aspect-ratio: 40 / 21; object-fit: contain; background: var(--th-ph); }
-.calm .c-cap, .calm .c-fig .credit { margin-top: 8px; font: 400 11px/1.4 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-faint); }
-.calm .c-fig .credit { text-transform: none; letter-spacing: 0.02em; }
-.calm .c-kicker { display: flex; align-items: baseline; gap: 14px; font: 400 12px/1.4 var(--font-mono), monospace; letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--c-faint); }
-.calm .c-n { font: 300 30px/1 var(--font-fraunces), serif; color: var(--th-fg); letter-spacing: 0; }
-.calm .c-story h2 { margin: 16px 0 0; font: 450 clamp(30px, 4.4vw, 42px)/1.1 var(--font-fraunces), Georgia, serif; letter-spacing: -0.015em; }
-.calm .c-story h2 a { color: inherit; text-decoration: none; }
-.calm .c-story h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-.calm .c-dek { margin: 20px 0 0; font-size: 19px; line-height: 1.6; }
-.calm .c-why { margin: 14px 0 0; color: var(--c-soft); }
-.calm .c-why b { color: var(--th-fg); font-weight: 500; }
-.calm .c-sit { margin: 28px 0 0; padding: 26px 28px; background: var(--c-raised); border-radius: 6px; }
-.calm .c-sit-k { font: 400 12px/1.4 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--th-accent-text); }
-.calm .c-q { margin: 12px 0 0; font: 380 clamp(21px, 2.6vw, 25px)/1.38 var(--font-fraunces), serif; }
-.calm .c-lens { margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-.calm .c-lens li { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px; border: 1px solid var(--c-line);
-  border-radius: 999px; color: var(--c-soft); font: 400 11px/1 var(--font-mono), monospace; letter-spacing: 0.12em; text-transform: uppercase; }
-.calm .c-lens li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--th-accent-text); }
-.calm .c-story .prov { margin-top: 18px; color: var(--c-faint); font: 400 12px/1.6 var(--font-mono), monospace; letter-spacing: 0.1em; }
-
-.calm .c-done { margin: 72px 0 0; padding: 44px 36px; border-radius: 8px; background: var(--th-card); color: var(--th-card-fg); }
-.calm .c-done h2 { margin: 0; font: 400 clamp(30px, 4vw, 40px)/1.1 var(--font-fraunces), serif; letter-spacing: -0.015em; }
-.calm .c-done p { margin: 12px 0 0; color: var(--th-card-soft); max-width: 46ch; }
-.calm .c-done p b { color: var(--th-card-fg); font-weight: 600; }
-
-.calm .c-rest { margin-top: 56px; }
-.calm .c-rest h2, .calm .c-pieces h2 { margin: 0 0 12px; font: 400 12px/1.4 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-faint); }
-.calm .c-more { margin: 56px 0 0; display: grid; }
-.calm .c-more a, .calm .c-more button { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; width: 100%;
-  padding: 0; border: 0; border-top: 1px solid var(--c-line); background: none; color: var(--th-fg); text-align: left; text-decoration: none;
-  font: 400 20px/1.3 var(--font-fraunces), serif; cursor: pointer; }
-.calm .c-more span { color: var(--c-faint); font: 400 12px/1 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
-.calm .c-more a:hover, .calm .c-more button:hover { color: var(--th-accent-text); }
-.calm .c-pieces { margin-top: 48px; }
-.calm .c-pieces ul { margin: 0; padding: 0; list-style: none; }
-.calm .c-pieces li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-top: 1px solid var(--c-line); }
-.calm .c-pieces li a { color: var(--th-fg); text-decoration: none; font: 400 18px/1.35 var(--font-fraunces), serif; }
-.calm .c-pieces li a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.calm .c-pieces li span { flex: none; color: var(--c-faint); font: 400 11px/1.4 var(--font-mono), monospace; letter-spacing: 0.12em; text-transform: uppercase; }
-.calm .c-foot { margin-top: 64px; padding: 28px 0 80px; border-top: 1px solid var(--c-line); color: var(--c-faint); font-size: 14px; display: grid; gap: 14px; }
-.calm .c-foot .edition-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
-.calm .c-foot a { color: var(--c-soft); }
-
+/* Brain Food's form, sheet and panel, and the lines an archived edition carries. The desktop edition's own rules are at
+   the foot of this file, after these, so they win where both speak. */
 /* Brain Food: the one-step form, used in the end-of-edition block and in the sheet */
 .bf-form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .bf-form input { flex: 1 1 240px; min-width: 0; min-height: 52px; padding: 0 18px; border-radius: 999px; border: 1.5px solid rgba(12, 21, 18, 0.56);
@@ -94,7 +9,7 @@
   font: 600 16px/1 var(--font-sans), sans-serif; cursor: pointer; }
 .bf-form button[aria-disabled=true] { opacity: 0.7; cursor: progress; }
 .bf-consent { display: flex; flex-basis: 100%; min-width: 0; align-items: center; justify-content: space-between; gap: 14px; }
-.bf-consent .bf-note, .calm .c-done .bf-consent .bf-note { margin: 0; min-width: 0; overflow-wrap: anywhere; font: 400 14px/1.5 var(--font-sans), sans-serif; }
+.bf-consent .bf-note { margin: 0; min-width: 0; overflow-wrap: anywhere; font: 400 14px/1.5 var(--font-sans), sans-serif; }
 .bf-note { color: rgba(12, 21, 18, 0.76); }
 /* Reserve the space before typing so the centred field stays under the cursor. */
 .bf-consent .bf-clear:disabled { visibility: hidden; }
@@ -117,80 +32,20 @@ p.bf-members a { color: inherit; text-decoration: underline; text-decoration-thi
 }
 @media (prefers-reduced-motion: reduce) { .bf-sheet { animation: none; } }
 
-@media (min-width: 1024px) {
-  .calm .c-wrap { max-width: 1120px; }
-  .calm .c-story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: start; }
-  .calm .c-story:not(:has(.c-fig)) { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
-  /* the picture and what people say about it travel together down the left column */
-  .calm .c-side { position: sticky; top: 96px; }
-  .calm .c-fig { margin: 0; }
-  .calm .c-vx { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--c-line); }
-  .calm .c-fig img { aspect-ratio: 4 / 3; }
-  .calm .c-done { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 48px; align-items: center; padding: 52px 56px; }
-  .calm .c-done .bf-form, .calm .c-done .bf-done { margin-top: 0; }
-  .calm .c-more, .calm .c-pieces, .calm .c-rest, .calm .c-foot { max-width: 760px; }
-}
-@media (max-width: 640px) {
-  .calm { font-size: 16px; }
-  .calm .c-bar { padding: 8px 16px; gap: 10px; }
-  .calm .c-listen { display: none; }
-  .calm .c-when .lg { display: none; }
-  .calm .c-when .sm { display: inline; }
-  .calm .c-wrap { padding: 0 16px; }
-  .calm .c-open { padding-top: 40px; }
-  .calm .c-story { padding-top: 40px; }
-  .calm .c-sit { padding: 22px 20px; }
-  .calm .c-done { padding: 32px 22px; }
-}
-/* Below the desk the card is one column in reading order: picture, story, question, what people say, source. */
-@media (max-width: 1023px) {
-  .calm .c-story.has-vx { display: flex; flex-direction: column; }
-  .calm .c-story.has-vx .c-side, .calm .c-story.has-vx .c-body { display: contents; }
-  .calm .c-story.has-vx .c-body > * { order: 1; }
-  .calm .c-story.has-vx .c-vx { order: 2; }
-}
-@media (max-width: 640px) {
-  .calm .c-pieces li { flex-direction: column; gap: 6px; }
-}
 
 /* the sheet lives outside the page wrapper, so it carries its own screen-reader-only label */
 .bf-form .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 @media (max-width: 760px) { .bf-layer { display: none !important; } }
 
-.calm .c-sub .pac { --pac: 18px; color: var(--ink); }
 .bf-k { display: inline-flex; align-items: center; gap: 10px; }
 .bf-k .pac { --pac: 14px; color: #136344; }
 
-/* Light theme: the select's arrow in ink, and the end-of-edition card (ink on paper) takes the dark form styles */
-:root[data-theme='light'] .calm .c-for select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230c1512' stroke-width='1.6' fill='none'/%3E%3C/svg%3E"); }
-/* The small question label sits on a darker paper than ordinary links. */
-:root[data-theme='light'] .calm .c-sit-k {
-  color: var(--th-fg);
-  color: color-mix(in srgb, var(--th-accent-text) 80%, var(--th-fg));
-}
-:root[data-theme='light'] .calm .c-done .bf-form input { border-color: transparent; }
-:root[data-theme='light'] .calm .c-done .bf-form button { background: var(--mint); color: #0c1512; }
-:root[data-theme='light'] .calm .c-done .bf-note { color: var(--th-card-soft); }
-:root[data-theme='light'] .calm .c-done .bf-done { color: var(--th-card-fg); }
 
-/* the latest piece: one of Krish's own, always on the page, with its real date */
-.calm .c-piece { margin-top: 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 18px; border-radius: 10px;
-  background: var(--c-raised); color: inherit; text-decoration: none; }
-.calm .c-piece img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; display: block; background: var(--th-ph); }
-.calm .c-piece-t { display: grid; gap: 10px; align-content: center; padding: 4px 6px 6px; }
-.calm .c-piece-k, .calm .c-piece-d { font: 400 12px/1.4 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--th-accent-text); }
-.calm .c-piece-d { color: var(--c-faint); }
-.calm .c-piece-h { font: 450 clamp(26px, 3.4vw, 34px)/1.12 var(--font-fraunces), serif; letter-spacing: -0.015em; }
-.calm .c-piece-p { color: var(--c-soft); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.calm .c-piece:hover .c-piece-h { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-@media (min-width: 1024px) { .calm .c-piece { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; padding: 22px; } }
-.calm .c-glance { flex: none; }
-@media (max-width: 640px) { .calm .c-glance .g-handle-t { display: none; } .calm .c-glance { padding: 0 12px; } }
 
 .bf-sheet :focus-visible { outline-color: #136344; }
 .bf-sheet .bf-close { display: grid; place-items: center; }
-.bf-form .bf-error, .calm .c-done .bf-error {
+.bf-form .bf-error {
   flex-basis: 100%; font: 500 16px/1.45 var(--font-sans), sans-serif; margin: 4px 0 0; color: inherit;
 }
 .bf-form p a, .bf-result .bf-return { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
@@ -201,8 +56,6 @@ p.bf-members a { color: inherit; text-decoration: underline; text-decoration-thi
 .k-top .bf-form input[aria-invalid] { border-width: 2px; border-color: #a52621; }
 .k-top .bf-form input::placeholder { color: #59665f; opacity: 1; }
 .k-top .bf-note { color: var(--th-soft); }
-:root[data-theme='light'] .calm .c-done :focus-visible { outline-color: var(--mint); }
-:root[data-theme='dark'] .calm .c-done :focus-visible { outline-color: #136344; }
 
 .bf-standalone { max-width: 40rem; margin: 2.5rem 0; padding: clamp(20px, 4vw, 44px); color: #0c1512; background: #f4efe4; border: 1px solid #657169; border-radius: 12px; }
 .section-body .bf-standalone h2 { margin-top: 0; }
@@ -214,22 +67,14 @@ p.bf-members a { color: inherit; text-decoration: underline; text-decoration-thi
 /* The date and return path travel with an archived edition. */
 nav.issue-links { display: flex; align-items: center; flex-wrap: wrap; gap: 0 24px; font: 500 15px/1.4 var(--font-sans), sans-serif; }
 nav.issue-links a, .desk-note a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
-.calm nav.issue-links { padding-block: 12px; border-bottom: 1px solid var(--c-line); }
-.calm nav.issue-links span { flex: auto; color: var(--c-soft); }
 .desk-note { margin: 20px 0; padding: 14px 20px 6px; background: var(--th-raised); border-radius: 12px; }
 .desk-note a { display: flex; width: fit-content; }
-.calm .c-story, .calm .desk-stories article, .calm .c-done, .calm #today { scroll-margin-top: 88px; }
-.calm .c-story, .calm .c-pieces, .calm .desk-stories, .calm .op-t, .wk, .desk-note { overflow-wrap: anywhere; }
+.calm .c-story, .calm .c-pieces, .calm .desk-stories, .calm .op-rows, .wk, .desk-note { overflow-wrap: anywhere; }
 
 .bf-provider { display: inline-flex; width: fit-content; min-height: 48px; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
 .bf-form input, .bf-done, .bf-error { scroll-margin-block: 14px; }
-.calm .c-done .bf-form input, .calm .c-done .bf-done, .calm .c-done .bf-error { scroll-margin-top: 92px; }
 .wk .wk-h { scroll-margin-top: 90px; }
 
-/* When the studio fallback is showing, the original credit is no longer true. */
-.calm .c-fig:has(img[data-fallback]) :is(.credit, .c-cap),
-.edition-page .th:has(img[data-fallback]) .credit { display: none; }
-.calm .c-fig .credit a { color: inherit; border: 0; text-decoration: underline; text-underline-offset: 3px; }
 
 .bf-resume { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 22px; }
 .bf-resume p { flex-basis: 100%; }
@@ -237,6 +82,200 @@ nav.issue-links a, .desk-note a { display: inline-flex; align-items: center; min
   flex: none; min-height: 44px; padding: 0; border: 0; border-radius: 0; color: inherit; background: transparent;
   cursor: pointer; font: 500 15px/1.35 var(--font-sans), sans-serif; text-decoration: underline; text-underline-offset: 4px;
 }
-:root[data-theme] .calm .c-done .bf-form button.bf-clear, .k-top .bf-form button.bf-clear {
+.k-top .bf-form button.bf-clear {
   background: transparent; color: inherit; flex: none;
 }
+
+/* The desktop edition in the News Bill look (Ruling, Krish, 2026-12-25: this venture takes the look he approved from
+   pictures): a run of full-bleed sheets. Butter opens (the header and the poster, opener.css), each story takes a sheet
+   of coral, lilac or mint, the week and big tech moves sit on cream (week.css), and butter closes with Brain Food, the
+   rows that lead on, and the publication's lines. It replaces the calm page of 1 Dec 2026: the same parts and words.
+   Scoped to .calm, the desktop layout's wrapper, so the feed, the industry pages and the archive keep their own styles. */
+.calm {
+  color: var(--ink);
+  font: 470 21px/1.42 var(--font-text);
+  font-variant-numeric: lining-nums;
+  word-spacing: -0.05em;
+  background: var(--th-bg);
+}
+/* Flat colour only: the old page's grain is gone. */
+.edition-page.calm::before { content: none; }
+.calm .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.calm .skip { background: var(--ink); color: var(--butter); font-weight: 800; }
+.calm b, .calm strong { font-weight: 640; }
+
+/* The header: part of the butter opening sheet, and it scrolls away with it. */
+/* It stays above the question's first line, whose letter slots rise behind it. */
+.calm .c-head { position: relative; z-index: 2; top: auto; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.calm .c-bar { display: flex; align-items: center; gap: 26px; min-height: 84px; font-size: 19px; line-height: 1.3; }
+.calm .c-home { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; flex: none; }
+.calm .c-home img { display: block; height: 34px; width: auto; }
+.calm .c-when { flex: 1; min-width: 0; container: dateline / inline-size; overflow-wrap: anywhere; }
+.calm .c-when .sm { display: none; }
+@container dateline (width < 19em) {
+  .calm .c-when .lg { display: none; }
+  .calm .c-when .sm { display: inline; }
+}
+.calm .c-nav { display: flex; align-items: center; gap: 28px; flex: none; }
+.calm .c-nav > * { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+/* Overview and Brain Food are words to press, like the industry beside them. */
+.calm .c-glance { padding: 0; border-radius: 0; box-shadow: none; background: none; color: inherit; font: inherit; font-weight: 600; letter-spacing: 0;
+  text-transform: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.calm .c-glance:hover { box-shadow: none; text-decoration-thickness: 3px; }
+.calm .c-glance svg { display: none; }
+.calm .c-sub { cursor: pointer; }
+/* The industry picker: the chosen industry as an underlined word, with the real select lying over it, unseen. */
+.calm .c-for { position: relative; margin: 0; cursor: pointer; }
+.calm .c-for select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer;
+  font: inherit; appearance: none; -webkit-appearance: none; }
+.calm .c-for select option { color: #0c1512; }
+.calm .c-for:has(select:focus-visible) { outline: 3px solid currentColor; outline-offset: 3px; }
+.calm .c-for:hover .c-for-now { text-decoration-thickness: 3px; }
+
+.calm .c-wrap { max-width: none; margin: 0; padding: 0; }
+/* The opening fills the first screen under the header, so the first story starts on a fresh one. */
+.calm .c-open { min-height: calc(100svh - 84px); }
+
+/* A story: one sheet. The words keep to a column with a narrow margin beside them for where it is from. */
+.calm .c-story { margin: 0; display: grid; min-height: clamp(720px, 100svh, 1000px); scroll-margin-top: 0; }
+.calm .c-story h2 { margin: 0; font-weight: 400; }
+.calm .c-story h2 a { display: block; color: inherit; text-decoration: none; }
+.calm .c-story h2 a:hover .bill-l { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.08em; }
+.calm .c-body { display: flex; flex-direction: column; gap: 26px; min-width: 0; padding-block: 44px 36px; }
+.calm .c-mg { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 26px; }
+.calm .c-meta, .calm .c-sit-k { margin: 0; font-size: 16px; line-height: 1.42; }
+.calm .c-meta p { margin: 0; }
+.calm .c-kicker { display: block; }
+.calm .c-story .prov { margin: 0; color: inherit; font: inherit; letter-spacing: 0; }
+.calm .c-story .prov a { color: inherit; border: 0; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.calm .c-story .prov time, .calm .c-story .prov .tk { display: block; }
+/* Up or down is said by the sign; on a sheet of colour the figure stays ink. */
+.calm .c-story .prov .up, .calm .c-story .prov .down { color: inherit; }
+.calm .c-tx { font-size: 20px; line-height: 1.42; }
+.calm .c-tx p { margin: 0; }
+.calm .c-tx p + p { margin-top: 14px; }
+.calm .c-dek { font-size: inherit; line-height: inherit; }
+.calm .c-why { color: inherit; }
+.calm .c-why b { color: inherit; font-weight: inherit; }
+/* The question stands in the open, in the heaviest text on the sheet after the headline. */
+.calm .c-sit { margin: 0; padding: 0; background: none; border-radius: 0; }
+.calm .c-sit-k { color: inherit; font-family: inherit; letter-spacing: 0; text-transform: none; }
+.calm .c-q { margin: 0; font: 620 34px/1.12 var(--font-text); letter-spacing: -0.024em; text-wrap: pretty; }
+.calm .c-lens { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 16px; }
+.calm .c-lens li { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+/* What readers say: under the story, across the words' column, under a rule. */
+.calm .c-vx { margin: 0; padding-top: 18px; border-top: var(--nb-rule); }
+
+/* The photograph bleeds off the sheet's edge and is as tall as the sheet. Its caption sits on a chip of the sheet's
+   own colour in the bottom corner. */
+.calm .c-fig { position: relative; margin: 0; min-width: 0; min-height: 420px; overflow: hidden; background: var(--ink); }
+.calm .c-fig img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; object-fit: cover; border-radius: 0; }
+/* A piece's cover is artwork with its words in it: shown whole on the sheet, never cropped like a photograph. */
+.calm .c-fig.is-cover { background: none; }
+.calm .c-fig.is-cover img { object-fit: contain; background: none; }
+.calm .c-cap, .calm .c-fig .credit { position: absolute; left: 0; bottom: 0; z-index: 1; max-width: 100%; margin: 0; padding: 9px 16px 0; background: var(--nb-paper);
+  color: var(--ink); font: 470 16px/1.42 var(--font-text); letter-spacing: 0; text-transform: none; }
+.calm .c-fig .credit a { color: inherit; border: 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+/* When the studio fallback is showing, the original credit is no longer true. */
+.calm .c-fig:has(img[data-fallback]) :is(.credit, .c-cap),
+.edition-page .th:has(img[data-fallback]) .credit { display: none; }
+
+/* First story: words on the left, photograph on the right. */
+.calm .c-story.s1 { grid-template-columns: minmax(0, 1fr) clamp(380px, 41.667vw, 800px); padding-inline: 0; }
+.calm .s1 .c-fig { grid-column: 2; grid-row: 1; }
+.calm .s1 .c-body { grid-column: 1; grid-row: 1; padding-inline: var(--gutter) var(--pad); }
+/* Third story: photograph on the left, words on the right. */
+.calm .c-story.s3 { grid-template-columns: clamp(340px, 38.889vw, 747px) minmax(0, 1fr); padding-inline: 0; }
+.calm .s3 .c-fig { grid-column: 1; grid-row: 1; }
+.calm .s3 .c-body { grid-column: 2; grid-row: 1; padding-inline: var(--pad) var(--gutter); }
+.calm .s3 .c-cap, .calm .s3 .c-fig .credit { padding-left: var(--gutter); }
+.calm .s1 .c-sit, .calm .s3 .c-sit { margin-top: auto; }
+/* Second story: the headline across the whole sheet, then the words with a tall photograph beside them that runs off
+   the foot of the sheet. */
+.calm .c-story.s2 { grid-template-columns: minmax(0, 1fr) clamp(300px, 26.4vw, 460px); grid-template-rows: auto auto auto auto 1fr; column-gap: 60px; padding-top: 52px; }
+.calm .s2 .c-body { display: contents; }
+.calm .s2 h2 { grid-column: 1 / -1; grid-row: 1; }
+.calm .s2 .c-mg { grid-column: 1; grid-row: 2; margin-top: 44px; }
+.calm .s2 .c-sit { grid-column: 1; grid-row: 3; margin-top: 32px; }
+.calm .s2 .c-vx { grid-column: 1; grid-row: 4; margin-top: 32px; }
+.calm .s2 .c-fig { grid-column: 2; grid-row: 2 / -1; margin-top: 44px; }
+.calm .s2 .c-tx { font-size: 22px; }
+/* The publication's own cover beside the second story: whole, at the top of its column, on the sheet itself. */
+.calm .s2 .c-fig.is-cover img { object-position: 50% 0; }
+.calm .s2::after { content: ''; grid-column: 1; grid-row: 5; min-height: 44px; }
+
+/* The closing sheet. */
+.calm .c-end { padding-top: 60px; padding-bottom: 44px; }
+.calm .c-done { margin: 0; padding: 0; border-radius: 0; background: none; color: inherit; display: block; scroll-margin-top: 24px; }
+.calm .c-done h2 { margin: 0; font-weight: 400; letter-spacing: 0; }
+.calm .c-done-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; margin: 44px 0 56px; align-items: start; }
+.calm .c-done-in > div > p { margin: 0; max-width: none; color: inherit; font-size: 34px; line-height: 1.22; letter-spacing: -0.018em; }
+.calm .c-done-in > div > p.bf-members { margin-top: 14px; font-size: 18px; line-height: 1.42; letter-spacing: 0; font-weight: 600; }
+.calm .c-done p.bf-members a { text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+
+/* Brain Food's one-step form on the closing sheet: the field and its button are one square block. */
+.calm .c-done .bf-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0; margin: 0; align-content: start; }
+.calm .c-done .bf-form input { min-width: 0; width: 100%; min-height: 0; padding: 14px 18px; border: 3px solid var(--ink); border-radius: 0; background: var(--field);
+  color: var(--ink); font: 500 22px/1.3 var(--font-text); }
+.calm .c-done .bf-form input::placeholder { color: var(--field-ph); opacity: 1; }
+.calm .c-done .bf-form input[aria-invalid] { border-color: var(--error); }
+.calm .c-done .bf-form button[type='submit'] { min-height: 0; padding: 0 30px; border: 0; border-radius: 0; background: var(--ink); color: var(--butter);
+  font: 800 21px/1 var(--font-text); cursor: pointer; }
+.calm .c-done .bf-form button[aria-disabled='true'] { opacity: 1; cursor: progress; text-decoration: underline; }
+.calm .c-done .bf-consent { grid-column: 1 / -1; margin-top: 12px; }
+.calm .c-done .bf-consent .bf-note, .calm .c-done .bf-note { margin: 0; color: inherit; font: 470 17px/1.42 var(--font-text); }
+.calm .c-done .bf-form .bf-error, .calm .c-done .bf-error { grid-column: 1 / -1; margin: 12px 0 0; color: var(--error); font: 640 17px/1.42 var(--font-text); }
+.calm .c-done .bf-form p a, .calm .c-done .bf-result .bf-return { text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.calm .c-done .bf-done { margin: 0; color: inherit; font: 620 27px/1.2 var(--font-text); letter-spacing: -0.02em; }
+.calm .c-done .bf-resume { font-size: 20px; }
+.calm .c-done .bf-resume p { margin: 0; }
+.calm .c-done .bf-resume button, .calm .c-done .bf-form button.bf-clear, :root[data-theme] .calm .c-done .bf-form button.bf-clear {
+  flex: none; min-height: 44px; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; cursor: pointer;
+  font: 600 17px/1.35 var(--font-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.calm .c-done .bf-provider { font-size: 22px; font-weight: 600; text-decoration-thickness: 2px; }
+.calm .c-done :focus-visible, :root[data-theme] .calm .c-done :focus-visible { outline-color: currentColor; }
+
+/* The rows that lead on from the edition: a small label on the left, where it goes on the right, a rule over each. */
+.calm .c-more { margin: 0; display: grid; border-bottom: var(--nb-rule); }
+.calm .c-more a, .calm .c-more button { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: 0; width: 100%; min-height: 0;
+  padding: 12px 0 15px; border: 0; border-top: var(--nb-rule); border-radius: 0; background: none; color: inherit; text-align: left; text-decoration: none;
+  font: 620 26px/1.16 var(--font-text); letter-spacing: -0.018em; cursor: pointer; }
+.calm .c-more span { flex: none; width: 190px; color: inherit; font: 470 17px/1.4 var(--font-text); letter-spacing: 0; text-transform: none; white-space: normal; }
+.calm .c-more a:hover, .calm .c-more button:hover { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.calm .c-rest { margin: 0 0 34px; }
+.calm .c-rest h2, .calm .c-pieces h2 { margin: 0 0 10px; color: inherit; font: 640 18px/1.4 var(--font-text); letter-spacing: 0; text-transform: none; }
+.calm .c-pieces { margin-top: 34px; }
+.calm .c-pieces ul { margin: 0; padding: 0; list-style: none; border-bottom: var(--nb-rule); }
+.calm .c-pieces li { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: 0; padding: 12px 0 15px; border-top: var(--nb-rule); }
+.calm .c-pieces li a { color: inherit; text-decoration: none; font: 620 26px/1.16 var(--font-text); letter-spacing: -0.018em; }
+.calm .c-pieces li a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.calm .c-pieces li span { flex: none; width: 190px; color: inherit; font: 470 17px/1.4 var(--font-text); letter-spacing: 0; text-transform: none; }
+.calm .c-foot { margin: 0; padding: 34px 0 0; border: 0; color: inherit; font-size: 16px; line-height: 1.42; display: block; }
+.calm .c-foot nav, .calm .c-foot .edition-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; font: inherit; letter-spacing: 0; text-transform: none; }
+.calm .c-foot p { margin: 14px 0; }
+.calm .c-foot a { display: inline-flex; align-items: center; min-height: 32px; color: inherit; font-weight: 600; white-space: nowrap;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.calm .c-mark { display: block; width: 100%; height: auto; margin: 40px 0 0; }
+
+/* Between the desk and the phone the photograph sits above the words. */
+@media (max-width: 1023px) {
+  .calm .c-nav { gap: 20px; }
+  .calm .c-story.s1, .calm .c-story.s2, .calm .c-story.s3 { display: block; min-height: 0; padding: 0; }
+  .calm .c-story .c-fig { height: 420px; margin: 0; }
+  .calm .s1 .c-body, .calm .s2 .c-body, .calm .s3 .c-body { display: flex; padding: 32px var(--gutter) 40px; }
+  .calm .s2 .c-mg, .calm .s2 .c-sit, .calm .s2 .c-vx { margin-top: 0; }
+  .calm .s2::after { content: none; }
+  .calm .s3 .c-cap, .calm .s3 .c-fig .credit { padding-left: 16px; }
+  .calm .c-mg { grid-template-columns: 130px minmax(0, 1fr); gap: 20px; }
+  .calm .c-done-in { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .calm .c-more span, .calm .c-pieces li span { width: 160px; }
+}
+
+/* An archived edition's date and way back, and the note when an industry has no story today: on the butter opening. */
+.calm nav.issue-links { padding: 0 var(--gutter) 12px; background: var(--butter); color: var(--ink); font: 600 17px/1.4 var(--font-text); gap: 0 28px; }
+.calm nav.issue-links span { flex: auto; font-weight: 470; }
+.calm nav.issue-links a, .calm .desk-note a { text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.calm .desk-note { margin: 0; padding: 0 var(--gutter) 28px; border-radius: 0; background: var(--butter); color: var(--ink); font-size: 20px; }
+.calm .desk-note a { font-weight: 600; }
+.calm .desk-stories article, .calm #today { scroll-margin-top: 24px; }
+.calm .c-done .bf-form input, .calm .c-done .bf-done, .calm .c-done .bf-error { scroll-margin-top: 24px; }

@@ -1,6 +1,10 @@
 // Check the reader's layout, including text runs that overflow a narrowing grid.
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+
+// The headline face's own widths (scripts/anton-widths.py), to find where a line's ink ends inside its text box.
+const ANTON = JSON.parse(readFileSync(new URL('../lib/anton-widths.json', import.meta.url), 'utf8'))
 
 const url = process.argv[2] || 'http://localhost:3100'
 const browser = process.env.CHROME_CDP_URL
@@ -114,11 +118,10 @@ async function checkCards(width) {
   }
 }
 
-// The desktop opener hides the industry picker until its cards have grown into the front page: scroll there first.
-async function toFrontPage(page) {
-  await page.evaluate(() => { const o = document.querySelector('.op'); if (o) scrollTo(0, o.getBoundingClientRect().top + scrollY + o.offsetHeight * 0.6) })
-  await page.waitForTimeout(250)
-}
+// The industry picker is in the header, on screen from the first paint, so a check can reach it before the page's
+// scripts have attached to it. The All stories button replaces its plain link only once they have (Edition.tsx, ready).
+// The retired opener hid the picker until the reader had scrolled, and the wait for that scroll used to cover this.
+const hydrated = (page) => page.locator('.calm-desktop .c-more button.c-feed').waitFor({ state: 'attached' })
 
 async function checkFront(width) {
   if (width <= 760) return checkCards(width)
@@ -130,7 +133,7 @@ async function checkFront(width) {
     assert.equal(await page.locator('.splash').isVisible(), false, 'splash hidden under automation')
     const first = await page.locator('.c-story h2').first().textContent()
     const lead = (await page.locator('.c-story .c-kicker').first().textContent()) || ''
-    await toFrontPage(page)
+    await hydrated(page)
     // Choose an industry the lead is not from, so the cut has to change on any day's edition (3 Dec 2026: the lead was a
     // music story, and choosing music rightly kept it).
     const [value, name] = /music/i.test(lead) ? ['gaming', /gaming/i] : ['music', /music/i]
@@ -183,7 +186,7 @@ async function checkRules(width) {
       return (text.split(' ').filter(Boolean).length > 2 || (text && e.scrollWidth > e.clientWidth + 1)) ? text : ''
     }).filter(Boolean), PILLS)
     assert.deepEqual(bad, [], width + 'px: buttons over two words or overflowing: ' + bad.join(' | '))
-    const empty = await page.evaluate(() => [...document.querySelectorAll('.k-pic, .k-thumb, .k-card-pic, .c-fig, .c-piece, .g-piece, .op-card')]
+    const empty = await page.evaluate(() => [...document.querySelectorAll('.k-pic, .k-thumb, .k-card-pic, .c-fig, .c-piece, .g-piece')]
       .filter((e) => e.offsetParent && !e.closest('[aria-hidden="true"]'))
       .filter((e) => { const img = e.querySelector('img'); return !img || (img.complete && img.naturalWidth === 0) })
       .map((e) => e.className + ' ' + (e.closest('a, button, article')?.textContent || '').trim().slice(0, 40)))
@@ -241,30 +244,67 @@ async function checkContrast(theme, width) {
   }
 }
 
-// The desktop opener: on every common laptop screen, each card's words sit inside the card, and before the scroll the
-// three cards start their words at the same distance from the left edge (2 Dec 2026: the top card was clipped and indented).
-async function checkOpener(width, height) {
+// The desktop opening poster and every headline set by the headline setter (components/Bill.tsx), on every common
+// laptop screen. It replaces the check of the scroll-driven opener's three picture cards, which the News Bill look
+// retired (Ruling, Krish, 2026-12-25: this venture takes the look he approved from pictures). The page's question runs
+// from one edge of the measure to the other on every line; no headline line anywhere runs past its measure or the
+// window, or sits on the line under it; the three story rows are there; and at 1440 by 900 the whole question and
+// Start reading are on the first screen.
+async function checkPoster(width, height) {
   const context = await browser.newContext({ viewport: { width, height } })
   const page = await context.newPage()
   try {
     await page.goto(url)
     await page.evaluate(() => document.fonts.ready)
-    // Every size checked here is one the live opener runs at, so it must switch on; a skipped check would pass silently.
-    await page.waitForSelector('.op.op-live', { timeout: 8000 })
-    const measure = () => page.$$eval('.op-card', (cards) => cards.map((c) => {
-      const k = c.getBoundingClientRect(), t = c.querySelector('.op-t').getBoundingClientRect()
-      return { top: t.top - k.top, bottom: k.bottom - t.bottom, left: Math.round(t.left - k.left) }
-    }))
-    for (const [state, y] of [['introduction', 0], ['front page', null]]) {
-      if (y === null) await toFrontPage(page)
-      await page.waitForTimeout(120)
-      const cards = await measure()
-      cards.forEach((c, i) => assert.ok(c.top >= 4 && c.bottom >= 4, `${width}x${height} ${state}: card ${i + 1} words run past the card (${Math.round(c.top)}px top, ${Math.round(c.bottom)}px bottom)`))
-      if (state === 'front page') {
-        const [pick, card] = await page.evaluate(() => [document.querySelector('.op-head .c-for').getBoundingClientRect().bottom, document.querySelector('.op-c2').getBoundingClientRect().top])
-        assert.ok(pick <= card, `${width}x${height}: the second card covers the industry picker (${Math.round(pick - card)}px)`)
+    await page.waitForSelector('.calm-desktop .c-open h1 .bill-l')
+    const where = `${width}x${height}`
+    const bills = await page.evaluate((face) => [...document.querySelectorAll('.calm-desktop .bill')].filter((b) => b.offsetParent).map((bill) => {
+      const box = bill.getBoundingClientRect()
+      const plain = (ch) => { const base = ch.normalize('NFD')[0]; return base && base.charCodeAt(0) < 128 ? base : ch }
+      return {
+        opening: !!bill.closest('.c-open h1'), left: box.left, right: box.right,
+        lines: [...bill.querySelectorAll('.bill-l')].map((line) => {
+          const range = document.createRange()
+          range.selectNodeContents(line)
+          // Inside its padding the line's own box is one capital tall, so two that touch are two lines of capitals that touch.
+          const r = range.getBoundingClientRect(), row = line.getBoundingClientRect(), size = parseFloat(getComputedStyle(line).fontSize)
+          const room = parseFloat(getComputedStyle(line).paddingTop)
+          const chars = [...line.textContent.toUpperCase()], first = chars[0], last = chars[chars.length - 1]
+          // The text box includes the blank each end letter carries; the ink is what a reader sees.
+          return { text: line.textContent, top: row.top + room, bottom: row.bottom - room, boxRight: r.right, family: getComputedStyle(line).fontFamily,
+            inkLeft: r.left + (face.lsb[first] ?? face.lsb[plain(first)] ?? 0) * size, inkRight: r.right - (face.rsb[last] ?? face.rsb[plain(last)] ?? 0) * size }
+        }),
       }
-      if (state === 'introduction') assert.equal(new Set(cards.map((c) => c.left)).size, 1, `${width}x${height}: the three cards' words start at different distances from the left`)
+    }), ANTON)
+    assert.ok(bills.some((b) => b.opening), where + ': the opening question is set by the headline setter')
+    for (const bill of bills) {
+      bill.lines.forEach((line, i) => {
+        assert.ok(line.inkRight <= bill.right + 2, `${where}: "${line.text}" runs ${Math.round(line.inkRight - bill.right)}px past its measure`)
+        assert.ok(line.inkLeft >= bill.left - 2, `${where}: "${line.text}" starts ${Math.round(bill.left - line.inkLeft)}px before its measure`)
+        assert.ok(line.boxRight <= width + 1, `${where}: "${line.text}" runs past the window`)
+        if (i) assert.ok(line.top >= bill.lines[i - 1].bottom + 2, `${where}: "${line.text}" sits on the line above it`)
+        if (bill.opening) {
+          assert.ok(Math.abs(line.inkRight - bill.right) <= 2, `${where}: "${line.text}" ends ${Math.round(bill.right - line.inkRight)}px short of the measure`)
+          assert.ok(Math.abs(line.inkLeft - bill.left) <= 2, `${where}: "${line.text}" starts ${Math.round(line.inkLeft - bill.left)}px inside the measure`)
+        }
+      })
+    }
+    // A headline line's letter slots reach well past its capitals; none may lie over a link beside it (at 1440 wide the
+    // question's first line once covered the header's links, so a click on Brain Food did nothing).
+    const covered = await page.evaluate(() => [...document.querySelectorAll('.calm-desktop :is(.c-nav > *, .c-home, .op-go, .op-ghost, .op-rows a, .c-story .prov a)')]
+      .filter((el) => el.offsetParent).map((el) => {
+        el.scrollIntoView({ block: 'center', behavior: 'instant' })
+        const r = el.getBoundingClientRect(), points = [[r.left + r.width / 2, r.top + 3], [r.left + r.width / 2, r.top + r.height / 2], [r.left + r.width / 2, r.bottom - 3]]
+        const off = points.find(([x, y]) => { const hit = document.elementFromPoint(x, y); return !hit || !(el.contains(hit) || hit.contains(el)) })
+        return off ? (el.textContent || el.getAttribute('aria-label') || el.className).trim().slice(0, 40) : ''
+      }).filter(Boolean))
+    assert.deepEqual(covered, [], where + ': links with something lying over them: ' + covered.join(' | '))
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
+    assert.equal(await page.locator('.calm-desktop .c-open .op-rows li a').count(), await page.locator('.calm-desktop .c-story').count(), where + ': a row for each of today\'s stories')
+    assert.ok(await page.locator('.calm-desktop .c-open .op-rows li a').count() > 0, where + ': the opening lists today\'s stories')
+    if (width === 1440 && height === 900) {
+      const [question, start] = await page.evaluate(() => ['.c-open h1', '.c-open .op-go'].map((sel) => document.querySelector('.calm-desktop ' + sel).getBoundingClientRect().bottom))
+      assert.ok(question <= height && start <= height, `${where}: the question (${Math.round(question)}px) and Start reading (${Math.round(start)}px) are on the first screen`)
     }
   } finally {
     await context.close()
@@ -320,7 +360,7 @@ async function checkCardTouch() {
 let failures = 0
 try {
   await checkCardTouch()
-  for (const [w, h] of [[1024, 640], [1280, 680], [1440, 760], [1440, 900], [1920, 1080]]) await checkOpener(w, h)
+  for (const [w, h] of [[1024, 640], [1280, 680], [1440, 760], [1440, 900], [1920, 1080]]) await checkPoster(w, h)
   for (const theme of ['light', 'dark']) for (const width of [390, 1280]) await checkContrast(theme, width)
   for (const width of [390, 1280]) await checkRules(width)
   for (const width of [390, 1280]) await checkFront(width)
@@ -364,7 +404,7 @@ try {
         await check('subscribe sheet')
         await page.keyboard.press('Escape')
       } else {
-        await toFrontPage(page)
+        await hydrated(page)
         for (const option of await page.locator('.c-for select option').evaluateAll((els) => els.map((el) => el.value))) {
           await page.locator('.c-for select').selectOption(option)
           await check('for ' + option)

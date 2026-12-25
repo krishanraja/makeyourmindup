@@ -5,6 +5,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import raw from '../content/edition-snapshot.json'
 import { bigMoves, parseSnapshot, trends } from '../lib/hub'
+import { changeList } from '../lib/change-list'
 
 const move = { id: 'radar-41', trend: 'big_tech', date: '2026-12-16', source: 'openai.com', url: 'https://openai.com/index/business-pricing',
   headline: 'New pricing for ChatGPT Business', dek: 'Seats now cost less for teams of more than 150.', why: "From openai.com's own page, published 2026-12-16.", coverage: 1 }
@@ -37,4 +38,16 @@ test('official headlines stay linked without cut-off or repeated page extracts',
   const stories = bigMoves({ trends: trends([{ ...lane, items: rows }]) })!.items
   assert.deepEqual(stories.map(s => s.url), rows.map(r => r.url))
   assert.deepEqual(stories.map(s => s.dek), ['', '', move.dek])
+})
+
+test('a change list is set out item by item, keeping every word in order', () => {
+  const words = (groups: ReturnType<typeof changeList>) => groups.flatMap(g => [g.label, ...g.lines]).filter(Boolean).join(' ')
+  const list = 'New: Get Team Standard | Get Team Premium | Eligible organizations can get started online today.'
+  assert.deepEqual(changeList(list), [{ label: 'New:', lines: ['Get Team Standard', 'Get Team Premium', 'Eligible organizations can get started online today.'] }])
+  assert.equal(words(changeList(list)), list.replaceAll(' | ', ' '))
+  const both = 'New: Tool X | Tool Z Removed: Tool Y ...'
+  assert.deepEqual(changeList(both), [{ label: 'New:', lines: ['Tool X', 'Tool Z'] }, { label: 'Removed:', lines: ['Tool Y ...'] }])
+  assert.equal(words(changeList(both)), both.replaceAll(' | ', ' '))
+  assert.deepEqual(changeList(move.dek), [{ label: '', lines: [move.dek] }])
+  assert.deepEqual(changeList(''), [])
 })
