@@ -1,4 +1,4 @@
-Anton
+Anton (Anton-Regular.ttf, and Anton-Regular.woff2, the same face cut down to Latin for the web)
 Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
 This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
 https://scripts.sil.org/OFL
@@ -17,6 +17,11 @@ Fraunces
 Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
 This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
 https://scripts.sil.org/OFL
+
+Epunda Slab (EpundaSlab-Latin.woff2, EpundaSlab-LatinExt.woff2)
+Copyright 2023 The Epunda Slab Project Authors (https://github.com/typofactur/epundaslab.git)
+This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+http://scripts.sil.org/OFL
 
 Schibsted Grotesk
 Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import { CONFIG, SITE } from '@/lib/content'
 import './globals.css'
+import '@/components/edition/bill.css'
 
 const fraunces = localFont({ src: [
   { path: './fonts/Fraunces-Upright-Variable.woff2', style: 'normal', weight: '100 900' },
@@ -12,6 +13,20 @@ const mono = localFont({ src: [
 ], variable: '--font-mono', display: 'swap', adjustFontFallback: false })
 const sans = localFont({ src: './fonts/SchibstedGrotesk.woff2', weight: '400 900', variable: '--font-sans', display: 'swap' })
 const anton = localFont({ src: './fonts/Anton-Regular.ttf', preload: false, weight: '400', variable: '--font-anton', display: 'swap' })
+// The News Bill look (the ruling of 25 December 2026, quoted in app/globals.css; this file is on the kill list run).
+// Two families carry the whole site: Anton for every headline and Epunda Slab for everything else, both open-licence
+// files kept in app/fonts with their licences (LICENSE.txt). The stacks that use them are --font-head and --font-text
+// in globals.css.
+const bill = localFont({ src: './fonts/Anton-Regular.woff2', weight: '400', variable: '--font-bill', display: 'swap', adjustFontFallback: false })
+const slab = localFont({
+  src: './fonts/EpundaSlab-Latin.woff2', weight: '300 900', variable: '--font-slab', display: 'swap', adjustFontFallback: false,
+  declarations: [{ prop: 'unicode-range', value: 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD' }],
+})
+// Names and words from outside western Europe: fetched only by a page that holds such a letter.
+const slabExt = localFont({
+  src: './fonts/EpundaSlab-LatinExt.woff2', weight: '300 900', variable: '--font-slab-ext', display: 'swap', preload: false, adjustFontFallback: false,
+  declarations: [{ prop: 'unicode-range', value: 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF' }],
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL(CONFIG.siteUrl),
@@ -71,7 +86,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" suppressHydrationWarning className={`${anton.variable} ${sans.variable} ${fraunces.variable} ${mono.variable}`}>
+    <html lang="en-GB" suppressHydrationWarning className={`${bill.variable} ${slab.variable} ${slabExt.variable} ${anton.variable} ${sans.variable} ${fraunces.variable} ${mono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "if(matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('motion')" }} />
         <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('mymu-theme');if(/^(light|dark)$/.test(t||'')==0)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}" }} />

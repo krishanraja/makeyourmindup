@@ -1,0 +1,50 @@
+/* The News Bill look's shared parts (Ruling, Krish, 2026-12-25: this venture takes the look he approved from pictures):
+   the sheets of flat colour a page is made of, the headline setter's lines, and the one button and one link every
+   sheet uses. Loaded once by app/layout.tsx, so every page has them. */
+
+/* A sheet runs the full width of the window. Its words keep to the measure: at most 1600px, with a gutter either side. */
+:root { --gutter: max(var(--pad), calc(50vw - 800px)); }
+.paper { background: var(--nb-paper); color: var(--ink); padding-inline: var(--gutter); --btn-bg: var(--ink); --btn-fg: var(--butter); }
+.paper-butter { --nb-paper: var(--butter); }
+.paper-coral { --nb-paper: var(--coral); }
+.paper-lilac { --nb-paper: var(--lilac); }
+.paper-mint { --nb-paper: var(--mint); }
+.paper-cream { --nb-paper: var(--cream); }
+/* The colour sheets are the same in light and dark. A cream sheet is the page itself, so in dark it turns to ink with
+   cream type and cream rules (Krish, 2 Dec 2026: "I want light mode and dark mode"). */
+.paper-page { background: var(--th-bg); color: var(--th-fg); padding-inline: var(--gutter); --btn-bg: var(--th-accent); --btn-fg: var(--th-on-accent); }
+
+/* A headline set line by line to the full measure (components/Bill.tsx, lib/bill.ts). Each line carries its own width
+   in em (--w) and the blank on its first letter's left (--l); the font size that makes it fill the measure follows from
+   the width of .bill itself, so it is right at every window size with no script. --bill-max holds the tallest a line may
+   get and --bill-gap the space between lines, both as shares of the measure. */
+.bill { display: grid; grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
+/* A line's box is one capital tall (line-height 0.86 is the face's capital height), so lines stack by their capitals.
+   The browser, though, treats the whole letter slot as the line when it works out what a click lands on, and that
+   slot reaches a third of the type size above and below the capitals: at these sizes, far enough to lie over the
+   header's links above a headline or a source link under it. So each line is clipped to its capitals plus --bill-room,
+   the room an accent or a comma's tail needs, and the padding that makes that room is taken back in the margin. */
+.bill-l { --bill-room: 0.27em; display: block; white-space: nowrap; font-family: var(--font-head); font-weight: 400; font-kerning: normal; letter-spacing: 0; word-spacing: normal;
+  text-transform: uppercase; line-height: 0.86; overflow: hidden; padding-block: var(--bill-room); margin-block: calc(var(--bill-room) * -1);
+  /* Browsers from before container units size by the window instead: a little uneven, still whole. */
+  font-size: calc(var(--bill-vw, 88) * 1vw / var(--w));
+  font-size: min(calc(99.9cqi / var(--w)), calc(var(--bill-max) * 1cqi));
+  margin-left: calc(var(--l) * -1em); }
+.bill-l + .bill-l { margin-top: calc(var(--bill-gap) * 1vw - var(--bill-room)); margin-top: calc(var(--bill-gap) * 1cqi - var(--bill-room)); }
+
+/* The one button: a square block of ink with butter words. On a dark page it turns to butter with ink words. */
+.nb-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 17px 30px; border: 0; border-radius: 0;
+  background: var(--btn-bg, var(--ink)); color: var(--btn-fg, var(--butter)); font: 800 21px/1 var(--font-text); letter-spacing: 0;
+  text-decoration: none; white-space: nowrap; cursor: pointer; }
+.nb-btn:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+/* The one link: the words themselves, underlined. */
+.nb-link { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.nb-link:hover { text-decoration-thickness: 3px; }
+
+/* A ruled list of rows: a small label on the left, the words on the right, a 3px rule over each and under the last. */
+.nb-rows { margin: 0; padding: 0; list-style: none; border-bottom: var(--nb-rule); }
+.nb-rows > li { border-top: var(--nb-rule); }
+
+@media (max-width: 760px) {
+  .nb-btn { padding: 15px 24px; font-size: 18px; }
+}

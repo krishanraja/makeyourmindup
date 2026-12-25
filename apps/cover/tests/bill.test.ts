@@ -1,0 +1,75 @@
+// The headline setter (lib/bill.ts): every daily headline is broken into lines that each run the full measure. It must
+// never lose or reorder a word, never set a line wider than its measure, and give the approved breaks for the page's
+// own question at both widths.
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import widths from '../lib/anton-widths.json'
+import { BILL, billLines, CAP, lineWidth } from '../lib/bill'
+
+const QUESTION = 'Who gets paid when AI makes the work?'
+// The longest headline the site accepts, as the reader check writes it (scripts/check-reader.mjs, filler).
+const WORDS = 'the soundtrack licensing department at an independent broadcaster renegotiates international redistribution '
+const LONGEST = WORDS.repeat(3).slice(0, 109).trimEnd() + 'n'
+const HEADLINES = [
+  QUESTION,
+  'Booking a hotel by text now means reading a chat window like a contract',
+  'A Reiki master wrote a UK number two, and it’s both AI and human',
+  'Game developers quietly use AI, says Gears of War creator',
+  'Tidal purges AI tracks',
+  'Élysée’s £4.5bn “sovereign” AI fund, explained: who pays?',
+  LONGEST,
+]
+const texts = (headline: string, set = BILL.story) => billLines(headline, set).map(l => l.text)
+
+test('every word survives, in order, with nothing added', () => {
+  for (const set of Object.values(BILL)) for (const h of HEADLINES) assert.equal(texts(h, set).join(' '), h)
+})
+
+test('no line is wider than its measure, and no capital taller than its limit', () => {
+  for (const set of Object.values(BILL)) for (const h of HEADLINES) for (const line of billLines(h, set)) {
+    // The page sizes a line at min(measure / width, limit); its ink is then at most the measure.
+    const size = Math.min(set.width / line.w, set.maxCap / CAP)
+    assert.ok(size * line.w <= set.width + 1e-6, h + ': "' + line.text + '" overruns')
+    assert.ok(size * CAP <= set.maxCap + 1e-6)
+    assert.ok(line.w > 0 && line.l >= 0 && line.l < 0.2)
+  }
+})
+
+test('the page’s question breaks as approved: two lines on a desk, four on a phone', () => {
+  assert.deepEqual(texts(QUESTION, BILL.opening), ['Who gets paid when', 'AI makes the work?'])
+  assert.deepEqual(texts(QUESTION, BILL.openingPhone), ['Who gets', 'paid when', 'AI makes', 'the work?'])
+})
+
+test('the pictured story headlines break as pictured', () => {
+  assert.deepEqual(texts(HEADLINES[1], BILL.story), ['Booking a hotel', 'by text now means', 'reading a chat window', 'like a contract'])
+  assert.deepEqual(texts(HEADLINES[3], BILL.story), ['Game developers', 'quietly use AI, says', 'Gears of War creator'])
+  assert.deepEqual(texts(HEADLINES[1], BILL.storyPhone), ['Booking a hotel', 'by text now means', 'reading a chat window', 'like a contract'])
+})
+
+test('the longest headline the site accepts fits its place in at most six lines', () => {
+  assert.equal(LONGEST.length, 110)
+  for (const set of [BILL.story, BILL.storyWide, BILL.storyPhone]) {
+    const lines = billLines(LONGEST, set)
+    assert.ok(lines.length <= 6)
+    const height = lines.reduce((sum, l) => sum + Math.min((CAP * set.width) / l.w, set.maxCap), 0) + set.gap * (lines.length - 1)
+    assert.ok(height <= set.target * 1.6, 'a long headline stays near the height its place wants: ' + Math.round(height))
+    // Still readable: no line of a long headline falls under a quarter of the tallest capital allowed.
+    for (const l of lines) assert.ok((CAP * set.width) / l.w >= set.maxCap * 0.25, '"' + l.text + '" is set too small')
+  }
+})
+
+test('one word, no words, accents and unknown characters never throw', () => {
+  assert.deepEqual(texts('Sora'), ['Sora'])
+  assert.deepEqual(billLines('   ', BILL.story), [])
+  assert.equal(texts('Señor Łukasz ships 日本 today').join(' '), 'Señor Łukasz ships 日本 today')
+  assert.ok(lineWidth('Ünïcödé') > 0)
+})
+
+test('a line is measured in capitals, with the face’s own kerning, to its ink', () => {
+  const a = widths.advance as Record<string, number>
+  assert.equal(lineWidth('av'), lineWidth('AV'))
+  const ink = a.A + a.V + (widths.kern as Record<string, number>).AV - (widths.lsb as Record<string, number>).A - (widths.rsb as Record<string, number>).V
+  assert.ok(Math.abs(lineWidth('AV') - ink) < 1e-9)
+  // The sharp s becomes SS in capitals, as the browser sets it.
+  assert.ok(Math.abs(lineWidth('ß') - lineWidth('SS')) < 1e-9)
+})
