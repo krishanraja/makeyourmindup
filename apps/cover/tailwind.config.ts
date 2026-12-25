@@ -1,7 +1,7 @@
 import type { Config } from 'tailwindcss'
 
-// Every colour has one job. mint is the brand and every primary action.
-// coral, butter and lilac each belong to one subchannel and nothing else.
+// The colours are the sheets a page is made of, taken in turn; none belongs to one series (app/globals.css).
+// Every family is the one text face: headlines take the headline face through the .display class and components/Bill.tsx.
 const config: Config = {
   content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './lib/**/*.{ts,tsx}'],
   theme: {
@@ -15,9 +15,9 @@ const config: Config = {
         lilac: '#B7A6FF',
       },
       fontFamily: {
-        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
-        serif: ['var(--font-fraunces)', 'Georgia', 'serif'],
+        sans: ['var(--font-slab)', 'var(--font-slab-ext)', 'Rockwell', 'Georgia', 'serif'],
+        mono: ['var(--font-slab)', 'var(--font-slab-ext)', 'Rockwell', 'Georgia', 'serif'],
+        serif: ['var(--font-slab)', 'var(--font-slab-ext)', 'Rockwell', 'Georgia', 'serif'],
       },
       maxWidth: { page: '1400px' },
       keyframes: {

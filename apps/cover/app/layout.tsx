@@ -4,15 +4,6 @@ import { CONFIG, SITE } from '@/lib/content'
 import './globals.css'
 import '@/components/edition/bill.css'
 
-const fraunces = localFont({ src: [
-  { path: './fonts/Fraunces-Upright-Variable.woff2', style: 'normal', weight: '100 900' },
-], variable: '--font-fraunces', display: 'swap', adjustFontFallback: false })
-const mono = localFont({ src: [
-  { path: './fonts/DMMono-Regular.woff2', weight: '400' },
-  { path: './fonts/DMMono-Medium.woff2', weight: '500' },
-], variable: '--font-mono', display: 'swap', adjustFontFallback: false })
-const sans = localFont({ src: './fonts/SchibstedGrotesk.woff2', weight: '400 900', variable: '--font-sans', display: 'swap' })
-const anton = localFont({ src: './fonts/Anton-Regular.ttf', preload: false, weight: '400', variable: '--font-anton', display: 'swap' })
 // The News Bill look (the ruling of 25 December 2026, quoted in app/globals.css; this file is on the kill list run).
 // Two families carry the whole site: Anton for every headline and Epunda Slab for everything else, both open-licence
 // files kept in app/fonts with their licences (LICENSE.txt). The stacks that use them are --font-head and --font-text
@@ -87,7 +78,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" suppressHydrationWarning className={`${bill.variable} ${slab.variable} ${slabExt.variable} ${anton.variable} ${sans.variable} ${fraunces.variable} ${mono.variable}`}>
+    <html lang="en-GB" suppressHydrationWarning className={`${bill.variable} ${slab.variable} ${slabExt.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "if(matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('motion')" }} />
         <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('mymu-theme');if(/^(light|dark)$/.test(t||'')==0)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}" }} />
