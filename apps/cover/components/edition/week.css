@@ -38,7 +38,7 @@
 
 /* On an industry page, the one entry above the stories. */
 .wk-page { margin: 28px 0 8px; }
-.wk-page .wk-h { font-family: var(--font-text); font-size: 27px; font-weight: 620; line-height: 1.2; letter-spacing: -0.02em; }
+/* Its name is set like every other part of the page (discovery.css). */
 .wk-page .wk-grid { margin-top: 14px; }
 /* Section pages cap every paragraph's measure; a row sets its own. */
 .wk .wk-ind, .wk .wk-chg, .wk .wk-you, .wk .wk-src { max-width: none; }

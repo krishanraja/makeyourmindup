@@ -46,7 +46,7 @@ The page revalidates every 900 seconds. The Edition posts JSON and the direct fo
 
 ## Finding and citing an edition
 
-The archive at `/editions` reads the hub's `?archive=1` list. The six desks link stories from the latest 14 published editions to `/edition/YYYY-MM-DD#story-id`. A dated page accepts only a validated snapshot for that date. Today's data refreshes after 15 minutes and historical data after an hour. The Creative 24 methodology and constituents live at `/creative-24`.
+The pages beside the Edition (the six industries, `/editions`, `/creative-24`, `/why` and the page for a missing edition) share `components/edition/SectionPage.tsx` and `discovery.css`: a band of one sheet colour with the mark, Brain Food and the title in the headline face (butter, or the `paper` the page asks for), then the page's own paper with stories, days and prices as ruled rows. The reading view that All stories opens is styled at the foot of `edition.css`. The archive at `/editions` reads the hub's `?archive=1` list. The six desks link stories from the latest 14 published editions to `/edition/YYYY-MM-DD#story-id`. A dated page accepts only a validated snapshot for that date. Today's data refreshes after 15 minutes and historical data after an hour. The Creative 24 methodology and constituents live at `/creative-24`.
 
 The Edition has its own RSS feed at `/edition/feed.xml`. The Substack feed continues to carry the publication's longer pieces. Crawlers can follow `/sitemap.xml`, `/news-sitemap.xml`, `/llms.txt` and `/llms-full.txt`. News entries use the issue's original publication day, which remains stable when prices are refreshed.
 

@@ -63,7 +63,7 @@ export function Source({ n, snapshot }: { n: Item; snapshot: Snapshot }) {
         ))}
       {n.tickers.some((k) => snapshot.ticker.stocks[k]) && <br />}
       <a href={n.url} target="_blank" rel="noopener">
-        {n.source} ↗
+        {n.source}
       </a>{' '}
       · <time dateTime={n.date}>{dateOf(n.date)}</time>
     </p>

@@ -1,23 +1,20 @@
-/* The manifesto page. On a wide screen the title holds the left of the page's column while the text runs beside it;
-   on a phone they stack. Mint labels, plain paragraphs and the three things you get as cards. */
-.section-page:has(.mf) .section-body h1 { margin: 0; font: 700 clamp(40px, 4.4vw, 62px)/1.02 var(--font-fraunces), Georgia, serif;
-  font-variation-settings: 'opsz' 144; letter-spacing: -0.035em; text-transform: none; max-width: none; }
+/* Why us, in the News Bill look (Ruling, Krish, 2026-12-25: this venture takes the look he approved from pictures):
+   the title on the coral band, then plain paragraphs under headings in the text face, the three things you get as
+   ruled rows, and one square button with one underlined link. */
+.mf { max-width: 46rem; }
+.mf .mf-lede { margin: 0; max-width: none; font-size: clamp(1.4375rem, 2.6vw, 2.125rem); line-height: 1.22; letter-spacing: -0.018em; text-wrap: pretty; }
 .mf-name { display: inline-block; max-width: 100%; vertical-align: top; }
-.mf { max-width: 680px; }
-@media (min-width: 1024px) {
-  .section-page .section-body:has(.mf) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(48px, 6vw, 96px); align-items: start; }
-  .section-page:has(.mf) .section-body h1 { position: sticky; top: 108px; }
-  .section-page .mf .mf-lede { margin-top: 0; }
+.sp-rest .mf h2 { margin: 2.75rem 0 0; font: 620 1.6875rem/1.2 var(--font-text); letter-spacing: -0.02em; text-transform: none; }
+.mf p { margin: 0.6rem 0 0; font-size: 1.3125rem; line-height: 1.42; max-width: none; }
+.mf ul { margin: 0.9rem 0 0; padding: 0; list-style: none; border-bottom: var(--nb-rule); }
+.mf li { padding: 14px 0 18px; border-top: var(--nb-rule); font-size: 1.1875rem; line-height: 1.42; }
+.mf li b { display: block; margin-bottom: 2px; font: 640 1.375rem/1.2 var(--font-text); letter-spacing: -0.018em; }
+.mf-row { margin-top: 2.75rem; display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; }
+.sp-rest .mf-go { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 17px 30px; background: var(--btn-bg); color: var(--btn-fg);
+  font: 800 1.3125rem/1 var(--font-text); text-decoration: none; white-space: nowrap; }
+.sp-rest .mf-go:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.mf-ghost { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 1.25rem; white-space: nowrap; }
+@media (max-width: 760px) {
+  .mf p { font-size: 1.125rem; }
+  .sp-rest .mf-go { padding: 15px 24px; font-size: 1.125rem; }
 }
-.mf .mf-lede { margin-top: 28px; font: 380 clamp(21px, 2.4vw, 27px)/1.4 var(--font-fraunces), serif; color: var(--th-fg); }
-.mf h2 { margin: 52px 0 0; font: 500 12px/1.2 var(--font-mono), monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--th-accent-text); }
-.mf p { margin-top: 14px; font-size: 19px; line-height: 1.62; color: var(--th-soft); max-width: 62ch; }
-.mf p b { color: var(--th-fg); font-weight: 500; }
-.mf ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
-.mf li { padding: 18px 22px; border-radius: 16px; background: var(--th-raised); font-size: 17px; line-height: 1.5; color: var(--th-soft); }
-.mf li b { display: block; margin-bottom: 4px; font: 450 21px/1.25 var(--font-fraunces), serif; color: var(--th-fg); }
-.mf-row { margin-top: 48px; display: flex; gap: 12px; flex-wrap: wrap; }
-.mf-go, .mf-ghost { display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border-radius: 999px; font: 600 16px/1 var(--font-sans), sans-serif;
-  text-decoration: none !important; white-space: nowrap; }
-.mf-go { background: var(--mint); color: #0c1512 !important; }
-.mf-ghost { color: var(--th-fg) !important; box-shadow: inset 0 0 0 1px var(--th-line-2); }

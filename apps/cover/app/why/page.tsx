@@ -16,7 +16,7 @@ export const revalidate = 900
 
 export default async function Page() {
   const until = await sendingUntil()
-  return <SectionPage title={<>Why <span className="mf-name">make<wbr />your<wbr />mind<wbr />up</span> exists</>} crumb={{ name: 'Why us', path: '/why' }}>
+  return <SectionPage paper="coral" title={<>Why <span className="mf-name">make<wbr />your<wbr />mind<wbr />up</span> exists</>} crumb={{ name: 'Why us', path: '/why' }}>
     <div className="mf">
       <p className="mf-lede">AI is changing how creative work gets made and paid for: who gets paid, what it costs, who wins the market. Most coverage either sells you the tools or warns you off them. We&apos;d rather show you how the money moves and let you decide.</p>
 

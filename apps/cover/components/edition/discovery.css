@@ -1,92 +1,109 @@
-.section-page { min-height: 100svh; }
-.section-page .section-body { padding-top: clamp(2rem, 5vw, 5rem); padding-bottom: 4rem; overflow-wrap: anywhere; }
-.section-body h1, .section-body h2, .desk-stories h3 {
-  font-family: var(--serif);
-  line-height: 1.08;
-  font-weight: 480;
-  text-wrap: balance;
-}
-.section-body h1 { font-size: clamp(2.6rem, 7vw, 6.2rem); letter-spacing: -.045em; }
-.section-body h2 { font-size: clamp(1.65rem, 3vw, 2.75rem); margin: 2rem 0 1rem; }
-.section-body p { max-width: 68ch; }
-.section-dek { margin-top: 1rem; font-size: clamp(1.15rem, 2.2vw, 1.7rem); }
-.desk-columns { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(2rem, 6vw, 6rem); }
-.desk-stories article, .archive-month, .market-data, .section-page footer { border-top: 1px solid var(--rule); }
-.desk-stories article { padding: 1.3rem 0; max-width: 75ch; scroll-margin-top: 1rem; }
-.desk-stories h3 { font-size: clamp(1.5rem, 2.8vw, 2.6rem); margin: .4rem 0; }
-.desk-stories p { margin: .5rem 0; }
-.desk-source, .edition-links, .market-date { font: .8rem/1.6 var(--mono); }
-.edition-links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: .8rem 0; }
-.edition-links a, .desk-source, .archive-month a { text-decoration: underline; text-underline-offset: .2em; }
-.section-page footer { padding-top: 1rem; padding-bottom: 2rem; }
-.desk-stories h3 a:hover, .lead h1 a:hover, .thing h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
-.archive-month, .method { margin-top: 2rem; }
-.archive-month li { padding: .3rem 0; }
-.method p + p { margin: .7rem 0 1.5rem; }
-.market-data { max-width: 60rem; }
-.market-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; padding: 1rem 0; }
-.market-summary strong { display: block; font: 2rem/1.2 var(--mono); }
-.market-summary p, .market-data td { font-family: var(--mono); }
-.market-date { color: var(--muted); }
-.market-data .up { color: var(--up); }
-.market-data .down { color: var(--down); }
-.market-data table { width: 100%; margin: .8rem 0 1rem; border-collapse: collapse; }
-.market-data th, .market-data td { text-align: right; border-top: 1px solid var(--rule); padding: .65rem .2rem; font-size: .9rem; }
-.market-data th:first-child { text-align: left; }
-.market-data small { display: block; color: var(--muted); font: .75rem/1.4 var(--mono); }
-.market-data th[scope=row] { overflow-wrap: anywhere; }
-@media (max-width: 800px) {
-  .desk-columns { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
-  .market-data th, .market-data td { font-size: .78rem; }
-}
-
-/* Section pages on ink, under the same quiet bar as the phone edition (1 Dec 2026) */
+/* The pages beside the edition (SectionPage.tsx): the six industries, the archive, share prices, Why us, and the page
+   shown when an edition is missing, in the News Bill look (Ruling, Krish, 2026-12-25: this venture takes the look he
+   approved from pictures). A band of one sheet colour holds the mark, Brain Food and the title in the headline face;
+   under it the page's own paper, cream that turns to ink in dark, carries everything as ruled rows. Text sizes are in
+   rem, so a reader's own text size is kept. */
+.section-page { min-height: 100svh; display: flex; flex-direction: column; font: 470 1.1875rem/1.42 var(--font-text); font-variant-numeric: lining-nums; word-spacing: -0.05em; }
 .section-page.evening { background: var(--th-bg); color: var(--th-fg); }
-.sp-head { position: sticky; top: 0; z-index: 20; background: var(--th-bar); -webkit-backdrop-filter: saturate(140%) blur(18px);
-  backdrop-filter: saturate(140%) blur(18px); border-bottom: 1px solid var(--th-line); }
-/* The bar shares the page's column, so the wordmark lines up with the heading under it. */
-.sp-bar { max-width: calc(var(--wrap) + 2 * var(--gut)); margin: 0 auto; height: 60px; padding: 0 var(--gut); display: flex; align-items: center; justify-content: space-between; }
-.sp-home { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none !important; color: var(--th-fg);
-  font: 450 17px/1 var(--font-fraunces), serif; }
-.sp-back { width: 16px; height: 16px; opacity: 0.7; }
-.sp-word { width: min(178px, 45vw); height: auto; display: block; }
-.sp-sub { gap: 8px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px; display: inline-flex; align-items: center; background: #7ef0c0; color: #0c1512 !important;
-  font: 600 15px/1 var(--font-sans), sans-serif; text-decoration: none !important; }
-.section-page .section-body h1 { font-weight: 700; font-variation-settings: 'opsz' 144; letter-spacing: -0.035em; }
-.section-page .section-body h2:not(.mf *) { font-weight: 700; font-variation-settings: 'opsz' 144; letter-spacing: -0.025em; }
-.section-page .market-date, .section-page .market-data small { color: var(--th-faint); }
-.section-empty { margin-top: 1.5rem; padding: 1.25rem 1.4rem; border-radius: 14px; background: var(--th-raised); color: var(--th-soft); max-width: 60ch; }
-.section-empty a { color: var(--th-accent-text); text-decoration: underline; text-underline-offset: 3px; }
+/* Flat colour only: the old page's grain is gone. */
+.edition-page.section-page::before { content: none; }
+.section-page b, .section-page strong { font-weight: 640; }
 
+/* The band: the mark on the left, Brain Food on the right, then the title. It scrolls away with the page. */
+.sp-bar { display: flex; align-items: center; justify-content: space-between; gap: 26px; min-height: 84px; }
+.sp-home { flex: 0 1 305px; min-width: 0; min-height: 44px; display: inline-flex; align-items: center; }
+.sp-word { display: block; width: 100%; height: auto; }
+.sp-sub { flex: none; display: inline-flex; align-items: center; min-height: 44px; font-size: 19px; white-space: nowrap; }
+.section-page .section-body { flex: 1; display: flex; flex-direction: column; padding: 0; overflow-wrap: anywhere; }
+.sp-title { padding-top: 12px; padding-bottom: 44px; }
+.sp-title h1 { margin: 0; font: 400 clamp(3.25rem, 9vw, 8rem)/0.95 var(--font-head); letter-spacing: 0; text-transform: uppercase; text-wrap: balance; }
+.sp-rest { flex: 1; padding-top: 40px; padding-bottom: 64px; }
+.sp-rest > :first-child, .sp-rest > .tally-beacon + * { margin-top: 0; }
+
+/* A part of a page: its name in the headline face. */
+.sp-rest h2 { margin: 3.25rem 0 1.1rem; font: 400 3.25rem/1 var(--font-head); letter-spacing: 0; text-transform: uppercase; text-wrap: balance; }
+.sp-rest > section:first-child > h2:first-child { margin-top: 0; }
+.sp-rest p { max-width: 62ch; }
+.sp-rest a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.section-dek { margin: 0; max-width: 34em; font-size: clamp(1.4375rem, 2.6vw, 2.125rem); line-height: 1.22; letter-spacing: -0.018em; text-wrap: pretty; }
+.section-page .sc, .desk-stories time.sc { font: inherit; letter-spacing: 0; text-transform: none; }
+
+/* Stories as ruled rows: the day on the left, the story on the right. */
+.desk-stories { border-bottom: var(--nb-rule); }
+.desk-stories article { display: grid; grid-template-columns: 210px minmax(0, 1fr); column-gap: 40px; padding: 18px 0 24px; border-top: var(--nb-rule); scroll-margin-top: 1rem; }
+.desk-stories article > * { grid-column: 2; }
+.desk-stories article > time.sc { grid-column: 1; grid-row: 1 / span 8; font-size: 1.0625rem; line-height: 1.45; }
+.desk-stories h3 { margin: 0; font: 640 1.625rem/1.16 var(--font-text); letter-spacing: -0.018em; text-wrap: pretty; }
+.desk-stories h3 a, .archive-days .a-day, .archive-days ul a { text-decoration: none; }
+.desk-stories h3 a:hover, .archive-days .a-day:hover, .archive-days ul a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.desk-stories p { margin: 0.5rem 0 0; max-width: 62ch; }
+.desk-stories article .c-why b { font-weight: inherit; }
+.desk-stories article .c-sit { margin: 0.9rem 0 0; }
+.desk-stories article .c-sit-k { display: block; font-size: 1rem; }
+.desk-stories article .c-q { margin: 0.2rem 0 0; font: 620 1.4375rem/1.16 var(--font-text); letter-spacing: -0.02em; }
+.desk-stories .desk-prov { font-size: 1rem; }
+.desk-source, .edition-links a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.edition-links { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; margin: 0; font-size: 1rem; line-height: 1.5; }
+.edition-links a { display: inline-flex; align-items: center; min-height: 2rem; }
+.section-page footer { padding-top: 14px; padding-bottom: 32px; }
+.section-page footer .edition-links { padding-top: 14px; border-top: var(--nb-rule); }
+/* When a page has nothing to show, it says so between two rules. */
+.section-empty { margin: 1.5rem 0 0; padding: 14px 0 16px; border-block: var(--nb-rule); max-width: 60ch; }
+
+/* The archive: a month's name, then each day as a ruled row with the stories it led on. */
+.archive-month { margin: 0; }
+.archive-days { margin: 0; padding: 0; list-style: none; border-bottom: var(--nb-rule); }
+.archive-days > li { display: grid; grid-template-columns: 290px minmax(0, 1fr); column-gap: 40px; padding: 14px 0 20px; border-top: var(--nb-rule); }
+.archive-days time { grid-column: 1; grid-row: 1 / span 2; font-size: 1.0625rem; line-height: 1.45; }
+.archive-days time a { font-weight: 600; }
+.archive-days .a-day { grid-column: 2; font: 640 1.625rem/1.16 var(--font-text); letter-spacing: -0.018em; text-wrap: pretty; }
+.archive-days ul { grid-column: 2; margin: 0.6rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.35rem; font-size: 1.0625rem; }
+
+/* Share prices: how the average works in plain paragraphs, then a ruled table with figures that line up. Up and down
+   are said in words and by the sign; the colour only repeats it. */
+.section-page .method { display: block; margin: 2.6rem 0 0; padding: 0; border: 0; color: inherit; font: inherit; }
+.section-page .method p { margin: 0; color: inherit; font: inherit; }
+.sp-rest .method h2 { margin: 0 0 0.6rem; font: 620 1.6875rem/1.2 var(--font-text); letter-spacing: -0.02em; text-transform: none; }
+.section-page .method p + p { margin-top: 0.7rem; }
+.market-data { max-width: 66rem; margin-top: 2.6rem; border-top: var(--nb-rule); font-variant-numeric: lining-nums tabular-nums; }
+.market-summary { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 1rem 2.5rem; padding: 1rem 0 0.4rem; }
+.market-summary strong { display: block; font: 620 2.125rem/1.12 var(--font-text); letter-spacing: -0.024em; }
+.market-summary p { margin: 0; }
+.market-date { margin: 0; font-size: 1rem; }
+.market-data .up { color: var(--th-up); }
+.market-data .down { color: var(--th-down); }
+.market-data table { width: 100%; margin: 1rem 0 0; border-collapse: collapse; border-bottom: var(--nb-rule); }
+.market-data th, .market-data td { text-align: right; border-top: var(--nb-rule); padding: 0.6rem 0.2rem 0.7rem; font-size: 1.0625rem; font-weight: 470; vertical-align: top; }
+.market-data thead th, .market-data th[scope=row] { font-weight: 640; }
+.market-data th:first-child { text-align: left; padding-left: 0; }
+.market-data td:last-child, .market-data th:last-child { padding-right: 0; }
+.market-data small { display: block; font-size: 1rem; font-weight: 470; }
+.market-data th[scope=row] { overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  .sp-bar { min-height: 62px; gap: 16px; }
+  .sp-home { flex-basis: 243px; }
+  .sp-sub { font-size: 15px; }
+  .sp-title { padding-top: 6px; padding-bottom: 30px; }
+  .sp-rest { padding-top: 28px; padding-bottom: 44px; }
+  .sp-rest h2 { margin-top: 2.4rem; font-size: 2.75rem; }
+  .desk-stories article, .archive-days > li { display: block; padding: 12px 0 18px; }
+  .desk-stories article > time.sc, .archive-days time { display: block; margin-bottom: 4px; font-size: 1rem; }
+  .desk-stories h3, .archive-days .a-day { font-size: 1.3125rem; }
+  .archive-days .a-day { display: block; }
+  .market-data th, .market-data td { font-size: 1rem; }
+}
 /* the narrowest phones: the market table keeps inside the screen at any text size */
 @media (max-width: 400px) {
   .market-data table { table-layout: fixed; }
   .market-data th:first-child { width: 34%; }
-  .market-data th, .market-data td { padding: .55rem .1rem; font-size: .7rem; overflow-wrap: anywhere; }
+  .market-data th, .market-data td { padding-inline: 0.1rem; font-size: 0.9375rem; overflow-wrap: anywhere; }
+  .market-data small { font-size: 0.9375rem; }
 }
 
-.sp-sub .pac { --pac: 16px; color: #0c1512; }
-@media (max-width: 560px) { .sp-sub .sp-sub-t { display: none; } .sp-sub { padding: 0 12px; } }
-
-/* Light theme: the edition's own paper tokens come back under the evening wrap, so the feed and section pages follow */
+/* Light theme: the edition's own paper tokens come back under the evening wrap, so the pages follow. */
 :root[data-theme='light'] .edition-page.evening {
   --paper: #f4efe4; --paper-2: #ece5d6; --paper-3: #e3dac7; --sheet: #fbf8f1;
   --text: #0c1512; --muted: rgba(12, 21, 18, 0.64); --faint: rgba(12, 21, 18, 0.46);
   --rule: rgba(12, 21, 18, 0.16); --rule-strong: rgba(12, 21, 18, 0.85); --up: #0f7a53; --down: #c93e22;
 }
-:root[data-theme='light'] .edition-page.evening::before { background-image: var(--grain-dark); opacity: 0.05; mix-blend-mode: multiply; }
-.sp-bar .g-handle { margin-left: auto; margin-right: 10px; }
-
-/* The archive: each day's edition with the stories it led on */
-.archive-days { margin: 1rem 0 0; padding: 0; list-style: none; }
-.archive-days > li { padding: 1.1rem 0; border-top: 1px solid var(--th-line); display: grid; gap: .5rem; }
-.archive-days time { font: 400 12px/1.4 var(--font-mono), monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--th-faint); }
-.archive-days .a-day { font: 450 clamp(1.3rem, 2.4vw, 1.7rem)/1.2 var(--font-fraunces), serif; color: inherit; text-decoration: none; }
-.archive-days .a-day:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-.archive-days ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .3rem; }
-.archive-days ul a { color: var(--th-soft); text-decoration: none; }
-.archive-days ul a:hover { color: var(--th-fg); text-decoration: underline; text-underline-offset: 3px; }
-
-/* the shares page's method reads as plain paragraphs, not a row of columns */
-.section-page .method { display: block; }
-.section-page .method p { font-family: var(--font-sans), system-ui, sans-serif; font-size: 1rem; line-height: 1.6; color: var(--muted); }
