@@ -1,0 +1,3 @@
+Status: The two lines in the North Star file that say which of Krish's goals this project helps, and what the project is for, are now plain sentences that make sense to someone who has never seen it. The North Star, its number, target and date are unchanged.
+Next: Review this week’s piece in Control Centre’s Content tab for publication by Friday 25 December. The proposed first Brain Food on Saturday 26 December needs a live piece, all four Growth readiness checks and separate approval of the edition. The public publication status will show whether it went out.
+North Star check (2026-12-25): holds.

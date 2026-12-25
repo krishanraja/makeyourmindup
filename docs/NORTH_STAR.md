@@ -10,9 +10,9 @@ Reader narrowed by Krish on 26 November 2026 ("I approve the lines").
 
 Set by Krish on 18 October 2026. It is not reached yet. It is what every session in this repository works toward.
 
-Serves: the goal "The first name leaders say" in Krish's goals (ai-harness `state/goals.yaml`), and through it the Ikigai's "I see what is coming before it is obvious and make it legible to people while it still counts".
+Serves: the goal "Leaders name Mindmake first when asked who helps with AI", which is one of Krish's goals (they are kept in ai-harness `state/goals.yaml`). It is Krish's publication, where people read what he sees coming and what to do about it. The goal comes from this line of his Ikigai, which is his written purpose, in his own words: "I see what is coming before it is obvious and make it legible to people while it still counts."
 
-Job: show people in creative work what AI is doing to their money, and build an audience Krish owns.
+Job: show people in creative jobs what AI is doing to their income, and build an audience that belongs to Krish.
 
 ## Why it exists, why these industries, what makes it different
 
