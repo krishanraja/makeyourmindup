@@ -22,8 +22,9 @@ upm = font['head'].unitsPerEm
 cmap = font.getBestCmap()
 hmtx = font['hmtx']
 
-# Every character the web file carries: Latin, Latin Extended-A and the punctuation of a headline.
-RANGES = [(0x20, 0x7E), (0xA0, 0xFF), (0x100, 0x17F), (0x2013, 0x2014), (0x2018, 0x201D), (0x2022, 0x2022),
+# Latin, Latin Extended-A and the punctuation of a headline. The long dash is left out on purpose: the house rule bans
+# it everywhere, this table included, and a headline that carried one would be measured at a fair guess instead.
+RANGES = [(0x20, 0x7E), (0xA0, 0xFF), (0x100, 0x17F), (0x2013, 0x2013), (0x2018, 0x201D), (0x2022, 0x2022),
           (0x2026, 0x2026), (0x20AC, 0x20AC), (0x2212, 0x2212), (0xD7, 0xD7)]
 chars = [chr(c) for a, b in RANGES for c in range(a, b + 1) if c in cmap]
 
