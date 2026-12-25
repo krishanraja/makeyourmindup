@@ -12,16 +12,22 @@ import './opener.css'
  * words, now with nothing that moves, so it reads the same with scripts off and on any screen. The industry picker that
  * sat in it is in the header beside Overview and Brain Food (Edition.tsx).
  */
+/** The page's one question, and the two sentences under it. The phone edition (CardsEdition.tsx) opens on the same words. */
+export const QUESTION = 'Who gets paid when AI makes the work?'
+export const openingLine = (three: Story[]) =>
+  'AI news for the creative industries, every morning.' + (three.length === 3 && three.every(s => s.item.question) ? ' Three stories, each with a question to take into your day.' : '')
+export const PICKED = 'Each picked because it gives you an idea, another angle or a question to think about. We check the facts against the original source.'
+
 export function Opener({ three, snapshot, current }: { three: Story[]; snapshot: Snapshot; current: boolean }) {
   const room = (k: string) => snapshot.subsectors.find((r) => r.key === k)?.label || ''
   return (
     <section className="c-open op paper paper-butter" aria-labelledby="op-h">
       <h1 id="op-h">
-        <Bill text="Who gets paid when AI makes the work?" set={BILL.opening} />
+        <Bill text={QUESTION} set={BILL.opening} />
       </h1>
       <div className="op-under">
         <div className="op-intro">
-          <p>AI news for the creative industries, every morning.{three.length === 3 && three.every(s => s.item.question) && ' Three stories, each with a question to take into your day.'}</p>
+          <p>{openingLine(three)}</p>
           <div className="op-row">
             <a className="op-go nb-btn" href={three[0] ? '#' + three[0].item.id : '#today'}>
               Start reading
@@ -44,7 +50,7 @@ export function Opener({ three, snapshot, current }: { three: Story[]; snapshot:
           </ol>
           <div className="op-head">
             <h2>{storyHeading(three.length, current)}</h2>
-            <p>Each picked because it gives you an idea, another angle or a question to think about. We check the facts against the original source.</p>
+            <p>{PICKED}</p>
           </div>
         </div>
       </div>

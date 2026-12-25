@@ -29,7 +29,7 @@ async function overflow(page) {
     while (walker.nextNode()) {
       const node = walker.currentNode,
         parent = node.parentElement
-      if (!node.textContent.trim() || !parent || parent.closest('script,style,.sr,.skip,.seg,.chips,.k-chips,.movers,svg'))
+      if (!node.textContent.trim() || !parent || parent.closest('script,style,.sr,.skip,.seg,.chips,.movers,svg'))
         continue
       const range = document.createRange()
       range.selectNodeContents(node)
@@ -67,22 +67,55 @@ async function overflow(page) {
   })
 }
 
-// The front page (the calm edition, 1 Dec 2026): it renders without scripts, the splash stays hidden for crawlers
-// and repeat visitors, the industry choice recuts today's three, and Subscribe opens the one-step Brain Food sheet.
-// The phone edition (CardsEdition.tsx, up to 760px): today's three open as cards, Next story walks them, the menu
-// recuts the edition by industry, and the Brain Food button opens the one-step sheet.
+// The front page: it renders without scripts, the splash stays hidden for crawlers and repeat visitors, the industry
+// choice recuts today's stories, and Brain Food opens the one-step sheet.
+// The phone edition (CardsEdition.tsx, up to 760px) in the News Bill look (Ruling, Krish, 2026-12-25: this venture takes
+// the look he approved from pictures): today's stories are read on the page itself, so each one's summary, reason,
+// question and comments are there with no tap, wherever the desktop page has them; a row on the opening sheet goes to
+// its story; every other story opens as a card that says where it is in the run, and Next story walks them; the menu
+// recuts the edition by industry; and Brain Food in the header opens the one-step panel. Before 25 Dec today's three
+// were the cards, and this check opened the first of them.
 async function checkCards(width) {
   const context = await browser.newContext({ viewport: { width, height: 844 }, hasTouch: true, isMobile: true })
   const page = await context.newPage()
   try {
     await page.goto(url)
     await page.evaluate(() => document.fonts.ready)
-    assert.equal(await page.locator('.calm-desktop').isVisible(), false, 'calm layout hidden on a phone')
-    assert.equal(await page.locator('.k-tcard').count() > 0, true, 'today in three as cards')
-    await page.locator('.k-tcard').first().click()
+    await hydrated(page)
+    assert.equal(await page.locator('.calm-desktop').isVisible(), false, 'desktop layout hidden on a phone')
+    assert.equal(await page.locator('.k-tcard').count() > 0, true, "today's stories are on the page")
+    const stories = await page.evaluate(() => {
+      const shown = (el) => !!el && el.getClientRects().length > 0 && el.textContent.trim().length > 0
+      return [...document.querySelectorAll('.k-tcard')].map((card) => {
+        const desk = document.getElementById(card.dataset.story)
+        return {
+          id: card.dataset.story,
+          desk: !!desk?.matches('.calm-desktop .c-story'),
+          headline: shown(card.querySelector('h2 .bill-l')),
+          summary: shown(card.querySelector('.k-dek')),
+          reason: shown(card.querySelector('.k-why')) === !!desk?.querySelector('.c-why'),
+          question: shown(card.querySelector('.k-sit p')) === !!desk?.querySelector('.c-q'),
+          comments: shown(card.querySelector('.k-vx')) === !!desk?.querySelector('.c-vx'),
+        }
+      })
+    })
+    for (const story of stories) {
+      for (const part of ['desk', 'headline', 'summary', 'reason', 'question', 'comments'])
+        assert.ok(story[part], `${width}px: ${story.id} on the phone page: its ${part} must be there with no tap, as on the desktop page`)
+    }
+    assert.equal(await page.locator('.k-rows a').count(), stories.length, width + 'px: a row on the opening sheet for each of today\'s stories')
+    // The last row goes to its story's sheet, which stops under the header, and leaves the story's own address.
+    await page.locator('.k-rows a').last().click()
+    await page.waitForFunction(() => {
+      const cards = document.querySelectorAll('.k-tcard')
+      return Math.abs(cards[cards.length - 1].getBoundingClientRect().top - document.querySelector('.k-bar').getBoundingClientRect().bottom) <= 2
+    }, null, { timeout: 5000 })
+    assert.equal(await page.evaluate(() => decodeURIComponent(location.hash.slice(1))), stories[stories.length - 1].id, 'a row leaves its story\'s address')
+    assert.ok(await page.locator('.k-row[data-story]').count() >= 2, width + 'px: the other stories are rows')
+    await page.locator('.k-row[data-story]').first().click()
     await page.locator('.k-card.on .k-card-h').waitFor()
     assert.match(await page.locator('.k-card.on .k-kick').textContent(), /^1 of /, 'first card says 1 of n')
-    // In a short window rounded corners can cut off a label even when scrollWidth fits.
+    // In a short window a label can be cut off even when scrollWidth fits.
     const original = page.viewportSize()
     await page.setViewportSize({ width: 320, height: 256 })
     const large = await page.addStyleTag({ content: '.k-card-foot > * { font-size: 32px !important } .k-card-h { font-size: 56px !important }' })
@@ -102,17 +135,19 @@ async function checkCards(width) {
     await page.locator('.k-card.on .go').click()
     assert.match(await page.locator('.k-card.on .k-kick').textContent(), /^2 of /, 'Next story moves on')
     await page.keyboard.press('Escape')
-    await page.locator('.k-bar .k-round').click()
+    await page.locator('.k-round').click()
     await page.locator('.k-menu.on').waitFor()
     await page.locator('.k-menu .k-mrow').nth(1).click()
     assert.equal(await page.locator('.k-chip[aria-pressed="true"]').textContent().then((t) => t.trim() !== 'All industries'), true, 'menu recuts the edition')
     await page.locator('.k-fab').click()
     await page.locator('.k-top.on input[type=email]').waitFor()
     assert.notEqual(await page.evaluate(() => document.activeElement?.type), 'email', 'Brain Food never grabs focus on its own')
+    assert.equal(await page.locator('.k-done input[type=email]:visible').count(), 0, 'one address field at a time: the closing sheet\'s steps aside while the panel is open')
     const y = await page.evaluate(() => document.body.style.top)
     await page.keyboard.press('Escape')
     assert.equal(await page.evaluate(() => document.body.style.position), '', 'the page is unpinned on close')
     void y
+    await checkBills(page, '.k-root', width + 'px phone')
   } finally {
     await context.close()
   }
@@ -158,7 +193,8 @@ async function checkFront(width) {
   try {
     const p = await plain.newPage()
     await p.goto(url)
-    for (const selector of width <= 760 ? ['.k-lock', '.k-intro', '.k-tcard', '.k-row', '.k-fab'] : ['.c-open h1', '.c-story', '.c-done', '#subscribe']) {
+    // The phone's closing sheet is a .c-done too (it comes first in the page), so the desktop one is asked for by its layout.
+    for (const selector of width <= 760 ? ['.k-lock', '.k-intro', '.k-tcard', '.k-row', '.k-fab', '.k-done'] : ['.c-open h1', '.c-story', '.calm-desktop .c-done', '#subscribe']) {
       assert(await p.locator(selector).first().isVisible(), 'Server-rendered ' + selector)
     }
     assert.equal(await p.locator('.splash').isVisible(), false, 'no splash without scripts')
@@ -170,7 +206,7 @@ async function checkFront(width) {
 // Krish's two standing rules for every screen (2 Dec 2026): a button never says more than two words or wraps to a second
 // line ("buttons should never have 3 words, they sprawl to two lines on mobile"), and every picture slot shows a picture
 // ("Everything must always have imagery even fallbacks").
-const PILLS = '.op-go, .op-ghost, .mf-go, .mf-ghost, .k-fab, .k-round, .k-glance, .k-card-foot .ghost, .k-card-foot .go, .c-sub, .c-glance, .sp-sub, .bf-form button, .g-go, .g-more, .g-seg button'
+const PILLS = '.op-go, .op-ghost, .mf-go, .mf-ghost, .k-fab, .k-start, .k-why-us, .k-round, .k-glance, .k-card-foot .ghost, .k-card-foot .go, .c-sub, .c-glance, .sp-sub, .bf-form button, .g-go, .g-more, .g-seg button'
 async function checkRules(width) {
   const context = await browser.newContext({ viewport: { width, height: 844 }, hasTouch: width <= 760, isMobile: width <= 760 })
   const page = await context.newPage()
@@ -244,12 +280,48 @@ async function checkContrast(theme, width) {
   }
 }
 
-// The desktop opening poster and every headline set by the headline setter (components/Bill.tsx), on every common
-// laptop screen. It replaces the check of the scroll-driven opener's three picture cards, which the News Bill look
-// retired (Ruling, Krish, 2026-12-25: this venture takes the look he approved from pictures). The page's question runs
-// from one edge of the measure to the other on every line; no headline line anywhere runs past its measure or the
-// window, or sits on the line under it; the three story rows are there; and at 1440 by 900 the whole question and
-// Start reading are on the first screen.
+// Every headline set by the headline setter (components/Bill.tsx) under `root`: no line runs past its measure or the
+// window, or sits on the line under it, and the page's question runs from one edge of the measure to the other on
+// every line.
+async function checkBills(page, root, where) {
+  const width = page.viewportSize().width
+  const bills = await page.evaluate(([face, root]) => [...document.querySelectorAll(root + ' .bill')].filter((b) => b.offsetParent).map((bill) => {
+    const box = bill.getBoundingClientRect()
+    const plain = (ch) => { const base = ch.normalize('NFD')[0]; return base && base.charCodeAt(0) < 128 ? base : ch }
+    return {
+      opening: !!bill.closest('.c-open h1, .k-intro h1'), left: box.left, right: box.right,
+      lines: [...bill.querySelectorAll('.bill-l')].map((line) => {
+        const range = document.createRange()
+        range.selectNodeContents(line)
+        // Inside its padding the line's own box is one capital tall, so two that touch are two lines of capitals that touch.
+        const r = range.getBoundingClientRect(), row = line.getBoundingClientRect(), size = parseFloat(getComputedStyle(line).fontSize)
+        const room = parseFloat(getComputedStyle(line).paddingTop)
+        const chars = [...line.textContent.toUpperCase()], first = chars[0], last = chars[chars.length - 1]
+        // The text box includes the blank each end letter carries; the ink is what a reader sees.
+        return { text: line.textContent, top: row.top + room, bottom: row.bottom - room, boxRight: r.right, family: getComputedStyle(line).fontFamily,
+          inkLeft: r.left + (face.lsb[first] ?? face.lsb[plain(first)] ?? 0) * size, inkRight: r.right - (face.rsb[last] ?? face.rsb[plain(last)] ?? 0) * size }
+      }),
+    }
+  }), [ANTON, root])
+  assert.ok(bills.some((b) => b.opening), where + ': the opening question is set by the headline setter')
+  for (const bill of bills) {
+    bill.lines.forEach((line, i) => {
+      assert.ok(line.inkRight <= bill.right + 2, `${where}: "${line.text}" runs ${Math.round(line.inkRight - bill.right)}px past its measure`)
+      assert.ok(line.inkLeft >= bill.left - 2, `${where}: "${line.text}" starts ${Math.round(bill.left - line.inkLeft)}px before its measure`)
+      assert.ok(line.boxRight <= width + 1, `${where}: "${line.text}" runs past the window`)
+      if (i) assert.ok(line.top >= bill.lines[i - 1].bottom + 2, `${where}: "${line.text}" sits on the line above it`)
+      if (bill.opening) {
+        assert.ok(Math.abs(line.inkRight - bill.right) <= 2, `${where}: "${line.text}" ends ${Math.round(bill.right - line.inkRight)}px short of the measure`)
+        assert.ok(Math.abs(line.inkLeft - bill.left) <= 2, `${where}: "${line.text}" starts ${Math.round(line.inkLeft - bill.left)}px inside the measure`)
+      }
+    })
+  }
+}
+
+// The desktop opening poster, on every common laptop screen. It replaces the check of the scroll-driven opener's three
+// picture cards, which the News Bill look retired (Ruling, Krish, 2026-12-25: this venture takes the look he approved
+// from pictures). Every headline passes checkBills; the three story rows are there; no link has a headline lying over
+// it; and at 1440 by 900 the whole question and Start reading are on the first screen.
 async function checkPoster(width, height) {
   const context = await browser.newContext({ viewport: { width, height } })
   const page = await context.newPage()
@@ -258,37 +330,7 @@ async function checkPoster(width, height) {
     await page.evaluate(() => document.fonts.ready)
     await page.waitForSelector('.calm-desktop .c-open h1 .bill-l')
     const where = `${width}x${height}`
-    const bills = await page.evaluate((face) => [...document.querySelectorAll('.calm-desktop .bill')].filter((b) => b.offsetParent).map((bill) => {
-      const box = bill.getBoundingClientRect()
-      const plain = (ch) => { const base = ch.normalize('NFD')[0]; return base && base.charCodeAt(0) < 128 ? base : ch }
-      return {
-        opening: !!bill.closest('.c-open h1'), left: box.left, right: box.right,
-        lines: [...bill.querySelectorAll('.bill-l')].map((line) => {
-          const range = document.createRange()
-          range.selectNodeContents(line)
-          // Inside its padding the line's own box is one capital tall, so two that touch are two lines of capitals that touch.
-          const r = range.getBoundingClientRect(), row = line.getBoundingClientRect(), size = parseFloat(getComputedStyle(line).fontSize)
-          const room = parseFloat(getComputedStyle(line).paddingTop)
-          const chars = [...line.textContent.toUpperCase()], first = chars[0], last = chars[chars.length - 1]
-          // The text box includes the blank each end letter carries; the ink is what a reader sees.
-          return { text: line.textContent, top: row.top + room, bottom: row.bottom - room, boxRight: r.right, family: getComputedStyle(line).fontFamily,
-            inkLeft: r.left + (face.lsb[first] ?? face.lsb[plain(first)] ?? 0) * size, inkRight: r.right - (face.rsb[last] ?? face.rsb[plain(last)] ?? 0) * size }
-        }),
-      }
-    }), ANTON)
-    assert.ok(bills.some((b) => b.opening), where + ': the opening question is set by the headline setter')
-    for (const bill of bills) {
-      bill.lines.forEach((line, i) => {
-        assert.ok(line.inkRight <= bill.right + 2, `${where}: "${line.text}" runs ${Math.round(line.inkRight - bill.right)}px past its measure`)
-        assert.ok(line.inkLeft >= bill.left - 2, `${where}: "${line.text}" starts ${Math.round(bill.left - line.inkLeft)}px before its measure`)
-        assert.ok(line.boxRight <= width + 1, `${where}: "${line.text}" runs past the window`)
-        if (i) assert.ok(line.top >= bill.lines[i - 1].bottom + 2, `${where}: "${line.text}" sits on the line above it`)
-        if (bill.opening) {
-          assert.ok(Math.abs(line.inkRight - bill.right) <= 2, `${where}: "${line.text}" ends ${Math.round(bill.right - line.inkRight)}px short of the measure`)
-          assert.ok(Math.abs(line.inkLeft - bill.left) <= 2, `${where}: "${line.text}" starts ${Math.round(line.inkLeft - bill.left)}px inside the measure`)
-        }
-      })
-    }
+    await checkBills(page, '.calm-desktop', where)
     // A headline line's letter slots reach well past its capitals; none may lie over a link beside it (at 1440 wide the
     // question's first line once covered the header's links, so a click on Brain Food did nothing).
     const covered = await page.evaluate(() => [...document.querySelectorAll('.calm-desktop :is(.c-nav > *, .c-home, .op-go, .op-ghost, .op-rows a, .c-story .prov a)')]
@@ -314,6 +356,7 @@ async function checkPoster(width, height) {
 // The phone story card under real touch (3 Dec 2026: "sweeping down a card makes the page scroll randomly" and "each
 // content card is also cutting stuff off at the bottom"): a swipe up at the top of a story that has more to read scrolls
 // its words (the card never blocks it or stretches), and closing the card puts the page back where it was in one step.
+// The card is now opened from a row of the other stories; today's own are read on the page (News Bill look, 25 Dec).
 async function checkCardTouch() {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 })
   const page = await context.newPage()
@@ -332,10 +375,11 @@ async function checkCardTouch() {
       await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
     }
     await page.goto(url)
-    await page.locator('.k-tcard').first().waitFor()
+    await page.locator('.k-row[data-story]').first().waitFor()
+    await hydrated(page)
     await page.evaluate(() => scrollTo({ top: 700, behavior: 'instant' }))
     const before = await page.evaluate(() => scrollY)
-    await page.evaluate(() => document.querySelector('.k-tcard').click())
+    await page.evaluate(() => document.querySelector('.k-row[data-story]').click())
     await page.waitForTimeout(800)
     const more = await page.evaluate(() => { const b = document.querySelector('.k-card.on .k-card-body'); return b.scrollHeight - b.clientHeight })
     if (more >= 48) {
@@ -394,10 +438,12 @@ try {
           await chip.click()
           await check('for ' + (await chip.textContent()))
         }
-        await page.locator('.k-tcard').first().click()
+        // One industry on its own can have no story beyond today's, so the card is opened from the whole edition.
+        await page.locator('.k-chip').first().click()
+        await page.locator('.k-row[data-story]').first().click()
         await check('story card')
         await page.keyboard.press('Escape')
-        await page.locator('.k-bar .k-round').click()
+        await page.locator('.k-round').click()
         await check('menu')
         await page.keyboard.press('Escape')
         await page.locator('.k-fab').click()

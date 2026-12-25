@@ -4,12 +4,12 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Desk, Item, Piece, Sector, Snapshot } from '@/lib/hub'
 import { storyHeading, type editionView, type Story } from '@/lib/edition'
 import { DeskNote, IssueLinks } from './Issue'
-import { fullDate, storyPath } from '@/lib/desks'
+import { storyPath } from '@/lib/desks'
 import { ROOM_IMAGE, DEFAULT_IMAGE, roomImage } from '@/lib/room-images'
 import { Pac } from '../Pac'
 import { Credit, dateOf, Picture } from './Story'
 import { SubscribeForm, MembersLine, useSubscription } from './Subscribe'
-import { SITE, subscribeUrl } from '@/lib/content'
+import { SITE } from '@/lib/content'
 import { GlanceButton } from '../Glance'
 import { offer } from '@/lib/brain-food'
 import { useDialog } from '../useDialog'
@@ -18,44 +18,34 @@ import { Wordmark } from '../Wordmark'
 import { WeekCards } from './WeekCards'
 import { BigMoves } from './BigMoves'
 import { Voices } from './Voices'
+import { Bill } from '../Bill'
+import { BILL } from '@/lib/bill'
+import { QUESTION, PICKED, openingLine } from './Opener'
 import './cards.css'
 
 /**
- * The phone edition (approved by Krish, 1 Dec 2026: "go, build it"): one sheet over a fixed bar, today's three as
- * picture cards, every other story as a row with its thumbnail, a card per story that slides up over the page, the
- * industries in a menu with their pictures, and Brain Food one tap away. Desktop keeps the calm layout in Edition.tsx.
+ * The phone edition in the News Bill look (Ruling, Krish, 2026-12-25: this venture takes the look he approved from
+ * pictures). One page of full-width sheets under a butter header: the opening poster with the page's question and
+ * today's stories as ruled rows; each of today's stories in full on its own sheet of coral, lilac or mint; the week and
+ * big tech moves on cream; every other story as a ruled row that opens a card which slides up over the page; and
+ * Brain Food on the closing butter sheet. It replaces the picture cards of 1 Dec 2026, where today's three opened in a
+ * card: they are now read on the page itself, as pictured. Desktop has the same sheets in Edition.tsx.
  */
 
-const LENS = { idea: 'An idea', angle: 'Another angle', question: 'A question' } as const
-const LENS_KEYS = ['idea', 'angle', 'question'] as const
+/** The colour of each story's sheet, in turn, as on the desktop. */
+const PAPERS = ['coral', 'lilac', 'mint'] as const
 
-const day = (d: string, long = false) =>
+const LENS = { idea: 'An idea', angle: 'Another angle', question: 'A question' } as const
+
+const day = (d: string, form: 'long' | 'week' | 'short' = 'short') =>
   new Date(d.length === 7 ? d + '-01' : d)
-    .toLocaleDateString('en-GB', long ? { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/London' } : { day: 'numeric', month: 'short', timeZone: 'Europe/London' })
+    .toLocaleDateString('en-GB', {
+      ...(form === 'short' ? {} : { weekday: form === 'long' ? 'long' : 'short' }),
+      day: 'numeric', month: form === 'long' ? 'long' : 'short', timeZone: 'Europe/London',
+    })
     .replace(',', '')
 
 const pictureOf = (s: Story) => s.art?.url || s.portrait?.url || roomImage(s.item.subsector)
-
-function revealChip(chip: HTMLElement | null) {
-  const row = chip?.parentElement
-  if (!row || !chip) return
-  const bounds = row.getBoundingClientRect(), box = chip.getBoundingClientRect()
-  if (box.left < bounds.left + 6 || box.right > bounds.right - 6) {
-    row.scrollTo({ left: row.scrollLeft + box.left - bounds.left - 20, behavior: 'instant' })
-  }
-}
-
-function Dots({ item }: { item: Item }) {
-  const on = item.lenses || []
-  if (!on.length) return null
-  return (
-    <span className="k-dots" role="img" aria-label={`Offers ${on.length} of 3: an idea, another angle, a question`}>
-      {LENS_KEYS.map((k) => (
-        <b key={k} className={on.includes(k) ? 'on' : ''} />
-      ))}
-    </span>
-  )
-}
 
 /** A square picture. It always shows one: the given image, else the fallback, and the fallback again if it fails. */
 function Thumb({ src, fallback = DEFAULT_IMAGE, size = 64 }: { src: string | null; fallback?: string; label?: string; size?: number }) {
@@ -66,7 +56,8 @@ function Thumb({ src, fallback = DEFAULT_IMAGE, size = 64 }: { src: string | nul
   )
 }
 
-type Open = { kind: 'story'; group: 'three' | 'rest'; i: number } | { kind: 'menu' } | { kind: 'bf' } | null
+/** What lies over the page: one of the other stories in its card, the menu, or Brain Food. */
+type Open = { kind: 'story'; i: number } | { kind: 'menu' } | { kind: 'bf' } | null
 
 export function CardsEdition({
   snapshot,
@@ -97,31 +88,26 @@ export function CardsEdition({
   const sheet = useRef<HTMLDivElement>(null)
   const mark = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    if (!subscription.phone) return
-    revealChip(sheet.current?.querySelector('.k-chip[aria-pressed=true]') ?? null)
-  }, [desk, subscription.phone])
-
   const { cut, three, rest } = view
   const own = three.find(s => s.own)?.own
   const href = (n: Item) => (isFixture || dated || !isCurrent ? n.url : storyPath(snapshot.edition_date, n.id))
   const roomLabel = (k: string) => snapshot.subsectors.find((r) => r.key === k)?.label || ''
 
   useEffect(() => {
-    const on = () => setCollapsed(window.scrollY > 60)
+    const on = () => setCollapsed(window.scrollY > 8)
     on()
     addEventListener('scroll', on, { passive: true })
     return () => removeEventListener('scroll', on)
   }, [])
 
-  // The same dated fragment is sent to both layouts. On a phone its
-  // article lives in a sheet, so put focus on the originating link first.
+  // The same dated fragment is sent to both layouts. A story outside today's
+  // three lives in a card here, so put focus on the originating row first.
   const fragment = useRef('')
   useEffect(() => {
     if (!subscription.phone && card?.kind === 'story') {
       // On rotation wait for the fixed body to release before locating the
       // same desktop article. The earlier phone offset has no desktop meaning.
-      const story = (card.group === 'three' ? three : rest)[card.i]
+      const story = rest[card.i]
       requestAnimationFrame(() => {
         if (!story || matchMedia('(max-width: 760px)').matches) return
         const article = document.getElementById(story.item.id)
@@ -130,11 +116,14 @@ export function CardsEdition({
       })
     }
     if (subscription.open || !subscription.phone) setOpen(null)
-  }, [subscription.open, subscription.phone, card, three, rest])
+  }, [subscription.open, subscription.phone, card, rest])
 
+  // One of today's stories is on the page itself, so its link goes to its sheet. Each address is followed once for a
+  // given cut of the edition: closing a panel must not carry the reader back to a story they have read past.
+  const went = useRef('')
   useEffect(() => {
     if (!subscription.phone || subscription.open) return
-    const read = () => {
+    const read = (event?: Event) => {
       if (fragment.current && fragment.current !== location.hash) {
         fragment.current = ''
         setOpen(null)
@@ -142,15 +131,24 @@ export function CardsEdition({
       if (!location.hash) return
       let id: string
       try { id = decodeURIComponent(location.hash.slice(1)) } catch { return }
-      const group = three.some(s => s.item.id === id) ? 'three' : 'rest'
-      const i = (group === 'three' ? three : rest).findIndex(s => s.item.id === id)
+      const lead = three.findIndex(s => s.item.id === id)
+      if (lead >= 0) {
+        const key = location.hash + ' ' + three.map(s => s.item.id).join(' ')
+        if (!event && went.current === key) return
+        went.current = key
+        const article = sheet.current?.querySelectorAll<HTMLElement>('.k-tcard')[lead]
+        article?.scrollIntoView({ block: 'start', behavior: 'instant' })
+        article?.focus({ preventScroll: true })
+        return
+      }
+      const i = rest.findIndex(s => s.item.id === id)
       if (i < 0) return
-      const row = sheet.current?.querySelectorAll<HTMLAnchorElement>(group === 'three' ? '.k-tcard' : '[data-story].k-row')[i]
+      const row = sheet.current?.querySelectorAll<HTMLAnchorElement>('[data-story].k-row')[i]
       if (!row) return
       fragment.current = location.hash
       row.scrollIntoView({ block: 'center', behavior: 'instant' })
       row.focus({ preventScroll: true })
-      setOpen({ kind: 'story', group, i })
+      setOpen({ kind: 'story', i })
     }
     read()
     addEventListener('hashchange', read)
@@ -185,13 +183,25 @@ export function CardsEdition({
   }, [isOpen, close])
 
   // A real source link still works before hydration or if scripts are unavailable.
-  function showStory(event: React.MouseEvent<HTMLAnchorElement>, group: 'three' | 'rest', i: number) {
+  function showStory(event: React.MouseEvent<HTMLAnchorElement>, i: number) {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
     event.preventDefault()
-    setOpen({ kind: 'story', group, i })
+    setOpen({ kind: 'story', i })
+  }
+  // A row on the opening sheet goes to its story's sheet and leaves the story's own address in the bar, the one the
+  // desktop page uses. Without scripts the link's own fragment does the same jump.
+  function toStory(event: React.MouseEvent<HTMLAnchorElement>, id: string) {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    const article = document.getElementById('k-' + id)
+    if (!article) return
+    event.preventDefault()
+    history.replaceState(history.state, '', location.pathname + location.search + '#' + encodeURIComponent(id))
+    went.current = location.hash + ' ' + three.map(s => s.item.id).join(' ')
+    article.scrollIntoView({ block: 'start' })
+    article.focus({ preventScroll: true })
   }
 
-  // Pull the sheet down at the top of the page and the mark splits open behind it.
+  // Pull the sheet down at the top of the page and the mark shows behind it.
   useEffect(() => {
     const el = sheet.current,
       m = mark.current
@@ -205,7 +215,7 @@ export function CardsEdition({
       m.dataset.ready = y >= 90 ? '1' : ''
     }
     const start = (e: TouchEvent) => {
-      if (window.scrollY > 0 || reduced || (e.target as Element).closest('.k-chips')) return
+      if (window.scrollY > 0 || reduced) return
       y0 = e.touches[0].clientY
       el.classList.remove('spring')
     }
@@ -240,10 +250,8 @@ export function CardsEdition({
     }
   }, [])
 
-  const list = open?.kind === 'story' ? (open.group === 'three' ? three : rest) : []
-  const current = open?.kind === 'story' ? list[open.i] ?? null : null
+  const current = open?.kind === 'story' ? rest[open.i] ?? null : null
   const photo = current?.art?.url ? current.art : current?.portrait
-  const inThree = open?.kind === 'story' && open.group === 'three'
   const body = useRef<HTMLDivElement>(null)
   useEffect(() => {
     body.current?.scrollTo({ top: 0 })
@@ -259,10 +267,10 @@ export function CardsEdition({
   const storyCard = useRef<HTMLElement>(null),
     menuCard = useRef<HTMLElement>(null),
     bfPanel = useRef<HTMLElement>(null)
-  useDialog(storyCard, open?.kind === 'story', close, '.k-tcard, .c-sub')
+  useDialog(storyCard, open?.kind === 'story', close, '.k-row, .c-sub')
   useDialog(menuCard, open?.kind === 'menu', close, '.k-round, .c-sub')
   useDialog(bfPanel, open?.kind === 'bf', close, '.k-fab, .c-sub')
-  const canSwipe = (dir: 1 | -1) => open?.kind === 'story' && open.i + dir >= 0 && open.i + dir < list.length
+  const canSwipe = (dir: 1 | -1) => open?.kind === 'story' && open.i + dir >= 0 && open.i + dir < rest.length
   useElastic(storyCard, {
     edge: 'bottom', open: open?.kind === 'story', onDismiss: close, scroller: () => body.current,
     canSwipe, onSwipe: (dir) => { if (!canSwipe(dir) || open?.kind !== 'story') return false; setOpen({ ...open, i: open.i + dir }); return true },
@@ -270,18 +278,17 @@ export function CardsEdition({
   useElastic(menuCard, { edge: 'bottom', open: open?.kind === 'menu', onDismiss: close, scroller: () => menuCard.current?.querySelector('.k-card-body') || null })
   useElastic(bfPanel, { edge: 'top', open: open?.kind === 'bf', onDismiss: close, scroller: () => bfPanel.current })
 
+  const morePieces = pieces.length > 1 ? pieces.filter((p) => p.link !== own?.link).slice(0, 3) : []
+
   return (
     <div className={'k-root' + (collapsed ? ' collapsed' : '')}>
-      <header className="k-bar">
-        <button className="k-round" type="button" aria-label="Industries and pages" onClick={() => setOpen({ kind: 'menu' })}>
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M4 7h12M4 13h8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-          </svg>
-        </button>
+      <header className="k-bar paper paper-butter">
         <a className="k-lock" href="/" aria-label="makeyourmindup home">
-          <Wordmark width={163} height={18} />
+          <Wordmark width={243} height={27} on="colour" />
         </a>
-        <GlanceButton className="k-glance" />
+        <a className="k-fab nb-link" href="#subscribe-cards" aria-haspopup="dialog" onClick={e => { e.preventDefault(); subscription.show() }}>
+          {SITE.brainFood.short}
+        </a>
       </header>
 
       <div className="k-band">
@@ -294,116 +301,180 @@ export function CardsEdition({
       </div>
 
       <main className="k-sheet" ref={sheet} id="today-cards">
-        <section className="k-intro" aria-labelledby="k-day">
-          <p className="k-intro-k">{isCurrent ? "Today's edition" : dated ? 'From the archive' : 'Latest available'}</p>
-          <h1 className="k-intro-d" id="k-day"><time dateTime={snapshot.edition_date}>
-            {isCurrent ? day(snapshot.edition_date, true) : fullDate(snapshot.edition_date)}
-          </time></h1>
-          {isCurrent ? <p className="k-intro-m">AI news for the creative industries, every morning.</p> :
-            <IssueLinks date={snapshot.edition_date} dated={dated} next={next} />}
+        <section className="k-intro paper paper-butter" aria-labelledby="k-h">
+          <h1 id="k-h">
+            <Bill text={QUESTION} set={BILL.openingPhone} />
+          </h1>
+          <p className="k-lede">{openingLine(three)}</p>
+          {isCurrent ? (
+            <p className="k-when">
+              <span>Today&rsquo;s edition</span> <time dateTime={snapshot.edition_date}>{day(snapshot.edition_date, 'long')}</time>
+            </p>
+          ) : <IssueLinks date={snapshot.edition_date} dated={dated} next={next} />}
+          <div className="k-go">
+            <a className="k-start nb-btn" href={three[0] ? '#k-' + three[0].item.id : '#today-cards'} onClick={e => { if (three[0]) toStory(e, three[0].item.id) }}>
+              Start reading
+            </a>
+            <a className="k-why-us nb-link" href="/why">
+              Why us
+            </a>
+          </div>
+          <ol className="nb-rows k-rows">
+            {three.map((s) => (
+              <li key={s.item.id}>
+                <a href={'#k-' + s.item.id} onClick={e => toStory(e, s.item.id)}>
+                  <span className="k-k">{s.own?.label ?? roomLabel(s.item.subsector)}</span>
+                  <span className="k-h">{s.item.headline}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <div className="k-pick">
+            <h2>{storyHeading(three.length, isCurrent)}</h2>
+            <p>{PICKED}</p>
+          </div>
           <h2 className="k-intro-l">Prioritise an industry</h2>
           <div className="k-chips" role="group" aria-label="Prioritise an industry">
-          {[{ key: 'all', label: 'All industries' }, ...snapshot.subsectors].map((r) => (
-            <button key={r.key} type="button" className={'k-chip' + (desk === r.key ? '' : ' off')} aria-pressed={desk === r.key} onFocus={e => revealChip(e.currentTarget)} onClick={() => select(r.key as Desk)}>
-              <i />
-              {r.label}
+            {[{ key: 'all', label: 'All industries' }, ...snapshot.subsectors].map((r) => (
+              <button key={r.key} type="button" className="k-chip" aria-pressed={desk === r.key} onClick={() => select(r.key as Desk)}>
+                <span>{r.label}</span>
+              </button>
+            ))}
+          </div>
+          <div className="k-tools">
+            <button className="k-round nb-link" type="button" aria-haspopup="dialog" onClick={() => setOpen({ kind: 'menu' })}>
+              More
             </button>
-          ))}
+            <GlanceButton className="k-glance" />
           </div>
         </section>
 
         <DeskNote room={cut.room} />
-        <h2 className="k-label k-sec">{storyHeading(three.length, isCurrent)}</h2>
-        {three.map((s, i) => (
-          <a key={s.item.id} className="k-tcard" data-story={s.item.id} href={s.own?.link || s.item.url} aria-haspopup="dialog" onClick={e => showStory(e, 'three', i)}>
-            <span className={'k-pic' + (s.own?.cover ? ' is-cover' : '')}>
-              <Picture src={pictureOf(s)} fallback={roomImage(s.item.subsector)} priority={i === 0} />
-              {!s.own?.cover && (
-                <span className="k-n">
-                  {i + 1} · {s.own ? 'In depth · ' + dateOf(s.item.date) : roomLabel(s.item.subsector)}
-                </span>
-              )}
-            </span>
-            <span className="k-tx">
-              <span className="k-t">
-                {s.own?.cover && (
-                  <span className="k-n k-n-in">
-                    {i + 1} · In depth · {dateOf(s.item.date)}
-                  </span>
+        {three.map((s, i) => {
+          const shape = (i % 3) + 1
+          const art = s.art?.url ? s.art : s.portrait
+          const label = s.own?.label ?? roomLabel(s.item.subsector)
+          const whyIn = cut.room && s.item.subsector === desk ? cut.whyIn : 'across the creative industries'
+          return (
+            <article key={s.item.id} tabIndex={-1} id={'k-' + s.item.id} data-story={s.item.id}
+              className={'k-tcard paper paper-' + PAPERS[shape - 1] + ' s' + shape}>
+              <figure className={'k-pic' + (s.own?.cover ? ' is-cover' : '')}>
+                <Picture src={pictureOf(s)} fallback={roomImage(s.item.subsector)} priority={i === 0} large />
+                {!s.own && (art?.credit && art.kind !== 'generated'
+                  ? <Credit photo={art} />
+                  : <figcaption className="k-cap">{art?.kind === 'generated' ? 'Illustration' : label}</figcaption>)}
+              </figure>
+              <div className="k-tx">
+                <h2>
+                  <a href={s.own ? s.own.link : href(s.item)}>
+                    <Bill text={s.item.headline} set={BILL.storyPhone} />
+                  </a>
+                </h2>
+                <p className="k-meta">
+                  <span>{label}</span>{' '}
+                  {s.own
+                    ? <a href={s.own.link}>Read the piece on Substack</a>
+                    : <a href={s.item.url} target="_blank" rel="noopener">{s.item.source}</a>}{' '}
+                  <time dateTime={s.own ? s.own.date : s.item.date}>{s.own ? day(s.own.date, 'week') : dateOf(s.item.date)}</time>
+                </p>
+                <div className="k-words">
+                  <p className="k-dek">{s.item.dek}</p>
+                  {s.why && (
+                    <p className="k-why">
+                      <b>Why it matters {whyIn}.</b> {s.why}
+                    </p>
+                  )}
+                </div>
+                {s.item.question && (
+                  <div className="k-sit">
+                    <span>A question to think about</span>
+                    <p>{s.item.question}</p>
+                    {s.item.lenses && (
+                      <ul aria-label="Why we picked it">
+                        {s.item.lenses.map((l) => (
+                          <li key={l}>{LENS[l]}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 )}
-                <span className="k-h">{s.item.headline}</span>
-                {(s.item.question || s.why) && <span className="k-p">{s.item.question || s.why}</span>}
-              </span>
-              <Dots item={s.item} />
-            </span>
-          </a>
-        ))}
+                {s.item.voices && <Voices voices={s.item.voices} className="k-vx" />}
+              </div>
+            </article>
+          )
+        })}
 
         <WeekCards current={isCurrent} snapshot={snapshot} desk={desk} variant="phone" />
         {desk === 'all' && <BigMoves snapshot={snapshot} variant="phone" />}
 
-        {rest.length > 0 && (
-          <>
-            <h2 className="k-label k-sec">More stories</h2>
-            {rest.map((s, i) => (
-              <a key={s.item.id} className="k-row" data-story={s.item.id} href={s.own?.link || s.item.url} aria-haspopup="dialog" onClick={e => showStory(e, 'rest', i)}>
-                <Thumb src={pictureOf(s)} fallback={roomImage(s.item.subsector)} />
-                <span className="k-t">
-                  <span className="k-h">{s.item.headline}</span>
-                  <span className="k-p">
-                    {roomLabel(s.item.subsector)} · {s.item.source} · {day(s.item.date)}
-                  </span>
-                </span>
-              </a>
-            ))}
-          </>
+        {(rest.length > 0 || morePieces.length > 0) && (
+          <div className="k-more paper-page">
+            {rest.length > 0 && (
+              <>
+                <h2 className="k-sec">More stories</h2>
+                <div className="k-list">
+                  {rest.map((s, i) => (
+                    <a key={s.item.id} className="k-row" data-story={s.item.id} href={s.own?.link || s.item.url} aria-haspopup="dialog" onClick={e => showStory(e, i)}>
+                      <span className="k-t">
+                        <span className="k-p">
+                          {roomLabel(s.item.subsector)} · {s.item.source} · {day(s.item.date)}
+                        </span>
+                        <span className="k-h">{s.item.headline}</span>
+                      </span>
+                      <Thumb src={pictureOf(s)} fallback={roomImage(s.item.subsector)} />
+                    </a>
+                  ))}
+                </div>
+              </>
+            )}
+            {morePieces.length > 0 && (
+              <>
+                <h2 className="k-sec">More pieces</h2>
+                <div className="k-list">
+                  {morePieces.map((p) => (
+                    <a key={p.link} className="k-row" href={p.link}>
+                      <span className="k-t">
+                        <span className="k-p">
+                          {day(p.date)}
+                        </span>
+                        <span className="k-h">{p.title}</span>
+                      </span>
+                      <Thumb src={p.image || null} />
+                    </a>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
         )}
 
-        {pieces.length > 1 && (
-          <>
-            <h2 className="k-label k-sec">More pieces</h2>
-            {pieces.filter((p) => p.link !== own?.link).slice(0, 3).map((p) => (
-              <a key={p.link} className="k-row" href={p.link}>
-                <Thumb src={p.image || null} />
-                <span className="k-t">
-                  <span className="k-h">{p.title}</span>
-                  <span className="k-p">
-                    {day(p.date)}
-                  </span>
-                </span>
-              </a>
-            ))}
-          </>
-        )}
-
-        {!subscription.ready && (
-          <section id="subscribe-cards" className="k-plain">
-            <h2>{SITE.brainFood.name}</h2>
-            <p>{copy.sheet}</p>
-            <a href={subscribeUrl()} rel="noreferrer">Subscribe on Substack</a>
-          </section>
-        )}
-        <nav className="k-foot" aria-label="Publication">
-          <a href="/editions">Archive</a>
-          <a href="/why">Why us</a>
-          <a href="/members">Members</a>
-          <a href="/terms">Terms</a>
-          <a href="/privacy">Privacy</a>
-        </nav>
-        <p className="k-note">Summaries are written by machine and checked against the linked sources. Some images are illustrations.</p>
+        {/* The closing sheet: Brain Food by name, the one-step form, and the publication's lines. The form steps aside
+            while the panel is open, so one address is never in two fields at once. */}
+        <section id="subscribe-cards" className="k-done c-done paper paper-butter" aria-labelledby="k-done-h">
+          <h2 id="k-done-h">
+            <Bill text={SITE.brainFood.name} set={BILL.closingPhone} />
+          </h2>
+          <p className="k-done-p">Get {subscription.sending ? SITE.brainFood.end : SITE.brainFood.endWaiting}</p>
+          <MembersLine />
+          <div className={'k-done-form' + (open?.kind === 'bf' ? ' away' : '')}>
+            <SubscribeForm inline />
+          </div>
+          <nav className="k-foot" aria-label="Publication">
+            <a href="/editions">Archive</a>
+            <a href="/why">Why us</a>
+            <a href="/members">Members</a>
+            <a href="/terms">Terms</a>
+            <a href="/privacy">Privacy</a>
+          </nav>
+          <p className="k-note">Summaries are written by machine and checked against the linked sources. Some images are illustrations.</p>
+        </section>
       </main>
-
-      <div className="k-fade" aria-hidden="true" />
-      <a className="k-fab" href="#subscribe-cards" aria-haspopup="dialog" onClick={e => { e.preventDefault(); subscription.show() }}>
-        <Pac />
-        {SITE.brainFood.short}
-      </a>
 
       <div data-scrim className={'k-scrim' + (open ? ' on' : '')} onClick={close} aria-hidden="true" />
 
       <section ref={storyCard} className={'k-card' + (open?.kind === 'story' ? ' on' : '')} role="dialog" aria-modal="true" aria-label={current?.item.headline || 'Story'} aria-hidden={open?.kind !== 'story'}>
         <Grab onClose={close} />
-        {current && (
+        {current && open?.kind === 'story' && (
           <>
             <div className="k-card-body" ref={body}>
               {pictureOf(current) && (
@@ -414,8 +485,7 @@ export function CardsEdition({
               {!current.own && photo?.credit && photo.kind !== 'generated' && <Credit photo={photo} />}
               <div className="k-kick">
                 <span>
-                  {inThree ? `${open!.kind === 'story' ? open!.i + 1 : 1} of ${list.length} · ` : ''}
-                  {current.own?.label ?? roomLabel(current.item.subsector)}
+                  {open.i + 1} of {rest.length} · {current.own?.label ?? roomLabel(current.item.subsector)}
                 </span>
                 {current.art && current.art.kind === 'generated' && !current.own?.cover && <span className="k-illustration">Illustration</span>}
               </div>
@@ -443,9 +513,9 @@ export function CardsEdition({
               )}
               <p className="k-src">
                 <a href={current.item.url} target={current.own ? undefined : '_blank'} rel="noopener">
-                  {current.own ? 'Read the piece on Substack' : current.item.source} ↗
+                  {current.own ? 'Read the piece on Substack' : current.item.source}
                 </a>{' '}
-                · <time dateTime={current.item.date}>{dateOf(current.item.date)}</time>
+                <time dateTime={current.item.date}>{dateOf(current.item.date)}</time>
               </p>
               {current.item.voices && <Voices voices={current.item.voices} className="k-vx" />}
             </div>
@@ -453,34 +523,27 @@ export function CardsEdition({
               <button type="button" className="ghost" onClick={close}>
                 Close
               </button>
-              {inThree ? (
-                <button
-                  type="button"
-                  className="go"
-                  onClick={() => {
-                    if (open?.kind !== 'story') return
-                    if (open.i < list.length - 1) setOpen({ ...open, i: open.i + 1 })
-                    else subscription.show()
-                  }}
-                >
-                  {open?.kind === 'story' && open.i < list.length - 1 ? 'Next story' : 'Brain Food'}
-                </button>
-              ) : (
-                <a className="go" href={current.item.url} target={current.own ? undefined : '_blank'} rel="noopener">
-                  {current.own ? 'Open piece' : 'Read source'}
-                </a>
-              )}
+              <button
+                type="button"
+                className="go"
+                onClick={() => {
+                  if (open.i < rest.length - 1) setOpen({ ...open, i: open.i + 1 })
+                  else subscription.show()
+                }}
+              >
+                {open.i < rest.length - 1 ? 'Next story' : 'Brain Food'}
+              </button>
             </div>
           </>
         )}
       </section>
 
-      <section ref={bfPanel} className={'k-top' + (open?.kind === 'bf' ? ' on' : '')} role="dialog" aria-modal="true" aria-labelledby="k-bf-h" aria-describedby="k-about" aria-hidden={open?.kind !== 'bf'}>
+      <section ref={bfPanel} className={'k-top paper paper-butter' + (open?.kind === 'bf' ? ' on' : '')} role="dialog" aria-modal="true" aria-labelledby="k-bf-h" aria-describedby="k-about" aria-hidden={open?.kind !== 'bf'}>
         <div className="k-top-bar">
           <span className="k-top-k"><Pac className="pac-sm" /> {copy.when}</span>
           <button type="button" className="k-x" aria-label="Close" onClick={close}>
             <svg viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+              <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="2" fill="none" />
             </svg>
           </button>
         </div>
@@ -540,7 +603,7 @@ export function CardsEdition({
             <a key={m.href} className="k-mrow" href={m.href}>
               <span className="k-thumb k-type k-icon" style={{ width: 52, height: 52 }} aria-hidden="true">
                 <svg viewBox="0 0 24 24">
-                  <path d={m.d} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d={m.d} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="miter" />
                 </svg>
               </span>
               <span className="k-nm">{m.label}</span>
