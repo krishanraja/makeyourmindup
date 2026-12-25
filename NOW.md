@@ -117,7 +117,6 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 - The Instagram profile link and https://www.makeyourmindup.ai/subscribe serve the Brain Food form without relying on scripts. The first site response on www contains the form. A stall at l.instagram.com can happen before the site receives a request. Dated stories retain their sources and stale newsletter evidence no longer promises a Saturday delivery. A refused address remains editable. Synthetic checks establish no subscriber or delivery count. The held features in #110 stay separate. (2026-12-23)
 - GitHub sometimes leaves a finished check saying it is still in progress. The hourly stray guard now treats a check run that has a result and an end time as finished, and judges it by that result, so a fully green pull request is no longer held for ever. A failed one still holds the merge, and one with no result yet is still running. (2026-12-22)
 - The hourly stray guard merges a pull request only when every check on its head commit is finished and green, whatever its name, and both Check and Repository operating context have run there. A pull request labelled keep is still never touched. (2026-12-22)
-- **No Brain Food has ever been sent.** `/.well-known/publication.json`, read live today, says `last_brain_food_sent: null, sending: false`; the newest Substack post is from 13 November, and the 12 December first send that was planned was missed, as was 19 December. The daily Edition is live. The subscriber reading above is 19 days old. (2026-12-21)
 
 ## What changed recently
 
