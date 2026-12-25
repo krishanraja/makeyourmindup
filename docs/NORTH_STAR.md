@@ -10,6 +10,10 @@ Reader narrowed by Krish on 26 November 2026 ("I approve the lines").
 
 Set by Krish on 18 October 2026. It is not reached yet. It is what every session in this repository works toward.
 
+Serves: the goal "The first name leaders say" in Krish's goals (ai-harness `state/goals.yaml`), and through it the Ikigai's "I see what is coming before it is obvious and make it legible to people while it still counts".
+
+Job: show people in creative work what AI is doing to their money, and build an audience Krish owns.
+
 ## Why it exists, why these industries, what makes it different
 
 (approved by Krish, 27 Nov 2026)
