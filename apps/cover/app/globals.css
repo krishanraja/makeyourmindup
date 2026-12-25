@@ -318,9 +318,25 @@ b, strong { font-weight: 640; }
    Emphasis, quotes and asides stay upright; this also stops the browser's default italic on em, i, q and cite. */
 *, *::before, *::after { font-style: normal !important; }
 
-.members :focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
-.members button:focus-visible { outline-color: var(--ink, #0c1512); }
-.members input[aria-invalid] { border-width: 3px; }
+/* The utility pages (members, terms, privacy) in the News Bill look: the page's own paper, cream that turns to ink in
+   dark, with the title in the headline face, headings in the text face and one square field and button. */
+.util { font-size: 1.1875rem; line-height: 1.42; word-spacing: -0.05em; overflow-wrap: anywhere; }
+.util-in { max-width: 1680px; margin: 0 auto; padding-block: clamp(1.5rem, 6svh, 4rem) clamp(3rem, 9svh, 6rem); }
+.util h1 { hyphens: auto; }
+.util-h { font: 620 1.6875rem/1.2 var(--font-text); letter-spacing: -0.02em; }
+.util a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.util a.nb-btn, .util .nb-btn { text-decoration: none; }
+.util-field { min-height: 50px; padding: 10px 12px; border: 3px solid currentColor; border-radius: 0; background: var(--th-field); color: var(--ink); font: 500 1.125rem/1.3 var(--font-text); }
+.util-field[aria-invalid] { border-color: var(--th-down); }
+.util summary { font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 .members, .members + footer { overflow-wrap: anywhere; }
-.members h1 { hyphens: auto; }
-.members + footer .heavy { max-width: 100%; line-height: 1.15; }
+
+/* Their footer: one butter sheet, and the only mark on the page. */
+.site-foot { padding-top: 40px; padding-bottom: 36px; font-size: 1.1875rem; line-height: 1.42; word-spacing: -0.05em; overflow-wrap: anywhere; }
+.sf-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; }
+.sf-top p { margin: 0; max-width: 24em; font-size: clamp(1.4375rem, 2.6vw, 2.125rem); line-height: 1.22; letter-spacing: -0.018em; text-wrap: pretty; }
+.sf-lines { margin-top: 36px; padding-top: 10px; border-top: var(--nb-rule); font-size: 1rem; }
+.sf-lines nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.sf-lines a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.sf-lines p { margin: 2px 0 0; text-wrap: balance; }
+.sf-mark { display: block; width: 100%; height: auto; margin-top: 32px; }

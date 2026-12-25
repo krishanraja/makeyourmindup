@@ -79,7 +79,8 @@ const JSON_LD = {
 }
 
 export const viewport: Viewport = {
-  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#F4EFE4' }, { media: '(prefers-color-scheme: dark)', color: '#070D0B' }],
+  // Butter in both schemes: every page opens on a sheet of colour, and the home page on butter.
+  themeColor: '#FFD84D',
   width: 'device-width',
   initialScale: 1,
 }
