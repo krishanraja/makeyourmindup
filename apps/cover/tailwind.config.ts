@@ -15,9 +15,9 @@ const config: Config = {
         lilac: '#B7A6FF',
       },
       fontFamily: {
-        sans: ['var(--font-slab)', 'var(--font-slab-ext)', 'Rockwell', 'Georgia', 'serif'],
-        mono: ['var(--font-slab)', 'var(--font-slab-ext)', 'Rockwell', 'Georgia', 'serif'],
-        serif: ['var(--font-slab)', 'var(--font-slab-ext)', 'Rockwell', 'Georgia', 'serif'],
+        sans: ['var(--font-slab-ext)', 'var(--font-slab)', 'Rockwell', 'Georgia', 'serif'],
+        mono: ['var(--font-slab-ext)', 'var(--font-slab)', 'Rockwell', 'Georgia', 'serif'],
+        serif: ['var(--font-slab-ext)', 'var(--font-slab)', 'Rockwell', 'Georgia', 'serif'],
       },
     },
   },

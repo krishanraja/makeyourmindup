@@ -11,6 +11,18 @@
   components/edition/bill.css.
 */
 
+/* What a headline is drawn in for the moment before Anton arrives: the device's plain face, narrowed until no line of a
+   headline is wider than its place, and given Anton's own height above and below the line, so nothing moves when it
+   does arrive. Without it the letters were a third too wide and lines were cut mid-word. */
+@font-face {
+  font-family: 'Bill Fallback';
+  src: local('Arial'), local('ArialMT'), local('Roboto'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 65%;
+  ascent-override: 180.96%;
+  descent-override: 50.63%;
+  line-gap-override: 0%;
+}
+
 :root {
   --ink: #0c1512;
   --mint: #7ef0c0;
@@ -19,13 +31,15 @@
   --butter: #ffd84d;
   --lilac: #b7a6ff;
   /* The two families (app/layout.tsx loads the files). */
-  --font-text: var(--font-slab), var(--font-slab-ext), Rockwell, Georgia, serif;
-  --font-head: var(--font-bill), Impact, 'Arial Narrow', sans-serif;
+  /* The extended half comes first: it answers only for its own letters, and the Latin half brings a stand-in with it. */
+  --font-text: var(--font-slab-ext), var(--font-slab), Rockwell, Georgia, serif;
+  --font-head: var(--font-bill), 'Bill Fallback', Impact, 'Arial Narrow', sans-serif;
   /* A form field on butter and its placeholder, the one rule, and the gutter either side of the measure. */
   --field: #fff3c2;
   --field-ph: #4a4326;
   --error: #8a1c12;
   --nb-rule: 3px solid currentColor;
+  --ring: var(--th-fg);
   --pad: 40px;
   color-scheme: dark;
   /* Theme tokens (Krish, 2 Dec 2026: "I want light mode and dark mode"). Ink is the default; the reader's choice is
@@ -85,9 +99,10 @@ b, strong { font-weight: 640; }
   color: var(--ink);
 }
 
-/* The focus ring takes the colour of the words it is around, so it shows on every sheet. */
+/* The focus ring takes the colour of the type on the sheet it is drawn over (--ring, set by each sheet), never the
+   colour of the words inside: a button's butter words would draw a butter ring on butter. */
 :focus-visible {
-  outline: 3px solid currentColor;
+  outline: 3px solid var(--ring);
   outline-offset: 3px;
 }
 

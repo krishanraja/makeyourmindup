@@ -25,8 +25,10 @@ const wordmark = (() => {
 const style = `
 *{box-sizing:border-box}
 @font-face{font-family:Bill;src:url(/fonts/anton.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Bill Fallback';src:local('Arial'),local('ArialMT'),local('Roboto'),local('Helvetica'),local('Liberation Sans');size-adjust:65%;ascent-override:180.96%;descent-override:50.63%;line-gap-override:0%}
+@font-face{font-family:'Slab Fallback';src:local('Times New Roman'),local('Liberation Serif');ascent-override:98.01%;descent-override:31.44%;line-gap-override:0%;size-adjust:100.5%}
 @font-face{font-family:Slab;src:url(/fonts/epunda-slab.woff2) format('woff2');font-weight:300 900;font-display:swap}
-:root{color-scheme:light;background:#ffd84d;color:#0c1512;font:470 106.25%/1.42 Slab,Rockwell,Georgia,serif}
+:root{color-scheme:light;background:#ffd84d;color:#0c1512;font:470 106.25%/1.42 Slab,'Slab Fallback',Rockwell,Georgia,serif}
 body{margin:0;overflow-wrap:break-word;overflow-wrap:anywhere}
 main{max-width:34rem;margin:auto;padding:2rem 20px;padding:clamp(1.25rem,5vh,3.5rem) clamp(20px,6vw,32px) 2rem}
 a{color:inherit;font-weight:600;text-decoration-thickness:2px;text-underline-offset:.22em}
@@ -38,7 +40,7 @@ header svg{display:block;width:100%;height:auto}
 p,h1{margin:0}
 .kicker{font-weight:600;margin-bottom:1rem}
 .kicker svg{vertical-align:-.12em;margin-right:.55rem}
-h1{margin:0 0 .6rem -.035em;font:400 3.5rem/.95 Bill,Impact,'Arial Narrow',sans-serif;font-size:clamp(3.2rem,20.8vw,7.1rem);text-transform:uppercase}
+h1{margin:0 0 .6rem -.035em;font:400 3.5rem/.95 Bill,'Bill Fallback',Impact,'Arial Narrow',sans-serif;font-size:clamp(3.2rem,20.8vw,7.1rem);text-transform:uppercase}
 .long h1{font-size:clamp(3rem,18vw,6.2rem)}
 .dek{font-size:1.3rem;line-height:1.25;letter-spacing:-.018em;text-wrap:pretty}
 form{margin-top:1.4rem}

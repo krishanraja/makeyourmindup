@@ -10,7 +10,7 @@ import '@/components/edition/bill.css'
 // in globals.css.
 const bill = localFont({ src: './fonts/Anton-Regular.woff2', weight: '400', variable: '--font-bill', display: 'swap', adjustFontFallback: false })
 const slab = localFont({
-  src: './fonts/EpundaSlab-Latin.woff2', weight: '300 900', variable: '--font-slab', display: 'swap', adjustFontFallback: false,
+  src: './fonts/EpundaSlab-Latin.woff2', weight: '300 900', variable: '--font-slab', display: 'swap', adjustFontFallback: 'Times New Roman',
   declarations: [{ prop: 'unicode-range', value: 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD' }],
 })
 // Names and words from outside western Europe: fetched only by a page that holds such a letter.

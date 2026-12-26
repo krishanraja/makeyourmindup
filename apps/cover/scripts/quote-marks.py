@@ -9,6 +9,9 @@ screen reader and the Markdown copies still get the text as it was written.
 A mark after a space, a bracket or a dash, or at the start of a line, opens; every other mark closes, which is also
 the apostrophe. A single mark before two figures ('27) is an apostrophe. Running it twice changes nothing.
 
+It also shortens the tail of the headline face's comma. That face is only ever set in capitals here, line close under
+line, and the full tail reached down to the letter below it, where it read as an accent.
+
 Both faces are under the SIL Open Font Licence with no reserved font name, which allows a changed copy. Run it after
 replacing or recutting any file in app/fonts or public/fonts, then run scripts/anton-widths.py:
     python3 scripts/quote-marks.py
@@ -103,7 +106,24 @@ def teach(path):
     return True
 
 
+def shorten_comma(path):
+    font = TTFont(path)
+    glyph = font['glyf'][font.getBestCmap()[0x2C]]
+    if -glyph.yMin / font['head'].unitsPerEm < 0.09:
+        return False
+    points, _, _ = glyph.getCoordinates(font['glyf'])
+    for i, (x, y) in enumerate(points):
+        if y < 0:
+            points[i] = (x, round(y * 0.6))
+    glyph.coordinates = points
+    glyph.recalcBounds(font['glyf'])
+    font.save(path)
+    return True
+
+
 for name in FILES:
     path = ROOT / name
     was = path.stat().st_size
+    if 'nton' in name:
+        print(name, 'comma shortened' if shorten_comma(path) else 'comma already short')
     print(name, f'{was} to {path.stat().st_size} bytes' if teach(path) else 'already done')
