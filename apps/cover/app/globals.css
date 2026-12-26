@@ -171,7 +171,8 @@ b, strong { font-weight: 640; }
 }
 
 /* The page that is not there. */
-.nf { min-height: 100svh; display: grid; align-content: center; gap: 40px; padding-block: 48px; }
+/* The number's letter slot reaches past the foot of a short window; clipped, so the page never scrolls to nothing. */
+.nf { min-height: 100svh; overflow: clip; display: grid; align-content: center; gap: 40px; padding-block: 48px; }
 .nf p, .nf h1 { margin: 0; font-weight: 400; }
 .nf .nf-b { margin: 28px 0; max-width: 24em; font-size: 1.6875rem; line-height: 1.22; letter-spacing: -0.018em; font-weight: 470; }
 @media (min-width: 761px) {
