@@ -5,10 +5,10 @@ kill_list_scope: canon
 
 **Where this stands (2026-12-21).** The order below was set in September 2026.
 The cover is live and carries a daily Edition. The machine and the Control
-Center screens (phases 5 and 6) are superseded. The step that moves the
-subscriber number is the first Saturday email, Brain Food: none has gone out
-yet, so the Saturday email readers are promised has never been sent. `NOW.md`
-holds that step, who can do it and the proof; it outranks the phase order here. States below keep the date they were read.
+Center screens (phases 5 and 6) are superseded. `NOW.md` holds the current next
+step, who can do it and the proof; it outranks the phase order here. The first
+Saturday email, Brain Food, still matters to the subscriber number: read on 26
+December 2026, no Brain Food post was among the newest 25 on Substack. States below keep the date they were read.
 
 Rules before plumbing, and the format settles before the machine that serves it
 gets built. **Integrations written today are obsolete the moment the dry runs
@@ -79,8 +79,9 @@ Director 8 or above.
   live. Done when a real person subscribes through it and the engine counts them.
   Both are live: the counting, and the box from the picture he approved, first seen on
   the public site at 20:34 UTC on 26 December 2026. Seen there on a phone and a desktop
-  size in Chromium: no page errors, and a bad address is refused. Still open, because
-  nobody has yet signed up through it: a real sign-up, a real iPhone and Safari.
+  size in Chromium: no page errors, and a bad address is refused. Krish signed up through
+  it on an Android phone that evening and the counter recorded it. Still open: seeing
+  the address on Substack's subscriber list. Safari on an iPhone is unchecked.
 
 **State 2026-12-21:** live, with the daily Edition as its front page.
 
