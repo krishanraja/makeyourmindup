@@ -36,7 +36,7 @@ To judge a piece, a script or a story, go to [content-engine's quality manual](h
 - **Check.** Blocks the merge: `npm run check-reader` opens, swipes and closes a card with real touch input, and walks to the next story. It uses one phone size and Chromium. It does not try Safari, and it would not notice two buttons with the same name.
 - **Judge.** Somebody using their own phone with one thumb. The maker already knows where to press.
 - **Last result.** 24 December 2026: passes. With the scroll fault of 3 December put back, it fails: "closing a story moves the page".
-- **Raise it.** Add the two-buttons case to `apps/cover/scripts/audit-layout.mjs`: no open card or panel may show the same button label twice. Then try one Edition on a real iPhone.
+- **Raise it.** Add the two-buttons case to `apps/cover/scripts/audit-layout.mjs`: no open card or panel may show the same button label twice. Then try one Edition on a borrowed iPhone, because this check never opens Safari and Krish's own phone is an Android.
 - **Stop when.** Five people each read three stories on their own phones and nobody loses their place.
 
 ### The sign-up

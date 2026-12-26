@@ -1,0 +1,4 @@
+Status: The first real sign-up through the first-screen email box was made on an Android phone on 26 December 2026, and the counter recorded it as `site-first`. Nobody has yet read the address on Substack's subscriber list, and Safari on an iPhone is unchecked.
+Changed: `NOW.md` and the build list asked for an iPhone; they now record the Android sign-up. #110 (saving a story and the weekly question page, built on 9 December) is closed on Krish's yes: it was built around a Brain Food email that has not gone out, and it conflicted with the site in 19 files. Its commits stay readable at `refs/pull/110/head`. Start fresh from its notes if Brain Food sends and readers ask to save stories.
+Next: Krish checks that the address he signed up with is on Substack's subscriber list, which closes step PS1.
+North Star check (2026-12-26): holds.
