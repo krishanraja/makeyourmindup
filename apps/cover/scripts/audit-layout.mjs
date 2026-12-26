@@ -232,48 +232,96 @@ async function checkRules(width) {
   }
 }
 
-// Both themes, every kind of page: no text may blend into what is behind it (a light-mode slip left the shares page's
-// method in cream on cream, 2 Dec 2026). Backgrounds that are not plain colours are skipped rather than guessed.
-async function checkContrast(theme, width) {
-  const context = await browser.newContext({ viewport: { width, height: 900 } })
+// Both themes, every kind of page and every panel that opens over one: all text clears 4.5 to 1 against the colour it
+// sits on (WCAG AA for body text, asked of headlines too), and none is smaller than 14px. The floor was 2.2, which only
+// caught text that had disappeared (a light-mode slip left the shares page's method in cream on cream, 2 Dec 2026).
+// Raised on 26 Dec 2026 with the News Bill look, whose flat sheets leave no reason for less. A background that is not a
+// plain colour is skipped rather than guessed, and so is a caption with no ground of its own over a photograph.
+const CONTRAST = 4.5
+const SMALLEST = 14
+async function readable(page, where) {
+  const bad = await page.evaluate(([CONTRAST, SMALLEST]) => {
+    const rgb = (s) => (/^rgba?\(/.test(s) ? s.match(/[\d.]+/g).map(Number) : null)
+    const lum = ([r, g, b]) => [r, g, b].map((c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 }).reduce((t, c, i) => t + c * [0.2126, 0.7152, 0.0722][i], 0)
+    const bgOf = (el) => {
+      // The chosen word of the Auto, Light, Dark switch sits on a block that slides behind it, not inside it.
+      const block = el.closest('.g-seg [aria-checked="true"]') && document.querySelector('.g-seg .g-thumb')
+      if (block) return rgb(getComputedStyle(block).backgroundColor)
+      const picture = el.closest('.k-pic, .k-card-pic, .c-fig')
+      for (let e = el; e; e = e.parentElement) {
+        const cs = getComputedStyle(e)
+        if (cs.backgroundImage !== 'none' && e !== document.documentElement && e !== document.body) return null
+        const raw = cs.backgroundColor
+        const c = raw === 'transparent' ? [0, 0, 0, 0] : rgb(raw)
+        if (!c) return null
+        if (c[3] === undefined || c[3] > 0.9) return c
+        if (c[3] > 0 || e === picture) return null
+      }
+      return null
+    }
+    const out = new Set()
+    const seen = (el, text, size, colour) => {
+      const cs = getComputedStyle(el)
+      if (!el.getClientRects().length || cs.visibility === 'hidden' || el.closest('[aria-hidden="true"], .sr, .skip, .splash')) return
+      let faded = 1
+      for (let e = el; e; e = e.parentElement) faded *= parseFloat(getComputedStyle(e).opacity)
+      if (faded < 0.1) return
+      if (size < SMALLEST - 0.05) out.add('"' + text.slice(0, 40) + '" is ' + size.toFixed(1) + 'px')
+      const fg = rgb(colour), bg = bgOf(el)
+      if (!fg || !bg) return
+      const a = (fg[3] ?? 1) * faded, mix = fg.slice(0, 3).map((c, i) => c * a + bg[i] * (1 - a))
+      const l1 = lum(mix), l2 = lum(bg), ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)
+      if (ratio < CONTRAST) out.add('"' + text.slice(0, 40) + '" at ' + ratio.toFixed(2) + ' to 1')
+    }
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+    while (walker.nextNode()) {
+      const text = walker.currentNode.textContent.trim(), el = walker.currentNode.parentElement
+      if (!text || !el || el.closest('script, style, noscript, option')) continue
+      seen(el, text, parseFloat(getComputedStyle(el).fontSize), getComputedStyle(el).color)
+    }
+    for (const field of document.querySelectorAll('input, select, textarea')) {
+      if (field.matches('select') && parseFloat(getComputedStyle(field).opacity) < 0.1) continue
+      seen(field, field.value || field.getAttribute('aria-label') || field.name || 'field', parseFloat(getComputedStyle(field).fontSize), getComputedStyle(field).color)
+      if (field.placeholder) seen(field, field.placeholder, parseFloat(getComputedStyle(field, '::placeholder').fontSize), getComputedStyle(field, '::placeholder').color)
+    }
+    return [...out]
+  }, [CONTRAST, SMALLEST])
+  assert.deepEqual(bad, [], where + ': text too faint or too small to read: ' + bad.join(' | '))
+}
+async function checkReadable(theme, width) {
+  const phone = width <= 760
+  const context = await browser.newContext({ viewport: { width, height: 900 }, isMobile: phone, hasTouch: phone, reducedMotion: 'reduce' })
   await context.addInitScript((t) => localStorage.setItem('mymu-theme', t), theme)
   const page = await context.newPage()
+  const where = (what) => `${theme} ${width}px ${what}`
   try {
-    for (const path of ['/', '/editions', '/creative-24', '/music', '/why']) {
+    // The page for a missing address answers 404 and is read like any other.
+    for (const path of ['/', '/editions', '/creative-24', '/music', '/why', '/members', '/terms', '/privacy', '/subscribe', '/no-such-page', '/edition/2020-01-01']) {
       await page.goto(new URL(path, url).href)
       await page.waitForTimeout(400)
-      const bad = await page.evaluate(() => {
-        const rgb = (s) => (/^rgba?\(/.test(s) ? s.match(/[\d.]+/g).map(Number) : null)
-        const lum = ([r, g, b]) => [r, g, b].map((c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 }).reduce((t, c, i) => t + c * [0.2126, 0.7152, 0.0722][i], 0)
-        const bgOf = (el) => {
-          for (let e = el; e; e = e.parentElement) {
-            const cs = getComputedStyle(e)
-            if (cs.backgroundImage !== 'none' && e !== document.documentElement && e !== document.body) return null
-            const raw = cs.backgroundColor
-            if (raw === 'rgba(0, 0, 0, 0)' || raw === 'transparent') continue
-            const c = rgb(raw)
-            if (!c) return null
-            if (c[3] === undefined || c[3] > 0.9) return c
-            return null
-          }
-          return null
-        }
-        const out = new Set()
-        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
-        while (walker.nextNode()) {
-          const t = walker.currentNode, el = t.parentElement
-          if (!t.textContent.trim() || !el || !el.offsetParent || el.closest('[aria-hidden="true"], .sr, .skip, .splash, .k-pic, .c-fig, img')) continue
-          const cs = getComputedStyle(el)
-          if (cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.1) continue
-          const fg = rgb(cs.color), bg = bgOf(el)
-          if (!fg || !bg) continue
-          const a = fg[3] ?? 1, mix = fg.slice(0, 3).map((c, i) => c * a + bg[i] * (1 - a))
-          const l1 = lum(mix), l2 = lum(bg), ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)
-          if (ratio < 2.2) out.add('"' + t.textContent.trim().slice(0, 40) + '" ' + ratio.toFixed(2))
-        }
-        return [...out]
-      })
-      assert.deepEqual(bad, [], theme + ' ' + width + 'px ' + path + ': text that disappears into its background: ' + bad.join(' | '))
+      await readable(page, where(path))
+    }
+    await page.goto(url)
+    await hydrated(page)
+    const open = async (press, panel, name) => {
+      await page.locator(press).first().click()
+      await page.locator(panel).first().waitFor()
+      await page.waitForTimeout(500)
+      await readable(page, where(name))
+      await page.keyboard.press('Escape')
+      await page.waitForTimeout(400)
+    }
+    if (phone) {
+      await open('.k-row[data-story]', '.k-card.on .k-card-h', 'story card')
+      await open('.k-round', '.k-menu.on', 'menu')
+      await open('.k-fab', '.k-top.on input[type=email]', 'Brain Food panel')
+      await open('.k-glance', '.g-panel.on', 'Overview')
+    } else {
+      await open('.c-sub', '.bf-sheet input[type=email]', 'Brain Food sheet')
+      await open('.c-glance', '.g-panel.on', 'Overview')
+      await page.locator('.c-feed').click()
+      await page.locator('.flist').waitFor()
+      await readable(page, where('All stories'))
     }
   } finally {
     await context.close()
@@ -282,15 +330,15 @@ async function checkContrast(theme, width) {
 
 // Every headline set by the headline setter (components/Bill.tsx) under `root`: no line runs past its measure or the
 // window, or sits on the line under it, and the page's question runs from one edge of the measure to the other on
-// every line.
-async function checkBills(page, root, where) {
+// every line. A page's name (BillTitle) is one line on a desk and several on a phone; it is measured as it is drawn.
+async function checkBills(page, root, where, question = true) {
   const width = page.viewportSize().width
   const bills = await page.evaluate(([face, root]) => [...document.querySelectorAll(root + ' .bill')].filter((b) => b.offsetParent).map((bill) => {
     const box = bill.getBoundingClientRect()
     const plain = (ch) => { const base = ch.normalize('NFD')[0]; return base && base.charCodeAt(0) < 128 ? base : ch }
     return {
       opening: !!bill.closest('.c-open h1, .k-intro h1'), left: box.left, right: box.right,
-      lines: [...bill.querySelectorAll('.bill-l')].map((line) => {
+      lines: (bill.querySelector('.bill-run')?.getClientRects().length ? [bill.querySelector('.bill-run')] : [...bill.querySelectorAll('.bill-l')]).map((line) => {
         const range = document.createRange()
         range.selectNodeContents(line)
         // Inside its padding the line's own box is one capital tall, so two that touch are two lines of capitals that touch.
@@ -303,7 +351,7 @@ async function checkBills(page, root, where) {
       }),
     }
   }), [ANTON, root])
-  assert.ok(bills.some((b) => b.opening), where + ': the opening question is set by the headline setter')
+  assert.ok(question ? bills.some((b) => b.opening) : bills.length > 0, where + (question ? ': the opening question is set by the headline setter' : ': the page\'s name is set by the headline setter'))
   for (const bill of bills) {
     bill.lines.forEach((line, i) => {
       assert.ok(line.inkRight <= bill.right + 2, `${where}: "${line.text}" runs ${Math.round(line.inkRight - bill.right)}px past its measure`)
@@ -315,6 +363,21 @@ async function checkBills(page, root, where) {
         assert.ok(Math.abs(line.inkLeft - bill.left) <= 2, `${where}: "${line.text}" starts ${Math.round(line.inkLeft - bill.left)}px inside the measure`)
       }
     })
+  }
+}
+
+// The name of every page beside the edition, on a phone, at the narrowest desk and on a wide one.
+async function checkNames(width) {
+  const context = await browser.newContext({ viewport: { width, height: 844 } })
+  const page = await context.newPage()
+  try {
+    for (const path of ['/music', '/film-tv', '/gaming', '/sport', '/publishing-media', '/art-design', '/editions', '/creative-24', '/why', '/members', '/terms', '/privacy', '/no-such-page']) {
+      await page.goto(new URL(path, url).href)
+      await page.evaluate(() => document.fonts.ready)
+      await checkBills(page, 'main', `${width}px ${path}`, false)
+    }
+  } finally {
+    await context.close()
   }
 }
 
@@ -405,7 +468,8 @@ let failures = 0
 try {
   await checkCardTouch()
   for (const [w, h] of [[1024, 640], [1280, 680], [1440, 760], [1440, 900], [1920, 1080]]) await checkPoster(w, h)
-  for (const theme of ['light', 'dark']) for (const width of [390, 1280]) await checkContrast(theme, width)
+  for (const width of [320, 390, 761, 1280, 1920]) await checkNames(width)
+  for (const theme of ['light', 'dark']) for (const width of [390, 1280]) await checkReadable(theme, width)
   for (const width of [390, 1280]) await checkRules(width)
   for (const width of [390, 1280]) await checkFront(width)
   for (const width of widths)
