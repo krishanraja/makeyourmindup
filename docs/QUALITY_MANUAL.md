@@ -26,7 +26,7 @@ To judge a piece, a script or a story, go to [content-engine's quality manual](h
 - **Judge.** Readers in the creative industries who did not make it. Krish approves every visible change.
 - **Last result.** 24 December 2026: the audit passes on the frozen Edition. With the cream-on-cream words of 2 December put back, it fails and quotes them. Until that day it was run by hand and no pull request waited for it. Never measured with readers.
 - **Raise it.** Save ten real Editions beside the frozen one, have `apps/cover/scripts/check-reader.mjs` serve them as its archive, and add their dated pages to the audit. Then show one Edition and two rivals, unnamed, to twenty readers.
-- **Stop when.** Ten real Editions pass and readers put it first half the time. Do not restyle it before a reader has been asked.
+- **Stop when.** Ten real Editions pass and readers put it first half the time. Do not restyle it before a reader has been asked. Krish set that aside once, on 26 December 2026, for the email box on the first screen, which he approved from a picture.
 
 ### Story cards on a phone
 
@@ -46,7 +46,7 @@ To judge a piece, a script or a story, go to [content-engine's quality manual](h
 - **Bad.** 1 December 2026: any answer from Substack was read as success, so a refused address was thanked (2a903fb). The same day Krish ruled on the old form: "the Subscribe experience is awful and glitchy" (1fa2ab0).
 - **Check.** Blocks the merge: `npm run check-reader` walks the sign-up on a phone and a desktop: a refusal, a closed and resumed draft, two quick presses, then the form with scripts off. Substack is a stand-in. `npm test` in `apps/cover` covers each answer Substack can give (`apps/cover/tests/subscribe.test.ts`, `apps/cover/tests/signup-page.test.ts`). None of it proves that a real address reaches the list.
 - **Judge.** Substack's subscriber list, read after a real sign-up from an inbox the maker does not control.
-- **Last result.** 24 December 2026: passes. With the fault of 9 December put back, it fails: the form never appears on a desktop. A real sign-up since the rebuild of 23 December: never measured here. 26 December 2026: passes, and an untagged sign-up is now counted under the form it came from; with that rule taken out, the tests fail. The live counter had written every day since 9 December.
+- **Last result.** 24 December 2026: passes. With the fault of 9 December put back, it fails: the form never appears on a desktop. A real sign-up since the rebuild of 23 December: never measured here. 26 December 2026: passes, and an untagged sign-up is now counted under the form it came from; with that rule taken out, the tests fail. The live counter had written every day since 9 December. The same day the front page gained an email box on its first screen, and the walk now covers it: whole on arrival at four sizes, a refusal, a sign-up, an address typed before the scripts arrive, and scripts off.
 - **Raise it.** Sign up once from a real phone through the Instagram link, confirm it, and write the date here. Then read a week of `npm run tally` and fix the door with the most visits for the fewest sign-ups. The counter needs its settings and a key first: read live, in the cover's Vercel project.
 - **Stop when.** One real sign-up through each door has reached the list. After that, change it only for a measured loss.
 
