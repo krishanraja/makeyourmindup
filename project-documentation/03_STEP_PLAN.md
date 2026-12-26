@@ -77,8 +77,10 @@ Director 8 or above.
 
 - [ ] **PS1.** An email box on the first screen, and the counted subscribe route
   live. Done when a real person subscribes through it and the engine counts them.
-  Counting an untagged sign-up by its form is live. The box is built from the picture
-  he approved on 26 December 2026 and goes live when he releases its pull request.
+  Both are live: the counting, and the box from the picture he approved, first seen on
+  the public site at 20:34 UTC on 26 December 2026. Seen there on a phone and a desktop
+  size in Chromium: no page errors, and a bad address is refused. Still open, because
+  nobody has yet signed up through it: a real sign-up, a real iPhone and Safari.
 
 **State 2026-12-21:** live, with the daily Edition as its front page.
 
