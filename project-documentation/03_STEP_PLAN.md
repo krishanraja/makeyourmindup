@@ -80,7 +80,7 @@ Director 8 or above.
   Both are live: the counting, and the box from the picture he approved, first seen on
   the public site at 20:34 UTC on 26 December 2026. Seen there on a phone and a desktop
   size in Chromium: no page errors, and a bad address is refused. Still open, because
-  nobody has yet signed up through it: a real sign-up, a real iPhone and Safari.
+  nobody has yet signed up through it: a real sign-up and a real phone. Safari on an iPhone is unchecked too.
 
 **State 2026-12-21:** live, with the daily Edition as its front page.
 
