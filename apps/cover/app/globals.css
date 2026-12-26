@@ -74,6 +74,8 @@ body {
   font-weight: 470;
   font-variant-numeric: lining-nums;
   text-rendering: optimizeLegibility;
+  /* No paragraph anywhere ends on a word standing alone. */
+  text-wrap: pretty;
   -webkit-font-smoothing: antialiased;
 }
 b, strong { font-weight: 640; }
@@ -90,15 +92,6 @@ b, strong { font-weight: 640; }
 }
 
 @layer components {
-  /* A utility page's title: the headline face, wrapping as it needs to. */
-  .display {
-    font-family: var(--font-head);
-    font-weight: 400;
-    text-transform: uppercase;
-    line-height: 0.95;
-    letter-spacing: 0;
-  }
-
   /* A small label, in sentence case at a size that reads: never tracked-out capitals. */
   .mono-label {
     font-family: var(--font-text);
@@ -122,18 +115,69 @@ b, strong { font-weight: 640; }
    Emphasis, quotes and asides stay upright; this also stops the browser's default italic on em, i, q and cite. */
 *, *::before, *::after { font-style: normal !important; }
 
-/* The utility pages (members, terms, privacy) in the News Bill look: the page's own paper, cream that turns to ink in
-   dark, with the title in the headline face, headings in the text face and one square field and button. */
+/* The utility pages (members, terms, privacy) in the News Bill look: the title on a band of one sheet colour, then the
+   page's own paper, cream that turns to ink in dark, with everything as ruled rows, a name on the left and its words
+   on the right, and one square field and button. */
 .util { font-size: 1.1875rem; line-height: 1.42; word-spacing: -0.05em; overflow-wrap: anywhere; }
-.util-in { max-width: 1680px; margin: 0 auto; padding-block: clamp(1.5rem, 6svh, 4rem) clamp(3rem, 9svh, 6rem); }
-.util h1 { hyphens: auto; }
+.util-band { padding-top: 20px; padding-bottom: 44px; }
+.util-band h1 { margin: 20px 0 0; font-weight: 400; }
+.util-band .mono-label { margin: 22px 0 0; font-size: 1.0625rem; }
+.util-in { padding-top: 40px; padding-bottom: 64px; }
+.util-in p { margin: 0; max-width: 38em; }
+.util-in p + p { margin-top: 0.8rem; }
+.util-in p.util-lead { max-width: 34em; font-size: clamp(1.4375rem, 2.6vw, 2.125rem); line-height: 1.22; letter-spacing: -0.018em; }
 .util-h { font: 620 1.6875rem/1.2 var(--font-text); letter-spacing: -0.02em; }
 .util a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
-.util a.nb-btn, .util .nb-btn { text-decoration: none; }
-.util-field { min-height: 50px; padding: 10px 12px; border: 3px solid currentColor; border-radius: 0; background: var(--th-field); color: var(--ink); font: 500 1.125rem/1.3 var(--font-text); }
-.util-field[aria-invalid] { border-color: var(--th-down); }
-.util summary { font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.util-rows > section { padding: 14px 0 30px; border-top: var(--nb-rule); }
+.util-rows > section:last-child { border-bottom: var(--nb-rule); }
+.util-rows > section > :last-child { margin-top: 0.6rem; }
+.util-rows li { padding: 2px 0; }
+.util-rows li a { display: inline-block; padding-block: 8px; font-weight: 600; }
+/* The code and its button are one square block, as the Brain Food form is. */
+.util-two { display: grid; gap: 32px; margin-top: 44px; }
+.util-label { display: block; margin-bottom: 8px; font-weight: 640; }
+.util-join { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.util-field { min-width: 0; min-height: 60px; padding: 10px 16px; border: 3px solid currentColor; border-radius: 0; background: var(--th-field); color: var(--ink); font: 500 1.125rem/1.3 var(--font-text); }
+.util-join .nb-btn { background: var(--ink); color: var(--butter); border: 3px solid var(--ink); }
+:root:not([data-theme='light']) .util-field { border-color: var(--butter); }
+:root:not([data-theme='light']) .util-join .nb-btn { background: var(--butter); border-color: var(--butter); color: var(--ink); }
+.util .util-field[aria-invalid], :root:not([data-theme='light']) .util .util-field[aria-invalid] { border-color: var(--th-down); }
+.util-in p.util-hint { margin-top: 12px; font-size: 1.0625rem; }
+.util-aside { border-top: var(--nb-rule); }
+.util-aside > * + * { border-top: var(--nb-rule); }
+.util-aside summary { display: flex; align-items: center; min-height: 56px; cursor: pointer; font-weight: 640; font-size: 1.375rem; letter-spacing: -0.018em; }
+.util-aside summary::before { content: '+'; width: 1.2em; font-weight: 640; }
+.util-aside details[open] summary::before { content: '\2212'; }
+.util-aside summary::-webkit-details-marker { display: none; }
+.util-aside summary:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.util-aside details[open] { padding-bottom: 18px; }
+.util-aside p.util-plans { max-width: none; padding: 14px 0; border-bottom: var(--nb-rule); font-weight: 600; }
+.util-aside > details:last-child { border-bottom: var(--nb-rule); }
 .members, .members + footer { overflow-wrap: anywhere; }
+@media (min-width: 761px) {
+  .util-rows > section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .util-rows > section > :last-child { margin-top: 0; }
+  .util-rows .util-h { padding-right: 28px; }
+}
+@media (min-width: 1024px) {
+  .util-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; }
+  /* The rows beside the form start level with the field, under its label. */
+  .util-two > form + .util-aside { margin-top: calc(1.42em + 8px); }
+}
+@media (max-width: 760px) {
+  .util-band { padding-top: 10px; padding-bottom: 28px; }
+  .util-in { padding-top: 28px; padding-bottom: 44px; }
+  .util-join .nb-btn { padding-inline: 20px; }
+}
+
+/* The page that is not there. */
+.nf { min-height: 100svh; display: grid; align-content: center; gap: 40px; padding-block: 48px; }
+.nf p, .nf h1 { margin: 0; font-weight: 400; }
+.nf .nf-b { margin: 28px 0; max-width: 24em; font-size: 1.6875rem; line-height: 1.22; letter-spacing: -0.018em; font-weight: 470; }
+@media (min-width: 761px) {
+  .nf { grid-template-columns: minmax(0, 850fr) minmax(0, 430fr); gap: 80px; align-items: end; }
+  .nf .nf-b { margin: 32px 0; }
+}
 
 /* Their footer: one butter sheet, and the only mark on the page. */
 .site-foot { padding-top: 40px; padding-bottom: 36px; font-size: 1.1875rem; line-height: 1.42; word-spacing: -0.05em; overflow-wrap: anywhere; }

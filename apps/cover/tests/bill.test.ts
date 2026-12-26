@@ -4,7 +4,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import widths from '../lib/anton-widths.json'
-import { BILL, billLines, CAP, lineWidth } from '../lib/bill'
+import { BILL, billGap, billLines, CAP, lineWidth } from '../lib/bill'
 
 const QUESTION = 'Who gets paid when AI makes the work?'
 // The longest headline the site accepts, as the reader check writes it (scripts/check-reader.mjs, filler).
@@ -72,4 +72,18 @@ test('a line is measured in capitals, with the face’s own kerning, to its ink'
   assert.ok(Math.abs(lineWidth('AV') - ink) < 1e-9)
   // The sharp s becomes SS in capitals, as the browser sets it.
   assert.ok(Math.abs(lineWidth('ß') - lineWidth('SS')) < 1e-9)
+})
+
+test('a comma’s tail or an accent never touches the line beside it', () => {
+  for (const set of Object.values(BILL)) for (const headline of HEADLINES) {
+    const lines = billLines(headline, set), gap = billGap(lines, set)
+    const size = (line: { w: number }) => Math.min(set.width / line.w, set.maxCap / CAP)
+    lines.slice(1).forEach((line, i) => {
+      const tail = lines[i].text.includes(',') ? size(lines[i]) * (widths.below as Record<string, number>)[','] : 0
+      const accent = /[Éé]/.test(line.text) ? size(line) * (widths.above as Record<string, number>)['É'] : 0
+      assert.ok(gap >= tail + accent, `"${lines[i].text}" over "${line.text}": ${gap.toFixed(1)} is less than ${(tail + accent).toFixed(1)}`)
+    })
+  }
+  // A headline with neither keeps the gap it was drawn with.
+  assert.equal(billGap(billLines(QUESTION, BILL.opening), BILL.opening), BILL.opening.gap)
 })

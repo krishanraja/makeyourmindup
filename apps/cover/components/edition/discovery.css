@@ -14,7 +14,7 @@
 .sp-sub { flex: none; display: inline-flex; align-items: center; min-height: 44px; font-size: 19px; white-space: nowrap; }
 .section-page .section-body { flex: 1; display: flex; flex-direction: column; padding: 0; overflow-wrap: anywhere; }
 .sp-title { padding-top: 12px; padding-bottom: 44px; }
-.sp-title h1 { margin: 0; font: 400 clamp(3.25rem, 9vw, 8rem)/0.95 var(--font-head); letter-spacing: 0; text-transform: uppercase; text-wrap: balance; }
+.sp-title h1 { margin: 0; font-weight: 400; }
 .sp-rest { flex: 1; padding-top: 40px; padding-bottom: 64px; }
 .sp-rest > :first-child { margin-top: 0; }
 
@@ -28,7 +28,7 @@
 
 /* Stories as ruled rows: the day on the left, the story on the right. */
 .desk-stories { border-bottom: var(--nb-rule); }
-.desk-stories article { display: grid; grid-template-columns: 210px minmax(0, 1fr); column-gap: 40px; padding: 18px 0 24px; border-top: var(--nb-rule); scroll-margin-top: 1rem; }
+.desk-stories article { display: grid; grid-template-columns: 190px minmax(0, 1fr); column-gap: 20px; padding: 18px 0 24px; border-top: var(--nb-rule); scroll-margin-top: 1rem; }
 .desk-stories article > * { grid-column: 2; }
 .desk-stories article > time.sc { grid-column: 1; grid-row: 1 / span 8; font-size: 1.0625rem; line-height: 1.45; }
 .desk-stories h3 { margin: 0; font: 640 1.625rem/1.16 var(--font-text); letter-spacing: -0.018em; text-wrap: pretty; }
@@ -46,7 +46,8 @@
 .section-page footer { padding-top: 14px; padding-bottom: 32px; }
 .section-page footer .edition-links { padding-top: 14px; border-top: var(--nb-rule); }
 /* When a page has nothing to show, it says so between two rules. */
-.section-empty { margin: 1.5rem 0 0; padding: 14px 0 16px; border-block: var(--nb-rule); max-width: 60ch; }
+.section-empty { margin: 1.5rem 0 0; padding: 14px 0 16px; border-block: var(--nb-rule); }
+.sp-rest p.section-empty { max-width: none; font-size: 1.4375rem; line-height: 1.3; letter-spacing: -0.018em; }
 
 /* The archive: a month's name, then each day as a ruled row with the stories it led on. */
 .archive-month { margin: 0; }
@@ -59,22 +60,23 @@
 
 /* Share prices: how the average works in plain paragraphs, then a ruled table with figures that line up. Up and down
    are said in words and by the sign; the colour only repeats it. */
-.section-page .method { display: block; margin: 2.6rem 0 0; padding: 0; border: 0; color: inherit; font: inherit; }
-.section-page .method p { margin: 0; color: inherit; font: inherit; }
-.sp-rest .method h2 { margin: 0 0 0.6rem; font: 620 1.6875rem/1.2 var(--font-text); letter-spacing: -0.02em; text-transform: none; }
+.section-page .method { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 0; margin: 2.6rem 0 0; padding: 14px 0 0; border: 0; border-top: var(--nb-rule); color: inherit; font: inherit; }
+.section-page .method p { grid-column: 2; margin: 0; color: inherit; font: inherit; }
+.sp-rest .method h2 { grid-row: 1 / span 2; margin: 0; padding-right: 24px; font: 620 1.6875rem/1.2 var(--font-text); letter-spacing: -0.02em; text-transform: none; }
 .section-page .method p + p { margin-top: 0.7rem; }
-.market-data { max-width: 66rem; margin-top: 2.6rem; border-top: var(--nb-rule); font-variant-numeric: lining-nums tabular-nums; }
+.market-data { margin-top: 2.6rem; border-top: var(--nb-rule); font-variant-numeric: lining-nums tabular-nums; }
 .market-summary { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 1rem 2.5rem; padding: 1rem 0 0.4rem; }
 .market-summary strong { display: block; font: 620 2.125rem/1.12 var(--font-text); letter-spacing: -0.024em; }
 .market-summary p { margin: 0; }
 .market-date { margin: 0; font-size: 1rem; }
 .market-data .up { color: var(--th-up); }
 .market-data .down { color: var(--th-down); }
-.market-data table { width: 100%; margin: 1rem 0 0; border-collapse: collapse; border-bottom: var(--nb-rule); }
+.market-data table { width: 100%; table-layout: fixed; margin: 1rem 0 0; border-collapse: collapse; border-bottom: var(--nb-rule); }
 .market-data th, .market-data td { text-align: right; border-top: var(--nb-rule); padding: 0.6rem 0.2rem 0.7rem; font-size: 1.0625rem; font-weight: 470; vertical-align: top; }
 .market-data thead th, .market-data th[scope=row] { font-weight: 640; }
 .market-data th:first-child { text-align: left; padding-left: 0; }
 .market-data td:last-child, .market-data th:last-child { padding-right: 0; }
+.market-data th:first-child { width: 40%; }
 .market-data small { display: block; font-size: 1rem; font-weight: 470; }
 .market-data th[scope=row] { overflow-wrap: anywhere; }
 
@@ -90,11 +92,13 @@
   .desk-stories h3, .archive-days .a-day { font-size: 1.3125rem; }
   .archive-days .a-day { display: block; }
   .market-data th, .market-data td { font-size: 1rem; }
+  .section-page .method { display: block; }
+  .sp-rest .method h2 { margin: 0 0 0.6rem; padding: 0; }
 }
 /* the narrowest phones: the market table keeps inside the screen at any text size */
 @media (max-width: 400px) {
-  .market-data table { table-layout: fixed; }
-  .market-data th:first-child { width: 34%; }
+  .market-data th:first-child { width: 31%; }
+  .market-data th:last-child { width: 26%; }
   .market-data th, .market-data td { padding-inline: 0.1rem; font-size: 0.9375rem; overflow-wrap: anywhere; }
   .market-data small { font-size: 0.9375rem; }
 }

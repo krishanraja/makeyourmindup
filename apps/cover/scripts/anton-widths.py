@@ -83,6 +83,15 @@ def bearings(ch):
     return glyph.xMin, width - glyph.xMax
 
 
+# How far a character reaches under the line and over a capital: a comma's tail, a cedilla, an accent. Lines that carry
+# one stand further apart (components/Bill.tsx).
+def reach(ch):
+    glyph = glyf[cmap[ord(ch)]]
+    if glyph.numberOfContours == 0 or not hasattr(glyph, 'yMin'):
+        return 0, 0
+    return -glyph.yMin, glyph.yMax - font['OS/2'].sCapHeight
+
+
 edge = [c for c in chars if c.upper() == c and not c.isspace()]
 out = {
     'cap': font['OS/2'].sCapHeight / upm,
@@ -91,6 +100,8 @@ out = {
     'lsb': {c: round(bearings(c)[0] / upm, 4) for c in edge},
     'rsb': {c: round(bearings(c)[1] / upm, 4) for c in edge},
 }
+for name, side in [('below', 0), ('above', 1)]:
+    out[name] = {c: round(reach(c)[side] / upm, 4) for c in edge if reach(c)[side] / upm > 0.03}
 # The face draws a typed ' or " as the real mark (scripts/quote-marks.py), so it is measured as that mark.
 for typed, drawn in [("'", '\u2019'), ('"', '\u201d')]:
     for part in ('advance', 'lsb', 'rsb'):

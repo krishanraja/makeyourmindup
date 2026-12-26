@@ -3,6 +3,8 @@ import { type Crumb, breadcrumbs } from '@/lib/discovery'
 import { StructuredData } from '../StructuredData'
 import { EditionLinks } from './EditionLinks'
 import { Wordmark } from '../Wordmark'
+import { BillTitle } from '../Bill'
+import { BILL } from '@/lib/bill'
 import { SITE } from '@/lib/content'
 import './edition.css'
 import './discovery.css'
@@ -15,8 +17,8 @@ type Paper = 'butter' | 'lilac' | 'mint' | 'coral'
  * from pictures): a band of one sheet colour with the mark, Brain Food and the page's title in the headline face, then
  * the page's own paper, cream that turns to ink in dark, with everything on it as ruled rows. One mark a page.
  */
-export function SectionPage({ title, crumb, children, ticker, nodes = [], subscribeHref = '/?subscribe', paper = 'butter' }: {
-  title: ReactNode; crumb?: Crumb; children: ReactNode; ticker?: ReactNode; nodes?: object[]; subscribeHref?: string; paper?: Paper
+export function SectionPage({ title, phoneTitle, crumb, children, ticker, nodes = [], subscribeHref = '/?subscribe', paper = 'butter' }: {
+  title: string; /** The phone's lines, when no break between words suits the name. */ phoneTitle?: string[]; crumb?: Crumb; children: ReactNode; ticker?: ReactNode; nodes?: object[]; subscribeHref?: string; paper?: Paper
 }) {
   return <div className="edition-page section-page evening">
     {crumb && <StructuredData nodes={[breadcrumbs(crumb), ...nodes]} />}
@@ -31,7 +33,7 @@ export function SectionPage({ title, crumb, children, ticker, nodes = [], subscr
     </header>
     <main className="section-body">
       <div className={'sp-title paper paper-' + paper}>
-        <h1>{title}</h1>
+        <h1><BillTitle text={title} set={BILL.titlePhone} desk={BILL.title} phone={phoneTitle} /></h1>
       </div>
       <div className="sp-rest paper-page">{children}</div>
     </main>

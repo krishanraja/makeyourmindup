@@ -9,6 +9,8 @@ const advance = table.advance as Record<string, number>
 const kern = table.kern as Record<string, number>
 const lsb = table.lsb as Record<string, number>
 const rsb = table.rsb as Record<string, number>
+const below = table.below as Record<string, number>
+const above = table.above as Record<string, number>
 /** The height of a capital, as a share of the font size. */
 export const CAP = table.cap
 /** A character the face does not carry is drawn in a fallback face; this is a fair guess at its width. */
@@ -47,6 +49,9 @@ function measure(text: string): { w: number; l: number } {
   const l = lsb[first] ?? lsb[plain(first)] ?? 0
   return { w: Math.max(0.05, w - l - (rsb[last] ?? rsb[plain(last)] ?? 0)), l }
 }
+
+/** A whole headline as one line. */
+export const lineOf = (text: string): BillLine => ({ text, ...measure(text) })
 
 /** The width of a line's ink in em, once it is in capitals. */
 export const lineWidth = (text: string) => measure(text).w
@@ -101,6 +106,20 @@ export function billLines(text: string, { width, target, gap, maxCap, maxLines =
   })
 }
 
+/**
+ * The space between the lines of a headline, in the setting's own px. It is the setting's gap unless a line carries a
+ * comma's tail, a cedilla or an accent that would touch the line beside it: then every line of that headline stands far
+ * enough apart to clear it, so the stack stays even.
+ */
+export function billGap(lines: BillLine[], { width, gap, maxCap }: BillSetting): number {
+  const size = (line: BillLine) => Math.min(width / line.w, maxCap / CAP)
+  const reach = (line: BillLine, table: Record<string, number>) => size(line) * Math.max(0, ...[...line.text.toUpperCase()].map((ch) => table[ch] ?? 0))
+  return lines.slice(1).reduce((wide, line, i) => {
+    const needed = reach(lines[i], below) + reach(line, above)
+    return needed ? Math.max(wide, needed + gap * 0.6) : wide
+  }, gap)
+}
+
 /** The settings of every place a headline is set (the plan's sizes, measured off the approved pictures). */
 export const BILL = {
   /** The page's one question, across the opening sheet. */
@@ -114,7 +133,13 @@ export const BILL = {
   /** A section's name. */
   section: { width: 1360, target: 110, gap: 10, maxCap: 110 },
   sectionPhone: { width: 354, target: 110, gap: 10, maxCap: 72 },
+  /** The name of a page beside the edition (BillTitle): one line on a desk, held at the tallest capital. */
+  title: { width: 1360, target: 285, gap: 0, maxCap: 285, maxLines: 1 },
+  titlePhone: { width: 354, target: 150, gap: 9, maxCap: 124 },
+  /** The page that is not there: its number, and its title beside it. */
+  missing: { width: 850, target: 500, gap: 0, maxCap: 500 },
+  missingTitle: { width: 430, target: 285, gap: 16, maxCap: 200 },
   /** The closing sheet. */
-  closing: { width: 1360, target: 480, gap: 24, maxCap: 230 },
+  closing: { width: 1360, target: 520, gap: 24, maxCap: 300 },
   closingPhone: { width: 354, target: 160, gap: 12, maxCap: 80 },
 } satisfies Record<string, BillSetting>

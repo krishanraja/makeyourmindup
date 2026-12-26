@@ -32,6 +32,19 @@
   margin-left: calc(var(--l) * -1em); }
 .bill-l + .bill-l { margin-top: calc(var(--bill-gap) * 1vw - var(--bill-room)); margin-top: calc(var(--bill-gap) * 1cqi - var(--bill-room)); }
 
+/* A page's name (BillTitle): the phone breaks it into lines like any headline; on a desk the same words run as one
+   line, sized by the whole name's width and clipped to its capitals in the same way. */
+.bill-run { display: contents; }
+@media (min-width: 761px) {
+  .bill-title { display: block; }
+  .bill-run { --bill-room: 0.27em; display: block; white-space: nowrap; font-family: var(--font-head); font-weight: 400; font-kerning: normal; letter-spacing: 0; word-spacing: normal;
+    text-transform: uppercase; line-height: 0.86; overflow: hidden; padding-block: var(--bill-room); margin-block: calc(var(--bill-room) * -1);
+    font-size: calc(88 * 1vw / var(--w));
+    font-size: min(calc(99.9cqi / var(--w)), calc(var(--bill-max-desk) * 1cqi));
+    margin-left: calc(var(--l) * -1em); }
+  .bill-title .bill-l { display: inline; margin: 0; padding: 0; overflow: visible; font: inherit; line-height: inherit; }
+}
+
 /* The one button: a square block of ink with butter words. On a dark page it turns to butter with ink words. */
 .nb-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 17px 30px; border: 0; border-radius: 0;
   background: var(--btn-bg, var(--ink)); color: var(--btn-fg, var(--butter)); font: 800 21px/1 var(--font-text); letter-spacing: 0;

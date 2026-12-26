@@ -1,9 +1,8 @@
 /* Why us, in the News Bill look (Ruling, Krish, 2026-12-25: this venture takes the look he approved from pictures):
-   the title on the coral band, then plain paragraphs under headings in the text face, the three things you get as
-   ruled rows, and one square button with one underlined link. */
-.mf { max-width: 46rem; }
-.mf .mf-lede { margin: 0; max-width: none; font-size: clamp(1.4375rem, 2.6vw, 2.125rem); line-height: 1.22; letter-spacing: -0.018em; text-wrap: pretty; }
-.mf-name { display: inline-block; max-width: 100%; vertical-align: top; }
+   the title on the coral band, the opening paragraph, then each part as a ruled row, its name on the left and its
+   words on the right, the three things you get as rows inside theirs, and one square button with one underlined link.
+   On a phone the name sits over the words. */
+.mf .mf-lede { margin: 0 0 3rem; max-width: 38em; font-size: clamp(1.4375rem, 2.6vw, 2.125rem); line-height: 1.22; letter-spacing: -0.018em; text-wrap: pretty; }
 .sp-rest .mf h2 { margin: 2.75rem 0 0; font: 620 1.6875rem/1.2 var(--font-text); letter-spacing: -0.02em; text-transform: none; }
 .mf p { margin: 0.6rem 0 0; font-size: 1.3125rem; line-height: 1.42; max-width: none; }
 .mf ul { margin: 0.9rem 0 0; padding: 0; list-style: none; border-bottom: var(--nb-rule); }
@@ -17,4 +16,15 @@
 @media (max-width: 760px) {
   .mf p { font-size: 1.125rem; }
   .sp-rest .mf-go { padding: 15px 24px; font-size: 1.125rem; }
+}
+@media (min-width: 761px) {
+  .mf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .mf > .mf-lede { grid-column: 1 / -1; }
+  .sp-rest .mf > h2 { margin: 0; padding: 14px 24px 34px 0; border-top: var(--nb-rule); }
+  .mf > p:not(.mf-lede), .mf > ul { grid-column: 2; margin: 0; padding: 12px 0 34px; border-top: var(--nb-rule); }
+  .mf > p:not(.mf-lede) { padding-right: max(0px, 100% - 38em); }
+  .mf > ul { padding: 0 0 34px; border-bottom: 0; }
+  .mf li:first-child { border-top: 0; padding-top: 12px; }
+  .mf li:last-child { padding-bottom: 0; }
+  .mf-row { grid-column: 2; margin-top: 0; }
 }

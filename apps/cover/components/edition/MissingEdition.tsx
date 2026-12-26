@@ -1,8 +1,17 @@
 'use client'
 
+import { useLayoutEffect } from 'react'
 import { notFound, useServerInsertedHTML } from 'next/navigation'
 
 export function EditionRecovery() {
+  // The document this page answers with is an error shell, whose <html> React draws afresh, so the theme the head's script
+  // set on it is lost. Set it again by the same rule (app/layout.tsx).
+  useLayoutEffect(() => {
+    if (document.documentElement.dataset.theme) return
+    let theme: string | null = null
+    try { theme = localStorage.getItem('mymu-theme') } catch {}
+    document.documentElement.dataset.theme = theme === 'light' || theme === 'dark' ? theme : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+  }, [])
   return <p className="section-empty">
     We couldn’t find an Edition for this date. <a href="/editions">Choose another date</a> or <a href="/">read the latest Edition</a>.
   </p>
