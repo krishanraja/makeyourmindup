@@ -32,7 +32,7 @@ try {
       return request.method() === 'GET' && !url.pathname.startsWith('/api/') ? route.continue() : route.abort()
     })
     await page.goto(origin + '/?subscribe&from=mm&src=qa', { waitUntil: 'domcontentloaded', timeout: 90000 })
-    const form = page.locator(width > 760 ? '.bf-sheet form.bf-form' : 'form.bf-form:visible').first()
+    const form = page.locator(width > 760 ? '.bf-sheet form.bf-form' : '.k-top form.bf-form').first()
     const email = form.getByRole('textbox', { name: 'Your email' })
     await email.fill('test@example.invalid')
     // Exercise the narrow interval between reading the mock reply and
@@ -67,7 +67,7 @@ try {
       [location.href, document.cookie, JSON.stringify(localStorage), JSON.stringify(sessionStorage)]
         .some(value => value.includes('example.invalid')))
     assert.equal(exposed, false, 'Dismissed draft exposed or stored')
-    if (width > 760) await page.getByRole('button', { name: 'Resume sign-up', exact: true }).click()
+    if (width > 760) await page.locator('.c-done').getByRole('button', { name: 'Resume sign-up', exact: true }).click()
     else await page.locator('.k-fab').click()
     await form.waitFor()
     assert.equal(await email.inputValue(), 'test@example.invalid')
@@ -83,6 +83,88 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
     console.log(JSON.stringify({ width, height, attempts, mockedSubscription: 'refusal then success', horizontalOverflow: false }))
     await page.close()
+  }
+
+  // The email box on the first screen: seen on arrival, a refusal, then one accepted request under its own name. On a
+  // desktop, moving from the field to the button must not turn the moving opening into the still one.
+  for (const [width, height] of [[320, 568], [390, 844], [1280, 640], [1440, 900]]) {
+    const page = await browser.newPage({ viewport: { width, height }, serviceWorkers: 'block' })
+    const sent = []
+    await page.route('**/*', async route => {
+      const request = route.request()
+      const url = new URL(request.url())
+      if (url.origin === origin && url.pathname === '/api/subscribe') {
+        sent.push(request.postDataJSON())
+        return sent.length === 1
+          ? route.fulfill({ status: 400, json: { ok: false, reason: 'email' } })
+          : route.fulfill({ json: { ok: true } })
+      }
+      return url.origin === origin && request.method() === 'GET' && !url.pathname.startsWith('/api/') ? route.continue() : route.abort()
+    })
+    await page.goto(origin + '/', { waitUntil: 'load', timeout: 90000 })
+    const box = page.locator('.bf-first:visible')
+    assert.equal(await box.count(), 1)
+    const inside = async () => {
+      const top = await page.locator(width > 760 ? '.c-head' : '.k-bar').boundingBox()
+      const area = await page.locator(width > 760 ? '.op-intro' : '.bf-first:visible').boundingBox()
+      return area.y >= top.y + top.height - 1 && area.y + area.height <= height + 1
+    }
+    const email = box.getByRole('textbox', { name: 'Your email' })
+    await email.fill('test@example.invalid')
+    assert.ok(await inside(), width + 'px: the email box must be whole on arrival')
+    await page.keyboard.press('Tab')
+    assert.equal(await page.evaluate(() => document.activeElement?.textContent), 'Subscribe')
+    if (width > 760) assert.equal(await page.locator('.op-live').count(), 1, 'Tab inside the box rearranged the screen')
+    await page.keyboard.press('Enter')
+    await box.locator('[aria-invalid=true]').waitFor()
+    await page.waitForFunction(() => document.activeElement?.matches('.bf-first input'))
+    assert.ok(await inside(), width + 'px: the refusal must be readable without scrolling')
+    await page.keyboard.press('Enter')
+    await box.locator('.bf-done[role=status]').waitFor()
+    await page.waitForFunction(() => document.activeElement?.matches('.bf-first .bf-done'))
+    assert.deepEqual(sent.map(body => body.surface), ['site-first', 'site-first'])
+    assert.equal(await page.evaluate(() => scrollY), 0, 'Signing up moved the page')
+    console.log(JSON.stringify({ width, height, firstScreen: 'refusal then success', surface: sent[1].surface }))
+    await page.close()
+  }
+
+  // Typed before the scripts arrive, an address stays in the field. With scripts off, the browser posts it to /subscribe.
+  {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' })
+    const held = []
+    let holding = true
+    await page.route('**/*', route => {
+      const url = new URL(route.request().url())
+      if (url.origin !== origin || url.pathname.startsWith('/api/')) return route.abort()
+      if (holding && url.pathname.endsWith('.js')) return void held.push(route)
+      return route.continue()
+    })
+    await page.goto(origin + '/', { waitUntil: 'commit' })
+    const email = page.locator('.bf-first:visible input[type=email]')
+    await email.fill('early@example.invalid')
+    holding = false
+    await Promise.all(held.map(route => route.continue()))
+    await page.waitForFunction(() => !document.querySelector('.bf-provider'))
+    assert.equal(await email.inputValue(), 'early@example.invalid', 'Loading the page wiped a typed address')
+    await page.close()
+
+    const plain = await browser.newPage({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false, serviceWorkers: 'block' })
+    const posts = []
+    await plain.route('**/*', route => {
+      const request = route.request()
+      const url = new URL(request.url())
+      if (url.origin !== origin) return route.abort()
+      if (request.method() !== 'POST') return route.continue()
+      posts.push([url.pathname + url.search, Object.fromEntries(new URLSearchParams(request.postData()))])
+      return route.fulfill({ status: 303, headers: { location: '/subscribe?check-inbox' } })
+    })
+    await plain.goto(origin + '/')
+    await plain.locator('.bf-first:visible input[type=email]').fill('test@example.invalid')
+    await plain.locator('.bf-first:visible button').click()
+    await plain.getByRole('heading', { name: 'Check your inbox' }).waitFor()
+    assert.deepEqual(posts, [['/subscribe', { url: 'https://www.makeyourmindup.ai', email: 'test@example.invalid' }]])
+    console.log(JSON.stringify({ firstScreen: 'typed early, then scripts off', posts: posts.length }))
+    await plain.close()
   }
 
   // The Instagram link should work with every subresource and script disabled.

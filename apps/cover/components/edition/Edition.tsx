@@ -232,7 +232,7 @@ function EditionBody({
           </header>
           <main className="c-wrap" id="today">
             {!current && <IssueLinks date={snapshot.edition_date} dated={dated} next={next} />}
-            <Opener three={three} current={current} snapshot={snapshot} desk={desk} select={select} dateLabel={stamp} />
+            <Opener three={three} current={current} snapshot={snapshot} desk={desk} select={select} dateLabel={stamp} signup={!dated} />
             <DeskNote room={cut.room} />
             {three.map((s, i) => (
               <Three key={s.item.id} story={s} n={i + 1} snapshot={snapshot} dated={!isFixture && !archive}
@@ -248,7 +248,7 @@ function EditionBody({
                 </p>
                 <MembersLine />
               </div>
-              <SubscribeForm inline />
+              <SubscribeForm inline="site-end" />
             </section>
             {archive && remaining.length > 0 && (
               <section aria-labelledby="more-stories" className="c-rest">

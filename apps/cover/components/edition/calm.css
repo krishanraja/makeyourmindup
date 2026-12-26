@@ -240,3 +240,26 @@ nav.issue-links a, .desk-note a { display: inline-flex; align-items: center; min
 :root[data-theme] .calm .c-done .bf-form button.bf-clear, .k-top .bf-form button.bf-clear {
   background: transparent; color: inherit; flex: none;
 }
+
+/* The email box on the first screen, in both layouts (the picture Krish approved, 26 December 2026) */
+.bf-first .bf-first-l { margin: 0; font: 600 15px/1.35 var(--font-sans), sans-serif; color: var(--th-fg); max-width: none; }
+.bf-first .bf-form { margin-top: 12px; gap: 8px; }
+.bf-first .bf-form input { flex: 1 1 0; width: 0; min-height: 48px; padding: 0 16px; font-size: 16px; }
+.bf-first .bf-form input::placeholder { color: #59665f; opacity: 1; }
+.bf-first .bf-form button { min-height: 48px; padding: 0 18px; font-size: 15px; background: var(--mint); color: #0c1512; }
+.bf-first .bf-form .bf-consent .bf-note { font-size: 13px; color: var(--th-soft); }
+.bf-first .bf-form .bf-error { margin: 0; font: 500 15px/1.4 var(--font-sans), sans-serif; color: var(--th-fg); max-width: none; }
+.bf-first .bf-result { margin-top: 12px; }
+.bf-first .bf-result .bf-done { margin: 0; font: 400 20px/1.3 var(--font-fraunces), serif; color: var(--th-fg); }
+.bf-first .bf-resume { margin-top: 6px; color: var(--th-fg); }
+.bf-first .bf-resume p { margin: 0; font: 400 15px/1.4 var(--font-sans), sans-serif; color: var(--th-soft); }
+.k-intro .bf-first { margin: 14px 20px 0; }
+.calm .bf-first { margin-top: 28px; max-width: 480px; }
+.calm .bf-first .bf-first-l { font-size: 17px; line-height: 1.4; }
+.calm .bf-first .bf-form { gap: 10px; }
+.calm .bf-first .bf-form input { min-height: 52px; padding: 0 18px; font-size: 17px; }
+.calm .bf-first .bf-form button { min-height: 52px; padding: 0 24px; font-size: 16px; }
+@media (max-width: 340px) {
+  .bf-first .bf-form input { padding: 0 12px; }
+  .bf-first .bf-form button { padding: 0 14px; }
+}
