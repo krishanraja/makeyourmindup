@@ -80,7 +80,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-GB" suppressHydrationWarning className={`${bill.variable} ${slab.variable} ${slabExt.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "if(matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('motion')" }} />
         <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('mymu-theme');if(/^(light|dark)$/.test(t||'')==0)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}" }} />
         {/* The splash plays on the homepage on a reader's first visit of the day (components/Splash.tsx). ?splash forces it. */}
         <script dangerouslySetInnerHTML={{ __html: "try{var q=new URLSearchParams(location.search),d=new Date().toISOString().slice(0,10),seen=localStorage.getItem('mymu-splash')==d;if(location.pathname=='/'&&location.hash==''&&q.has('subscribe')==false&&matchMedia('(prefers-reduced-motion: no-preference)').matches&&(q.has('splash')||(navigator.webdriver||seen?false:true))){document.documentElement.classList.add('splash-on');setTimeout(function(){document.documentElement.classList.remove('splash-on')},2500)}}catch(e){}" }} />

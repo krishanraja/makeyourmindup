@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { keys, type Desk, type Lens, type Piece, type Snapshot } from '@/lib/hub'
-import { EditionMotion } from './EditionMotion'
 import { EditionLinks } from './EditionLinks'
 import { StoryList } from './StoryList'
 import { watchReadingPosition } from './reading-position'
@@ -230,10 +229,7 @@ function EditionBody({
     {!feed && <CardsEdition view={view} current={current} dated={dated} next={next} snapshot={snapshot} isFixture={isFixture} pieces={pieces} desk={desk} select={select} />}
     <div className="edition-page calm evening calm-desktop">
       {feed ? (
-        <>
-          <EditionMotion key={desk} light />
-          <FullFeed snapshot={snapshot} initial="all" close={closeFeed} dated={!isFixture} />
-        </>
+        <FullFeed snapshot={snapshot} initial="all" close={closeFeed} dated={!isFixture} />
       ) : (
         <>
           <a className="skip" href="#today">

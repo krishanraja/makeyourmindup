@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { type Crumb, breadcrumbs } from '@/lib/discovery'
 import { StructuredData } from '../StructuredData'
-import { EditionMotion } from './EditionMotion'
 import { EditionLinks } from './EditionLinks'
 import { Wordmark } from '../Wordmark'
 import { SITE } from '@/lib/content'
@@ -20,7 +19,6 @@ export function SectionPage({ title, crumb, children, ticker, nodes = [], subscr
   title: ReactNode; crumb?: Crumb; children: ReactNode; ticker?: ReactNode; nodes?: object[]; subscribeHref?: string; paper?: Paper
 }) {
   return <div className="edition-page section-page evening">
-    <EditionMotion light />
     {crumb && <StructuredData nodes={[breadcrumbs(crumb), ...nodes]} />}
     <header className={'sp-head paper paper-' + paper}>
       <div className="sp-bar">

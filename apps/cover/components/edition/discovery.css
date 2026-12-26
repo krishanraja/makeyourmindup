@@ -5,8 +5,6 @@
    rem, so a reader's own text size is kept. */
 .section-page { min-height: 100svh; display: flex; flex-direction: column; font: 470 1.1875rem/1.42 var(--font-text); font-variant-numeric: lining-nums; word-spacing: -0.05em; }
 .section-page.evening { background: var(--th-bg); color: var(--th-fg); }
-/* Flat colour only: the old page's grain is gone. */
-.edition-page.section-page::before { content: none; }
 .section-page b, .section-page strong { font-weight: 640; }
 
 /* The band: the mark on the left, Brain Food on the right, then the title. It scrolls away with the page. */
@@ -18,7 +16,7 @@
 .sp-title { padding-top: 12px; padding-bottom: 44px; }
 .sp-title h1 { margin: 0; font: 400 clamp(3.25rem, 9vw, 8rem)/0.95 var(--font-head); letter-spacing: 0; text-transform: uppercase; text-wrap: balance; }
 .sp-rest { flex: 1; padding-top: 40px; padding-bottom: 64px; }
-.sp-rest > :first-child, .sp-rest > .tally-beacon + * { margin-top: 0; }
+.sp-rest > :first-child { margin-top: 0; }
 
 /* A part of a page: its name in the headline face. */
 .sp-rest h2 { margin: 3.25rem 0 1.1rem; font: 400 3.25rem/1 var(--font-head); letter-spacing: 0; text-transform: uppercase; text-wrap: balance; }
@@ -105,5 +103,5 @@
 :root[data-theme='light'] .edition-page.evening {
   --paper: #f4efe4; --paper-2: #ece5d6; --paper-3: #e3dac7; --sheet: #fbf8f1;
   --text: #0c1512; --muted: rgba(12, 21, 18, 0.64); --faint: rgba(12, 21, 18, 0.46);
-  --rule: rgba(12, 21, 18, 0.16); --rule-strong: rgba(12, 21, 18, 0.85); --up: #0f7a53; --down: #c93e22;
+  --rule: rgba(12, 21, 18, 0.16); --rule-strong: rgba(12, 21, 18, 0.85); --up: #0f7a53; --down: #b3361c;
 }

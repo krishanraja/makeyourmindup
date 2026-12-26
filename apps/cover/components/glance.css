@@ -36,7 +36,7 @@ a.g-tile:hover :is(.g-title, .g-you) { text-decoration: underline; text-decorati
 .g-sm { margin: 0; font-size: 16px; line-height: 1.4; color: inherit; }
 .g-title { margin: 2px 0 0; font: 620 22px/1.18 var(--font-text); letter-spacing: -0.018em; }
 /* The one button, as everywhere: a square block of the page's ink with its butter words. */
-.g-go, .g-more { margin-top: auto; align-self: flex-start; min-height: 46px; white-space: nowrap; padding: 0 20px; border-radius: 0; border: 0; display: inline-flex; align-items: center;
+.g-go { margin-top: auto; align-self: flex-start; min-height: 46px; white-space: nowrap; padding: 0 20px; border-radius: 0; border: 0; display: inline-flex; align-items: center;
   background: var(--th-accent); color: var(--th-on-accent); font: 800 17px/1 var(--font-text); cursor: pointer; text-decoration: none; }
 .g-tile .g-go { margin-top: 12px; }
 .g-piece { grid-row: span 2; }

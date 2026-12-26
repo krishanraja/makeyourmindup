@@ -92,8 +92,6 @@ nav.issue-links a, .desk-note a { display: inline-flex; align-items: center; min
   word-spacing: -0.05em;
   background: var(--th-bg);
 }
-/* Flat colour only: the old page's grain is gone. */
-.edition-page.calm::before { content: none; }
 .calm .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .calm .skip { background: var(--ink); color: var(--butter); font-weight: 800; }
 .calm b, .calm strong { font-weight: 640; }
