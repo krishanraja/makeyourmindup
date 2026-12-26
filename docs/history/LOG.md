@@ -8,6 +8,8 @@ Older entries rolled out of `NOW.md`. Newest first.
 
 ## 2026-12-26 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
 
+- The two lines in the North Star file that say which of Krish's goals this project helps, and what the project is for, are now plain sentences that make sense to someone who has never seen it. The North Star, its number, target and date are unchanged. (2026-12-25)
+- 2026-12-26 A sign-up from the box is counted as `site-first`. On a desktop "Start reading" and "Why us" are links beside it. The sign-up walk in `npm run check-reader` now covers the box.
 - The North Star file now names the goal of Krish's that this repository serves, and says in one line what the repository is there to do. Its North Star, number, target and date are unchanged. (2026-12-25)
 - docs/QUALITY_MANUAL.md now gives each part of the site and its rules a bar, a good and a bad example, a check, a judge and a last result. The layout audit and the sign-up walk, which only ran by hand, now run in a browser on every pull request on a frozen Edition. (2026-12-24)
 - 2026-12-24 2026-12-24 the browser checks existed and no pull request waited for them, so faults a reader could see reached the site; the README is now an index that reaches every current document, and panel/PANEL.md no longer states a pass rule content-engine has replaced.

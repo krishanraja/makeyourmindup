@@ -118,14 +118,12 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 - The email box on the first screen is live (#139, first seen at 20:34 UTC on 26 December 2026). Step PS1 stays open until a real person subscribes through it and is counted. #138, the new look for the whole site, redraws the same screen, and a test of the Instagram profile link will compare weeks of sign-ups through it. (2026-12-26)
 - The front page has an email box on its first screen, on a phone and a desktop, built from the picture Krish approved on 26 December 2026. It went live that evening (#139). (2026-12-26)
 - The site can now tell which of its own forms an untagged sign-up came from: the Brain Food sheet, the end of the Edition or the plain page at /subscribe. A tagged arrival is counted exactly as before. (2026-12-26)
-- The two lines in the North Star file that say which of Krish's goals this project helps, and what the project is for, are now plain sentences that make sense to someone who has never seen it. The North Star, its number, target and date are unchanged. (2026-12-25)
 
 ## What changed recently
 
 - 2026-12-26 `NOW.md` and the build list asked for an iPhone; they now record the Android sign-up. #110 (saving a story and the weekly question page, built on 9 December) is closed on Krish's yes: it was built around a Brain Food email that has not gone out, and it conflicted with the site in 19 files. Its commits stay readable at `refs/pull/110/head`. Start fresh from its notes if Brain Food sends and readers ask to save stories.
 - 2026-12-26 Two short lines replace the offer and the large message, and on a phone the Brain Food button goes once someone has joined there.
 - 2026-12-26 For whoever works on #138: nothing that changes the first screen may go live from the first Monday of the link test until its last week ends. The earliest start is Monday 4 January 2027, and no date is set. #138 now conflicts with main in five files under `apps/cover/components/edition/`: CardsEdition.tsx, Edition.tsx, Opener.tsx, calm.css and opener.css. It needs to carry the email box in its own look: `FirstScreenForm` from `Subscribe.tsx` goes in the opening sheet on a phone and a desktop, and the walk in `npm run check-reader` proves it still works.
-- 2026-12-26 A sign-up from the box is counted as `site-first`. On a desktop "Start reading" and "Why us" are links beside it. The sign-up walk in `npm run check-reader` now covers the box.
 
 ## What is next and what is waiting on Krish
 
