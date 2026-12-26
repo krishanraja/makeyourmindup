@@ -1,0 +1,11 @@
+/* An answer piece in the News Bill look (Ruling, Krish, 2026-12-25: this venture takes the look he approved from pictures):
+   the question to the measure on the coral band, the answer in the largest text under it, then each part as a ruled row
+   as on Why us (app/why/why.css), its heading on the left and its words on the right. On a phone they stack. */
+.sp-rest .an h2 { text-wrap: balance; }
+.an a { font-weight: 600; }
+@media (min-width: 761px) {
+  .an > section { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); padding: 12px 0 34px; border-top: var(--nb-rule); }
+  .sp-rest .an > section > h2 { grid-column: 1; grid-row: 1 / span 20; margin: 0; padding: 2px 28px 0 0; }
+  .an > section > p { grid-column: 2; margin: 0; max-width: 38em; }
+  .an > section > p + p { margin-top: 0.8rem; }
+}

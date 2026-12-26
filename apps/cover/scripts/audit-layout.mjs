@@ -232,6 +232,10 @@ async function checkRules(width) {
   }
 }
 
+// Every published answer piece, read from the sitemap; none until the first is approved.
+const answerPages = [...(await (await fetch(new URL('/sitemap.xml', url))).text()).matchAll(/<loc>([^<]+)<\/loc>/g)]
+  .map((m) => new URL(m[1]).pathname).filter((p) => p.startsWith('/answers/'))
+
 // Both themes, every kind of page and every panel that opens over one: all text clears 4.5 to 1 against the colour it
 // sits on (WCAG AA for body text, asked of headlines too), and none is smaller than 14px. The floor was 2.2, which only
 // caught text that had disappeared (a light-mode slip left the shares page's method in cream on cream, 2 Dec 2026).
@@ -296,7 +300,7 @@ async function checkReadable(theme, width) {
   const where = (what) => `${theme} ${width}px ${what}`
   try {
     // The page for a missing address answers 404 and is read like any other.
-    for (const path of ['/', '/editions', '/creative-24', '/music', '/why', '/members', '/terms', '/privacy', '/subscribe', '/no-such-page', '/edition/2020-01-01']) {
+    for (const path of ['/', '/editions', '/creative-24', '/music', '/why', '/members', '/terms', '/privacy', '/subscribe', '/no-such-page', '/edition/2020-01-01', ...answerPages]) {
       await page.goto(new URL(path, url).href)
       await page.waitForTimeout(400)
       await readable(page, where(path))
@@ -375,7 +379,7 @@ async function checkRings(theme, width) {
   const page = await context.newPage()
   const where = (what) => `${theme} ${width}px ${what}`
   try {
-    for (const path of ['/editions', '/creative-24', '/music', '/why', '/members', '/terms', '/subscribe', '/no-such-page', '/edition/2020-01-01', '/']) {
+    for (const path of ['/editions', '/creative-24', '/music', '/why', '/members', '/terms', '/subscribe', '/no-such-page', '/edition/2020-01-01', '/', ...answerPages]) {
       await page.goto(new URL(path, url).href)
       await page.waitForTimeout(300)
       await rings(page, where(path))
@@ -547,7 +551,7 @@ async function checkNames(width) {
   const context = await browser.newContext({ viewport: { width, height: 844 } })
   const page = await context.newPage()
   try {
-    for (const path of ['/music', '/film-tv', '/gaming', '/sport', '/publishing-media', '/art-design', '/editions', '/creative-24', '/why', '/members', '/terms', '/privacy', '/no-such-page']) {
+    for (const path of ['/music', '/film-tv', '/gaming', '/sport', '/publishing-media', '/art-design', '/editions', '/creative-24', '/why', '/members', '/terms', '/privacy', '/no-such-page', ...answerPages]) {
       await page.goto(new URL(path, url).href)
       await page.evaluate(() => document.fonts.ready)
       await checkBills(page, 'main', `${width}px ${path}`, false)
@@ -678,7 +682,7 @@ try {
       // The fallback edition has no dated page, so the homepage links to one only once an edition is published.
       const editionLink = (await page.locator('.edition-links a[href^="/edition/"]').count())
         ? await page.locator('.edition-links a[href^="/edition/"]').first().getAttribute('href') : null
-      const routes = [...(editionLink ? [editionLink] : []), '/music', '/film-tv', '/gaming', '/sport', '/publishing-media', '/art-design', '/creative-24', '/editions', '/why']
+      const routes = [...(editionLink ? [editionLink] : []), '/music', '/film-tv', '/gaming', '/sport', '/publishing-media', '/art-design', '/creative-24', '/editions', '/why', ...answerPages]
       await check('front page')
       if (phone) {
         for (const chip of await page.locator('.k-chip').all()) {

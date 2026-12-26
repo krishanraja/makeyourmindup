@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { ANSWERS, answerPath } from '@/lib/answers'
 import { absolute } from '@/lib/discovery'
 import { deskKeys, desks, editionPath } from '@/lib/desks'
 import { legalUpdated } from '@/lib/content'
@@ -14,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: absolute(path), lastModified: modified,
     })),
     ...dates.map(date => ({ url: absolute(editionPath(date)), lastModified: latest?.edition_date === date ? latest.generated_at : date })),
+    ...ANSWERS.map(a => ({ url: absolute(answerPath(a.slug)), lastModified: a.approved_on })),
     ...['/terms', '/privacy'].map(path => ({ url: absolute(path), lastModified: legalUpdated() })),
   ]
 }

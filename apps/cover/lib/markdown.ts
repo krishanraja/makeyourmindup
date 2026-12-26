@@ -3,12 +3,13 @@
 // <main>, in the order it appears, with headings, lists, links and tables marked up. It writes no words of its own, and
 // nothing in it is shown only to bots. The one thing it leaves out is what a reader never sees as text: scripts, styles,
 // images, icons, form fields and anything marked hidden or aria-hidden.
+import { ANSWERS, answerPath } from './answers'
 import { deskKeys, desks } from './desks'
 export { markdownPath } from './discovery'
 import { isEditionDate } from './hub'
 
 /** The pages that have a Markdown copy: every page in the sitemap. An edition is /edition/<date>. */
-export const MARKDOWN_PAGES = ['/', ...deskKeys.map(k => '/' + desks[k].slug), '/creative-24', '/editions', '/why', '/terms', '/privacy']
+export const MARKDOWN_PAGES = ['/', ...deskKeys.map(k => '/' + desks[k].slug), '/creative-24', '/editions', '/why', ...ANSWERS.map(a => answerPath(a.slug)), '/terms', '/privacy']
 
 /** The page a Markdown path mirrors, or null when it has none. `/index.md` is the home page. */
 export function pageFor(mdPath: string): string | null {

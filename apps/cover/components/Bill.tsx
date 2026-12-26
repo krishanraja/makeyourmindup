@@ -52,7 +52,8 @@ function gather(text: string, runs: string[], lines: BillLine[]) {
  * that ends inside a word is followed by no space, so the text stays exactly as written.
  */
 export function BillTitle({ text, set, desk, phone, runs = [text] }: { text: string; set: BillSetting; desk: BillSetting; phone?: string[]; runs?: string[] }) {
-  const lines = phone ? phone.map(lineOf) : billLines(text, set)
+  // Each long line is broken by itself, so a short line never holds the end of one and the start of the next.
+  const lines = phone ? phone.map(lineOf) : runs.flatMap((run) => billLines(run, { ...set, target: set.target / runs.length }))
   const long = runs.map(lineOf)
   const share = (px: number, { width }: BillSetting) => ((100 * px) / width).toFixed(3)
   const box = { '--bill-max': share(set.maxCap / CAP, set), '--bill-gap': share(billGap(lines, set), set),
