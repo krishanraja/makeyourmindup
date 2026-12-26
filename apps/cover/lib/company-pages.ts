@@ -34,8 +34,9 @@ export async function readCompanies(now = Date.now()): Promise<Companies> {
 }
 
 // One joined answer for every page that asks: the company pages, the six industry pages, the sitemap and llms.txt. A
-// read that throws is never stored, so while the feed is down they all keep the last good answer.
-const stored = unstable_cache(() => readCompanies(), ['company-pages', '1'], { revalidate: 900 })
+// read that throws is never stored, so while the feed is down they all keep the last good answer. The answer outlives a
+// build, so it is filed under the feed it came from; change the number when the shape of the answer changes.
+const stored = unstable_cache(() => readCompanies(), ['company-pages', '1', process.env.HUB_URL ?? ''], { revalidate: 900 })
 
 /** The companies so far, or null when there has never been a good read. */
 export const companyPages = cache((): Promise<Companies | null> => stored().catch(() => null))

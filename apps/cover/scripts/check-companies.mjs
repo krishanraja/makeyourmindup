@@ -107,7 +107,9 @@ try {
     await context.addInitScript(t => localStorage.setItem('mymu-theme', t), theme)
     for (const path of ['/companies', long, '/companies/paradox', '/companies/solo', '/companies/openai']) {
       const page = await context.newPage()
-      await page.goto(origin + path)
+      // A page that is missing or empty has nothing to overflow, so it must never count as a pass.
+      assert.equal((await page.goto(origin + path)).status(), 200, path + ' is there')
+      assert.ok(await page.locator(path === '/companies' ? '.co-list > li' : '.co-stories article').count() >= 3, path + ' has its stories')
       await page.evaluate(async s => { document.documentElement.style.fontSize = s * 100 + '%'; await document.fonts.ready }, scale)
       assert.deepEqual(await page.evaluate(faults), [], path + ' at ' + width + ' pixels, ' + scale + ' text, ' + theme)
       looked++
