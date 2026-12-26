@@ -84,6 +84,12 @@ Director 8 or above.
 
 **State 2026-12-21:** live, with the daily Edition as its front page.
 
+**Open step, from the plan Krish chose on 26 December 2026:**
+
+- [ ] **PS2.** An approved answer piece becomes a page and is declared shipped.
+  Done when answers-engine asks its question first on its next run. The page and
+  the check that it may be declared are built; there is no approved piece yet.
+
 ## Phase 5: the machine
 
 **Superseded (Ruling, Krish, 2026-10-28).** content-engine's `plan-week` is the

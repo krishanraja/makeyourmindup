@@ -110,6 +110,6 @@ test('the matcher runs only for a crawler, on pages, Markdown copies and the tex
   const [home, rest] = config.matcher
   assert.equal(home.source, '/')
   const paths = new RegExp('^/(?:' + rest.source.slice('/:path('.length, -1) + ')$')
-  for (const ok of ['/music', '/why', '/edition/2026-12-15', '/why.md', '/index.md', '/edition/2026-12-15.md', '/llms.txt', '/llms-full.txt', '/robots.txt']) assert.ok(paths.test(ok), ok)
+  for (const ok of ['/music', '/why', '/answers/who-gets-paid', '/edition/2026-12-15', '/why.md', '/index.md', '/edition/2026-12-15.md', '/llms.txt', '/llms-full.txt', '/robots.txt']) assert.ok(paths.test(ok), ok)
   for (const no of ['/api/tally', '/_next/static/chunks/main.js', '/icon.png', '/hub/wordmark.svg', '/fonts/Anton.ttf', '/opengraph-image', '/sitemap.xml']) assert.equal(paths.test(no), false, no)
 })

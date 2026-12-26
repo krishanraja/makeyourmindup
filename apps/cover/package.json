@@ -9,7 +9,7 @@
     "start": "next start -p 3100",
     "lint": "npm run kill-list && npm run typecheck",
     "typecheck": "tsc --noEmit",
-    "kill-list": "node ../../scripts/qa/kill-list.mjs content/site.json content/members.json content/legal-entities.md substack-kit/COPY.md substack-kit/PAID.md app/layout.tsx app/llms.txt/route.ts 'app/md/[...path]/route.ts' && node scripts/check-edition-copy.mjs",
+    "kill-list": "node ../../scripts/qa/kill-list.mjs content/site.json content/answers.json content/members.json content/legal-entities.md substack-kit/COPY.md substack-kit/PAID.md app/layout.tsx app/llms.txt/route.ts 'app/md/[...path]/route.ts' && node scripts/check-edition-copy.mjs",
     "shots": "node scripts/screenshots.mjs",
     "check-reader": "node scripts/check-reader.mjs",
     "audit": "node scripts/audit-layout.mjs",
@@ -17,6 +17,7 @@
     "test": "node --import tsx --test tests/*.test.ts",
     "tally": "node --import tsx scripts/tally-read.mjs",
     "check-sending": "node --import tsx scripts/check-sending.mjs",
+    "check-answer": "node --import tsx scripts/check-answer.mts",
     "check-mirrors": "node --import tsx scripts/check-mirrors.mts",
     "check-subscribe-journey": "node scripts/check-subscribe-journey.mjs"
   },
