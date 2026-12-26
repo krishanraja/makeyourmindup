@@ -193,6 +193,10 @@ async function checkRules(width) {
   }
 }
 
+// Every published answer piece, read from the sitemap; none until the first is approved.
+const answerPages = [...(await (await fetch(new URL('/sitemap.xml', url))).text()).matchAll(/<loc>([^<]+)<\/loc>/g)]
+  .map((m) => new URL(m[1]).pathname).filter((p) => p.startsWith('/answers/'))
+
 // Both themes, every kind of page: no text may blend into what is behind it (a light-mode slip left the shares page's
 // method in cream on cream, 2 Dec 2026). Backgrounds that are not plain colours are skipped rather than guessed.
 async function checkContrast(theme, width) {
@@ -200,7 +204,7 @@ async function checkContrast(theme, width) {
   await context.addInitScript((t) => localStorage.setItem('mymu-theme', t), theme)
   const page = await context.newPage()
   try {
-    for (const path of ['/', '/editions', '/creative-24', '/music', '/why']) {
+    for (const path of ['/', '/editions', '/creative-24', '/music', '/why', ...answerPages]) {
       await page.goto(new URL(path, url).href)
       await page.waitForTimeout(400)
       const bad = await page.evaluate(() => {
@@ -347,7 +351,7 @@ try {
       // The fallback edition has no dated page, so the homepage links to one only once an edition is published.
       const editionLink = (await page.locator('.edition-links a[href^="/edition/"]').count())
         ? await page.locator('.edition-links a[href^="/edition/"]').first().getAttribute('href') : null
-      const routes = [...(editionLink ? [editionLink] : []), '/music', '/film-tv', '/gaming', '/sport', '/publishing-media', '/art-design', '/creative-24', '/editions', '/why']
+      const routes = [...(editionLink ? [editionLink] : []), '/music', '/film-tv', '/gaming', '/sport', '/publishing-media', '/art-design', '/creative-24', '/editions', '/why', ...answerPages]
       await check('front page')
       if (phone) {
         for (const chip of await page.locator('.k-chip').all()) {
