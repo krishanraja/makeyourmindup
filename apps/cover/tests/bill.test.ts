@@ -3,9 +3,14 @@
 // own question at both widths.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import React, { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { BillTitle } from '../components/Bill'
+import { htmlToMarkdown } from '../lib/markdown'
 import widths from '../lib/anton-widths.json'
 import { BILL, billGap, billLines, CAP, lineWidth } from '../lib/bill'
 
+globalThis.React = React // tsx compiles the component's markup to React.createElement
 const QUESTION = 'Who gets paid when AI makes the work?'
 // The longest headline the site accepts, as the reader check writes it (scripts/check-reader.mjs, filler).
 const WORDS = 'the soundtrack licensing department at an independent broadcaster renegotiates international redistribution '
@@ -86,4 +91,29 @@ test('a comma’s tail or an accent never touches the line beside it', () => {
   }
   // A headline with neither keeps the gap it was drawn with.
   assert.equal(billGap(billLines(QUESTION, BILL.opening), BILL.opening), BILL.opening.gap)
+})
+
+test('a long hyphenated word may break after a hyphen, and no other word ever does', () => {
+  const long = 'Rights-management-and-licensing-as-a-service startup sues'
+  const broken = billLines(long, BILL.storyPhone)
+  assert.ok(broken.some(l => l.tight), 'the long word is broken')
+  for (const [i, l] of broken.entries()) if (l.tight) assert.ok(broken[i - 1].text.endsWith('-'), l.text)
+  assert.equal(broken.map((l, i) => (i && !l.tight ? ' ' : '') + l.text).join(''), long)
+  for (const plain of ['Epic bans AI training but champions AI in-house', 'The state-backed studio']) for (const set of Object.values(BILL))
+    assert.ok(billLines(plain, set).every(l => !l.tight), plain)
+})
+
+test('a page’s name and the phone’s question are one run of text, whatever lines they are set in', () => {
+  const words = (html: string) => html.replace(/<[^>]+>/g, '')
+  const why = 'Why makeyourmindup exists'
+  const name = renderToStaticMarkup(createElement(BillTitle, { text: why, set: BILL.titlePhone, desk: BILL.title, phone: ['Why make', 'yourmind', 'up exists'] }))
+  assert.equal(words(name), why)
+  const runs = billLines(QUESTION, BILL.opening).map(l => l.text)
+  const question = renderToStaticMarkup(createElement(BillTitle, { text: QUESTION, set: BILL.openingPhone, desk: BILL.opening, runs }))
+  assert.equal(words(question), QUESTION)
+  assert.equal(question.match(/class="bill-run"/g)?.length, 2)
+  assert.equal(question.match(/class="bill-l"/g)?.length, 4)
+  // The Markdown copy of a page reads them the same way: no space added inside a word, none lost between two.
+  for (const [html, text] of [[name, why], [question, QUESTION]])
+    assert.equal(htmlToMarkdown('<main><h1>' + html + '</h1><p>After</p></main>', 'https://example.com/'), '# ' + text + '\n\nAfter\n')
 })
