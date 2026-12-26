@@ -24,6 +24,7 @@ try {
         if (body.email !== 'test@example.invalid' || new URL(body.url).searchParams.get('src') !== 'qa') {
           errors.push('The form lost the email or attribution tag')
         }
+        if (body.surface !== 'site-sheet') errors.push('The form lost its name')
         return attempts === 1
           ? route.fulfill({ status: 400, json: { ok: false, reason: 'email' } })
           : route.fulfill({ json: { ok: true } })

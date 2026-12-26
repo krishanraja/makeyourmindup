@@ -73,6 +73,16 @@ dead back end never takes it down.
 **Gate:** Krish's material approval, shown without commentary, plus Art
 Director 8 or above.
 
+**Open steps, from the plan Krish chose on 26 December 2026:**
+
+- [ ] **PS1.** An email box on the first screen, and the counted subscribe route
+  live. Done when a real person subscribes through it and the engine counts them.
+  Counting an untagged sign-up by its form is built. The box changes the approved
+  first screen, so it waits for his yes on the rendered picture.
+- [ ] **PS2.** An approved answer piece becomes a page and is declared shipped.
+  Done when answers-engine asks its question first on its next run. It waits for
+  answers-engine's `docs/VENTURE-CONTRACT.md`.
+
 **State 2026-12-21:** live, with the daily Edition as its front page.
 
 ## Phase 5: the machine
