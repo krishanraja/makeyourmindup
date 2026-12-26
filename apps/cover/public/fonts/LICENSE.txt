@@ -1,4 +1,4 @@
-Anton (anton.woff2, the face cut down to Latin for the web)
+Anton (lib/anton-caps.ts, the letters of two titles, carried inside the page)
 Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
 This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
 https://scripts.sil.org/OFL

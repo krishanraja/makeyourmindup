@@ -25,7 +25,7 @@ from fontTools.ttLib.tables import otTables as ot
 
 ROOT = Path(__file__).resolve().parent.parent
 FILES = ['app/fonts/Anton-Regular.ttf', 'app/fonts/Anton-Regular.woff2', 'app/fonts/EpundaSlab-Latin.woff2',
-         'app/fonts/EpundaSlab-Regular.ttf', 'app/fonts/EpundaSlab-Bold.ttf', 'public/fonts/anton.woff2', 'public/fonts/epunda-slab.woff2']
+         'app/fonts/EpundaSlab-Regular.ttf', 'app/fonts/EpundaSlab-Bold.ttf', 'public/fonts/epunda-slab.woff2']
 MARKS = [0x27, 0x22, 0x2018, 0x2019, 0x201C, 0x201D]
 
 

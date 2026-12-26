@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { campaignSource, fallbackUrl } from './attribution'
+import { TITLE_FACES } from './anton-caps'
 import { SITE } from './content'
 import { dayOf, tallySecret, tallyToken } from './tally'
 
@@ -13,22 +14,27 @@ const escape = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
 // Only the repository's own, fixed SVG is embedded. Keep the page readable
 // even if a deployment omits the artwork.
 const wordmark = (() => {
-  try { return readFileSync(join(process.cwd(), 'public', 'hub', 'wordmark-on-colour.svg'), 'utf8') }
+  // The file gives points to fourteen places. Three are a thousandth of the mark's own unit, far finer than any screen,
+  // and take 5 KB off a page that must arrive whole at once.
+  try {
+    return readFileSync(join(process.cwd(), 'public', 'hub', 'wordmark-on-colour.svg'), 'utf8')
+      .replace(/\d+\.\d{4,}/g, (n) => String(Math.round(+n * 1000) / 1000))
+  }
   catch { return 'Make Your Mind Up' }
 })()
 
 // The News Bill look (Ruling, Krish, 2026-12-25: this venture takes the look he approved from pictures): butter, ink
 // type, the name in the headline face and one square field and button. The two faces are the site's own files, asked
-// for from this origin only; if they do not arrive the system faces named after them draw the page at once.
+// for from this origin only, and the title's own letters come in the page (scripts/anton-caps.py), so it is right at
+// the first paint; if the rest do not arrive the system faces named after them draw the page at once.
 // Older Android WebViews discard whole declarations containing clamp() or min().
 // Supply the simple values first so the field and page retain their margins.
-const style = `
+const styleFor = (face: string) => `
+@font-face{font-family:Bill;src:url(${face})}
 *{box-sizing:border-box}
-@font-face{font-family:Bill;src:url(/fonts/anton.woff2) format('woff2');font-display:swap}
-@font-face{font-family:'Bill Fallback';src:local('Arial'),local('ArialMT'),local('Roboto'),local('Helvetica'),local('Liberation Sans');size-adjust:65%;ascent-override:180.96%;descent-override:50.63%;line-gap-override:0%}
-@font-face{font-family:'Slab Fallback';src:local('Times New Roman'),local('Liberation Serif');ascent-override:98.01%;descent-override:31.44%;line-gap-override:0%;size-adjust:100.5%}
+@font-face{font-family:SF;src:local('Times New Roman');ascent-override:98.01%;descent-override:31.44%;line-gap-override:0%;size-adjust:100.5%}
 @font-face{font-family:Slab;src:url(/fonts/epunda-slab.woff2) format('woff2');font-weight:300 900;font-display:swap}
-:root{color-scheme:light;background:#ffd84d;color:#0c1512;font:470 106.25%/1.42 Slab,'Slab Fallback',Rockwell,Georgia,serif}
+:root{color-scheme:light;background:#ffd84d;color:#0c1512;font:470 106.25%/1.42 Slab,SF,Rockwell,Georgia,serif}
 body{margin:0;overflow-wrap:break-word;overflow-wrap:anywhere}
 main{max-width:34rem;margin:auto;padding:2rem 20px;padding:clamp(1.25rem,5vh,3.5rem) clamp(20px,6vw,32px) 2rem}
 a{color:inherit;font-weight:600;text-decoration-thickness:2px;text-underline-offset:.22em}
@@ -40,7 +46,7 @@ header svg{display:block;width:100%;height:auto}
 p,h1{margin:0}
 .kicker{font-weight:600;margin-bottom:1rem}
 .kicker svg{vertical-align:-.12em;margin-right:.55rem}
-h1{margin:0 0 .6rem -.035em;font:400 3.5rem/.95 Bill,'Bill Fallback',Impact,'Arial Narrow',sans-serif;font-size:clamp(3.2rem,20.8vw,7.1rem);text-transform:uppercase}
+h1{margin:0 0 .6rem -.035em;font:400 3.5rem/.95 Bill,Impact,'Arial Narrow',sans-serif;font-size:clamp(3.2rem,20.8vw,7.1rem);text-transform:uppercase}
 .long h1{font-size:clamp(3rem,18vw,6.2rem)}
 .dek{font-size:1.3rem;line-height:1.25;letter-spacing:-.018em;text-wrap:pretty}
 form{margin-top:1.4rem}
@@ -62,6 +68,8 @@ h1{font-size:2.5rem;margin:.2rem 0 .3rem}.dek{font-size:1.05rem}form{margin-top:
 label,.note,[role=alert]{flex-basis:100%}label{margin:0}
 input{flex:1 1 14rem;min-width:0}button{flex:1 1 auto;width:auto;margin:0}}
 `
+
+const styles = { open: styleFor(TITLE_FACES.brainFood.src), inbox: styleFor(TITLE_FACES.inbox.src) }
 
 // Leave the browser in charge of the POST. Guard a second tap in the same
 // document, then reset on Back, including a restore from the back-forward cache.
@@ -93,7 +101,7 @@ export const signupHeaders = {
   'x-robots-tag': 'noindex, nofollow',
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin',
-  'content-security-policy': `default-src 'none'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; style-src ${hash(style)}; script-src ${hash(enhance)}`,
+  'content-security-policy': `default-src 'none'; img-src 'self'; font-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; style-src ${hash(styles.open)} ${hash(styles.inbox)}; script-src ${hash(enhance)}`,
 }
 
 type Stage = 'open' | 'email' | 'uncertain' | 'restart' | 'inbox'
@@ -122,7 +130,7 @@ export function signupPage(page: URL, stage: Stage = 'open', draft = '') {
   </form>`
   const html = `<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${escape(title)} | Make Your Mind Up</title><style>${style}</style></head>
+<title>${escape(title)} | Make Your Mind Up</title><style>${inbox ? styles.inbox : styles.open}</style></head>
 <body><main${inbox ? ' class="long"' : ''}>
   <header><a href="/" aria-label="Make Your Mind Up, home">${wordmark}</a></header>
   <h1>${escape(title)}</h1>

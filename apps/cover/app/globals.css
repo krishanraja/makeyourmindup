@@ -11,12 +11,12 @@
   components/edition/bill.css.
 */
 
-/* What a headline is drawn in for the moment before Anton arrives: the device's plain face, narrowed until no line of a
-   headline is wider than its place, and given Anton's own height above and below the line, so nothing moves when it
-   does arrive. Without it the letters were a third too wide and lines were cut mid-word. */
+/* What an accented letter in a headline is drawn in until the full face arrives, and the whole headline if a reader
+   blocks every font: the device's plain face, narrowed until no line is wider than its place and given Anton's own
+   height above and below the line, so nothing is cut off and nothing moves. */
 @font-face {
   font-family: 'Bill Fallback';
-  src: local('Arial'), local('ArialMT'), local('Roboto'), local('Helvetica'), local('Liberation Sans');
+  src: local('Arial'), local('ArialMT'), local('Helvetica'), local('Liberation Sans');
   size-adjust: 65%;
   ascent-override: 180.96%;
   descent-override: 50.63%;
@@ -33,7 +33,7 @@
   /* The two families (app/layout.tsx loads the files). */
   /* The extended half comes first: it answers only for its own letters, and the Latin half brings a stand-in with it. */
   --font-text: var(--font-slab-ext), var(--font-slab), Rockwell, Georgia, serif;
-  --font-head: var(--font-bill), 'Bill Fallback', Impact, 'Arial Narrow', sans-serif;
+  --font-head: 'Bill Caps', var(--font-bill), 'Bill Fallback', Impact, 'Arial Narrow', sans-serif;
   /* A form field on butter and its placeholder, the one rule, and the gutter either side of the measure. */
   --field: #fff3c2;
   --field-ph: #4a4326;

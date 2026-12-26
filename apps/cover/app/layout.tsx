@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import { CONFIG, SITE } from '@/lib/content'
+import './fonts/anton-caps.css'
 import './globals.css'
 import '@/components/edition/bill.css'
 
@@ -8,7 +9,12 @@ import '@/components/edition/bill.css'
 // Two families carry the whole site: Anton for every headline and Epunda Slab for everything else, both open-licence
 // files kept in app/fonts with their licences (LICENSE.txt). The stacks that use them are --font-head and --font-text
 // in globals.css.
-const bill = localFont({ src: './fonts/Anton-Regular.woff2', weight: '400', variable: '--font-bill', display: 'swap', adjustFontFallback: false })
+// A headline's capitals, figures and marks travel in the stylesheet (app/fonts/anton-caps.css), so a headline is right at
+// the first paint. This file is asked for only by a headline with a letter outside them, such as an accent.
+const bill = localFont({
+  src: './fonts/Anton-Regular.woff2', weight: '400', variable: '--font-bill', display: 'swap', preload: false, adjustFontFallback: false,
+  declarations: [{ prop: 'unicode-range', value: 'U+0061-007A,U+007E,U+00A1-00A2,U+00A4-017F,U+2014,U+2022,U+2212' }],
+})
 const slab = localFont({
   src: './fonts/EpundaSlab-Latin.woff2', weight: '300 900', variable: '--font-slab', display: 'swap', adjustFontFallback: 'Times New Roman',
   declarations: [{ prop: 'unicode-range', value: 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD' }],
