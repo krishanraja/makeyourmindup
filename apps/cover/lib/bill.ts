@@ -159,7 +159,7 @@ export const BILL = {
   title: { width: 1360, target: 285, gap: 0, maxCap: 285, maxLines: 1 },
   titlePhone: { width: 354, target: 150, gap: 9, maxCap: 124 },
   /** A reader's question as the name of its answer page: a few long lines on a desk, more on a phone. */
-  question: { width: 1360, target: 300, gap: 20, maxCap: 170, maxLines: 3 },
+  question: { width: 1360, target: 320, gap: 20, maxCap: 205, maxLines: 3 },
   questionPhone: { width: 354, target: 240, gap: 10, maxCap: 90 },
   /** The page that is not there: its number, and its title beside it. */
   missing: { width: 850, target: 500, gap: 0, maxCap: 500 },
