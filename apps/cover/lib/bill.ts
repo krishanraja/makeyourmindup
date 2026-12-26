@@ -13,8 +13,10 @@ const below = table.below as Record<string, number>
 const above = table.above as Record<string, number>
 /** The height of a capital, as a share of the font size. */
 export const CAP = table.cap
-/** A character the face does not carry is drawn in a fallback face; this is a fair guess at its width. */
+/** A character the face does not carry is drawn in a fallback face; this is a fair guess at its width. Chinese, Japanese
+ *  and Korean characters fill a whole square, so a line that holds them is sized for that and never runs off the sheet. */
 const UNKNOWN = 0.6
+const unknown = (ch: string) => (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\u3000-\u303f\uff01-\uff60]/u.test(ch) ? 1 : UNKNOWN)
 
 /** Where one placement of a headline wants it: the measure it fills, the height its lines should add up to, the gap
  *  between lines and the tallest a capital may get, all in px at the size the placement was drawn at. Everything
@@ -42,7 +44,7 @@ function measure(text: string): { w: number; l: number } {
   let w = 0
   let before = ''
   for (const ch of chars) {
-    w += advance[ch] ?? advance[plain(ch)] ?? UNKNOWN
+    w += advance[ch] ?? advance[plain(ch)] ?? unknown(ch)
     if (before) w += kern[plain(before) + plain(ch)] ?? 0
     before = ch
   }
@@ -157,7 +159,7 @@ export const BILL = {
   sectionPhone: { width: 354, target: 110, gap: 10, maxCap: 72 },
   /** The name of a page beside the edition (BillTitle): one line on a desk, held at the tallest capital. */
   title: { width: 1360, target: 285, gap: 0, maxCap: 285, maxLines: 1 },
-  titlePhone: { width: 354, target: 150, gap: 9, maxCap: 124 },
+  titlePhone: { width: 354, target: 150, gap: 9, maxCap: 128 },
   /** A reader's question as the name of its answer page: a few long lines on a desk, more on a phone. */
   question: { width: 1360, target: 320, gap: 20, maxCap: 205, maxLines: 3 },
   questionPhone: { width: 354, target: 240, gap: 10, maxCap: 90 },

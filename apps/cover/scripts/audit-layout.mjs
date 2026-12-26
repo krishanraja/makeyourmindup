@@ -628,7 +628,13 @@ async function checkCardTouch() {
     if (more >= 48) {
       await page.evaluate(() => (window.__moves = []))
       await swipe(195, 600, 300)
-      await page.waitForTimeout(300)
+      // The flick keeps gliding after the finger lifts, for longer on a fast machine. The next swipe starts from a story at rest.
+      for (let was = -1, tries = 0; tries < 20; tries++) {
+        const now = await page.evaluate(() => document.querySelector('.k-card.on .k-card-body').scrollTop)
+        if (now === was) break
+        was = now
+        await page.waitForTimeout(250)
+      }
       assert.equal(await page.evaluate(() => window.__moves.some(Boolean)), false, 'a swipe up at the top of a story is blocked instead of scrolling its words')
     }
     await page.evaluate(() => { const b = document.querySelector('.k-card.on .k-card-body'); if (b) b.scrollTop = 0 })

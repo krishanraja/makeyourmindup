@@ -68,7 +68,7 @@
 /* A short phone, or any phone on its side: the email box comes straight after the question, so it is whole on arrival,
    and the line about the page follows it as the hint of what is below. */
 @media (max-height: 700px) and (max-width: 480px), (max-height: 480px) {
-  .k-intro { display: flex; flex-direction: column; padding-top: 0; }
+  .k-intro { display: flex; flex-direction: column; padding-top: 2px; }
   .k-intro > * { order: 3; }
   .k-intro > h1 { order: 0; }
   .k-intro > .bf-first { order: 1; margin-top: 10px; }
