@@ -91,6 +91,10 @@ out = {
     'lsb': {c: round(bearings(c)[0] / upm, 4) for c in edge},
     'rsb': {c: round(bearings(c)[1] / upm, 4) for c in edge},
 }
+# The face draws a typed ' or " as the real mark (scripts/quote-marks.py), so it is measured as that mark.
+for typed, drawn in [("'", '\u2019'), ('"', '\u201d')]:
+    for part in ('advance', 'lsb', 'rsb'):
+        out[part][typed] = out[part][drawn]
 path = ROOT / 'lib/anton-widths.json'
 path.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':'), sort_keys=True) + '\n')
 print(f'{len(out["advance"])} characters, {len(kern)} kerning pairs, {path.stat().st_size} bytes')

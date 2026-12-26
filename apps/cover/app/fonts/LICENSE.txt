@@ -9,6 +9,8 @@ Copyright 2023 The Epunda Slab Project Authors (https://github.com/typofactur/ep
 This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
 http://scripts.sil.org/OFL
 
+Changed here: each file also draws a typed ' or " as the real quotation mark (scripts/quote-marks.py).
+
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 -----------------------------------------------------------
 
