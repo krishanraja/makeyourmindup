@@ -1,0 +1,4 @@
+Status: Two open pull requests redraw the first screen of makeyourmindup.ai: #139 adds an email box to it, and #138 gives the whole site its new look. A test of the Instagram profile link is planned, and it compares weeks of sign-ups through that same screen.
+Changed: Nothing on the site. For whoever works on #138: nothing that changes the first screen may go live from the first Monday of the link test until its last week ends. The earliest start is Monday 4 January 2027, and no date is set. The two pull requests conflict in five files under `apps/cover/components/edition/`: CardsEdition.tsx, Edition.tsx, Opener.tsx, calm.css and opener.css.
+Next: If #139 goes live first, #138 merges main and carries the email box in its own look: `FirstScreenForm` from `Subscribe.tsx` goes in the opening sheet on a phone and a desktop, and the walk in `npm run check-reader` proves it still works.
+North Star check (2026-12-26): holds.
