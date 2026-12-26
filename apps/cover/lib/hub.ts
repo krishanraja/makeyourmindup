@@ -54,7 +54,9 @@ export type Stock = Omit<Index, 'series'> & {
 export type Piece = Post & { series?: string }
 /** One trend lane above the sectors (content-engine config/hub-sources.json trends): its checked stories and, when
  *  they share a direction, what is moving and why, written only from those stories and checked against them. */
-export type TrendStory = { id: string; date: string; source: string; url: string; headline: string; dek: string; why: string }
+export type TrendStory = { id: string; date: string; source: string; url: string; headline: string; dek: string; why: string
+  /** The publisher's own sentences, word for word, that content-engine checked the story against. */
+  quotes?: string[] }
 export type Trend = { key: string; label: string; line: string; moving: string | null; why: string | null; items: TrendStory[] }
 export type Snapshot = {
   ok: true
@@ -174,6 +176,18 @@ function piece(x: unknown): Piece[] {
   ]
 }
 
+/** A lane story's quotes, read leniently from its checked facts. Each is the publisher's own sentence: only the stray
+ *  space a web page leaves before a comma or a full stop is closed. One that stops mid-sentence is left out. */
+function quotes(x: unknown): string[] | undefined {
+  if (!Array.isArray(x)) return undefined
+  const out = new Set(x.flatMap(f => {
+    if (!obj(f) || !string(f.quote)) return []
+    const quote = f.quote.replace(/\s+/g, ' ').replace(/ ([,.;:!?])/g, '$1').trim()
+    return quote.length <= 420 && /[.!?]["'\u201d\u2019]?$/.test(quote) && latin(quote) ? [quote] : []
+  }))
+  return out.size ? [...out].slice(0, 5) : undefined
+}
+
 /** The edition's trend lanes, read leniently: a lane or story that is not well formed is left out, never the edition. */
 export function trends(raw: unknown, through?: string): Trend[] {
   if (!Array.isArray(raw)) return []
@@ -190,7 +204,7 @@ export function trends(raw: unknown, through?: string): Trend[] {
         return true
       })
       .slice(0, 3)
-      .map((i) => ({ id: String(i.id), date: String(i.date), source: String(i.source), url: String(i.url), headline: String(i.headline), dek: String(i.dek), why: String(i.why) }))
+      .map((i) => ({ id: String(i.id), date: String(i.date), source: String(i.source), url: String(i.url), headline: String(i.headline), dek: String(i.dek), why: String(i.why), ...(quotes(i.facts) && { quotes: quotes(i.facts) }) }))
     const line = items.length && string(t.moving) && string(t.why) ? { moving: t.moving, why: t.why } : null
     out.push({ key: t.key, label: t.label, line: typeof t.line === 'string' ? t.line : '', moving: line?.moving ?? null, why: line?.why ?? null, items })
   }

@@ -39,6 +39,17 @@ To judge a piece, a script or a story, go to [content-engine's quality manual](h
 - **Raise it.** Add the two-buttons case to `apps/cover/scripts/audit-layout.mjs`: no open card or panel may show the same button label twice. Then try one Edition on a real iPhone.
 - **Stop when.** Five people each read three stories on their own phones and nobody loses their place.
 
+### The company pages
+
+- **Bar.** A reader who lands on one company from a search can read every story we have run about it, see who else is in those stories, press a name and carry on, and give an email in one step. A company has a page only when it is in three different stories, so no page is ever one thin story. Nothing on it is written by a model for the page: the stories, questions, publishers' quotes and official headlines were all printed in an edition or arrived with one.
+- **Good.** Universal Music Group on 26 December 2026: six stories, seven other companies, and YouTube in four of the six (`apps/cover/lib/companies.ts`).
+- **Bad.** The first drawing of the phone map, 26 December 2026: straight lines ran behind the inner names, so Microsoft looked joined to Amazon, and a four-word name lay over its neighbours at 320 pixels.
+- **Check.** Blocks the merge: `npm run check-companies` builds the site on fourteen invented editions with the longest names, and looks at five pages at six widths, two text sizes and both themes: nothing overflows, no two names touch, no line runs behind a name it does not join, every word is at least 14 pixels and 4.5 to 1. Then it walks from one company to the next and back, and signs up against a stand-in. `npm test` in `apps/cover` holds the join itself (`apps/cover/tests/companies.test.ts`). It cannot tell whether two companies belong together for a reason worth reading.
+- **Judge.** A stranger who came from a search. Krish approves every visible change.
+- **Last result.** 26 December 2026: passes on 120 screens, in the look the site wears and in the new look of pull request 138. Seventeen companies have a page on the live editions. Never measured with readers.
+- **Raise it.** Read four weeks of sign-ups counted under `company` beside the visits. Then ask content-engine to send the companies in each money, behaviour and technology story, so that those stories join too.
+- **Stop when.** One in twenty readers who land on a company page goes on to a second one, and sign-ups from these pages are at least the site's average. Both bars are proposed.
+
 ### The sign-up
 
 - **Bar.** From any screen a reader can give an email address in one step. The page does not move, the address is never stored or put in a link, and nobody is told they are in unless Substack said so. The plain form works with scripts off.

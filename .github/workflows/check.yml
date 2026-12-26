@@ -79,6 +79,9 @@ jobs:
         run: npx playwright-core install --with-deps chromium
       - name: Layout audit and sign-up journey
         run: npm run check-reader
+      # The company pages need several editions, which the frozen one above cannot give them, so they build their own.
+      - name: Company pages, on fourteen invented editions
+        run: npm run check-companies
   # The send gate. Ship before build: a pull request that builds a reader feature shows red while the last Brain Food
   # is more than 7 days old, or while Substack's archive cannot be read (unknown is never a pass). It runs on every
   # pull request; check-sending.mjs --gate reads the diff and passes at once unless it builds a feature (the files

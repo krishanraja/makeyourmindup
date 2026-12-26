@@ -1,0 +1,4 @@
+Status: The site can now show who keeps coming up in the news. Every company that is in three or more of our stories gets a page with all of those stories, the question each one left open, a map of the other companies in the same stories, and a box to join Brain Food. Seventeen companies have one on today's editions. It waits for Krish to approve what he sees, so nothing is live.
+Next: Krish looks at the pictures of the company pages and says yes, or says what to change.
+North Star check (2026-12-26): holds.
+Changed: New pages at /companies and /companies/<name>, linked from the six industry pages, the sitemap, llms.txt and the Markdown copies. They use only what each edition already carried and the site threw away the next morning. No page a reader has today changes, except that each industry page gains one list of names. A sign-up there is counted under `company`. The home page is not touched, so the Instagram link test is not affected.

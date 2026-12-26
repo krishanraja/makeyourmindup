@@ -1,0 +1,41 @@
+{
+  "copy": {
+    "index": {
+      "title": "Who keeps coming up",
+      "metaTitle": "The companies that keep coming up in AI news",
+      "description": "The companies in three or more of our stories about AI and the creative industries, and who they share a story with.",
+      "dek": "These companies are in three or more of our stories since {since}. One block is one story.",
+      "with": "In the same stories as",
+      "unavailable": "The list could not be read just now."
+    },
+    "company": {
+      "title": "{name}: the story so far",
+      "metaTitle": "{name} in AI news: the story so far",
+      "description": "{count} stories about {name} and AI since {since}, each with its source and the question it left open.",
+      "dek": "{count} stories since {since}, newest first. Each one ends with the question it left open.",
+      "map": "Who else is in these stories",
+      "mapNote": "A thicker line means more stories in common. Choose a name to follow it.",
+      "stories": "The stories",
+      "question": "The question it left open",
+      "words": "In the publishers' own words",
+      "moves": "From {name}'s own pages",
+      "all": "See every company"
+    },
+    "desk": "Who keeps coming up"
+  },
+  "companies": [
+    { "name": "Google", "aliases": ["Google Cloud", "Google DeepMind", "DeepMind", "Alphabet"], "hosts": ["blog.google", "cloud.google.com", "deepmind.google"] },
+    { "name": "Amazon", "aliases": ["AWS", "Amazon Web Services"], "hosts": ["aboutamazon.com"] },
+    { "name": "OpenAI", "aliases": [], "hosts": ["openai.com", "chatgpt.com"] },
+    { "name": "Anthropic", "aliases": [], "hosts": ["anthropic.com", "claude.com"] },
+    { "name": "Meta", "aliases": ["Meta Platforms"], "hosts": ["about.fb.com", "ai.meta.com", "meta.com"] },
+    { "name": "Microsoft", "aliases": [], "hosts": ["microsoft.com", "blogs.microsoft.com"] },
+    { "name": "Adobe", "aliases": [], "hosts": ["adobe.com", "blog.adobe.com", "news.adobe.com"] },
+    { "name": "Apple", "aliases": [], "hosts": ["apple.com"] },
+    { "name": "Nvidia", "aliases": ["NVIDIA"], "hosts": ["nvidia.com", "blogs.nvidia.com", "nvidianews.nvidia.com"] },
+    { "name": "Universal Music Group", "aliases": ["Universal Music", "UMG"], "hosts": [] },
+    { "name": "Warner Music Group", "aliases": ["Warner Music", "WMG"], "hosts": [] },
+    { "name": "Sony Music", "aliases": ["Sony Music Entertainment"], "hosts": [] },
+    { "name": "Lionsgate", "aliases": ["Lionsgate Studios"], "hosts": [] }
+  ]
+}

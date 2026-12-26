@@ -11,6 +11,7 @@
     "test:backstop": "python3 -m unittest discover -s tests -p \"test_*.py\"",
     "now-size": "node scripts/qa/now-size.mjs",
     "check-reader": "npm --prefix apps/cover run check-reader --",
+    "check-companies": "npm --prefix apps/cover run check-companies --",
     "tally": "npm --prefix apps/cover run tally --"
   }
 }

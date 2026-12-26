@@ -1,0 +1,97 @@
+/* The company pages. They set no typeface and name no colour of their own: every surface reads the site's theme tokens
+   (--th-*) and inherits its type, so they follow whichever look the site wears, in light and in dark. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+.co-net > p, .co-with { margin: 0; }
+/* The phone's map: names either side of one trunk. Rows grow with their names, at any text size. A name is a solid
+   block, and each half of a row draws its own line to the trunk, thicker for more stories in common. */
+.co-map { --gap: 22px; --stem: 20px; position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap) calc(var(--stem) * 2); margin-top: 1.5rem; }
+.co-lines { display: none; stroke: var(--th-fg); }
+.co-map .co-node { position: relative; grid-row: var(--row); box-sizing: border-box; min-height: 56px; padding: 9px 10px; display: grid; align-content: center; justify-items: center; gap: 2px;
+  text-align: center; line-height: 1.15; background: var(--th-accent); color: var(--th-on-accent); text-decoration: none; overflow-wrap: anywhere; }
+.co-map .co-left { grid-column: 1; }
+.co-map .co-right { grid-column: 2; }
+.co-map .co-alone { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--stem)); }
+.co-map .co-me { grid-column: 1 / -1; justify-self: center; max-width: 84%; padding: 14px 18px; background: var(--th-bg); color: var(--th-fg); box-shadow: inset 0 0 0 3px var(--th-fg); }
+.co-map .co-node b { font-size: 1.0625rem; }
+.co-map .co-node span { font-size: 0.9375rem; }
+.co-map .co-me b { font-size: 1.375rem; }
+.co-map a.co-node:hover b, .co-map a.co-node:focus-visible b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.co-left::before, .co-right::before { content: ''; position: absolute; top: calc(50% - var(--thick) / 2); width: var(--stem); height: var(--thick); background: var(--th-fg); }
+.co-left::before { left: 100%; }
+.co-right::before { right: 100%; }
+.co-left::after, .co-alone::after { content: ''; position: absolute; left: calc(100% + var(--stem) - 1.5px); width: 3px; background: var(--th-fg); }
+.co-above::after { top: 0; bottom: calc(var(--gap) * -1); }
+.co-above.co-end::after { top: 50%; }
+.co-below::after { top: calc(var(--gap) * -1); bottom: 0; }
+.co-below.co-end::after { bottom: 50%; }
+.co-alone.co-end::after { left: calc(50% - 1.5px); bottom: 100%; }
+
+.co-dek { text-wrap: balance; }
+.desk-stories.co-stories time.sc { font: inherit; font-size: 1rem; letter-spacing: 0; text-transform: none; }
+/* The question reads as a second voice under the story: larger than the summary and lighter than the headline. */
+.co-stories .co-q { margin-top: 0.9rem; font-size: 1.3125rem; line-height: 1.25; text-wrap: balance; }
+.co-stories .co-q span { display: block; margin-bottom: 2px; font-size: 1rem; line-height: 1.4; }
+.co-prov { margin: 0.6rem 0 0; font-size: 1rem; }
+.co-prov a { padding-block: 10px; }
+/* A source is set in the page's own face here, at a size that reads. */
+.section-page .co-prov .desk-source { font: inherit; font-weight: 600; }
+
+.co-rows, .co-list { margin: 0; padding: 0; list-style: none; border-bottom: 3px solid var(--th-fg); }
+.co-rows > li, .co-list > li { padding: 16px 0 20px; border-top: 3px solid var(--th-fg); }
+.co-rows .co-quote { margin: 0; max-width: 34em; font-size: 1.3125rem; line-height: 1.35; }
+.co-rows .co-quote + .co-quote { margin-top: 0.8rem; }
+/* The marks are in the words, so that every copy of the page carries them. */
+.co-quote q { quotes: none; }
+.co-rows .co-move { margin: 0; font-size: 1.3125rem; line-height: 1.25; font-weight: 640; }
+
+.co-list { margin-top: 2rem; }
+.co-list > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.co-list .co-name { justify-self: start; min-height: 44px; display: inline-flex; align-items: center; color: inherit; font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.1; letter-spacing: -0.02em; text-decoration: none; }
+.co-list .co-name:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.16em; }
+.co-count { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 1.0625rem; }
+.co-blocks { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.co-blocks i { width: 18px; height: 18px; background: var(--th-fg); }
+.co-list p, .co-with { margin: 4px 0 0; font-size: 1.0625rem; line-height: 2; }
+.co-list p a, .co-prov a, .co-with a, .co-all a, .co-note a, .co-desk a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+/* Padding on a word in a sentence widens what a thumb can hit and moves no line. */
+.co-list p a, .co-with a { padding-block: 10px; }
+
+.co-join { margin-top: 2.75rem; padding: 20px 0 22px; border-block: 3px solid var(--th-fg); }
+.section-page .co-join p { margin: 0; max-width: 34em; }
+.section-page .co-join .co-offer { font-size: 1.4375rem; line-height: 1.22; }
+.co-join form { display: grid; grid-template-columns: minmax(0, 1fr) auto; max-width: 34rem; margin: 16px 0 12px; }
+.co-join input[type='email'], .co-join button { min-height: 60px; border: 3px solid var(--th-fg); border-radius: 0; font: inherit; }
+.co-join input[type='email'] { min-width: 0; padding: 10px 16px; background: var(--th-field); color: #0c1512; font-size: 1.125rem; }
+.co-join input[type='email']::placeholder { color: #4a4326; opacity: 1; }
+.co-join button { padding: 0 22px; background: var(--th-fg); color: var(--th-bg); font-weight: 700; cursor: pointer; }
+.co-join button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.section-page .co-join .co-note, .section-page .co-join .co-issue { font-size: 1rem; }
+.section-page .co-join .co-issue { margin-bottom: 8px; font-weight: 640; }
+.co-note a { display: inline-block; padding-block: 8px; }
+
+.co-all { margin: 2rem 0 0; }
+.co-all a, .co-desk a { display: inline-flex; align-items: center; min-height: 44px; }
+.co-desk { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0; padding: 0; list-style: none; font-size: 1.1875rem; }
+
+@media (max-width: 420px) {
+  .co-join form { grid-template-columns: minmax(0, 1fr); }
+  .co-join button { margin-top: -3px; }
+}
+@media (min-width: 761px) {
+  .co-map { max-width: 40rem; }
+  .co-list > li { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); column-gap: 28px; align-items: center; }
+  .co-list p { grid-column: 1 / -1; }
+}
+/* The ring needs the width: eight long names at large text do not fit it on a tablet. */
+@media (min-width: 1000px) {
+  .co-map { display: block; height: 30rem; max-width: 70rem; }
+  .co-lines { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .co-map .co-node { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); width: max-content; max-width: 24%; padding: 12px 18px; }
+  .co-map .co-node::before, .co-map .co-node::after { content: none; }
+  .co-map .co-node b { font-size: 1.25rem; }
+  .co-map .co-node span { font-size: 1rem; }
+  .co-map .co-me { max-width: 30%; padding: 22px 30px; }
+  .co-map .co-me b { font-size: 1.875rem; }
+}

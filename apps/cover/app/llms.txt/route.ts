@@ -2,6 +2,8 @@ import { CONFIG, SITE } from '@/lib/content'
 import { ANSWERS, answerPath } from '@/lib/answers'
 import { deskKeys, desks, editionPath, fullDate } from '@/lib/desks'
 import { absolute, markdownPath } from '@/lib/discovery'
+import { COPY, companyPath, fill } from '@/lib/companies'
+import { companyPages } from '@/lib/company-pages'
 import { latestEdition } from '@/lib/published'
 import { editionText } from '@/lib/edition-text'
 import { latestPosts } from '@/lib/rss'
@@ -18,7 +20,7 @@ export const revalidate = 900
 const md = (path: string) => ' (Markdown: ' + absolute(markdownPath(path)) + ')'
 
 export async function GET() {
-  const [snapshot, latest] = await Promise.all([latestEdition(), latestPosts(20).catch(() => [])])
+  const [snapshot, latest, all] = await Promise.all([latestEdition(), latestPosts(20).catch(() => []), companyPages().catch(() => null)])
   const posts = latest.length ? latest : snapshot?.pieces || []
   const platforms = Object.entries(CONFIG.platforms).filter(([, url]) => url)
   const lines = [
@@ -35,6 +37,12 @@ export async function GET() {
     '- Edition RSS: ' + absolute('/edition/feed.xml'),
     '- Full edition and index: ' + absolute('/llms-full.txt'),
     '',
+    ...(all?.companies.length ? [
+      '## Companies in three or more stories',
+      '- ' + COPY.index.title + ': ' + absolute('/companies') + md('/companies'),
+      ...all.companies.map(c => '- ' + fill(COPY.company.title, { name: c.name }) + ': ' + absolute(companyPath(c.slug)) + md(companyPath(c.slug))),
+      '',
+    ] : []),
     '## Pages',
     '- Latest edition: ' + absolute('/') + md('/'),
     ...(snapshot ? ['- The Edition, ' + fullDate(snapshot.edition_date) + ': ' + absolute(editionPath(snapshot.edition_date)) + md(editionPath(snapshot.edition_date))] : []),
