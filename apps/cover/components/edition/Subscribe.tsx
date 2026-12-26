@@ -119,7 +119,7 @@ type InlineForm = 'site-first' | 'site-end'
 export function SubscribeForm({ autoFocus = false, inline, tone = 'light' }: { autoFocus?: boolean; inline?: InlineForm; tone?: 'light' | 'dark' }) {
   const id = useId()
   const input = useRef<HTMLInputElement>(null)
-  const done = useRef<HTMLParagraphElement>(null)
+  const done = useRef<HTMLDivElement>(null)
   const problem = useRef<HTMLParagraphElement>(null)
   const initiated = useRef(false)
   const clearing = useRef(false)
@@ -164,7 +164,9 @@ export function SubscribeForm({ autoFocus = false, inline, tone = 'light' }: { a
   if (!ready && !first) return <a className="bf-provider" href={subscribeUrl()} rel="noreferrer">Subscribe on Substack</a>
   if (status === 'done') return (
     <div className="bf-result">
-      <p className={'bf-done ' + tone} role={speaks ? 'status' : undefined} tabIndex={-1} ref={done}>{doneLine(sending)}</p>
+      <div className={'bf-done ' + tone} role={speaks ? 'status' : undefined} tabIndex={-1} ref={done}>
+        <strong>{SITE.brainFood.doneHead}</strong> <span>{doneLine(sending)}</span>
+      </div>
       {!inline && <button className="bf-return" type="button" onClick={close}>Keep reading</button>}
     </div>
   )
@@ -228,9 +230,11 @@ export function SubscribeForm({ autoFocus = false, inline, tone = 'light' }: { a
 
 /** The email box on the first screen, from the picture Krish approved on 26 December 2026. Both layouts use it. */
 export function FirstScreenForm() {
+  const { status } = useSubscription()
   return (
     <div className="bf-first">
-      <p className="bf-first-l">{SITE.brainFood.first}</p>
+      {/* Someone who has just joined does not need the offer again. */}
+      {status !== 'done' && <p className="bf-first-l">{SITE.brainFood.first}</p>}
       <SubscribeForm inline="site-first" />
     </div>
   )
