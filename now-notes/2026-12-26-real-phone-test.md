@@ -1,4 +1,4 @@
-Status: The email box on the first screen is live and waits for its first real sign-up, which will be made on an Android phone. Safari on an iPhone stays unchecked.
-Changed: The build list and `NOW.md` asked for an iPhone; they now ask for an Android phone.
-Next: Krish signs up once through the email box on a real Android phone and confirms it; the proof is the address on Substack's list and one `site-first` sign-up in the counter.
+Status: The first real sign-up through the first-screen email box was made on an Android phone on 26 December 2026, and the counter recorded it as `site-first`. Nobody has yet read the address on Substack's subscriber list, and Safari on an iPhone is unchecked.
+Changed: `NOW.md` and the build list asked for an iPhone; they now record the Android sign-up.
+Next: Krish checks that the address he signed up with is on Substack's subscriber list, which closes step PS1.
 North Star check (2026-12-26): holds.

@@ -79,8 +79,9 @@ Director 8 or above.
   live. Done when a real person subscribes through it and the engine counts them.
   Both are live: the counting, and the box from the picture he approved, first seen on
   the public site at 20:34 UTC on 26 December 2026. Seen there on a phone and a desktop
-  size in Chromium: no page errors, and a bad address is refused. Still open, because
-  nobody has yet signed up through it: a real sign-up and a real phone. Safari on an iPhone is unchecked too.
+  size in Chromium: no page errors, and a bad address is refused. Krish signed up through
+  it on an Android phone that evening and the counter recorded it. Still open: seeing
+  the address on Substack's subscriber list. Safari on an iPhone is unchecked.
 
 **State 2026-12-21:** live, with the daily Edition as its front page.
 

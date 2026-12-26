@@ -128,7 +128,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-26): Krish signs up once through the email box on a real Android phone and confirms it; the proof is the address on Substack's list and one `site-first` sign-up in the counter.
+- Next (2026-12-26): Krish checks that the address he signed up with on 26 December 2026 is on Substack's subscriber list. The sign-up ran on an Android phone and the counter recorded it as `site-first`; the list is the last proof.
 - Then recount subscribers (the 20 December Next, still open): Krish, or a session in their signed-in browser, reads the total on the Substack dashboard. Proof: a new dated reading on the North Star line above.
 
 Waiting on Krish, none of which a tool should answer. Each says what closes it:
