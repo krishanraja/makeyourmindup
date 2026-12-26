@@ -41,8 +41,8 @@
 .desk-stories article .c-q { margin: 0.2rem 0 0; font: 620 1.4375rem/1.16 var(--font-text); letter-spacing: -0.02em; }
 .desk-stories .desk-prov { font-size: 1rem; }
 .desk-source, .edition-links a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
-.edition-links { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; margin: 0; font-size: 1rem; line-height: 1.5; }
-.edition-links a { display: inline-flex; align-items: center; min-height: 2rem; }
+.edition-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0; font-size: 1rem; line-height: 1.5; }
+.edition-links a { display: inline-flex; align-items: center; min-height: 44px; }
 .section-page footer { padding-top: 14px; padding-bottom: 32px; }
 .section-page footer .edition-links { padding-top: 14px; border-top: var(--nb-rule); }
 /* When a page has nothing to show, it says so between two rules. */

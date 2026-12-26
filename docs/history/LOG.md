@@ -8,6 +8,8 @@ Older entries rolled out of `NOW.md`. Newest first.
 
 ## 2026-12-26 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
 
+- GitHub sometimes leaves a finished check saying it is still in progress. The hourly stray guard now treats a check run that has a result and an end time as finished, and judges it by that result, so a fully green pull request is no longer held for ever. A failed one still holds the merge, and one with no result yet is still running. (2026-12-22)
+- 2026-12-22 The guard counted only the run named Check, so on 29 November it merged #72 while its Repository operating context check was red. That is the only such merge in the last 60 closed pull requests. A new workflow on pull requests must now be named in the guard's list, and a test fails until it is.
 - The hourly stray guard merges a pull request only when every check on its head commit is finished and green, whatever its name, and both Check and Repository operating context have run there. A pull request labelled keep is still never touched. (2026-12-22)
 
 

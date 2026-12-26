@@ -23,9 +23,9 @@ export function campaignSource(query: URLSearchParams) {
   return { from: fromOf(campaignTag(query, 'from')), src: srcOf(campaignTag(query, 'src')) }
 }
 
-/** The forms on this site, as the counter's src for a reader who arrived with no tag at all: the Brain Food sheet, the
- *  form in the page at the end of the Edition, and the plain form at /subscribe. */
-export const SURFACES = ['site-sheet', 'site-end', 'site-form'] as const
+/** The forms on this site, as the counter's src for a reader who arrived with no tag at all: the email box on the first
+ *  screen, the Brain Food sheet, the form in the page at the end of the Edition, and the plain form at /subscribe. */
+export const SURFACES = ['site-first', 'site-sheet', 'site-end', 'site-form'] as const
 export type Surface = (typeof SURFACES)[number]
 
 /** What an accepted sign-up is counted under. A tagged arrival keeps its own from and src exactly, so a post or a

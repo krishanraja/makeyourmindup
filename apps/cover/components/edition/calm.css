@@ -21,8 +21,22 @@
 .bf-done { margin: 22px 0 0; color: inherit; font: 620 23px/1.2 var(--font-text); letter-spacing: -0.02em; }
 p.bf-members { text-wrap: pretty; }
 p.bf-members a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+/* The email box on the first screen, in both layouts (the picture Krish approved, 26 December 2026), set as the closing
+   sheet's form is: one line saying what it is, then the field and its button as one square block. */
+.bf-first { margin-top: 22px; color: var(--ink); }
+.bf-first .bf-first-l { margin: 0; max-width: none; font: 640 17px/1.3 var(--font-text); letter-spacing: -0.01em; }
+.bf-first .bf-form { margin-top: 10px; }
+.bf-first .bf-form .bf-error { margin-top: 8px; }
+.bf-first .bf-result { margin-top: 10px; }
+.bf-first .bf-done { margin: 0; }
+.bf-first .bf-resume { margin-top: 6px; font: 470 17px/1.42 var(--font-text); }
+.calm .bf-first { margin-top: 26px; }
+.calm .bf-first .bf-first-l { font-size: 19px; }
+.calm .bf-first .bf-form input { min-height: 56px; padding: 10px 16px; font-size: 20px; }
+.calm .bf-first .bf-form button[type='submit'] { min-height: 56px; padding: 0 24px; font-size: 19px; }
+.calm .bf-first .bf-form .bf-note { font-size: 16px; }
 /* The sheet that opens over the desktop page: a square butter block in the middle of the window, an ink rule round it. */
-.bf-layer { position: fixed; inset: 0; z-index: 60; }
+.bf-layer { --ring: var(--ink); position: fixed; inset: 0; z-index: 60; }
 .bf-scrim { position: absolute; inset: 0; background: rgba(7, 13, 11, 0.62); }
 .bf-sheet { max-height: calc(100dvh - 24px); overscroll-behavior: contain; overflow-y: auto; position: absolute; left: 0; right: 0; bottom: 0; background: var(--butter); color: var(--ink);
   border-top: 3px solid var(--ink); padding: 26px 22px calc(28px + env(safe-area-inset-bottom)); font: 470 19px/1.42 var(--font-text); font-variant-numeric: lining-nums;
@@ -55,7 +69,7 @@ p.bf-members a { color: inherit; text-decoration: underline; text-decoration-thi
 .bf-result .bf-return { min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; font: 600 17px/1.35 var(--font-text); }
 
 /* On a page with no edition to show, Brain Food stands alone: the same butter block. */
-.bf-standalone { max-width: 40rem; margin: 2.5rem 0; padding: clamp(20px, 4vw, 40px); color: var(--ink); background: var(--butter); border: 0; border-radius: 0;
+.bf-standalone { --ring: var(--ink); max-width: 40rem; margin: 2.5rem 0; padding: clamp(20px, 4vw, 40px); color: var(--ink); background: var(--butter); border: 0; border-radius: 0;
   font: 470 19px/1.42 var(--font-text); }
 .section-body .bf-standalone h2 { margin-top: 0; }
 .bf-standalone .bf-form:has(input:disabled) { display: none; }
@@ -93,7 +107,7 @@ nav.issue-links a, .desk-note a { display: inline-flex; align-items: center; min
   background: var(--th-bg);
 }
 .calm .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.calm .skip { background: var(--ink); color: var(--butter); font-weight: 800; }
+.calm .skip { --ring: var(--ink); background: var(--ink); color: var(--butter); font-weight: 800; }
 .calm b, .calm strong { font-weight: 640; }
 
 /* The header: part of the butter opening sheet, and it scrolls away with it. */
@@ -118,7 +132,7 @@ nav.issue-links a, .desk-note a { display: inline-flex; align-items: center; min
 .calm .c-for select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer;
   font: inherit; appearance: none; -webkit-appearance: none; }
 .calm .c-for select option { color: #0c1512; }
-.calm .c-for:has(select:focus-visible) { outline: 3px solid currentColor; outline-offset: 3px; }
+.calm .c-for:has(select:focus-visible) { outline: 3px solid var(--ring); outline-offset: 3px; }
 .calm .c-for:hover .c-for-now { text-decoration-thickness: 3px; }
 
 .calm .c-wrap { max-width: none; margin: 0; padding: 0; }
@@ -150,8 +164,9 @@ nav.issue-links a, .desk-note a { display: inline-flex; align-items: center; min
 .calm .c-sit { margin: 0; padding: 0; background: none; border-radius: 0; }
 .calm .c-sit-k { color: inherit; font-family: inherit; letter-spacing: 0; text-transform: none; text-wrap: balance; }
 .calm .c-q { margin: 0; font: 620 34px/1.12 var(--font-text); letter-spacing: -0.024em; text-wrap: pretty; }
-.calm .c-lens { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 16px; }
-.calm .c-lens li { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.calm .c-lens { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 16px; }
+/* Why it was picked is something to read, not to press, so it carries no underline: on this page that means a link. */
+.calm .c-lens li + li::before { content: '/'; margin-right: 10px; }
 /* What readers say: under the story, across the words' column, under a rule. */
 .calm .c-vx { margin: 0; padding-top: 18px; border-top: var(--nb-rule); }
 
@@ -227,7 +242,6 @@ nav.issue-links a, .desk-note a { display: inline-flex; align-items: center; min
   flex: none; min-height: 44px; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; cursor: pointer;
   font: 600 17px/1.35 var(--font-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 .calm .c-done .bf-provider { font-size: 22px; font-weight: 600; text-decoration-thickness: 2px; }
-.calm .c-done :focus-visible, :root[data-theme] .calm .c-done :focus-visible { outline-color: currentColor; }
 
 /* The rows that lead on from the edition: a small label on the left, where it goes on the right, a rule over each. */
 .calm .c-more { margin: 0; display: grid; border-bottom: var(--nb-rule); }
@@ -245,15 +259,14 @@ nav.issue-links a, .desk-note a { display: inline-flex; align-items: center; min
 .calm .c-pieces li a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
 .calm .c-pieces li span { flex: none; width: 210px; color: inherit; font: 470 17px/1.4 var(--font-text); letter-spacing: 0; text-transform: none; }
 .calm .c-foot { margin: 0; padding: 34px 0 0; border: 0; color: inherit; font-size: 16px; line-height: 1.42; display: block; }
-.calm .c-foot nav, .calm .c-foot .edition-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; font: inherit; letter-spacing: 0; text-transform: none; }
-.calm .c-foot p { margin: 14px 0; }
-.calm .c-foot a { display: inline-flex; align-items: center; min-height: 32px; color: inherit; font-weight: 600; white-space: nowrap;
+.calm .c-foot nav, .calm .c-foot .edition-links { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0; font: inherit; letter-spacing: 0; text-transform: none; }
+.calm .c-foot p { margin: 8px 0; }
+.calm .c-foot a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; white-space: nowrap;
   text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 .calm .c-mark { display: block; width: 100%; height: auto; margin: 40px 0 0; }
 
 /* Between the desk and the phone the photograph sits above the words. */
 @media (max-width: 1023px) {
-  .calm .c-nav { gap: 20px; }
   .calm .c-story.s1, .calm .c-story.s2, .calm .c-story.s3 { display: block; min-height: 0; padding: 0; }
   .calm .c-story .c-fig { height: 420px; margin: 0; aspect-ratio: auto; }
   .calm .s1 .c-body, .calm .s2 .c-body, .calm .s3 .c-body { display: flex; padding: 32px var(--gutter) 40px; }
@@ -273,3 +286,23 @@ nav.issue-links a, .desk-note a { display: inline-flex; align-items: center; min
 .calm .desk-note a { font-weight: 600; }
 .calm .desk-stories article, .calm #today { scroll-margin-top: 24px; }
 .calm .c-done .bf-form input, .calm .c-done .bf-done, .calm .c-done .bf-error { scroll-margin-top: 24px; }
+
+/* The header stays one line at every width. On a tablet the mark, the words and the gaps are a size smaller, so the date
+   keeps its place beside the longest industry's name; it goes only if there is truly no room, and is never broken. */
+.calm .c-when { white-space: nowrap; }
+@container dateline (width < 5.5em) { .calm .c-when .sm { display: none; } }
+@media (max-width: 1023px) {
+  .calm .c-nav { gap: 20px; }
+  /* A piece's own cover is as tall as its shape makes it, at the full width of the sheet. */
+  .calm .s2 .c-fig.is-cover, .calm .c-story .c-fig.is-cover { width: 100%; height: auto; aspect-ratio: 40 / 21; }
+}
+@media (max-width: 899px) {
+  .calm .c-bar { gap: 18px; font-size: 17px; }
+  .calm .c-nav { gap: 16px; }
+  .calm .c-home img { height: 22px; }
+}
+/* A wide, short window (a phone on its side): the header gives its room to the question. */
+@media (max-width: 1023px) and (max-height: 520px) {
+  .calm .c-bar { min-height: 56px; }
+  .calm .op.c-open { padding-top: 6px; }
+}

@@ -8,7 +8,7 @@ import { storyPath } from '@/lib/desks'
 import { ROOM_IMAGE, DEFAULT_IMAGE, roomImage } from '@/lib/room-images'
 import { Pac } from '../Pac'
 import { Credit, dateOf, Picture } from './Story'
-import { SubscribeForm, MembersLine, useSubscription } from './Subscribe'
+import { FirstScreenForm, SubscribeForm, MembersLine, useSubscription } from './Subscribe'
 import { SITE } from '@/lib/content'
 import { GlanceButton } from '../Glance'
 import { offer } from '@/lib/brain-food'
@@ -18,8 +18,8 @@ import { Wordmark } from '../Wordmark'
 import { WeekCards } from './WeekCards'
 import { BigMoves } from './BigMoves'
 import { Voices } from './Voices'
-import { Bill } from '../Bill'
-import { BILL } from '@/lib/bill'
+import { Bill, BillTitle } from '../Bill'
+import { BILL, billLines } from '@/lib/bill'
 import { QUESTION, PICKED, openingLine } from './Opener'
 import './cards.css'
 
@@ -286,9 +286,15 @@ export function CardsEdition({
         <a className="k-lock" href="/" aria-label="makeyourmindup home">
           <Wordmark width={243} height={27} on="colour" />
         </a>
-        <a className="k-fab nb-link" href="#subscribe-cards" aria-haspopup="dialog" onClick={e => { e.preventDefault(); subscription.show() }}>
-          {SITE.brainFood.short}
-        </a>
+        {/* Both stay on screen all the way down, so the menu of industries and pages is always one press away. */}
+        <div className="k-acts">
+          <a className="k-fab nb-link" href="#subscribe-cards" aria-haspopup="dialog" onClick={e => { e.preventDefault(); subscription.show() }}>
+            {SITE.brainFood.short}
+          </a>
+          <button className="k-round nb-link" type="button" aria-haspopup="dialog" onClick={() => setOpen({ kind: 'menu' })}>
+            More
+          </button>
+        </div>
       </header>
 
       <div className="k-band">
@@ -303,16 +309,17 @@ export function CardsEdition({
       <main className="k-sheet" ref={sheet} id="today-cards">
         <section className="k-intro paper paper-butter" aria-labelledby="k-h">
           <h1 id="k-h">
-            <Bill text={QUESTION} set={BILL.openingPhone} />
+            <BillTitle text={QUESTION} set={BILL.openingPhone} desk={BILL.opening} runs={billLines(QUESTION, BILL.opening).map(l => l.text)} />
           </h1>
           <p className="k-lede">{openingLine(three)}</p>
+          {!dated && <FirstScreenForm />}
           {isCurrent ? (
             <p className="k-when">
               <span>Today&rsquo;s edition</span> <time dateTime={snapshot.edition_date}>{day(snapshot.edition_date, 'long')}</time>
             </p>
           ) : <IssueLinks date={snapshot.edition_date} dated={dated} next={next} />}
           <div className="k-go">
-            <a className="k-start nb-btn" href={three[0] ? '#k-' + three[0].item.id : '#today-cards'} onClick={e => { if (three[0]) toStory(e, three[0].item.id) }}>
+            <a className={'k-start ' + (dated ? 'nb-btn' : 'nb-link')} href={three[0] ? '#k-' + three[0].item.id : '#today-cards'} onClick={e => { if (three[0]) toStory(e, three[0].item.id) }}>
               Start reading
             </a>
             <a className="k-why-us nb-link" href="/why">
@@ -342,9 +349,6 @@ export function CardsEdition({
             ))}
           </div>
           <div className="k-tools">
-            <button className="k-round nb-link" type="button" aria-haspopup="dialog" onClick={() => setOpen({ kind: 'menu' })}>
-              More
-            </button>
             <GlanceButton className="k-glance" />
           </div>
         </section>
@@ -457,7 +461,7 @@ export function CardsEdition({
           <p className="k-done-p">Get {subscription.sending ? SITE.brainFood.end : SITE.brainFood.endWaiting}</p>
           <MembersLine />
           <div className={'k-done-form' + (open?.kind === 'bf' ? ' away' : '')}>
-            <SubscribeForm inline />
+            <SubscribeForm inline="site-end" />
           </div>
           <nav className="k-foot" aria-label="Publication">
             <a href="/editions">Archive</a>

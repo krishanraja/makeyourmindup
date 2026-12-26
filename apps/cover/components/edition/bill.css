@@ -4,7 +4,7 @@
 
 /* A sheet runs the full width of the window. Its words keep to the measure: at most 1600px, with a gutter either side. */
 :root { --gutter: max(var(--pad), calc(50vw - 800px)); }
-.paper { background: var(--nb-paper); color: var(--ink); padding-inline: var(--gutter); --btn-bg: var(--ink); --btn-fg: var(--butter); }
+.paper { --ring: var(--ink); background: var(--nb-paper); color: var(--ink); padding-inline: var(--gutter); --btn-bg: var(--ink); --btn-fg: var(--butter); }
 .paper-butter { --nb-paper: var(--butter); }
 .paper-coral { --nb-paper: var(--coral); }
 .paper-lilac { --nb-paper: var(--lilac); }
@@ -12,7 +12,7 @@
 .paper-cream { --nb-paper: var(--cream); }
 /* The colour sheets are the same in light and dark. A cream sheet is the page itself, so in dark it turns to ink with
    cream type and cream rules (Krish, 2 Dec 2026: "I want light mode and dark mode"). */
-.paper-page { background: var(--th-bg); color: var(--th-fg); padding-inline: var(--gutter); --btn-bg: var(--th-accent); --btn-fg: var(--th-on-accent); }
+.paper-page { --ring: var(--th-fg); background: var(--th-bg); color: var(--th-fg); padding-inline: var(--gutter); --btn-bg: var(--th-accent); --btn-fg: var(--th-on-accent); }
 
 /* A headline set line by line to the full measure (components/Bill.tsx, lib/bill.ts). Each line carries its own width
    in em (--w) and the blank on its first letter's left (--l); the font size that makes it fill the measure follows from
@@ -32,18 +32,21 @@
   margin-left: calc(var(--l) * -1em); }
 .bill-l + .bill-l { margin-top: calc(var(--bill-gap) * 1vw - var(--bill-room)); margin-top: calc(var(--bill-gap) * 1cqi - var(--bill-room)); }
 
-/* A page's name (BillTitle): the phone breaks it into lines like any headline; on a desk the same words run as one
-   line, sized by the whole name's width and clipped to its capitals in the same way. */
+/* A headline with two settings (BillTitle): a page's name, and the phone's question. A narrow place breaks it into short
+   lines like any headline; where the measure is 520px or more (a phone on its side, a tablet, a desk) the same words run
+   in their long lines, each sized by its own width and clipped to its capitals in the same way. */
 .bill-run { display: contents; }
-@media (min-width: 761px) {
-  .bill-title { display: block; }
+@container (min-width: 520px) {
   .bill-run { --bill-room: 0.27em; display: block; white-space: nowrap; font-family: var(--font-head); font-weight: 400; font-kerning: normal; letter-spacing: 0; word-spacing: normal;
     text-transform: uppercase; line-height: 0.86; overflow: hidden; padding-block: var(--bill-room); margin-block: calc(var(--bill-room) * -1);
-    font-size: calc(88 * 1vw / var(--w));
-    font-size: min(calc(99.9cqi / var(--w)), calc(var(--bill-max-desk) * 1cqi));
+    font-size: min(calc(99.9cqi / var(--w)), calc(var(--bill-max-long) * 1cqi));
     margin-left: calc(var(--l) * -1em); }
-  .bill-title .bill-l { display: inline; margin: 0; padding: 0; overflow: visible; font: inherit; line-height: inherit; }
+  .bill-run + .bill-run { margin-top: calc(var(--bill-gap-long) * 1cqi - var(--bill-room)); }
+  .bill-run .bill-l { display: inline; margin: 0; padding: 0; overflow: visible; font: inherit; line-height: inherit; }
 }
+/* Lines of one long line's words stack as one set while they are short: each run's first line keeps the gap too. */
+.bill-run + .bill-run > .bill-l:first-child { margin-top: calc(var(--bill-gap) * 1cqi - var(--bill-room)); }
+@container (min-width: 520px) { .bill-run + .bill-run > .bill-l:first-child { margin-top: 0; } }
 
 /* The one button: a square block of ink with butter words. On a dark page it turns to butter with ink words. */
 .nb-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 17px 30px; border: 0; border-radius: 0;

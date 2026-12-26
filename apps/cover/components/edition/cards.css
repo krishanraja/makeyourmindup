@@ -17,13 +17,15 @@
 .k-root button { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer; }
 .k-root b, .k-root strong { font-weight: 640; }
 
-/* The header: the mark on the left, Brain Food on the right, on butter. A rule closes it once the page has moved. */
+/* The header: the mark on the left, Brain Food and the menu on the right, on butter. A rule closes it once the page has moved. */
 .k-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; height: var(--bar); display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding-top: env(safe-area-inset-top); border-bottom: 3px solid transparent; }
 .k-root.collapsed .k-bar { border-bottom-color: var(--ink); }
 .k-lock { flex: 0 1 243px; min-width: 0; min-height: 44px; display: inline-flex; align-items: center; line-height: 0; }
 .k-lock img { display: block; width: 100%; height: auto; }
-.k-fab { flex: none; display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; white-space: nowrap; cursor: pointer; }
+.k-acts { flex: none; display: flex; align-items: center; gap: 10px; }
+.k-fab, .k-root .k-round { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; font-size: 15px; line-height: 1.3; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.k-root .k-round { justify-content: flex-end; }
 
 /* Pull the page down at its top and this shows behind it. */
 .k-band { position: relative; height: var(--bar); }
@@ -47,7 +49,8 @@
 .k-when { margin: 12px 0 0; font-size: 15px; line-height: 1.4; }
 .k-when span { margin-right: 6px; font-weight: 640; }
 .k-go { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 28px; margin: 18px 0 26px; }
-.k-why-us { display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; }
+.k-intro:has(.bf-first) .k-go { margin: 8px 0 18px; }
+.k-go .nb-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; }
 .k-rows a { display: grid; gap: 3px; padding: 9px 0 12px; text-decoration: none; }
 .k-rows .k-k { font-size: 15px; line-height: 1.4; }
 .k-rows .k-h { font-size: 20px; line-height: 1.16; font-weight: 640; letter-spacing: -0.018em; text-wrap: pretty; }
@@ -61,8 +64,20 @@
 .k-chip span { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 .k-chip[aria-pressed="true"] span { margin-inline: -8px; padding: 3px 8px 4px; background: var(--ink); color: var(--butter); font-weight: 800; text-decoration: none; }
 .k-tools { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 6px; padding-top: 6px; border-top: var(--nb-rule); }
-.k-root .k-round { display: inline-flex; align-items: center; min-height: 44px; font-size: 17px; font-weight: 600; }
 .k-root .k-glance { font-weight: 600; }
+/* The smallest phones: the email box comes straight after the question, so it is whole on arrival, and the line about
+   the page follows it. */
+@media (max-height: 640px) and (max-width: 480px) {
+  .k-intro { display: flex; flex-direction: column; padding-top: 0; }
+  .k-intro > * { order: 3; }
+  .k-intro > h1 { order: 0; }
+  .k-intro > .bf-first { order: 1; margin-top: 10px; }
+  .k-intro .bf-first .bf-first-l { font-size: 16px; line-height: 1.2; }
+  .k-intro .bf-first .bf-form { margin-top: 6px; }
+  .k-intro .bf-first :is(.bf-consent, .bf-error) { margin-top: 5px; }
+  .k-intro .bf-first :is(.bf-note, .bf-error) { line-height: 1.3; }
+  .k-intro > .k-lede { order: 2; margin-top: 18px; }
+}
 /* A story of today's: one sheet of colour, the photograph across the top, then the headline to the measure and every
    word of the story. Its place in the page is its address, so it stops under the header. */
 .k-root .k-tcard { display: flex; flex-direction: column; padding-inline: 0; scroll-margin-top: var(--bar); }
@@ -91,8 +106,9 @@
 .k-sit { margin-top: 30px; }
 .k-sit > span { display: block; font-size: 15px; line-height: 1.4; }
 .k-sit p { margin: 10px 0 0; font: 620 27px/1.12 var(--font-text); letter-spacing: -0.024em; text-wrap: pretty; }
-.k-sit ul { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 20px; font-size: 15px; line-height: 2; }
-.k-sit li { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.k-sit ul { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 9px; font-size: 15px; line-height: 2; }
+/* Something to read, not to press: no underline. */
+.k-sit li + li::before { content: '/'; margin-right: 9px; }
 .k-root .k-vx { margin: 26px 0 0; padding-top: 16px; border-top: var(--nb-rule); }
 /* The second story opens on its headline; its picture closes the sheet, inside the margins. */
 .k-tcard.s2 .k-pic { order: 2; margin: 0 var(--pad) 34px; }
@@ -130,7 +146,7 @@
    turns to ink in dark; Brain Food comes down from the top on butter. */
 .k-scrim { position: fixed; inset: 0; z-index: 40; background: rgba(3, 6, 5, 0.6); opacity: 0; pointer-events: none; transition: opacity 0.3s; }
 .k-scrim.on { opacity: 1; pointer-events: auto; }
-.k-card { --nb-paper: var(--th-bg); position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; max-height: calc(100dvh - 28px); display: flex; flex-direction: column;
+.k-card { --nb-paper: var(--th-bg); --ring: var(--th-fg); position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; max-height: calc(100dvh - 28px); display: flex; flex-direction: column;
   background: var(--th-bg); color: var(--th-fg); border-top: 3px solid currentColor; transform: translateY(105%); visibility: hidden;
   transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.42s; }
 .k-card.on { transform: none; visibility: visible; transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -183,7 +199,7 @@
 
 /* Brain Food on a phone: a butter panel from the top of the screen. Its field sits high, so the keyboard opens beneath
    it and nothing on the page moves; the field never grabs focus on its own. */
-.k-top { position: fixed; z-index: 60; left: 0; right: 0; top: 0; padding-top: calc(8px + env(safe-area-inset-top)); padding-bottom: 4px; border-bottom: 3px solid var(--ink);
+.k-top { --ring: var(--ink); position: fixed; z-index: 60; left: 0; right: 0; top: 0; padding-top: calc(8px + env(safe-area-inset-top)); padding-bottom: 4px; border-bottom: 3px solid var(--ink);
   transform: translateY(-105%); visibility: hidden;
   transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.42s; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; }
 .k-top.on { transform: none; visibility: visible; transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1); }

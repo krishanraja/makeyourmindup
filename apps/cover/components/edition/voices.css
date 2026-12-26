@@ -23,11 +23,11 @@
 .vx-dot i::after { content: ""; position: absolute; inset: 0; background: currentColor; transform: scaleX(0); transform-origin: left; }
 .vx-dot.vx-past i::after, .vx-dot.vx-now i::after { transform: none; }
 .vx-dot.vx-now.vx-run i::after { transform: scaleX(0); animation: vx-fill var(--vx-hold, 6500ms) linear forwards; }
-.vx-dot:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.vx-dot:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
 @keyframes vx-fill { to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .vx-q, .vx-q.vx-now { transition: none; } }
 
 .vx-heading { display: flex; gap: 12px; align-items: center; min-height: 32px; }
 .vx-toggle { color: inherit; cursor: pointer; min-height: 32px; padding: 0 4px; border: 0; background: none; font: 600 16px/1.42 var(--font-text);
   text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
-.vx-toggle:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.vx-toggle:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }

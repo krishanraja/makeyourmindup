@@ -2,6 +2,7 @@ import type { Snapshot } from '@/lib/hub'
 import { storyHeading, type Story } from '@/lib/edition'
 import { Bill } from '../Bill'
 import { BILL } from '@/lib/bill'
+import { FirstScreenForm } from './Subscribe'
 import './opener.css'
 
 /**
@@ -11,6 +12,10 @@ import './opener.css'
  * of 2 Dec 2026 ("D turns into A"), whose three picture cards grew into a front page as the reader scrolled: the same
  * words, now with nothing that moves, so it reads the same with scripts off and on any screen. The industry picker that
  * sat in it is in the header beside Overview and Brain Food (Edition.tsx).
+ *
+ * The front page also carries the email box Krish approved on 26 December 2026, beside today's stories, so it is whole on
+ * the first screen; the two ways into the page step back to links under it, so one action leads. A dated edition from the
+ * archive has no box and keeps its button.
  */
 /** The page's one question, and the two sentences under it. The phone edition (CardsEdition.tsx) opens on the same words. */
 export const QUESTION = 'Who gets paid when AI makes the work?'
@@ -18,7 +23,7 @@ export const openingLine = (three: Story[]) =>
   'AI news for the creative industries, every morning.' + (three.length === 3 && three.every(s => s.item.question) ? ' Three stories, each with a question to take into your day.' : '')
 export const PICKED = 'Each picked because it gives you an idea, another angle or a question to think about. We check the facts against the original source.'
 
-export function Opener({ three, snapshot, current }: { three: Story[]; snapshot: Snapshot; current: boolean }) {
+export function Opener({ three, snapshot, current, signup }: { three: Story[]; snapshot: Snapshot; current: boolean; signup: boolean }) {
   const room = (k: string) => snapshot.subsectors.find((r) => r.key === k)?.label || ''
   return (
     <section className="c-open op paper paper-butter" aria-labelledby="op-h">
@@ -26,10 +31,13 @@ export function Opener({ three, snapshot, current }: { three: Story[]; snapshot:
         <Bill text={QUESTION} set={BILL.opening} />
       </h1>
       <div className="op-under">
-        <div className="op-intro">
-          <p>{openingLine(three)}</p>
+        <div>
+          <div className="op-intro">
+            <p>{openingLine(three)}</p>
+            {signup && <FirstScreenForm />}
+          </div>
           <div className="op-row">
-            <a className="op-go nb-btn" href={three[0] ? '#' + three[0].item.id : '#today'}>
+            <a className={'op-go ' + (signup ? 'nb-link' : 'nb-btn')} href={three[0] ? '#' + three[0].item.id : '#today'}>
               Start reading
             </a>
             <a className="op-ghost nb-link" href="/why">

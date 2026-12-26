@@ -27,6 +27,8 @@ export type BillLine = {
   w: number
   /** The blank the first letter carries on its left, in em, taken back so every line starts on the same edge. */
   l: number
+  /** The line starts inside a hyphenated word, straight after its hyphen: no space goes before it. */
+  tight?: boolean
 }
 
 // An accented capital kerns as its plain letter does.
@@ -58,6 +60,16 @@ export const lineWidth = (text: string) => measure(text).w
 
 const JOINING = new Set(['a', 'an', 'the', 'and', 'or', 'but', 'of', 'to', 'in', 'on', 'at', 'by', 'for', 'with', 'as', 'from'])
 
+// A long hyphenated word may also break after a hyphen, as a compositor would break it, when nothing else fills the place.
+const LONG_WORD = 13
+function pieces(text: string): { t: string; tight: boolean }[] {
+  return text.trim().split(/\s+/).filter(Boolean).flatMap((word) => {
+    const parts = word.length >= LONG_WORD ? word.split(/(?<=[\p{L}\p{N}]-)(?=[\p{L}\p{N}])/u) : [word]
+    return parts.map((t, i) => ({ t, tight: i > 0 }))
+  })
+}
+const setLine = (run: { t: string; tight: boolean }[]) => run.map((p, i) => (i && !p.tight ? ' ' : '') + p.t).join('')
+
 /** Every way to cut `count` words into `lines` runs, as the index each run starts at. */
 function* cuts(count: number, lines: number, from = 1, head: number[] = [0]): Generator<number[]> {
   if (head.length === lines) return void (yield head)
@@ -70,13 +82,13 @@ function* cuts(count: number, lines: number, from = 1, head: number[] = [0]): Ge
  * line out to the edge, because a bill with one giant word, one tiny line or a line that stops short reads badly. No word is ever dropped, split or reordered.
  */
 export function billLines(text: string, { width, target, gap, maxCap, maxLines = 6 }: BillSetting): BillLine[] {
-  const words = text.trim().split(/\s+/).filter(Boolean)
+  const words = pieces(text)
   if (!words.length) return []
   const seen = new Map<string, { w: number; l: number }>()
   const run = (a: number, b: number) => {
     const key = a + ':' + b
     let m = seen.get(key)
-    if (!m) seen.set(key, (m = measure(words.slice(a, b).join(' '))))
+    if (!m) seen.set(key, (m = measure(setLine(words.slice(a, b)))))
     return m
   }
   let best: { score: number; at: number[] } | null = null
@@ -94,27 +106,32 @@ export function billLines(text: string, { width, target, gap, maxCap, maxLines =
       }
       // A line that ends on a small joining word ("a hotel by") leaves the next line starting mid-thought.
       let hanging = 0
-      for (let i = 1; i < n; i++) if (JOINING.has(words[at[i] - 1].toLowerCase())) hanging++
-      const score = Math.abs(height - target) / target + 0.6 * (tall / short - 1) + empty + 0.08 * hanging
+      let split = 0
+      for (let i = 1; i < n; i++) {
+        if (words[at[i]].tight) split++
+        else if (JOINING.has(words[at[i] - 1].t.toLowerCase())) hanging++
+      }
+      const score = Math.abs(height - target) / target + 0.6 * (tall / short - 1) + empty + 0.08 * hanging + (split ? 0.26 + 0.04 * split : 0)
       if (!best || score < best.score - 1e-9) best = { score, at }
     }
   }
   const at = best!.at
   return at.map((start, i) => {
     const end = at[i + 1] ?? words.length
-    return { text: words.slice(start, end).join(' '), ...run(start, end) }
+    return { text: setLine(words.slice(start, end)), ...run(start, end), ...(words[start].tight ? { tight: true } : {}) }
   })
 }
 
 /**
  * The space between the lines of a headline, in the setting's own px. It is the setting's gap unless a line carries a
- * comma's tail, a cedilla or an accent that would touch the line beside it: then every line of that headline stands far
- * enough apart to clear it, so the stack stays even.
+ * comma's tail, a cedilla or an accent that would touch the line beside it: then every line of that headline stands that
+ * much further apart, so the stack stays even and the tail keeps the whole gap under it. With less, a comma over a U
+ * reads as an accent on it.
  */
 export function billGap(lines: BillLine[], set: BillSetting): number {
   return lines.slice(1).reduce((wide, line, i) => {
     const needed = billReach(lines[i], set).below + billReach(line, set).above
-    return needed ? Math.max(wide, needed + set.gap * 0.6) : wide
+    return needed ? Math.max(wide, needed + set.gap) : wide
   }, set.gap)
 }
 /** The font size a line is drawn at, in the setting's own px. */
