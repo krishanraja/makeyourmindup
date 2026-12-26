@@ -7,16 +7,16 @@ import { doneLine } from '../lib/brain-food'
 import { archiveUrl, sendingNow } from '../lib/sending'
 
 const realFetch = globalThis.fetch
-let counted: unknown[] = []
+let counted: { p_event: string; p_from: string; p_src: string }[] = []
 let posted: { first_url: string; current_url: string }
 let substack: () => Response
 let archive: () => Response | Promise<Response>
 const brainFood = (daysAgo: number) => () =>
   Response.json([{ title: 'Brain Food: The week', post_date: new Date(Date.now() - daysAgo * 86_400_000).toISOString(), canonical_url: 'https://home.makeyourmindup.ai/p/brain-food', type: 'newsletter' }])
 
-const subscribe = (url = 'https://www.makeyourmindup.ai/?from=mm&src=talk', email = 'reader@example.org') =>
+const subscribe = (url = 'https://www.makeyourmindup.ai/?from=mm&src=talk', email = 'reader@example.org', surface?: unknown) =>
   POST(new Request('https://www.makeyourmindup.ai/api/subscribe', {
-    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, url, referrer: '' }),
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, url, referrer: '', surface }),
   }))
 
 beforeEach(() => {
@@ -63,6 +63,21 @@ describe('/api/subscribe', () => {
   test('a sign-up from a page with no tags counts as from=mym, src=none', async () => {
     await subscribe('https://www.makeyourmindup.ai/')
     assert.deepEqual(counted, [{ p_event: 'signup', p_from: 'mym', p_src: 'none' }])
+  })
+  test('an untagged sign-up counts under the form it came from, and only a known form', async () => {
+    const page = 'https://www.makeyourmindup.ai/'
+    for (const surface of ['site-sheet', 'site-end', 'reader@example.org', 'dmb-1214', ['site-end'], undefined]) {
+      await subscribe(page, undefined, surface)
+    }
+    assert.deepEqual(counted.map(c => c.p_src), ['site-sheet', 'site-end', 'none', 'none', 'none', 'none'])
+    assert.ok(counted.every(c => c.p_from === 'mym'))
+    assert.equal(JSON.stringify(posted).includes('site-'), false)
+  })
+  test('a tagged arrival keeps its own door and source, whichever form it used', async () => {
+    for (const tags of ['from=ig&src=bio', 'from=mm', 'src=th-bio']) {
+      await subscribe('https://www.makeyourmindup.ai/?' + tags, undefined, 'site-sheet')
+    }
+    assert.deepEqual(counted.map(c => [c.p_from, c.p_src]), [['ig', 'bio'], ['mm', 'none'], ['mym', 'th-bio']])
   })
   test('a refusal or an answer without showWelcome is not counted', async () => {
     substack = () => new Response('{}', { status: 400 })
