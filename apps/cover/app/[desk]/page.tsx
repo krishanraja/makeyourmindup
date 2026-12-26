@@ -3,7 +3,7 @@ import { Tally } from '@/components/Tally'
 import { WeekCards } from '@/components/edition/WeekCards'
 import { StoryList } from '@/components/edition/StoryList'
 import { deskEdition } from '@/lib/desk-edition'
-import { COPY, companyPath } from '@/lib/companies'
+import { COPY, companyPath, inRoom } from '@/lib/companies'
 import { companyPages } from '@/lib/company-pages'
 import { deskKeys, desks } from '@/lib/desks'
 import { pageMeta, publication } from '@/lib/discovery'
@@ -26,8 +26,8 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function Page({ params }: Props) {
-  const [{ desk, key, stories, latest, incomplete }, current, all] = await Promise.all([deskEdition((await params).desk), latestEdition(), companyPages().catch(() => null)])
-  const cast = all?.companies.filter(c => c.rooms.includes(key)) ?? []
+  const [{ desk, key, stories, latest, incomplete }, current, all] = await Promise.all([deskEdition((await params).desk), latestEdition(), companyPages()])
+  const cast = inRoom(all, key)
   const snapshot = current || latest
   const room = snapshot?.subsectors.find(r => r.key === key)
   // Share prices left the reader's path on 3 Dec 2026 (Krish: "Nobody cares about share prices, they care about what

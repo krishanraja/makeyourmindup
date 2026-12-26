@@ -9,7 +9,7 @@ import { archiveDates, latestEdition } from '@/lib/published'
 
 export const revalidate = 900
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [archive, latest, all] = await Promise.all([archiveDates(), latestEdition(), companyPages().catch(() => null)])
+  const [archive, latest, all] = await Promise.all([archiveDates(), latestEdition(), companyPages()])
   const dates = archive || []
   const modified = latest?.generated_at || dates[0]
   return [

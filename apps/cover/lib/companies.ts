@@ -1,35 +1,40 @@
-// The companies that keep coming up: the stories the daily editions have already printed, joined by who is in them.
+// The companies that keep coming up: the stories the daily editions have already carried, joined by who is in them.
 //
-// It writes no words and calls no model. Every story, question, quote and headline here was printed in an edition or
-// arrived with one; this only gathers what each edition used to throw away the next morning. A company has a page once
-// it is in MIN_STORIES different stories, so no page is ever one thin story. Pure, so it is tested without a network
-// (tests/companies.test.ts); lib/company-pages.ts reads the editions.
+// It writes no words and calls no model; it only gathers what each edition used to drop the next morning. Two rules keep
+// a page honest. A story counts for a company only when the story's own words name it, so a reader never meets a card
+// and wonders why it is there. And a company has a page only with MIN_STORIES of them, so no page is one thin story.
+// Pure, so it is tested without a network (tests/companies.test.ts); lib/company-pages.ts reads the editions.
 import data from '../content/companies.json'
-import { storyPath } from './desks'
-import { bigMoves, type Item, type Sector, type Snapshot } from './hub'
+import { desks, storyPath } from './desks'
+import type { Item, Sector, Snapshot, TrendStory } from './hub'
 
 export const COPY = data.copy
 /** The fewest different stories that make a page. */
 export const MIN_STORIES = 3
 /** The most neighbours a map can hold and still be read on a 320 pixel phone. */
 export const MAX_NEIGHBOURS = 8
-const MAX_REPORTS = 4, QUOTES_A_REPORT = 2, MAX_MOVES = 5
+/** The lanes above the industries whose stories count too. The money lane is left out: much of it is share prices, which
+ *  left the reader's path on 3 December 2026, and the big tech lane is headlines alone. */
+const LANES = ['behaviour', 'technology']
 
-export type CompanyStory = { date: string; item: Item }
-export type Neighbour = { slug: string; name: string; shared: number }
-/** One publisher's report, with the sentences in it that name the company. */
-export type Report = { quotes: string[]; source: string; url: string; date: string; headline: string }
-export type Move = { headline: string; source: string; url: string; date: string }
-export type Company = {
-  slug: string
-  name: string
-  stories: CompanyStory[]
-  rooms: Sector[]
-  /** Other companies with a page, by how many stories the two share. */
-  neighbours: Neighbour[]
-  reports: Report[]
-  moves: Move[]
+export type Named = { slug: string; name: string }
+export type CompanyStory = {
+  id: string
+  /** The day the story is dated, and where its headline leads: the edition that ran it, or its publisher. */
+  day: string
+  href: string
+  headline: string
+  dek: string
+  question?: string
+  source: string
+  url: string
+  /** The industry page it belongs to; a story from a lane belongs to none. */
+  room?: Sector
+  /** Everyone else in the story, those with a page of their own first. */
+  cast: (Named & { page: boolean })[]
 }
+export type Neighbour = Named & { shared: number }
+export type Company = Named & { stories: CompanyStory[]; rooms: { room: Sector; stories: number }[]; neighbours: Neighbour[] }
 export type Companies = { since: string; companies: Company[] }
 
 export const slugOf = (name: string) =>
@@ -41,72 +46,72 @@ export const companyPage = (path: string) => path === '/companies' || /^\/compan
 export const fill = (line: string, values: Record<string, string | number>) =>
   line.replace(/\{(\w+)\}/g, (whole, key: string) => key in values ? String(values[key]) : whole)
 
-type Known = { name: string; aliases: string[]; hosts: string[] }
-const known = data.companies as Known[]
 // One company under several names is one company: "AWS" and "Amazon Web Services" are Amazon's stories.
+const known = data.companies as { name: string; aliases: string[] }[]
 const canonical = new Map(known.flatMap(c => [c.name, ...c.aliases].map(n => [n.toLowerCase(), c.name] as const)))
-const hosts = new Map(known.flatMap(c => c.hosts.map(h => [h, c.name] as const)))
+const ordinary = new Set(data.ordinaryWords.map(slugOf))
 
-/** Every name a company is printed under, for finding it in a sentence. */
-const namesOf = (name: string) => [name, ...(known.find(c => c.name === name)?.aliases ?? [])]
-const mentions = (text: string, name: string) =>
-  namesOf(name).some(n => new RegExp('(?<![\\p{L}\\p{N}-])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}\\p{N}-])', 'u').test(text))
+/** Whether the words name the company, by any of its names, as a whole word in its own capitals. */
+const names = (text: string, name: string) =>
+  [name, ...(known.find(c => c.name === name)?.aliases ?? [])]
+    .some(n => new RegExp('(?<![\\p{L}\\p{N}-])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}\\p{N}-])', 'u').test(text))
+
+type Raw = { id: string; date: string; edition: string; words: string; lane?: TrendStory; item?: Item }
 
 /** The companies in these editions, most stories first. Editions arrive newest first, as lib/published.ts reads them. */
 export function companies(editions: Snapshot[]): Companies | null {
   if (!editions.length) return null
-  const since = editions.reduce((day, e) => e.edition_date < day ? e.edition_date : day, editions[0].edition_date)
-
   // A story is carried forward on a thin day. Its newest printing is the one that holds any correction.
-  const stories = new Map<string, CompanyStory>()
-  for (const e of editions) for (const item of e.items) if (!stories.has(item.id)) stories.set(item.id, { date: e.edition_date, item })
+  const all = new Map<string, Raw>()
+  for (const e of editions) {
+    for (const item of e.items) if (!all.has(item.id)) all.set(item.id, { id: item.id, date: item.date, edition: e.edition_date, item, words: [item.headline, item.dek, item.why, item.question ?? ''].join(' ') })
+    for (const lane of e.trends) if (LANES.includes(lane.key)) for (const s of lane.items) if (!all.has(s.id)) all.set(s.id, { id: s.id, date: s.date, edition: e.edition_date, lane: s, words: s.headline })
+  }
+  const list = [...all.values()]
+  const since = list.reduce((day, s) => s.date < day ? s.date : day, editions[0].edition_date)
 
   // One spelling a company: the first one seen, so "LANDR" and "Landr" are one, and an alias is its company.
   const spelling = new Map<string, string>()
-  const nameOf = (raw: string) => {
-    const name = canonical.get(raw.trim().toLowerCase()) ?? raw.trim()
-    const slug = slugOf(name)
+  const slugFor = (raw: string) => {
+    const name = canonical.get(raw.trim().toLowerCase()) ?? raw.trim(), slug = slugOf(name)
     if (slug && !spelling.has(slug)) spelling.set(slug, name)
     return slug
   }
-  const cast = new Map([...stories.values()].map(s => [s, new Set(s.item.companies.map(nameOf).filter(Boolean))]))
-  const by = new Map<string, CompanyStory[]>()
-  for (const [story, slugs] of cast) for (const slug of slugs) by.set(slug, [...(by.get(slug) ?? []), story])
-  const kept = new Set([...by].filter(([, list]) => list.length >= MIN_STORIES).map(([slug]) => slug))
-
-  const reports = new Map<string, Report>()
-  const moves = new Map<string, Move & { company: string }>()
-  for (const e of editions) {
-    for (const lane of e.trends) for (const t of lane.items) if (t.quotes && !reports.has(t.id)) {
-      reports.set(t.id, { quotes: t.quotes, source: t.source, url: t.url, date: t.date, headline: t.headline })
-    }
-    for (const m of bigMoves(e)?.items ?? []) {
-      const company = hosts.get(m.source)
-      // The same page can change twice in a week under the same words. The newest change is the one worth opening.
-      const key = company + '/' + m.headline
-      if (company && (moves.get(key)?.date ?? '') < m.date) moves.set(key, { headline: m.headline, source: m.source, url: m.url, date: m.date, company })
-    }
-  }
-  const newest = <T extends { date: string }>(list: T[]) => list.sort((a, b) => b.date.localeCompare(a.date))
+  // An industry story arrives with the companies in it. A lane story arrives with none, so it is joined by its headline,
+  // and never on a name that is also an ordinary word.
+  const cast = new Map(list.map(s => [s, new Set((s.item?.companies ?? []).map(slugFor).filter(Boolean))]))
+  for (const s of list) if (s.lane) for (const [slug, name] of spelling) if (!ordinary.has(slug) && names(s.words, name)) cast.get(s)!.add(slug)
+  const by = new Map<string, Raw[]>()
+  for (const [s, slugs] of cast) for (const slug of slugs) if (names(s.words, spelling.get(slug)!)) by.set(slug, [...(by.get(slug) ?? []), s])
+  const kept = new Set([...by].filter(([, stories]) => stories.length >= MIN_STORIES).map(([slug]) => slug))
 
   const out = [...kept].map((slug): Company => {
-    const name = spelling.get(slug)!
-    const list = by.get(slug)!.slice().sort((a, b) => b.item.date.localeCompare(a.item.date) || b.date.localeCompare(a.date))
-    const shared = new Map<string, number>()
-    for (const s of list) for (const other of cast.get(s)!) if (other !== slug && kept.has(other)) shared.set(other, (shared.get(other) ?? 0) + 1)
+    const stories = by.get(slug)!.slice().sort((a, b) => b.date.localeCompare(a.date) || b.edition.localeCompare(a.edition)).map((s): CompanyStory => {
+      const story = s.item ?? s.lane!
+      return {
+        id: s.id, day: s.date, href: s.item ? storyPath(s.edition, s.id) : story.url, headline: story.headline, dek: story.dek, source: story.source, url: story.url,
+        ...(s.item?.question && { question: s.item.question }), ...(s.item && { room: s.item.subsector }),
+        cast: [...cast.get(s)!].filter(other => other !== slug).map(other => ({ slug: other, name: spelling.get(other)!, page: kept.has(other) })).sort((a, b) => Number(b.page) - Number(a.page)),
+      }
+    })
+    const shared = new Map<string, number>(), rooms = new Map<Sector, number>()
+    for (const s of stories) {
+      for (const other of s.cast) if (other.page) shared.set(other.slug, (shared.get(other.slug) ?? 0) + 1)
+      if (s.room) rooms.set(s.room, (rooms.get(s.room) ?? 0) + 1)
+    }
     return {
-      slug, name, stories: list,
-      rooms: [...new Set(list.map(s => s.item.subsector))],
-      neighbours: [...shared].map(([s, n]) => ({ slug: s, name: spelling.get(s)!, shared: n }))
-        .sort((a, b) => b.shared - a.shared || a.name.localeCompare(b.name)),
-      reports: newest([...reports.values()].map(r => ({ ...r, quotes: r.quotes.filter(q => mentions(q, name)).slice(0, QUOTES_A_REPORT) })).filter(r => r.quotes.length)).slice(0, MAX_REPORTS),
-      moves: newest([...moves.values()].filter(m => m.company === name)).slice(0, MAX_MOVES).map(({ company: _, ...m }) => m),
+      slug, name: spelling.get(slug)!, stories, rooms: [...rooms].map(([room, n]) => ({ room, stories: n })),
+      neighbours: [...shared].map(([other, n]) => ({ slug: other, name: spelling.get(other)!, shared: n })).sort((a, b) => b.shared - a.shared || a.name.localeCompare(b.name)),
     }
   }).sort((a, b) => b.stories.length - a.stories.length || a.name.localeCompare(b.name))
   return { since, companies: out }
 }
 
-export const storyHref = (s: CompanyStory) => storyPath(s.date, s.item.id)
+/** The companies that keep coming up in one industry: two or more stories there, most first. */
+export const inRoom = (all: Companies | null, room: Sector): Named[] =>
+  (all?.companies ?? []).map(c => ({ slug: c.slug, name: c.name, n: c.rooms.find(r => r.room === room)?.stories ?? 0 }))
+    .filter(c => c.n >= 2).sort((a, b) => b.n - a.n).map(({ slug, name }) => ({ slug, name }))
+export const roomLabel = (room: Sector) => desks[room]
 
 /** The phone's map: rows of two either side of a trunk, the company on a row of its own in the middle, and an odd name
  *  alone at the foot. `end` marks the outermost row of its half, where the trunk stops. */

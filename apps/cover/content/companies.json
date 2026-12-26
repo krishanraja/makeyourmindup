@@ -3,39 +3,35 @@
     "index": {
       "title": "Who keeps coming up",
       "metaTitle": "The companies that keep coming up in AI news",
-      "description": "The companies in three or more of our stories about AI and the creative industries, and who they share a story with.",
-      "dek": "These companies are in three or more of our stories since {since}. One block is one story.",
+      "description": "The companies named in three or more stories about AI and the creative industries, and who they share a story with.",
+      "dek": "Each of these companies is named in three or more stories since {since}. One block is one story.",
       "with": "In the same stories as",
       "unavailable": "The list could not be read just now."
     },
     "company": {
       "title": "{name}: the story so far",
       "metaTitle": "{name} in AI news: the story so far",
-      "description": "{count} stories about {name} and AI since {since}, each with its source and the question it left open.",
-      "dek": "{count} stories since {since}, newest first. Each one ends with the question it left open.",
+      "description": "{count} stories that name {name} since {since}, each with its source and who else is in it.",
+      "dek": "{count} stories that name {name} since {since}, newest first.",
       "map": "Who else is in these stories",
       "mapNote": "A thicker line means more stories in common. Choose a name to follow it.",
+      "mapMore": "The {shown} names in most of these stories are shown.",
       "stories": "The stories",
       "question": "The question it left open",
-      "words": "In the publishers' own words",
-      "moves": "From {name}'s own pages",
+      "cast": "Also in this story:",
       "all": "See every company"
     },
     "desk": "Who keeps coming up"
   },
   "companies": [
-    { "name": "Google", "aliases": ["Google Cloud", "Google DeepMind", "DeepMind", "Alphabet"], "hosts": ["blog.google", "cloud.google.com", "deepmind.google"] },
-    { "name": "Amazon", "aliases": ["AWS", "Amazon Web Services"], "hosts": ["aboutamazon.com"] },
-    { "name": "OpenAI", "aliases": [], "hosts": ["openai.com", "chatgpt.com"] },
-    { "name": "Anthropic", "aliases": [], "hosts": ["anthropic.com", "claude.com"] },
-    { "name": "Meta", "aliases": ["Meta Platforms"], "hosts": ["about.fb.com", "ai.meta.com", "meta.com"] },
-    { "name": "Microsoft", "aliases": [], "hosts": ["microsoft.com", "blogs.microsoft.com"] },
-    { "name": "Adobe", "aliases": [], "hosts": ["adobe.com", "blog.adobe.com", "news.adobe.com"] },
-    { "name": "Apple", "aliases": [], "hosts": ["apple.com"] },
-    { "name": "Nvidia", "aliases": ["NVIDIA"], "hosts": ["nvidia.com", "blogs.nvidia.com", "nvidianews.nvidia.com"] },
-    { "name": "Universal Music Group", "aliases": ["Universal Music", "UMG"], "hosts": [] },
-    { "name": "Warner Music Group", "aliases": ["Warner Music", "WMG"], "hosts": [] },
-    { "name": "Sony Music", "aliases": ["Sony Music Entertainment"], "hosts": [] },
-    { "name": "Lionsgate", "aliases": ["Lionsgate Studios"], "hosts": [] }
-  ]
+    { "name": "Google", "aliases": ["Google Cloud", "Google DeepMind", "DeepMind", "Alphabet"] },
+    { "name": "Amazon", "aliases": ["AWS", "Amazon Web Services"] },
+    { "name": "Meta", "aliases": ["Meta Platforms"] },
+    { "name": "Nvidia", "aliases": ["NVIDIA"] },
+    { "name": "Universal Music Group", "aliases": ["Universal Music", "UMG"] },
+    { "name": "Warner Music Group", "aliases": ["Warner Music", "WMG"] },
+    { "name": "Sony Music", "aliases": ["Sony Music Entertainment"] },
+    { "name": "Lionsgate", "aliases": ["Lionsgate Studios"] }
+  ],
+  "ordinaryWords": ["Unity", "Block", "Reach", "Equity", "Concord", "Vertical", "Cadence", "Melon", "Flawless", "Dell", "Voodoo"]
 }

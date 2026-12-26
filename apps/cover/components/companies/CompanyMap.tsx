@@ -1,5 +1,5 @@
 import React, { type CSSProperties } from 'react'
-import { COPY, MAX_NEIGHBOURS, companyPath, ring, rowsAround, type Company } from '@/lib/companies'
+import { COPY, MAX_NEIGHBOURS, companyPath, fill, ring, rowsAround, type Company } from '@/lib/companies'
 
 const stories = (n: number) => n + (n === 1 ? ' story' : ' stories')
 const thick = (shared: number) => 1.5 + shared * 2
@@ -18,7 +18,7 @@ export function CompanyMap({ company }: { company: Company }) {
   const at = ring(around.length), rows = rowsAround(around.length)
   return <section className="co-net">
     <h2>{COPY.company.map}</h2>
-    <p>{COPY.company.mapNote}</p>
+    <p>{COPY.company.mapNote}{company.neighbours.length > around.length && ' ' + fill(COPY.company.mapMore, { shown: around.length })}</p>
     <nav className="co-map" aria-label={COPY.company.map}>
       <svg className="co-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         {around.map((n, i) => <line key={n.slug} x1={50} y1={50} x2={at[i].x} y2={at[i].y} strokeWidth={thick(n.shared)} vectorEffect="non-scaling-stroke" />)}
@@ -28,7 +28,7 @@ export function CompanyMap({ company }: { company: Company }) {
       </span>
       {around.map((n, i) => <a key={n.slug} className={'co-node co-' + rows.seats[i].side + ' co-' + rows.seats[i].half + (rows.seats[i].end ? ' co-end' : '')} href={companyPath(n.slug)}
         style={{ '--row': rows.seats[i].row, '--x': at[i].x + '%', '--y': at[i].y + '%', '--thick': thick(n.shared) + 'px', viewTransitionName: 'co-' + n.slug } as CSSProperties}>
-        <b>{n.name}</b> <span>{n.shared} in common</span>
+        <b>{n.name}</b> <span>in {n.shared} of these</span>
       </a>)}
     </nav>
   </section>

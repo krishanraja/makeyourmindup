@@ -12,6 +12,8 @@ export const metadata = pageMeta('/companies', COPY.index.metaTitle + ' | ' + pu
 
 export default async function Page() {
   const all = await companyPages()
+  // Once the site is running, no answer means keep the page that is up. Only a build has nothing to keep.
+  if (!all && process.env.NEXT_PHASE !== 'phase-production-build') throw new Error('The editions could not be read')
   return <SectionPage title={COPY.index.title} crumb={{ name: COPY.index.title, path: '/companies' }} subscribeHref="/?subscribe&from=mym&src=company">
     <Tally />
     {all?.companies.length ? <>

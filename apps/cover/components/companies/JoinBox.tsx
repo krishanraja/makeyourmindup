@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useId, useRef, useState, type FormEvent } from 'react'
+import React, { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { fallbackUrl, landing } from '@/lib/attribution'
 import { doneLine } from '@/lib/brain-food'
 import { CONFIG, SITE } from '@/lib/content'
@@ -11,9 +11,11 @@ import { CONFIG, SITE } from '@/lib/content'
 const HERE = CONFIG.siteUrl + '/?from=mym&src=company'
 type Status = 'idle' | 'sending' | 'done' | 'email' | 'unsure'
 
+/** This page as the sign-up is told it: the arrival's own tags kept, and this page's name only when it came with none. */
 const page = () => {
   const query = new URLSearchParams(location.search)
-  return landing(query.has('from') || query.has('src') ? CONFIG.siteUrl + '/' + location.search : HERE)
+  if (!query.has('from') && !query.has('src')) { query.set('from', 'mym'); query.set('src', 'company') }
+  return landing(CONFIG.siteUrl + '/?' + query)
 }
 
 export function JoinBox() {
@@ -21,6 +23,15 @@ export function JoinBox() {
   const busy = useRef(false)
   const [status, setStatus] = useState<Status>('idle')
   const [sending, setSending] = useState(false)
+  const result = useRef<HTMLParagraphElement>(null), field = useRef<HTMLInputElement>(null)
+  // A second press can arrive after the answer and before the page redraws. Unlock only once a result the reader can
+  // act on is on the screen; an accepted request is never sent twice.
+  useLayoutEffect(() => { if (status === 'email' || status === 'unsure') busy.current = false }, [status])
+  // The field and button go, or stop answering, when the result arrives. Keep the reader's place by moving to it.
+  useEffect(() => {
+    if (status === 'email') field.current?.focus({ preventScroll: true })
+    if (status === 'done' || status === 'unsure') result.current?.focus({ preventScroll: true })
+  }, [status])
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -39,10 +50,10 @@ export function JoinBox() {
       if (res.ok && data?.ok === true) { setSending(data.sending === true); setStatus('done') }
       else setStatus(res.status === 400 && data?.reason === 'email' ? 'email' : 'unsure')
     } catch { setStatus('unsure') }
-    finally { clearTimeout(timer); busy.current = false }
+    finally { clearTimeout(timer) }
   }
 
-  if (status === 'done') return <section className="co-join" role="status"><p className="co-offer"><b>{SITE.brainFood.doneHead}</b> {doneLine(sending)}</p></section>
+  if (status === 'done') return <section className="co-join" role="status"><p className="co-offer" tabIndex={-1} ref={result}><b>{SITE.brainFood.doneHead}</b> {doneLine(sending)}</p></section>
   const issue = status === 'email' ? 'Substack couldn’t accept that address. Check it and try again.'
     : status === 'unsure' ? 'We couldn’t confirm your request. Check your inbox before trying again.' : ''
   return <section className="co-join">
@@ -50,11 +61,11 @@ export function JoinBox() {
     <form method="post" action="/subscribe" onSubmit={submit} aria-busy={status === 'sending'}>
       <input type="hidden" name="url" value={HERE} />
       <label className="sr" htmlFor={id}>Your email</label>
-      <input id={id} name="email" type="email" inputMode="email" autoComplete="email" placeholder="you@work.com" required maxLength={254}
+      <input ref={field} id={id} name="email" type="email" inputMode="email" autoComplete="email" placeholder="you@work.com" required maxLength={254}
         readOnly={status === 'sending'} aria-invalid={status === 'email' || undefined} aria-describedby={id + '-note' + (issue ? ' ' + id + '-error' : '')} />
       <button type="submit" aria-disabled={status === 'sending' || undefined}>{status === 'sending' ? 'Subscribing…' : 'Subscribe'}</button>
     </form>
-    {issue && <p className="co-issue" id={id + '-error'} role="alert">{issue} <a href={fallbackUrl(page())} target="_blank" rel="noreferrer">Open Substack</a></p>}
+    {issue && <p className="co-issue" id={id + '-error'} role="alert" tabIndex={-1} ref={result}>{issue} <a href={fallbackUrl(page())} target="_blank" rel="noreferrer">Open Substack</a></p>}
     <p className="co-note" id={id + '-note'}>{SITE.brainFood.note} <a href="/privacy">Privacy</a></p>
   </section>
 }

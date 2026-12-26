@@ -20,7 +20,7 @@ export const revalidate = 900
 const md = (path: string) => ' (Markdown: ' + absolute(markdownPath(path)) + ')'
 
 export async function GET() {
-  const [snapshot, latest, all] = await Promise.all([latestEdition(), latestPosts(20).catch(() => []), companyPages().catch(() => null)])
+  const [snapshot, latest, all] = await Promise.all([latestEdition(), latestPosts(20).catch(() => []), companyPages()])
   const posts = latest.length ? latest : snapshot?.pieces || []
   const platforms = Object.entries(CONFIG.platforms).filter(([, url]) => url)
   const lines = [
@@ -38,7 +38,7 @@ export async function GET() {
     '- Full edition and index: ' + absolute('/llms-full.txt'),
     '',
     ...(all?.companies.length ? [
-      '## Companies in three or more stories',
+      '## Companies named in three or more stories',
       '- ' + COPY.index.title + ': ' + absolute('/companies') + md('/companies'),
       ...all.companies.map(c => '- ' + fill(COPY.company.title, { name: c.name }) + ': ' + absolute(companyPath(c.slug)) + md(companyPath(c.slug))),
       '',

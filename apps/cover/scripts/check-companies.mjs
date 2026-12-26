@@ -23,14 +23,13 @@ const url = 'https://www.example.com/story'
 function edition(day) {
   const n = days.indexOf(day), rooms = snapshot.subsectors
   const story = (id, companies, i) => ({ ...snapshot.items[0], id, subsector: rooms[i].key, date: day, source: 'Example Broadcasting Corporation', url: url + id, image: null, companies,
-    headline: 'An independent broadcaster renegotiates redistribution of its soundtrack catalogue with everyone', dek: 'The licensing department at an independent broadcaster renegotiates international redistribution of a soundtrack that three composers say they never agreed to share.',
+    headline: 'An independent broadcaster renegotiates redistribution of its soundtrack catalogue with everyone', dek: companies.join(', ') + ' renegotiate international redistribution of a soundtrack that three composers say they never agreed to share.',
     question: 'If nobody in the room can say who made the recording, who should be paid when it is played again next year?' })
   const items = [story('all-' + n, n < 3 ? CAST : ['Suno', LONG], 0), story('pair-' + n, n < 3 ? ['Paradox', 'Tidal', 'Unity'] : ['Solo'], 1)]
   return { ...snapshot, edition_date: day, generated_at: new Date(Date.parse(day) + 6 * 3_600_000).toISOString(), items, pieces: [], week_cards: [],
     subsectors: rooms.map(r => ({ ...r, story_count: items.filter(i => i.subsector === r.key).length })),
     trends: [
-      { key: 'money', label: 'Money', line: '', items: [{ id: 'm' + n, date: day, source: 'Example Broadcasting Corporation', url: url + 'm' + n, headline: 'OpenAI signs an agreement', dek: 'd', why: 'w', facts: [{ claim: 'c', quote: 'OpenAI said the "agreement" covers every territory in which its partners already license recordings.' }] }] },
-      { key: 'big_tech', label: 'Big tech moves', line: '', items: [{ id: 'b' + n, date: day, source: 'openai.com', url: url + 'b' + n, headline: 'Plan pricing changed for business customers ' + n, dek: 'd', why: 'w' }] },
+      { key: 'technology', label: 'Technology', line: '', items: [{ id: 't' + n, date: day, source: 'Example Broadcasting Corporation', url: url + 't' + n, headline: 'OpenAI and the Communications Workers of America sign an agreement', dek: 'd', why: 'w' }] },
     ] }
 }
 const listen = server => new Promise(done => server.listen(0, '127.0.0.1', () => done(server.address().port)))
@@ -141,13 +140,30 @@ try {
   await join(long)
   await page.getByText('You’re in.').or(page.getByText("You're in.")).waitFor()
   assert.match(posts.at(-1).url, /[?&]from=mym&src=company$/, 'counted as a sign-up from a company page')
+  assert.ok(await page.evaluate(() => document.activeElement?.closest('.co-join[role=status]') !== null), 'the reader keeps their place: focus is on the result')
   await join(long + '?from=ig&src=bio-home')
   await page.locator('.co-join[role=status]').waitFor()
   assert.match(posts.at(-1).url, /[?&]from=ig&src=bio-home$/, 'a tagged arrival keeps its own tags')
+  await join(long + '?utm_source=instagram&utm_campaign=bio')
+  await page.locator('.co-join[role=status]').waitFor()
+  assert.match(posts.at(-1).url, /from=mym&src=company/, 'a campaign with no door is counted here')
+  assert.match(posts.at(-1).url, /utm_source=instagram/, 'and keeps its campaign')
   assert.ok(!page.url().includes('example.org'), 'the address is never in a link')
+  // Two presses in the moment between the answer and the page redrawing are one sign-up.
+  await page.goto(origin + long)
+  const before = posts.length
+  await page.evaluate(async () => {
+    const form = document.querySelector('.co-join form'), real = window.fetch
+    window.fetch = (...a) => { const p = real(...a); void p.then(r => r.clone().json()).then(() => { for (let i = 0; i < 5; i++) queueMicrotask(() => form.requestSubmit()) }); return p }
+    form.querySelector('input[type=email]').value = 'reader@example.org'
+    form.requestSubmit(); form.requestSubmit()
+  })
+  await page.locator('.co-join[role=status]').waitFor()
+  assert.equal(posts.length - before, 1, 'one sign-up is sent once')
   answer = { status: 502, body: { ok: false, reason: 'unknown' } }
   await join(long)
   await page.locator('.co-issue').waitFor()
+  assert.ok(await page.evaluate(() => document.activeElement?.classList.contains('co-issue')), 'focus is on the problem')
   assert.equal(await page.getByText("You're in.").count(), 0, 'nobody is told they are in unless Substack said so')
 
   const plain = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } })
