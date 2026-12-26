@@ -111,13 +111,18 @@ export function billLines(text: string, { width, target, gap, maxCap, maxLines =
  * comma's tail, a cedilla or an accent that would touch the line beside it: then every line of that headline stands far
  * enough apart to clear it, so the stack stays even.
  */
-export function billGap(lines: BillLine[], { width, gap, maxCap }: BillSetting): number {
-  const size = (line: BillLine) => Math.min(width / line.w, maxCap / CAP)
-  const reach = (line: BillLine, table: Record<string, number>) => size(line) * Math.max(0, ...[...line.text.toUpperCase()].map((ch) => table[ch] ?? 0))
+export function billGap(lines: BillLine[], set: BillSetting): number {
   return lines.slice(1).reduce((wide, line, i) => {
-    const needed = reach(lines[i], below) + reach(line, above)
-    return needed ? Math.max(wide, needed + gap * 0.6) : wide
-  }, gap)
+    const needed = billReach(lines[i], set).below + billReach(line, set).above
+    return needed ? Math.max(wide, needed + set.gap * 0.6) : wide
+  }, set.gap)
+}
+/** The font size a line is drawn at, in the setting's own px. */
+export const billSize = (line: BillLine, { width, maxCap }: BillSetting) => Math.min(width / line.w, maxCap / CAP)
+/** How far a line's ink reaches under its foot and over its capitals, in the setting's own px. */
+export function billReach(line: BillLine, set: BillSetting) {
+  const most = (table: Record<string, number>) => billSize(line, set) * Math.max(0, ...[...line.text.toUpperCase()].map((ch) => table[ch] ?? 0))
+  return { below: most(below), above: most(above) }
 }
 
 /** The settings of every place a headline is set (the plan's sizes, measured off the approved pictures). */

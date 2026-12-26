@@ -4,10 +4,11 @@ import sharp, { type OverlayOptions } from 'sharp'
 import type { HubImage } from './hub'
 import type { Story } from './edition'
 import { desks } from './desks'
+import { billGap, billLines, billReach, billSize, CAP, type BillSetting } from './bill'
 
 // The share picture in the News Bill look (Ruling, Krish, 2026-12-25: this venture takes the look he approved from
-// pictures): a butter card, the one-colour mark over an ink rule, a label in the text face, the headline in the
-// headline face in capitals, and the photograph where it always was. The two weights of the text face are static cuts
+// pictures): a butter card, the one-colour mark over an ink rule, a label in the text face, the headline set line by line
+// to the full measure as the site sets it (lib/bill.ts), and the photograph where it always was. The two weights of the text face are static cuts
 // of the site's own file (scripts/epunda-cuts.py), each under its own family name so the renderer cannot mix them up.
 const ink = '#0C1512', butter = '#FFD84D'
 export const strapline = 'Creativity, AI and money, simplified.'
@@ -32,16 +33,45 @@ function lettering(value: string, face: keyof typeof faces, size: number, width:
     text: '<span foreground="' + ink + '">' + text + '</span>',
     font: family + ' ' + size, fontfile: path.join(fontDir, file),
     // Capitals need no room for tails, so the lines of a headline are drawn close, like a bill.
-    dpi: 72, rgba: true, width, wrap: 'word', spacing: face === 'headline' ? -Math.round(size * 0.42) : 0,
+    dpi: 72, rgba: true, ...(width ? { width, wrap: 'word' as const } : {}), spacing: face === 'headline' ? -Math.round(size * 0.42) : 0,
   } }).png().toBuffer({ resolveWithObject: true })
 }
 
-async function fittedTitle(card: Card, width: number) {
+/** The most a title may take of the card, from the top of its first capital to the foot of its last line. */
+const ROOM = 340
+const POSTER = { wide: { width: 1116, target: 320, gap: 20, maxCap: 250 }, beside: { width: 556, target: 320, gap: 14, maxCap: 130 } } satisfies Record<string, BillSetting>
+
+/** The headline as the site sets it: each line drawn on its own at the size that fills the measure. Null when it is too
+ *  long to stand as a bill; the caller then lets it wrap. */
+async function poster(text: string, set: BillSetting): Promise<OverlayOptions[] | null> {
+  if (text.length > 120 || text.trim().split(/\s+/).length > 22) return null
+  const lines = billLines(text, set), gap = billGap(lines, set)
+  const layers: OverlayOptions[] = []
+  let top = 0
+  for (const line of lines) {
+    const size = billSize(line, set)
+    // Drawn at three times the size and brought down to its exact width, because the renderer rounds each letter's
+    // place to a whole pixel. Cut to the ink, so the first letter stands on the edge; an accent is allowed for.
+    const drawn = await lettering(line.text, 'headline', Math.round(size * 300) / 100, 0)
+    const letters = await sharp(drawn.data).trim({ background: '#00000000', threshold: 1 }).png().toBuffer()
+    const cut = await sharp(letters).resize({ width: Math.round(line.w * size) }).png().toBuffer({ resolveWithObject: true })
+    layers.push({ input: cut.data, left: 42, top: 194 + Math.round(top - billReach(line, set).above) })
+    top += size * CAP + gap
+  }
+  return top - gap <= ROOM ? layers : null
+}
+
+async function fittedTitle(card: Card, width: number, set: BillSetting): Promise<OverlayOptions[]> {
   for (const text of new Set([card.headline, card.dek, card.title])) {
     if (!text?.trim() || text.length > 1400) continue
+    // The breaks that best fill the room come first; a headline they stack too tall for the card takes fewer lines.
+    for (const share of [1, 0.85, 0.7]) {
+      const bill = await poster(text, { ...set, target: set.target * share })
+      if (bill) return bill
+    }
     for (const size of [104, 96, 88, 80, 72, 64, 56, 50, 44]) {
       const line = await lettering(text, 'headline', size, width)
-      if (line.info.height <= 330 && line.info.width <= width) return line.data
+      if (line.info.height <= 330 && line.info.width <= width) return [{ input: line.data, left: 42, top: 196 }]
     }
   }
   throw Error('Share card needs a page title that fits')
@@ -95,9 +125,9 @@ export async function shareCard(card: Card | null, ttl = 900) {
     const width = photo.length ? 556 : 1100
     const [label, title] = await Promise.all([
       lettering(card.label, 'label', 24, width),
-      fittedTitle(card, width),
+      fittedTitle(card, width, photo.length ? POSTER.beside : POSTER.wide),
     ])
-    layers.push({ input: label.data, left: 42, top: 142 }, { input: title, left: 42, top: 196 })
+    layers.push({ input: label.data, left: 42, top: 142 }, ...title)
   }
   layers.push({ input: motto.data, left: 42, top: 590 - motto.info.height })
   const png = await sharp({ create: { width: 1200, height: 630, channels: 3, background: butter } })
