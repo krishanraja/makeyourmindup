@@ -6,6 +6,7 @@ import { storyHeading, type Story } from '@/lib/edition'
 import { roomImage } from '@/lib/room-images'
 import { Pac } from '../Pac'
 import { dateOf, Picture } from './Story'
+import { FirstScreenForm } from './Subscribe'
 import './opener.css'
 
 /**
@@ -22,6 +23,7 @@ export function Opener({
   desk,
   select,
   dateLabel,
+  signup,
 }: {
   three: Story[]
   snapshot: Snapshot
@@ -29,6 +31,8 @@ export function Opener({
   desk: Desk
   select: (d: Desk) => void
   dateLabel: string
+  /** The front page carries the email box. A dated edition from the archive keeps its two buttons. */
+  signup: boolean
 }) {
   const run = useRef<HTMLElement>(null)
   const stage = useRef<HTMLDivElement>(null)
@@ -155,6 +159,8 @@ export function Opener({
     // A keyboard user can reach the industry picker without triggering
     // the scroll animation. Use the existing static layout from the top.
     const onKey = (event: KeyboardEvent) => {
+      // Moving from the email field to its button must not rearrange the screen around them.
+      if ((event.target as HTMLElement | null)?.closest?.('.bf-first')) return
       if (keyboard.current || event.key !== 'Tab' || head.style.visibility !== 'hidden' || window.scrollY > 80) return
       keyboard.current = true
       layout()
@@ -182,9 +188,10 @@ export function Opener({
             Who gets paid when <span>AI makes the&nbsp;work?</span>
           </h1>
           <p>AI news for the creative industries, every morning.{three.length === 3 && three.every(s => s.item.question) && ' Three stories, each with a question to take into your day.'}</p>
-          <div className="op-row">
+          {signup && <FirstScreenForm />}
+          <div className={'op-row' + (signup ? ' op-links' : '')}>
             <a className="op-go" href={three[0] ? '#' + three[0].item.id : '#today'}>
-              <Pac />
+              {!signup && <Pac />}
               Start reading
             </a>
             <a className="op-ghost" href="/why">

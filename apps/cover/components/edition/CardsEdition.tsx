@@ -8,7 +8,7 @@ import { fullDate, storyPath } from '@/lib/desks'
 import { ROOM_IMAGE, DEFAULT_IMAGE, roomImage } from '@/lib/room-images'
 import { Pac } from '../Pac'
 import { Credit, dateOf, Picture } from './Story'
-import { SubscribeForm, MembersLine, useSubscription } from './Subscribe'
+import { FirstScreenForm, SubscribeForm, MembersLine, useSubscription } from './Subscribe'
 import { SITE, subscribeUrl } from '@/lib/content'
 import { GlanceButton } from '../Glance'
 import { offer } from '@/lib/brain-food'
@@ -301,6 +301,7 @@ export function CardsEdition({
           </time></h1>
           {isCurrent ? <p className="k-intro-m">AI news for the creative industries, every morning.</p> :
             <IssueLinks date={snapshot.edition_date} dated={dated} next={next} />}
+          {!dated && <FirstScreenForm />}
           <h2 className="k-intro-l">Prioritise an industry</h2>
           <div className="k-chips" role="group" aria-label="Prioritise an industry">
           {[{ key: 'all', label: 'All industries' }, ...snapshot.subsectors].map((r) => (

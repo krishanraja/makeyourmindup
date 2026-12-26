@@ -66,10 +66,10 @@ describe('/api/subscribe', () => {
   })
   test('an untagged sign-up counts under the form it came from, and only a known form', async () => {
     const page = 'https://www.makeyourmindup.ai/'
-    for (const surface of ['site-sheet', 'site-end', 'reader@example.org', 'dmb-1214', ['site-end'], undefined]) {
+    for (const surface of ['site-first', 'site-sheet', 'site-end', 'reader@example.org', 'dmb-1214', ['site-end'], undefined]) {
       await subscribe(page, undefined, surface)
     }
-    assert.deepEqual(counted.map(c => c.p_src), ['site-sheet', 'site-end', 'none', 'none', 'none', 'none'])
+    assert.deepEqual(counted.map(c => c.p_src), ['site-first', 'site-sheet', 'site-end', 'none', 'none', 'none', 'none'])
     assert.ok(counted.every(c => c.p_from === 'mym'))
     assert.equal(JSON.stringify(posted).includes('site-'), false)
   })

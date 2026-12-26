@@ -20,6 +20,8 @@ function useSignup(initial: number, inlineOnly: boolean) {
   const [email, setEmail] = useState('')
   const [open, setOpen] = useState(false)
   const [sheetDraft, setSheetDraft] = useState(false)
+  // The form the reader last used. Only that one speaks the result aloud.
+  const [used, setUsed] = useState<Surface | null>(null)
   const [phone, setPhone] = useState(false)
   const [ready, setReady] = useState(false)
   const locked = useRef(false)
@@ -54,19 +56,20 @@ function useSignup(initial: number, inlineOnly: boolean) {
   }, [show, inlineOnly])
   // Keep only the public campaign on this page. A preview host is never a campaign destination.
   const page = () => landing(CONFIG.siteUrl + location.pathname + location.search)
-  function edit(value: string) {
+  function edit(value: string, surface: Surface) {
     if (locked.current) return
+    setUsed(surface)
     setSheetDraft(open && !!value)
     setEmail(value)
     setStatus('idle')
   }
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
+  async function submit(event: React.FormEvent<HTMLFormElement>, surface: Surface) {
     event.preventDefault()
     if (!ready || locked.current || status === 'done') return
-    const surface: Surface = open ? 'site-sheet' : 'site-end'
     const address = String(new FormData(event.currentTarget).get('email') || '').trim()
     if (!address) return
     locked.current = true
+    setUsed(surface)
     setSheetDraft(open)
     setEmail(address)
     setStatus('sending')
@@ -94,7 +97,7 @@ function useSignup(initial: number, inlineOnly: boolean) {
       clearTimeout(timer)
     }
   }
-  return { open, phone, show, close, ready, sending, status, email, sheetDraft, edit, submit, fallback: () => fallbackUrl(page()) }
+  return { open, phone, show, close, ready, sending, status, email, sheetDraft, used, edit, submit, fallback: () => fallbackUrl(page()) }
 }
 
 const Subscription = createContext<ReturnType<typeof useSignup> | null>(null)
@@ -110,14 +113,21 @@ export function useSubscription() {
   return subscription
 }
 
-export function SubscribeForm({ autoFocus = false, inline = false, tone = 'light' }: { autoFocus?: boolean; inline?: boolean; tone?: 'light' | 'dark' }) {
+/** A form in the page rather than in a sheet, by the name the counter gives it. */
+type InlineForm = 'site-first' | 'site-end'
+
+export function SubscribeForm({ autoFocus = false, inline, tone = 'light' }: { autoFocus?: boolean; inline?: InlineForm; tone?: 'light' | 'dark' }) {
   const id = useId()
   const input = useRef<HTMLInputElement>(null)
   const done = useRef<HTMLParagraphElement>(null)
   const problem = useRef<HTMLParagraphElement>(null)
   const initiated = useRef(false)
   const clearing = useRef(false)
-  const { sending, status, email, sheetDraft, ready, edit, submit, fallback, open, close, show } = useSubscription()
+  const { sending, status, email, sheetDraft, used, ready, edit, submit, fallback, open, close, show } = useSubscription()
+  const surface: Surface = inline ?? 'site-sheet'
+  const first = inline === 'site-first'
+  // Two forms can be on one page. The other shows the same state without a second announcement.
+  const speaks = !inline || used === inline
   const pending = status === 'sending'
   const invalid = status === 'error'
   const unsure = status === 'unconfirmed'
@@ -127,7 +137,7 @@ export function SubscribeForm({ autoFocus = false, inline = false, tone = 'light
     // Disabled and replaced controls lose focus before the result renders.
     // Only return to an inline form if the reader submitted it and stayed.
     if (inline && open) initiated.current = false
-    if (inline === open || (inline && !initiated.current)) return
+    if (!!inline === open || (inline && !initiated.current)) return
     const target = invalid ? input.current : unsure ? problem.current : status === 'done' ? done.current : null
     if (!target) return
     target.focus({ preventScroll: true })
@@ -141,15 +151,20 @@ export function SubscribeForm({ autoFocus = false, inline = false, tone = 'light
       input.current?.focus()
     }
   }, [email])
+  // The first screen's form is in the first response, so a reader can type before the page wakes up. Keep what they typed.
+  useLayoutEffect(() => {
+    const typed = first && input.current?.value
+    if (typed) edit(typed, surface)
+  }, [])
   const clear = () => {
     if (pending) return
     clearing.current = true
-    edit('')
+    edit('', surface)
   }
-  if (!ready) return <a className="bf-provider" href={subscribeUrl()} rel="noreferrer">Subscribe on Substack</a>
+  if (!ready && !first) return <a className="bf-provider" href={subscribeUrl()} rel="noreferrer">Subscribe on Substack</a>
   if (status === 'done') return (
     <div className="bf-result">
-      <p className={'bf-done ' + tone} role="status" tabIndex={-1} ref={done}>{doneLine(sending)}</p>
+      <p className={'bf-done ' + tone} role={speaks ? 'status' : undefined} tabIndex={-1} ref={done}>{doneLine(sending)}</p>
       {!inline && <button className="bf-return" type="button" onClick={close}>Keep reading</button>}
     </div>
   )
@@ -158,7 +173,7 @@ export function SubscribeForm({ autoFocus = false, inline = false, tone = 'light
   if (inline && sheetDraft && email) return (
     <div className="bf-resume">
       <p role="status">{pending ? 'Your request is in progress.' : issue || 'Your draft is still in this tab.'}</p>
-      <button type="button" className="bf-continue" data-return-focus=".c-done input, .c-done .bf-done"
+      <button type="button" className="bf-continue" data-return-focus={first ? '.bf-first input, .bf-first .bf-done' : '.c-done input, .c-done .bf-done'}
         onFocus={() => { initiated.current = true }}
         onBlur={event => { if (event.relatedTarget) initiated.current = false }}
         onClick={event => { event.currentTarget.focus({ preventScroll: true }); show() }}>
@@ -168,11 +183,13 @@ export function SubscribeForm({ autoFocus = false, inline = false, tone = 'light
     </div>
   )
   return (
-    <form className={'bf-form ' + tone} method="post" action="/api/subscribe" aria-busy={pending}
-      onSubmit={event => { initiated.current = true; void submit(event) }}
+    <form className={'bf-form ' + tone} method="post" action={first ? '/subscribe' : '/api/subscribe'} aria-busy={pending}
+      onSubmit={event => { initiated.current = true; void submit(event, surface) }}
       onBlur={event => {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) initiated.current = false
       }}>
+      {/* Without scripts the browser sends this form to the plain sign-up page, which expects the page's address. */}
+      {first && <input type="hidden" name="url" value={CONFIG.siteUrl} />}
       <label className="sr" htmlFor={id}>Your email</label>
       <input
         ref={input}
@@ -185,7 +202,7 @@ export function SubscribeForm({ autoFocus = false, inline = false, tone = 'light
         required
         maxLength={254}
         value={email}
-        onChange={e => edit(e.target.value)}
+        onChange={e => edit(e.target.value, surface)}
         readOnly={pending}
         data-first={autoFocus ? '' : undefined}
         aria-invalid={invalid || undefined}
@@ -195,7 +212,7 @@ export function SubscribeForm({ autoFocus = false, inline = false, tone = 'light
         {pending ? 'Subscribing…' : 'Subscribe'}
       </button>
       {(invalid || unsure) && (
-        <p ref={problem} tabIndex={-1} className="bf-error" id={id + '-error'} role="alert">
+        <p ref={problem} tabIndex={-1} className="bf-error" id={id + '-error'} role={speaks ? 'alert' : undefined}>
           {issue} <a href={fallback()} target="_blank" rel="noreferrer">Open Substack</a>
         </p>
       )}
@@ -203,9 +220,19 @@ export function SubscribeForm({ autoFocus = false, inline = false, tone = 'light
         <p className="bf-note" id={id + '-note'}>
           {SITE.brainFood.note} <a href="/privacy" target="_blank" rel="noreferrer">Privacy</a>
         </p>
-        <button type="button" className="bf-clear" onClick={clear} disabled={!email || pending}>Clear email</button>
+        {!first && <button type="button" className="bf-clear" onClick={clear} disabled={!email || pending}>Clear email</button>}
       </div>
     </form>
+  )
+}
+
+/** The email box on the first screen, from the picture Krish approved on 26 December 2026. Both layouts use it. */
+export function FirstScreenForm() {
+  return (
+    <div className="bf-first">
+      <p className="bf-first-l">{SITE.brainFood.first}</p>
+      <SubscribeForm inline="site-first" />
+    </div>
   )
 }
 
@@ -251,7 +278,7 @@ export function InlineSubscription({ sendingUntil }: { sendingUntil: number }) {
     <section className="bf-standalone" id="subscribe">
       <h2>{SITE.brainFood.name}</h2>
       <InlineOffer />
-      <SubscribeForm inline />
+      <SubscribeForm inline="site-end" />
     </section>
   </SubscriptionProvider>
 }

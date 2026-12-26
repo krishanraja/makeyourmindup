@@ -10,7 +10,7 @@
 .calm .op .op-intro h1 { margin: 0; font: 700 clamp(54px, 5.6vw, 80px)/1 var(--font-fraunces), Georgia, serif; font-variation-settings: 'opsz' 144;
   letter-spacing: -0.035em; color: var(--th-fg); text-wrap: balance; }
 .calm .op .op-intro h1 span { color: var(--th-accent-text); }
-.calm .op .op-intro p { margin: 24px 0 0; font: 380 clamp(19px, 1.8vw, 24px)/1.4 var(--font-fraunces), serif; color: var(--c-soft); max-width: 34ch; }
+.calm .op .op-intro > p { margin: 24px 0 0; font: 380 clamp(19px, 1.8vw, 24px)/1.4 var(--font-fraunces), serif; color: var(--c-soft); max-width: 34ch; }
 .calm .op-row { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
 .calm .op-go, .calm .op-ghost { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 22px; border-radius: 999px;
   font: 600 16px/1 var(--font-sans), sans-serif; text-decoration: none; white-space: nowrap;
@@ -18,6 +18,10 @@
 .calm .op-go { padding-left: 18px; background: var(--mint); color: #0c1512; }
 .calm .op-go .pac { --pac: 18px; color: #0c1512; }
 .calm .op-ghost { color: var(--th-fg); box-shadow: inset 0 0 0 1px var(--th-line-2); }
+/* Beside the email box the two buttons step back to links, so one action leads. */
+.calm .op-links { margin-top: 18px; gap: 6px 22px; }
+.calm .op-links :is(.op-go, .op-ghost) { min-height: 44px; padding: 0; background: none; box-shadow: none; color: var(--th-fg);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .calm .op-go:active, .calm .op-ghost:active { transform: scale(0.94); transition-duration: 0.1s; }
 .calm .op-head { grid-area: head; display: flex; flex-direction: column; gap: 8px; padding: 4px 2px 8px; }
 .calm .op-k { font: 500 11px/1.2 var(--font-mono), monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--th-accent-text); }
@@ -57,6 +61,15 @@
 .calm .op-live .op-card { position: absolute; min-height: 0; will-change: left, top, width, height; }
 .calm .op-live .op-card:hover img { transform: none; }
 
+/* A short laptop screen: with the email box, its error and the longer line, the introduction still clears the bar. */
+@media (min-width: 1024px) and (max-height: 720px) {
+  .calm .op-live .op-intro:has(.bf-first) > p { margin-top: 14px; }
+  .calm .op-live .bf-first { margin-top: 18px; }
+  .calm .op-live .op-links { margin-top: 6px; }
+}
+@media (min-width: 1024px) and (max-height: 680px) {
+  .calm .op.op-live .op-intro:has(.bf-first) h1 { font-size: clamp(54px, 5.6vw, 64px); }
+}
 @media (max-width: 1023px) {
   .calm .op-stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'head' 'lead' 'c2' 'c3'; padding-top: 40px; }
   .calm .op-c1 { min-height: 520px; }
