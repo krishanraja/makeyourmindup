@@ -17,7 +17,7 @@ async function pageAt(width, height) {
   await page.addInitScript(() => localStorage.removeItem('mymu-desk'))
   return page
 }
-const widths = (process.env.WIDTHS || '320,360,390,412,1280').split(',').map(Number)
+const widths = (process.env.WIDTHS || '320,360,390,412,768,844,1280').split(',').map(Number)
 const scales = (process.env.SCALES || '1,1.3').split(',').map(Number)
 
 async function overflow(page) {
@@ -328,6 +328,179 @@ async function checkReadable(theme, width) {
   }
 }
 
+// Every control a reader can reach with the keyboard shows where they are: a ring at least 2px thick that stands 3 to 1 or
+// better against the sheet it is drawn over (WCAG 2.4.7 and 1.4.11), on every kind of page and in every panel, in both
+// themes. Until 26 Dec 2026 the ring took the colour of the words inside, and every black button on butter wore a butter
+// ring: there, and not to be seen.
+async function rings(page, where) {
+  await page.keyboard.press('Tab')
+  const bad = await page.evaluate(() => {
+    const rgb = (s) => (/^rgba?\(/.test(s) ? s.match(/[\d.]+/g).map(Number) : null)
+    const lum = ([r, g, b]) => [r, g, b].map((c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 }).reduce((t, c, i) => t + c * [0.2126, 0.7152, 0.0722][i], 0)
+    const ground = (el) => {
+      for (let e = el; e; e = e.parentElement) {
+        const c = rgb(getComputedStyle(e).backgroundColor)
+        if (c && (c[3] === undefined || c[3] > 0.9)) return c
+      }
+      return null
+    }
+    const dialog = [...document.querySelectorAll('[role=dialog]')].find((d) => d.getAttribute('aria-hidden') !== 'true' && d.getClientRects().length && getComputedStyle(d).visibility !== 'hidden')
+    const out = new Set()
+    let seen = 0
+    for (const el of (dialog || document).querySelectorAll('a[href], button, input:not([type=hidden]), select, summary, [tabindex="0"]')) {
+      if (!el.getClientRects().length || getComputedStyle(el).visibility === 'hidden' || el.disabled || el.closest('.splash, [aria-hidden="true"], [inert]')) continue
+      el.focus({ preventScroll: true })
+      if (document.activeElement !== el) continue
+      seen++
+      // The industry picker lies unseen over its word; the ring goes round the two together.
+      const drawn = el.matches('.c-for select') ? el.closest('.c-for') : el
+      const cs = getComputedStyle(drawn), name = (el.textContent || el.getAttribute('aria-label') || el.name || el.className).trim().slice(0, 32)
+      if (cs.outlineStyle === 'none' || parseFloat(cs.outlineWidth) < 2) { out.add(name + ': no ring'); continue }
+      // A ring drawn outside the control lies on what is behind it; one drawn inside lies on the control itself.
+      const inside = parseFloat(cs.outlineOffset) < 0
+      const ring = rgb(cs.outlineColor), under = ground(inside ? drawn : drawn.matches('.skip') ? document.querySelector('.c-head') : drawn.parentElement)
+      if (!ring || !under) continue
+      const a = lum(ring), b = lum(under), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+      if (ratio < 3) out.add(name + ': ' + ratio.toFixed(2) + ' to 1')
+    }
+    if (!seen) out.add('nothing on it takes focus')
+    return [...out]
+  })
+  assert.deepEqual(bad, [], where + ': a reader on the keyboard cannot see where they are: ' + bad.join(' | '))
+}
+async function checkRings(theme, width) {
+  const phone = width <= 760
+  const context = await browser.newContext({ viewport: { width, height: 900 }, isMobile: phone, hasTouch: phone, reducedMotion: 'reduce' })
+  await context.addInitScript((t) => localStorage.setItem('mymu-theme', t), theme)
+  const page = await context.newPage()
+  const where = (what) => `${theme} ${width}px ${what}`
+  try {
+    for (const path of ['/editions', '/creative-24', '/music', '/why', '/members', '/terms', '/subscribe', '/no-such-page', '/edition/2020-01-01', '/']) {
+      await page.goto(new URL(path, url).href)
+      await page.waitForTimeout(300)
+      await rings(page, where(path))
+    }
+    await hydrated(page)
+    const open = async (press, panel, name) => {
+      await page.locator(press).first().click()
+      await page.locator(panel).first().waitFor()
+      await page.waitForTimeout(500)
+      await rings(page, where(name))
+      await page.keyboard.press('Escape')
+      await page.waitForTimeout(400)
+    }
+    await rings(page, where('home, awake'))
+    if (phone) {
+      await open('.k-row[data-story]', '.k-card.on .k-card-h', 'story card')
+      await open('.k-round', '.k-menu.on', 'menu')
+      await open('.k-fab', '.k-top.on input[type=email]', 'Brain Food panel')
+      await open('.k-glance', '.g-panel.on', 'Overview')
+    } else {
+      await open('.c-sub', '.bf-sheet input[type=email]', 'Brain Food sheet')
+      await open('.c-glance', '.g-panel.on', 'Overview')
+      await page.locator('.c-feed').click()
+      await page.locator('.flist').waitFor()
+      await rings(page, where('All stories'))
+    }
+  } finally {
+    await context.close()
+  }
+}
+
+// The desktop header is one line at every width, for every industry a reader can choose: the mark, the date and the
+// words side by side, the date whole and in sight. At 768 the date was once crushed into a column of letters.
+async function checkHeader(width) {
+  const context = await browser.newContext({ viewport: { width, height: 1024 } })
+  const page = await context.newPage()
+  try {
+    await page.goto(url)
+    await page.evaluate(() => document.fonts.ready)
+    await hydrated(page)
+    for (const option of await page.locator('.c-for select option').evaluateAll((els) => els.map((el) => el.value))) {
+      await page.locator('.c-for select').selectOption(option)
+      const h = await page.evaluate(() => {
+        const box = (el) => { const r = el.getBoundingClientRect(); return { l: r.left, r: r.right, h: r.height } }
+        const date = [...document.querySelectorAll('.calm .c-when > span')].find((el) => el.getClientRects().length)
+        const range = document.createRange()
+        if (date) range.selectNodeContents(date)
+        return { bar: box(document.querySelector('.calm .c-bar')).h, home: box(document.querySelector('.calm .c-home img')), nav: box(document.querySelector('.calm .c-nav')),
+          date: date && { ...box(range), lines: new Set([...range.getClientRects()].map((r) => Math.round(r.bottom / 6))).size, text: date.textContent.trim() } }
+      })
+      const where = `${width}px, ${option}`
+      assert.ok(h.bar <= 86, `${where}: the header is ${Math.round(h.bar)}px tall, so something in it has broken onto a second line`)
+      assert.ok(h.date && h.date.r - h.date.l >= 50, `${where}: the date has gone from the header, or is squeezed`)
+      assert.equal(h.date.lines, 1, `${where}: the date "${h.date.text}" is broken over ${h.date.lines} lines`)
+      assert.ok(h.home.r + 8 <= h.date.l && h.date.r + 8 <= h.nav.l && h.nav.r <= width, `${where}: the mark, the date and the words run into one another`)
+    }
+  } finally {
+    await context.close()
+  }
+}
+
+// The three stories on a tablet: each picture fills its sheet from edge to edge, a piece's own cover included, and the
+// page never scrolls sideways. The frozen edition holds such a piece (scripts/check-reader.mjs).
+async function checkSheets(width) {
+  const context = await browser.newContext({ viewport: { width, height: 900 } })
+  const page = await context.newPage()
+  try {
+    await page.goto(url)
+    await page.evaluate(() => document.fonts.ready)
+    if (process.env.FROZEN) assert.ok(await page.locator('.calm .c-fig.is-cover').count() > 0, 'the frozen edition shows one of our own pieces with its cover')
+    const bad = await page.evaluate(() => {
+      const out = [...document.querySelectorAll('.calm .c-story')].flatMap((story) => {
+        const s = story.getBoundingClientRect(), f = story.querySelector('.c-fig').getBoundingClientRect(), name = story.querySelector('h2').textContent.trim().slice(0, 30)
+        return Math.abs(f.left - s.left) > 1 || Math.abs(f.right - s.right) > 1 ? [`"${name}": its picture is ${Math.round(f.width)}px in a sheet of ${Math.round(s.width)}px`] : []
+      })
+      const wide = document.documentElement.scrollWidth - document.documentElement.clientWidth
+      if (wide > 0) out.push(`the page scrolls ${wide}px sideways`)
+      return out
+    })
+    assert.deepEqual(bad, [], width + 'px: ' + bad.join(' | '))
+  } finally {
+    await context.close()
+  }
+}
+
+// A phone on its side and a short window: the whole question is on the first screen, with room for a hint of what follows.
+async function checkShort(width, height) {
+  const context = await browser.newContext({ viewport: { width, height } })
+  const page = await context.newPage()
+  try {
+    await page.goto(url)
+    await page.evaluate(() => document.fonts.ready)
+    const foot = await page.evaluate(() => [...document.querySelectorAll('.c-open h1, .k-intro h1')].find((h) => h.getClientRects().length).getBoundingClientRect().bottom)
+    assert.ok(foot + 48 <= height, `${width}x${height}: the question ends at ${Math.round(foot)}px, so nothing under it is on the first screen`)
+  } finally {
+    await context.close()
+  }
+}
+
+// The phone header keeps Brain Food and the menu on screen however far down the reader is, each a full 44px to press and
+// clear of the mark; and every link in a footer is as tall.
+async function checkReach(width) {
+  const phone = width <= 760
+  const context = await browser.newContext({ viewport: { width, height: 844 }, isMobile: phone, hasTouch: phone })
+  const page = await context.newPage()
+  try {
+    await page.goto(url)
+    await page.evaluate(() => document.fonts.ready)
+    if (phone) {
+      await page.evaluate(() => scrollTo({ top: 4000, behavior: 'instant' }))
+      await page.waitForTimeout(200)
+      const h = await page.evaluate(() => ['.k-lock', '.k-fab', '.k-round'].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { s, l: r.left, r: r.right, t: r.top, w: r.width, h: r.height } }))
+      for (const b of h) assert.ok(b.t >= 0 && b.t < 62 && b.h >= 44 && b.w >= 44, `${width}px: ${b.s} is not a full press in the header, far down the page (${Math.round(b.w)} by ${Math.round(b.h)}, at ${Math.round(b.t)})`)
+      assert.ok(h[0].r + 8 <= h[1].l && h[1].r <= h[2].l && h[2].r <= width, width + 'px: the header\'s mark and words run into one another')
+    }
+    for (const path of ['/', '/music', '/terms']) {
+      await page.goto(new URL(path, url).href)
+      const small = await page.evaluate(() => [...document.querySelectorAll('footer nav a, .k-foot a')].filter((a) => a.getClientRects().length && a.getBoundingClientRect().height < 43.5).map((a) => a.textContent.trim()))
+      assert.deepEqual(small, [], `${width}px ${path}: footer links under 44px: ` + small.join(', '))
+    }
+  } finally {
+    await context.close()
+  }
+}
+
 // Every headline set by the headline setter (components/Bill.tsx) under `root`: no line runs past its measure or the
 // window, or sits on the line under it, and the page's question runs from one edge of the measure to the other on
 // every line. A page's name (BillTitle) is one line on a desk and several on a phone; it is measured as it is drawn.
@@ -338,7 +511,7 @@ async function checkBills(page, root, where, question = true) {
     const plain = (ch) => { const base = ch.normalize('NFD')[0]; return base && base.charCodeAt(0) < 128 ? base : ch }
     return {
       opening: !!bill.closest('.c-open h1, .k-intro h1'), left: box.left, right: box.right,
-      lines: (bill.querySelector('.bill-run')?.getClientRects().length ? [bill.querySelector('.bill-run')] : [...bill.querySelectorAll('.bill-l')]).map((line) => {
+      lines: (bill.querySelector('.bill-run')?.getClientRects().length ? [...bill.querySelectorAll('.bill-run')] : [...bill.querySelectorAll('.bill-l')]).map((line) => {
         const range = document.createRange()
         range.selectNodeContents(line)
         // Inside its padding the line's own box is one capital tall, so two that touch are two lines of capitals that touch.
@@ -469,7 +642,14 @@ try {
   await checkCardTouch()
   for (const [w, h] of [[1024, 640], [1280, 680], [1440, 760], [1440, 900], [1920, 1080]]) await checkPoster(w, h)
   for (const width of [320, 390, 761, 1280, 1920]) await checkNames(width)
-  for (const theme of ['light', 'dark']) for (const width of [390, 1280]) await checkReadable(theme, width)
+  for (const width of [761, 768, 820, 899, 900, 1023, 1024, 1280]) await checkHeader(width)
+  for (const width of [761, 768, 799, 820, 1000, 1023]) await checkSheets(width)
+  for (const [w, h] of [[667, 375], [720, 450], [844, 390]]) await checkShort(w, h)
+  for (const width of [320, 390, 1280]) await checkReach(width)
+  for (const theme of ['light', 'dark']) for (const width of [390, 1280]) {
+    await checkReadable(theme, width)
+    await checkRings(theme, width)
+  }
   for (const width of [390, 1280]) await checkRules(width)
   for (const width of [390, 1280]) await checkFront(width)
   for (const width of widths)

@@ -18,6 +18,7 @@ import { chromium } from 'playwright-core'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const flag = name => process.argv.includes(name)
 const only = flag('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null
+const SUBSTACK = JSON.parse(readFileSync(join(root, 'content/config.json'), 'utf8')).substackUrl
 const CHECKS = { audit: 'audit-layout.mjs', journey: 'check-subscribe-journey.mjs' }
 if (only && !CHECKS[only]) throw new Error('--only takes audit or journey')
 
@@ -40,8 +41,17 @@ function edition(day) {
     item.question = filler(200, '', '?')
     item.voices = [1, 2, 3, 4, 5].map(voice)
   })
+  // The publication's own pieces, as the live hub sends them: one of them takes second place among the three stories,
+  // with its cover shown whole. Until 26 Dec 2026 the frozen edition had none, and a cover that ran past the edge of a
+  // tablet passed every check. Ten days old, so the piece never leads; its question and comments are at their longest.
+  const pieces = snapshot.pieces.map((piece, i) => ({ ...piece, link: SUBSTACK + '/p/frozen-piece-' + (i + 1), blurb: filler(200),
+    date: new Date(Date.parse(day) - (10 + i) * 864e5).toISOString().slice(0, 10) }))
+  const key = piece => piece.link.toLowerCase()
   return {
     ...snapshot,
+    pieces,
+    piece_questions: Object.fromEntries(pieces.map(piece => [key(piece), filler(200, '', '?')])),
+    piece_voices: Object.fromEntries(pieces.map(piece => [key(piece), [1, 2, 3].map(voice)])),
     edition_date: day,
     generated_at: new Date(Date.now() - 60_000).toISOString(),
     trends: [{ key: 'big_tech', label: 'Big tech moves', line: '', moving: null, why: null, items: [1, 2, 3].map(story) }],
@@ -99,14 +109,15 @@ try {
   for (let tries = 0; ; tries++) {
     // The page itself, not only an answer: without the frozen edition every check below would be about the error page.
     const page = await fetch(origin).then(r => r.text()).catch(() => '')
-    if (page.includes('k-tcard') && page.includes('c-story')) break
+    // Its own piece is among the three, or the cover's checks would pass over nothing.
+    if (page.includes('k-tcard') && page.includes('c-story') && page.includes('is-cover')) break
     if (tries > 60) throw new Error(page ? 'The site is up and is not showing the frozen edition' : 'The site did not start')
     await new Promise(done => setTimeout(done, 500))
   }
   for (const [name, script] of Object.entries(CHECKS)) {
     if (only && only !== name) continue
     const started = Date.now()
-    const code = await run(process.execPath, ['scripts/' + script, origin], { CHROME_PATH: executable, PLAYWRIGHT_CHROMIUM: executable })
+    const code = await run(process.execPath, ['scripts/' + script, origin], { CHROME_PATH: executable, PLAYWRIGHT_CHROMIUM: executable, FROZEN: '1' })
     console.log((code ? 'FAIL ' : 'PASS ') + name + ' (' + Math.round((Date.now() - started) / 1000) + 's)')
     if (code) failed.push(name)
   }

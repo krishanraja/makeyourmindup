@@ -86,7 +86,7 @@ try {
   }
 
   // The email box on the first screen: seen on arrival, a refusal, then one accepted request under its own name. On a
-  // desktop, moving from the field to the button must not turn the moving opening into the still one.
+  // desktop, moving from the field to the button must move nothing.
   for (const [width, height] of [[320, 568], [390, 844], [1280, 640], [1440, 900]]) {
     const page = await browser.newPage({ viewport: { width, height }, serviceWorkers: 'block' })
     const sent = []
@@ -112,9 +112,11 @@ try {
     const email = box.getByRole('textbox', { name: 'Your email' })
     await email.fill('test@example.invalid')
     assert.ok(await inside(), width + 'px: the email box must be whole on arrival')
+    const before = await box.boundingBox()
     await page.keyboard.press('Tab')
     assert.equal(await page.evaluate(() => document.activeElement?.textContent), 'Subscribe')
-    if (width > 760) assert.equal(await page.locator('.op-live').count(), 1, 'Tab inside the box rearranged the screen')
+    // The scroll-driven opening once turned into its still form on Tab; in the News Bill look nothing there moves at all.
+    assert.deepEqual(await box.boundingBox(), before, 'Tab inside the box rearranged the screen')
     await page.keyboard.press('Enter')
     await box.locator('[aria-invalid=true]').waitFor()
     await page.waitForFunction(() => document.activeElement?.matches('.bf-first input'))
