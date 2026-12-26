@@ -38,8 +38,9 @@ content-engine's `plan-week`, the one ideation path.
 ## Who it is for and why it matters for Mindmake
 
 The reader is the people who make the calls or make the work in the creative,
-arts, music, entertainment, media and sports industries (Krish, 26 Nov 2026;
-content-engine `config/beat.json`).
+arts, music, entertainment, media and sports industries (Krish, 26 Nov 2026).
+content-engine now writes for "business leaders broadly" (Krish, 4 Dec 2026, in
+its `config/beat.json`). The two differ, and only Krish settles which one holds.
 
 The channel's first job is top of funnel for mind/make, and the funnel is
 indirect. Purpose ranked funnel first while success ranked direct conversion
