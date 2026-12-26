@@ -395,10 +395,11 @@ export function CardsEdition({
       </main>
 
       <div className="k-fade" aria-hidden="true" />
-      <a className="k-fab" href="#subscribe-cards" aria-haspopup="dialog" onClick={e => { e.preventDefault(); subscription.show() }}>
+      {/* Joined on the first screen: stop asking, and stop covering the story. */}
+      {!(subscription.status === 'done' && subscription.used === 'site-first') && <a className="k-fab" href="#subscribe-cards" aria-haspopup="dialog" onClick={e => { e.preventDefault(); subscription.show() }}>
         <Pac />
         {SITE.brainFood.short}
-      </a>
+      </a>}
 
       <div data-scrim className={'k-scrim' + (open ? ' on' : '')} onClick={close} aria-hidden="true" />
 

@@ -124,6 +124,9 @@ try {
     await page.waitForFunction(() => document.activeElement?.matches('.bf-first .bf-done'))
     assert.deepEqual(sent.map(body => body.surface), ['site-first', 'site-first'])
     assert.equal(await page.evaluate(() => scrollY), 0, 'Signing up moved the page')
+    assert.equal(await box.locator('.bf-first-l').count(), 0, 'The offer is still shown to someone who took it')
+    assert.equal(await page.locator('.k-fab:visible').count(), 0, 'The Brain Food button still asks someone who joined')
+    if (process.env.QA_DIR) await page.screenshot({ path: join(process.env.QA_DIR, 'joined-' + width + '.png') })
     console.log(JSON.stringify({ width, height, firstScreen: 'refusal then success', surface: sent[1].surface }))
     await page.close()
   }
