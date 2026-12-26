@@ -2,7 +2,7 @@
 kill_list_scope: canon
 repo: krishanraja/makeyourmindup
 product: makeyourmindup
-as_of: 2026-12-25
+as_of: 2026-12-26
 head: 45f76de
 lifecycle: building
 production_url: https://makeyourmindup.ai
@@ -48,7 +48,7 @@ optimises this channel for click-through. Its second job is public proof that
 the operator opens the machine rather than talking about it. Its third is its
 own revenue through paid subscriptions.
 
-## Where it is right now (as of 2026-12-25)
+## Where it is right now (as of 2026-12-26)
 
 <!-- north-star-state {"week_of": "2026-11-30", "week_target": null, "current": 497, "current_as_of": "2026-12-02", "current_source": "the Substack dashboard (its default date range), read in Krish's own signed-in browser by his Cowork session on 2 Dec 2026: 497 subscribers, 6 paid and about 491 free", "urgency": 4, "urgency_reason": "first reading taken on 2 Dec 2026 (497, the same as on 16 Nov); the weekly ladder is not drawn from it yet, so there is no target to judge it against"} --> **North Star number: U4, far behind.** Publication subscribers: 497 on 2 Dec 2026 (6 paid), read from the Substack dashboard, flat since 16 Nov through three silent weeks; this is week one, and the front-loaded weekly ladder to 50,000 by 27 December 2027 is drawn from it next. A bold swing every day; work that does not move the number waits.
 
@@ -111,6 +111,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- The site can now tell which of its own forms an untagged sign-up came from: the Brain Food sheet, the end of the Edition or the plain page at /subscribe. A tagged arrival is counted exactly as before. The email box for the first screen exists only as a picture, because it changes the opening Krish approved. (2026-12-26)
 - The two lines in the North Star file that say which of Krish's goals this project helps, and what the project is for, are now plain sentences that make sense to someone who has never seen it. The North Star, its number, target and date are unchanged. (2026-12-25)
 - The North Star file now names the goal of Krish's that this repository serves, and says in one line what the repository is there to do. Its North Star, number, target and date are unchanged. (2026-12-25)
 - docs/QUALITY_MANUAL.md now gives each part of the site and its rules a bar, a good and a bad example, a check, a judge and a last result. The layout audit and the sign-up walk, which only ran by hand, now run in a browser on every pull request on a frozen Edition. (2026-12-24)
@@ -126,7 +127,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-25): Review this week’s piece in Control Centre’s Content tab for publication by Friday 25 December. The proposed first Brain Food on Saturday 26 December needs a live piece, all four Growth readiness checks and separate approval of the edition. The public publication status will show whether it went out.
+- Next (2026-12-26): Krish says yes, no or what to change on the picture of the first screen with the email box; a yes starts the build.
 - Then recount subscribers (the 20 December Next, still open): Krish, or a session in their signed-in browser, reads the total on the Substack dashboard. Proof: a new dated reading on the North Star line above.
 
 Waiting on Krish, none of which a tool should answer. Each says what closes it:
@@ -156,7 +157,7 @@ Waiting on Krish, none of which a tool should answer. Each says what closes it:
 - **The story shape collision.** One name is left, `The Artifact`: a retired
   publication format and a live story shape in content-engine's `_formats.ts`.
   Listed in `project-documentation/02_REPO_BRIEF.md`; closes with a ruling there.
-- North Star check (2026-12-25): holds.
+- North Star check (2026-12-26): holds.
 
 ## Read next
 
