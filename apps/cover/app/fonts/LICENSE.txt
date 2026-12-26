@@ -1,27 +1,15 @@
-Anton
+Anton (Anton-Regular.ttf, and Anton-Regular.woff2, the same face cut down to Latin for the web)
 Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
 This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
 https://scripts.sil.org/OFL
 
-DM Mono Medium
-Copyright 2020 The DM Mono Project Authors (https://www.github.com/googlefonts/dm-mono)
+Epunda Slab (EpundaSlab-Latin.woff2, EpundaSlab-LatinExt.woff2, and EpundaSlab-Regular.ttf and EpundaSlab-Bold.ttf, the same
+face at two fixed weights for the share pictures, made by scripts/epunda-cuts.py)
+Copyright 2023 The Epunda Slab Project Authors (https://github.com/typofactur/epundaslab.git)
 This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
 http://scripts.sil.org/OFL
 
-DM Mono
-Copyright 2020 The DM Mono Project Authors (https://www.github.com/googlefonts/dm-mono)
-This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
-http://scripts.sil.org/OFL
-
-Fraunces
-Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
-This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
-https://scripts.sil.org/OFL
-
-Schibsted Grotesk
-Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)
-This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
-https://scripts.sil.org/OFL
+Changed here (scripts/quote-marks.py): each file also draws a typed ' or " as the real quotation mark, and Anton's comma has a shorter tail.
 
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 -----------------------------------------------------------

@@ -1,12 +1,19 @@
 import type { Desk, Snapshot, WeekCard } from '@/lib/hub'
+import { Bill } from '../Bill'
+import { BILL } from '@/lib/bill'
 import './week.css'
 
 /**
  * What this week means for you (Krish, 3 Dec 2026, on taking share prices off the site: "Nobody cares about share
- * prices, they care about what that means for them"; the design he answered "Go" that day). One card per industry, as
- * content-engine's daily edition writes them (weekCards.ts): what changed this week, then, beginning "If you", what
- * follows for the people it touches, and the source it rests on. A reader choosing one industry sees its card; on the
- * whole edition every industry that has one. An industry with no card that week shows nothing.
+ * prices, they care about what that means for them"). One entry per industry, as content-engine's daily edition writes
+ * them (weekCards.ts): what changed this week, then, beginning "If you", what follows for the people it touches, and
+ * the source it rests on. A reader choosing one industry sees its entry; on the whole edition every industry that has
+ * one. An industry with none that week shows nothing.
+ *
+ * In the News Bill look (Ruling, Krish, 2026-12-25: this venture takes the look he approved from pictures) the entries
+ * are ruled rows on the cream sheet, where they were rounded cards (3 Dec 2026): the industry and its source on the
+ * left, what changed in the middle, what follows on the right. The small "This week" tag each card carried is gone,
+ * as pictured: the heading says it, and the source line gives the day.
  */
 const day = (iso: string) =>
   new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'))
@@ -16,18 +23,23 @@ export function WeekCards({ snapshot, desk = 'all', variant, current = true }: {
   if (!cards.length) return null
   const label = (c: WeekCard) => snapshot.subsectors.find((r) => r.key === c.subsector)?.label || ''
   const id = 'wk-' + variant
+  const heading = current ? 'What this week means for you' : 'What the week meant for you'
   return (
-    <section className={'wk wk-' + variant} aria-labelledby={id}>
-      <h2 id={id} tabIndex={-1} className="wk-h">{current ? 'What this week means for you' : 'What the week meant for you'}</h2>
+    <section className={'wk wk-' + variant + (variant === 'page' ? '' : ' paper-page')} aria-labelledby={id}>
+      <h2 id={id} tabIndex={-1} className="wk-h">
+        {variant === 'page' ? heading : <Bill text={heading} set={variant === 'desk' ? BILL.section : BILL.sectionPhone} />}
+      </h2>
       <div className="wk-grid">
         {cards.map((c) => {
           // "If you release music made entirely with AI," reads as the lead; the consequence follows it.
           const cut = c.you.indexOf(',')
           return (
             <article className="wk-card" key={c.subsector}>
-              <p className="wk-ind">
-                <span>{label(c)}</span>
-                <span>{current ? 'This week' : day(c.date)}</span>
+              <p className="wk-ind">{label(c)}</p>
+              <p className="wk-src">
+                <a href={c.url} rel="noopener">
+                  Source: {c.source}, <span className="wk-day">{day(c.date)}</span>
+                </a>
               </p>
               <p className="wk-chg">{c.change}</p>
               <p className="wk-you">
@@ -39,11 +51,6 @@ export function WeekCards({ snapshot, desk = 'all', variant, current = true }: {
                 ) : (
                   c.you
                 )}
-              </p>
-              <p className="wk-src">
-                <a href={c.url} rel="noopener">
-                  Source: {c.source}, {day(c.date)}
-                </a>
               </p>
             </article>
           )

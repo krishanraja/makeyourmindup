@@ -1,65 +1,22 @@
-/* The desktop opening (Opener.tsx). By default (no scripts, reduced motion, short screens) it is the introduction over
-   the front page grid. With .op-live the stage sticks under the bar and the script moves each card from its stacked
-   place beside the introduction to its front page place as the reader scrolls. */
-.calm .op.c-open { margin: 0; padding: 0; }
-.calm .op-stage { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 18px;
-  grid-template-areas: 'intro intro' 'lead head' 'lead c2' 'lead c3'; padding: 64px 0 8px; }
-.calm .op-cards { display: contents; }
-.calm .op-intro { grid-area: intro; max-width: 640px; padding-bottom: 40px; }
-/* Fraunces at its display size, the brand kit's site headline face (Ruling of 2 Dec 2026: option B of the six mocked). */
-.calm .op .op-intro h1 { margin: 0; font: 700 clamp(54px, 5.6vw, 80px)/1 var(--font-fraunces), Georgia, serif; font-variation-settings: 'opsz' 144;
-  letter-spacing: -0.035em; color: var(--th-fg); text-wrap: balance; }
-.calm .op .op-intro h1 span { color: var(--th-accent-text); }
-.calm .op .op-intro > p { margin: 24px 0 0; font: 380 clamp(19px, 1.8vw, 24px)/1.4 var(--font-fraunces), serif; color: var(--c-soft); max-width: 34ch; }
-.calm .op-row { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
-.calm .op-go, .calm .op-ghost { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 22px; border-radius: 999px;
-  font: 600 16px/1 var(--font-sans), sans-serif; text-decoration: none; white-space: nowrap;
-  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.calm .op-go { padding-left: 18px; background: var(--mint); color: #0c1512; }
-.calm .op-go .pac { --pac: 18px; color: #0c1512; }
-.calm .op-ghost { color: var(--th-fg); box-shadow: inset 0 0 0 1px var(--th-line-2); }
-/* Beside the email box the two buttons step back to links, so one action leads. */
-.calm .op-links { margin-top: 18px; gap: 6px 22px; }
-.calm .op-links :is(.op-go, .op-ghost) { min-height: 44px; padding: 0; background: none; box-shadow: none; color: var(--th-fg);
-  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-.calm .op-go:active, .calm .op-ghost:active { transform: scale(0.94); transition-duration: 0.1s; }
-.calm .op-head { grid-area: head; display: flex; flex-direction: column; gap: 8px; padding: 4px 2px 8px; }
-.calm .op-k { font: 500 11px/1.2 var(--font-mono), monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--th-accent-text); }
-.calm .op-head h2 { margin: 2px 0 0; font: 700 38px/1.04 var(--font-fraunces), Georgia, serif; font-variation-settings: 'opsz' 144; letter-spacing: -0.03em; color: var(--th-fg); }
-.calm .op-head p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--c-soft); }
-.calm .op-head .c-for { margin-top: 6px; }
-.calm .op-short .op-head p { display: none; }
+/* The desktop opening sheet (Opener.tsx): the question to the full measure, then what the page is and where to start
+   on the left and today's stories as ruled rows on the right. Nothing in it moves and nothing has a fixed height. */
+.calm .op.c-open { margin: 0; padding-top: 12px; padding-bottom: 56px; }
+.calm .op h1 { margin: 0; }
+.calm .op-under { display: grid; grid-template-columns: minmax(0, 480fr) minmax(0, 800fr); gap: 80px; margin-top: 44px; align-items: start; }
+.calm .op-intro > p { margin: 0; font-size: 34px; line-height: 1.22; letter-spacing: -0.018em; text-wrap: balance; }
+.calm .op-row { margin-top: 26px; display: flex; align-items: center; flex-wrap: wrap; gap: 14px 28px; font-size: 20px; }
+.calm .op-row a:not(.nb-btn) { display: inline-flex; align-items: center; min-height: 44px; }
+.calm .op-intro:has(.bf-first) + .op-row { margin-top: 14px; }
 
-.calm .op-card { --f: 22px; --qf: 14px; --qo: 0; --side: 0%; --sa: 0; --ql: 4; --pad: 22px; position: relative; display: block; overflow: hidden; border-radius: 14px;
-  min-height: 300px; color: #f4efe4; text-decoration: none; background: #1c2a24; }
-.calm .op-c1 { grid-area: lead; --tl: 40px; --tb: 36px; --f: clamp(34px, 3.6vw, 52px); --qf: 21px; --qo: 1; --pad: 40px; min-height: 640px; }
-.calm .op-c2 { grid-area: c2; }
-.calm .op-c3 { grid-area: c3; }
-.calm .op-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
-.calm .op-card:hover img { transform: scale(1.03); }
-.calm .op-card::after { content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgba(7, 13, 11, var(--sa)) var(--side), rgba(7, 13, 11, calc(var(--sa) * 0.2)) calc(var(--side) + 40%)),
-    linear-gradient(180deg, rgba(7, 13, 11, 0.04) 0%, rgba(7, 13, 11, 0.4) 30%, rgba(7, 13, 11, 0.84) 58%, rgba(7, 13, 11, 0.95)); }
-.calm .op-t { position: absolute; z-index: 2; left: var(--tl, 22px); right: var(--pad); bottom: var(--tb, 20px); display: flex; flex-direction: column; align-items: flex-start; }
-.calm .op-n { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(7, 13, 11, 0.72);
-  font: 500 10.5px/1 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; }
-.calm .op-h3 { margin-top: 10px; text-shadow: 0 1px 16px rgba(7, 13, 11, 0.7), 0 0 2px rgba(7, 13, 11, 0.5); font: 450 var(--f)/1.1 var(--font-fraunces), Georgia, serif; letter-spacing: -0.015em; max-width: var(--hw, 17ch);
-  display: -webkit-box; -webkit-line-clamp: var(--hl, 5); -webkit-box-orient: vertical; overflow: hidden; }
-.calm .op-q { display: block; margin-top: 12px; padding-left: 14px; border-left: 2px solid var(--mint); font: 380 var(--qf)/1.35 var(--font-fraunces), serif;
-  color: rgba(244, 239, 228, 0.82); max-width: 36ch; opacity: var(--qo);
-  display: -webkit-box; -webkit-line-clamp: var(--ql); -webkit-box-orient: vertical; overflow: hidden; }
-.calm .op-noq .op-q { display: none; }
-/* Give the static layout the same questions as the moving cover. */
-.calm .op:not(.op-live) .op-card { --qo: 1; }
-.calm .op-card:hover .op-h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-
-/* The live version: one sticky stage, every part placed by the script */
-.calm .op.op-live { height: 215vh; }
-.calm .op-live .op-stage { display: block; position: sticky; top: var(--op-top, 69px); height: calc(100vh - var(--op-top, 69px)); padding: 0; }
-.calm .op-live .op-intro { position: absolute; left: 0; top: 50%; width: 50%; padding: 0; transform: translateY(-50%); will-change: opacity, transform; }
-.calm .op-live .op-head { position: absolute; padding: 0; will-change: opacity; }
-.calm .op-live .op-card { position: absolute; min-height: 0; will-change: left, top, width, height; }
-.calm .op-live .op-card:hover img { transform: none; }
+.calm .op-rows a { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 12px 0 15px;
+  color: inherit; text-decoration: none; }
+.calm .op-k { font-size: 17px; line-height: 1.4; }
+.calm .op-t { font-size: 26px; line-height: 1.16; font-weight: 640; letter-spacing: -0.018em; text-wrap: pretty; }
+.calm .op-rows a:hover .op-t { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+/* What the three rows are, said once under them, in line with the headlines. */
+.calm .op-head { margin: 16px 0 0 190px; font-size: 18px; line-height: 1.4; }
+.calm .op-head h2 { margin: 0; font: inherit; font-weight: 640; }
+.calm .op-head p { margin: 0; text-wrap: pretty; }
 
 /* A short laptop screen: with the email box, its error and the longer line, the introduction still clears the bar. */
 @media (min-width: 1024px) and (max-height: 720px) {
@@ -71,9 +28,35 @@
   .calm .op.op-live .op-intro:has(.bf-first) h1 { font-size: clamp(54px, 5.6vw, 64px); }
 }
 @media (max-width: 1023px) {
-  .calm .op-stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'head' 'lead' 'c2' 'c3'; padding-top: 40px; }
-  .calm .op-c1 { min-height: 520px; }
+  .calm .op-under { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 32px; }
+  .calm .op-intro > p { font-size: 28px; }
+  .calm .op-rows a { grid-template-columns: 140px minmax(0, 1fr); }
+  .calm .op-head { margin-left: 160px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .calm .op-card img, .calm .op-go, .calm .op-ghost { transition: none; }
+/* On a tablet held upright the next sheet starts where the opening ends, rather than after an empty yard of butter. */
+@media (orientation: portrait) and (min-width: 761px) { .calm .op.c-open { min-height: 0; } }
+/* A short laptop window: the email box and all three stories stay above the fold. */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .calm .c-head .c-bar { min-height: 64px; }
+  .calm .op.c-open { min-height: calc(100svh - 64px); padding-top: 10px; padding-bottom: 28px; }
+  .calm .op-under { margin-top: 26px; }
+  .calm .op-intro > p { font-size: 25px; }
+  .calm .op-rows a { padding: 9px 0 11px; }
+  .calm .op-t { font-size: 22px; }
+  .calm .op-head { margin-top: 12px; font-size: 17px; }
+}
+@media (min-width: 1024px) and (max-height: 690px) {
+  .calm .op-under { margin-top: 16px; }
+  .calm .op-intro > p { font-size: 20px; line-height: 1.26; }
+  .calm .op-intro .bf-first { margin-top: 14px; }
+  .calm .op-intro .bf-first .bf-first-l { font-size: 17px; }
+  .calm .op-intro .bf-first .bf-form { margin-top: 8px; }
+  .calm .op-intro .bf-first .bf-form input, .calm .op-intro .bf-first .bf-form button[type='submit'] { min-height: 50px; }
+}
+/* A wide screen: the words under the question grow with it, so the sheet stays full. */
+@media (min-width: 1700px) and (min-height: 940px) {
+  .calm .op-under { margin-top: 52px; }
+  .calm .op-intro > p { font-size: 40px; }
+  .calm .op-t { font-size: 32px; }
+  .calm .op-rows a { padding: 16px 0 20px; }
 }

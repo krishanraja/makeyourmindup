@@ -65,6 +65,11 @@ try {
     check(flat(markdownText(text)) === flat(visibleText(main)), page + ': copy carries exactly the visible words, in order')
     const headings = [...html.matchAll(/<h([1-3])\b[^>]*>([\s\S]*?)<\/h\1>/g)].map(m => visibleText(readable('<main>' + m[2] + '</main>'))).filter(Boolean)
     for (const h of new Set(headings)) if (flat(visibleText(main)).includes(flat(h))) check(flat(text).includes(flat(h)), page + ': copy carries the heading "' + h + '"')
+    // A headline set line by line in spans must read in the copy exactly as it is written, spaces and all: comparing
+    // with the spaces taken out let "make yourmind up" through on /why.
+    const bills = [...html.matchAll(/<h([1-3])\b[^>]*>((?:(?!<\/h\1>)[\s\S])*class="bill[\s\S]*?)<\/h\1>/g)].map(m => visibleText(readable('<main>' + m[2] + '</main>')))
+    const said = markdownText(text)
+    for (const h of new Set(bills)) if (visibleText(main).includes(h)) check(said.includes(h), page + ': the copy spaces the headline as the page does: "' + h + '"')
     words += visibleText(main).split(' ').length
     if (!page.startsWith('/edition/') && !['/terms', '/privacy'].includes(page)) check(llms.includes(absolute(page) + ' (Markdown: ' + md + ')') || llms.includes(absolute(page) + ') (Markdown: ' + md + ')'), page + ': llms.txt lists the copy beside the page')
   }

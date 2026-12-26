@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { keys, type Desk, type Lens, type Piece, type Snapshot } from '@/lib/hub'
-import { EditionMotion } from './EditionMotion'
 import { EditionLinks } from './EditionLinks'
 import { StoryList } from './StoryList'
 import { watchReadingPosition } from './reading-position'
@@ -10,8 +9,7 @@ import { editionPath, fullDate, storyPath } from '@/lib/desks'
 import { DeskNote, IssueLinks } from './Issue'
 import { editionView, type OwnPiece } from '@/lib/edition'
 import { FullFeed } from './Reading'
-import { Pac } from '../Pac'
-import { Credit, Picture, Source } from './Story'
+import { Credit, dateOf, Percent, Picture } from './Story'
 import { MembersLine, SubscribeForm, SubscribeSheet, SubscriptionProvider, useSubscription } from './Subscribe'
 import { editionEnds } from '@/lib/publication-data'
 import { useUntil } from '../useUntil'
@@ -24,6 +22,8 @@ import { Wordmark } from '../Wordmark'
 import { WeekCards } from './WeekCards'
 import { BigMoves } from './BigMoves'
 import { Voices } from './Voices'
+import { Bill } from '../Bill'
+import { BILL } from '@/lib/bill'
 import type { Story } from '@/lib/edition'
 import './edition.css'
 import './discovery.css'
@@ -42,61 +42,85 @@ function dayLabel(date: string, short = false) {
 
 const LENS_LABEL: Record<Lens, string> = { idea: 'An idea', angle: 'Another angle', question: 'A question' }
 
-/** One of today's three: the same shape every time, so the page is predictable to read. */
+/** The colour of each story's sheet, in turn: coral, lilac, mint, and round again. */
+const PAPERS = ['coral', 'lilac', 'mint'] as const
+
+/**
+ * One of today's stories: a full sheet of colour in the News Bill look (Ruling, Krish, 2026-12-25: this venture takes
+ * the look he approved from pictures). The headline is set to the measure; a narrow column beside the words holds the
+ * industry, the source and the date; the question stands without a box; what readers say follows under a rule. The
+ * photograph bleeds off one edge: on the right for the first story, under a full-width headline for the second, on the
+ * left for the third. Every part that was on the old card is here, in the same words.
+ */
 function Three({ story: s, n, snapshot, dated, whyIn }: { story: Story; n: number; snapshot: Snapshot; dated: boolean; whyIn: string }) {
   const art = s.art?.url ? s.art : s.portrait
   const room = s.own?.label ?? snapshot.subsectors.find((r) => r.key === s.item.subsector)?.label
   const href = s.own ? s.own.link : dated ? storyPath(snapshot.edition_date, s.item.id) : s.item.url
+  const shape = ((n - 1) % 3) + 1
+  const stocks = s.own ? [] : s.item.tickers.filter((k) => snapshot.ticker.stocks[k])
   return (
-    <article tabIndex={-1} className={'c-story' + (s.item.voices ? ' has-vx' : '')} id={s.item.id}>
-      {/* The left column is what the story looks like and what people say about it; the right is what happened and what
-          to think. Each column has one job, so a card with comments stays as tidy as one without. */}
-      <div className="c-side">
-        <figure className={'c-fig' + (s.own?.cover ? ' is-cover' : '')}>
-          <Picture src={art?.url || roomImage(s.item.subsector)} fallback={roomImage(s.item.subsector)} priority={n === 1} />
-          {!s.own && (art?.credit && art.kind !== 'generated'
-            ? <Credit photo={art} />
-            : <figcaption className="c-cap">{art?.kind === 'generated' ? 'Illustration' : room}</figcaption>)}
-        </figure>
-        {s.item.voices && <Voices voices={s.item.voices} className="c-vx" />}
-      </div>
+    <article tabIndex={-1} className={'c-story paper paper-' + PAPERS[shape - 1] + ' s' + shape + (s.item.voices ? ' has-vx' : '')} id={s.item.id}>
+      <figure className={'c-fig' + (s.own?.cover ? ' is-cover' : '')}>
+        <Picture src={art?.url || roomImage(s.item.subsector)} fallback={roomImage(s.item.subsector)} priority={n === 1} large />
+        {!s.own && (art?.credit && art.kind !== 'generated'
+          ? <Credit photo={art} />
+          : <figcaption className="c-cap">{art?.kind === 'generated' ? 'Illustration' : room}</figcaption>)}
+      </figure>
       <div className="c-body">
-        <div className="c-kicker">
-          <span className="c-n">{n}</span>
-          <span>
-            {s.own ? 'In depth · ' + dayLabel(s.own.date, true) : room}
-            {s.sub && ' · ' + s.sub}
-          </span>
-        </div>
         <h2>
-          <a href={href}>{s.item.headline}</a>
+          <a href={href}>
+            <Bill text={s.item.headline} set={shape === 2 ? BILL.storyWide : BILL.story} />
+          </a>
         </h2>
-        <p className="c-dek">{s.item.dek}</p>
-        {s.why && (
-          <p className="c-why">
-            <b>Why it matters {whyIn}.</b> {s.why}
-          </p>
-        )}
-        {s.item.question && (
-          <div className="c-sit">
-            <span className="c-sit-k">A question to think about</span>
-            <p className="c-q">{s.item.question}</p>
-            {s.item.lenses && (
-              <ul className="c-lens" aria-label="Why we picked it">
-                {s.item.lenses.map((l) => (
-                  <li key={l}>{LENS_LABEL[l]}</li>
+        <div className="c-mg">
+          <div className="c-meta">
+            <p className="c-kicker">
+              {room}
+              {s.sub && <> <span>{s.sub}</span></>}
+            </p>
+            {s.own ? (
+              <p className="prov">
+                <a href={s.own.link}>Read the piece on Substack</a> <time dateTime={s.own.date}>{dayLabel(s.own.date, true)}</time>
+              </p>
+            ) : (
+              <p className="prov">
+                <a href={s.item.url} target="_blank" rel="noopener">
+                  {s.item.source}
+                </a>{' '}
+                <time dateTime={s.item.date}>{dateOf(s.item.date)}</time>
+                {stocks.map((k) => (
+                  <span className="tk" key={k}>
+                    {' '}{k} <Percent value={snapshot.ticker.stocks[k].day_pct} />
+                  </span>
                 ))}
-              </ul>
+              </p>
             )}
           </div>
+          <div className="c-tx">
+            <p className="c-dek">{s.item.dek}</p>
+            {s.why && (
+              <p className="c-why">
+                <b>Why it matters {whyIn}.</b> {s.why}
+              </p>
+            )}
+          </div>
+        </div>
+        {s.item.question && (
+          <div className="c-sit c-mg">
+            <p className="c-sit-k">A question to think about</p>
+            <div>
+              <p className="c-q">{s.item.question}</p>
+              {s.item.lenses && (
+                <ul className="c-lens" aria-label="Why we picked it">
+                  {s.item.lenses.map((l) => (
+                    <li key={l}>{LENS_LABEL[l]}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
         )}
-        {s.own ? (
-          <p className="prov">
-            <a href={s.own.link}>Read the piece on Substack</a> · {dayLabel(s.own.date, true)}
-          </p>
-        ) : (
-          <Source n={s.item} snapshot={snapshot} />
-        )}
+        {s.item.voices && <Voices voices={s.item.voices} className="c-vx" />}
       </div>
     </article>
   )
@@ -198,41 +222,55 @@ function EditionBody({
   return (
     <>
     <noscript>
-      <style>{'.c-done .bf-form,.k-root .k-intro-l,.k-root .k-chips,.k-root .k-glance,.k-root .k-round,.calm .c-glance,.calm .op .c-for,.calm .c-more button.c-feed{display:none}'}</style>
+      <style>{'.c-done .bf-form,.k-root .k-intro-l,.k-root .k-chips,.k-root .k-glance,.k-root .k-round,.calm .c-glance,.calm .c-head .c-for,.calm .c-more button.c-feed{display:none}'}</style>
     </noscript>
     <SubscribeSheet />
     <Glance current={current} snapshot={snapshot} piece={pieces[0]} days={days} isFixture={isFixture} desk={desk} />
     {!feed && <CardsEdition view={view} current={current} dated={dated} next={next} snapshot={snapshot} isFixture={isFixture} pieces={pieces} desk={desk} select={select} />}
     <div className="edition-page calm evening calm-desktop">
       {feed ? (
-        <>
-          <EditionMotion key={desk} light />
-          <FullFeed snapshot={snapshot} initial="all" close={closeFeed} dated={!isFixture} />
-        </>
+        <FullFeed snapshot={snapshot} initial="all" close={closeFeed} dated={!isFixture} />
       ) : (
         <>
           <a className="skip" href="#today">
             Skip to the stories
           </a>
-          <header className="c-head">
+          {/* One butter sheet from the top of the window: the header, then the opening poster. The header scrolls away
+              with the page, as pictured; Brain Food is at the top and again on the closing sheet. */}
+          <header className="c-head paper paper-butter">
             <div className="c-bar">
               <a className="c-home" href="/" aria-label="Make Your Mind Up, home">
-                <Wordmark width={204} height={23} />
+                <Wordmark width={305} height={34} on="colour" />
               </a>
               <span className="c-when">
-                <span className="lg">{stamp} · {current ? 'Morning edition' : dated ? 'Archive' : 'Latest available'}</span>
+                <span className="lg"><span>{stamp}</span> <span>{current ? 'Morning edition' : dated ? 'Archive' : 'Latest available'}</span></span>
                 <span className="sm">{dayLabel(snapshot.edition_date, true)}</span>
               </span>
-              <GlanceButton className="c-glance" />
-              <a className="c-sub" href="#subscribe" aria-haspopup="dialog" onClick={e => { e.preventDefault(); show() }}>
-                <Pac />
-                {SITE.brainFood.short}
-              </a>
+              <nav className="c-nav" aria-label="This edition">
+                {/* The reader's industry, as a word to press: the real picker lies over the word, so it opens the
+                    device's own list and works from the keyboard. */}
+                <label className="c-for">
+                  <span className="sr">Prioritise</span>
+                  <span className="c-for-now nb-link" aria-hidden="true">{desk === 'all' ? 'All industries' : snapshot.subsectors.find((r) => r.key === desk)?.label}</span>
+                  <select value={desk} onChange={(e) => select(e.target.value as Desk)} aria-label="Prioritise an industry">
+                    <option value="all">All industries</option>
+                    {snapshot.subsectors.map((r) => (
+                      <option key={r.key} value={r.key}>
+                        {r.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <GlanceButton className="c-glance" />
+                <a className="c-sub nb-link" href="#subscribe" aria-haspopup="dialog" onClick={e => { e.preventDefault(); show() }}>
+                  {SITE.brainFood.short}
+                </a>
+              </nav>
             </div>
           </header>
           <main className="c-wrap" id="today">
             {!current && <IssueLinks date={snapshot.edition_date} dated={dated} next={next} />}
-            <Opener three={three} current={current} snapshot={snapshot} desk={desk} select={select} dateLabel={stamp} signup={!dated} />
+            <Opener three={three} current={current} snapshot={snapshot} signup={!dated} />
             <DeskNote room={cut.room} />
             {three.map((s, i) => (
               <Three key={s.item.id} story={s} n={i + 1} snapshot={snapshot} dated={!isFixture && !archive}
@@ -240,55 +278,64 @@ function EditionBody({
             ))}
             <WeekCards current={current} snapshot={snapshot} desk={desk} variant="desk" />
             {desk === 'all' && <BigMoves snapshot={snapshot} variant="desk" />}
-            <section className="c-done" id="subscribe" aria-labelledby="doneH">
-              <div>
-                <h2 id="doneH">{SITE.brainFood.name}</h2>
-                <p>
-                  Get {sending ? SITE.brainFood.end : SITE.brainFood.endWaiting}
-                </p>
-                <MembersLine />
-              </div>
-              <SubscribeForm inline="site-end" />
-            </section>
-            {archive && remaining.length > 0 && (
-              <section aria-labelledby="more-stories" className="c-rest">
-                <h2 id="more-stories">More from this edition</h2>
-                <StoryList anchors dated={!isFixture} stories={remaining.map((item) => ({ date: snapshot.edition_date, item }))} />
+            {/* The closing sheet: Brain Food by name to the full measure, the one-step form, then everything else the
+                edition leads to as ruled rows, and the publication's lines. */}
+            <div className="c-end paper paper-butter">
+              <section className="c-done" id="subscribe" aria-labelledby="doneH">
+                <h2 id="doneH"><Bill text={SITE.brainFood.name} set={BILL.closing} /></h2>
+                <div className="c-done-in">
+                  <div>
+                    <p>
+                      Get {sending ? SITE.brainFood.end : SITE.brainFood.endWaiting}
+                    </p>
+                    <MembersLine />
+                  </div>
+                  <SubscribeForm inline="site-end" />
+                </div>
               </section>
-            )}
-            <nav className="c-more" aria-label="More from this edition">
-              {!archive && remaining.length > 0 && (ready ? (
-                <button type="button" className="c-feed" onClick={openFeed}>
-                  All stories <span>{snapshot.items.length} in this edition</span>
-                </button>
-              ) : <a href={editionPath(snapshot.edition_date)}>All stories in this edition</a>)}
-              {!current && dated && <a href="/">Latest edition <span>Back to the cover</span></a>}
-              <a href="/editions">
-                The archive <span>Every edition</span>
-              </a>
-            </nav>
-            {pieces.length > 1 && (
-              <section className="c-pieces" aria-labelledby="piecesH">
-                <h2 id="piecesH">More pieces</h2>
-                <ul>
-                  {pieces.filter((p) => p.link !== own?.piece.link).slice(0, 3).map((p) => (
-                    <li key={p.link}>
-                      <a href={p.link}>{p.title}</a>
-                      <span>
-                        {dayLabel(p.date, true)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-            <footer className="c-foot">
-              <EditionLinks date={isFixture ? undefined : snapshot.edition_date} />
-              <p>Summaries are written by machine and checked against the linked sources. Some images are illustrations.</p>
-              <nav aria-label="Publication">
-                <a href="/members">Members</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a>
+              {archive && remaining.length > 0 && (
+                <section aria-labelledby="more-stories" className="c-rest">
+                  <h2 id="more-stories">More from this edition</h2>
+                  <StoryList anchors dated={!isFixture} stories={remaining.map((item) => ({ date: snapshot.edition_date, item }))} />
+                </section>
+              )}
+              <nav className="c-more" aria-label="More from this edition">
+                {!archive && remaining.length > 0 && (ready ? (
+                  <button type="button" className="c-feed" onClick={openFeed}>
+                    All stories <span>{snapshot.items.length} in this edition</span>
+                  </button>
+                ) : <a href={editionPath(snapshot.edition_date)}>All stories in this edition</a>)}
+                {!current && dated && <a href="/">Latest edition <span>Back to the cover</span></a>}
+                <a href="/editions">
+                  The archive <span>Every edition</span>
+                </a>
               </nav>
-            </footer>
+              {pieces.length > 1 && (
+                <section className="c-pieces" aria-labelledby="piecesH">
+                  <h2 id="piecesH">More pieces</h2>
+                  <ul>
+                    {pieces.filter((p) => p.link !== own?.piece.link).slice(0, 3).map((p) => (
+                      <li key={p.link}>
+                        <a href={p.link}>{p.title}</a>
+                        <span>
+                          {dayLabel(p.date, true)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              <footer className="c-foot">
+                <EditionLinks date={isFixture ? undefined : snapshot.edition_date} />
+                <p>Summaries are written by machine and checked against the linked sources. Some images are illustrations.</p>
+                <nav aria-label="Publication">
+                  <a href="/members">Members</a> <a href="/terms">Terms</a> <a href="/privacy">Privacy</a>
+                </nav>
+                {/* The picture Krish approved closes the home page on the mark at full width. It is the second mark on
+                    this one page only, so it is drawn as decoration and every other page keeps to one. */}
+                {!dated && <img className="c-mark" src="/hub/wordmark-on-colour.svg" alt="" aria-hidden="true" width={799} height={89} loading="lazy" />}
+              </footer>
+            </div>
           </main>
         </>
       )}

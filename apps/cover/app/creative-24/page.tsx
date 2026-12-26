@@ -17,7 +17,7 @@ export default async function Page() {
     variableMeasured: ['Index level', 'Daily percentage change', 'Monthly percentage change'],
     ...(snapshot && { dateModified: snapshot.generated_at, keywords: Object.keys(snapshot.ticker.stocks) }),
   }
-  return <SectionPage title="Creative business shares" crumb={{ name: 'Creative business shares', path }} nodes={[dataset]}>
+  return <SectionPage paper="mint" title="Creative business shares" crumb={{ name: 'Creative business shares', path }} nodes={[dataset]}>
     <Tally />
     <p className="section-dek">How the share prices of 24 big creative companies moved, from Disney and Netflix to Spotify and Nintendo.</p>
     <section className="method"><h2>How the average works</h2>

@@ -1,42 +1,38 @@
 import Link from 'next/link'
 import { SITE } from '@/lib/content'
 import { fill } from '@/lib/legal'
+import { BillTitle } from './Bill'
+import { BILL } from '@/lib/bill'
 import { Footer } from './Footer'
 
 type Section = { heading: string; body: string[] }
 
-/** The terms and privacy pages share one plain layout: the cover's type, none of its motion. */
+/** The terms and privacy pages share one layout in the News Bill look (Ruling, Krish, 2026-12-25): the title on a lilac
+ *  band in the headline face, then the page's own paper with each part as a ruled row, its name on the left and its
+ *  words on the right (on a phone, one above the other). The mark is in the footer, the one on the page. */
 export function LegalPage({ title, lead, sections }: { title: string; lead: string[]; sections: Section[] }) {
   const t = SITE.legal
   return (
     <>
-      <main className="bg-cream text-ink">
-        <div className="page py-[clamp(2.5rem,8svh,6rem)]">
-          <Link href="/" className="mono-label inline-flex min-h-[44px] items-center hover:underline">
-            ← {SITE.a11y.masthead}
+      <main className="util">
+        <div className="util-band paper paper-lilac">
+          <Link href="/" className="nb-link inline-flex min-h-[44px] items-center">
+            {SITE.a11y.masthead}
           </Link>
-          <h1 className="display mt-6 text-[clamp(3rem,10vw,7rem)]">{title}</h1>
-          <p className="mono-label mt-4 text-ink/70">{t.updated}</p>
-          <div className="mt-10 max-w-2xl space-y-10 text-lg leading-relaxed">
-            <section>
-              <h2 className="heavy text-2xl uppercase">{t.who}</h2>
-              {lead.map(p => (
-                <p key={p} className="mt-3 [text-wrap:pretty]">
-                  {fill(p)}
-                </p>
-              ))}
+          <h1><BillTitle text={title} set={BILL.titlePhone} desk={BILL.title} /></h1>
+          <p className="mono-label">{t.updated}</p>
+        </div>
+        <div className="util-in util-rows paper-page">
+          <section>
+            <h2 className="util-h">{t.who}</h2>
+            <div>{lead.map(p => <p key={p}>{fill(p)}</p>)}</div>
+          </section>
+          {sections.map(s => (
+            <section key={s.heading}>
+              <h2 className="util-h">{s.heading}</h2>
+              <div>{s.body.map(p => <p key={p}>{fill(p)}</p>)}</div>
             </section>
-            {sections.map(s => (
-              <section key={s.heading}>
-                <h2 className="heavy text-2xl uppercase">{s.heading}</h2>
-                {s.body.map(p => (
-                  <p key={p} className="mt-3 [text-wrap:pretty]">
-                    {fill(p)}
-                  </p>
-                ))}
-              </section>
-            ))}
-          </div>
+          ))}
         </div>
       </main>
       <Footer onCover={false} />

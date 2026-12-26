@@ -1,4 +1,4 @@
-const cardAssets = ['./app/fonts/Fraunces*', './app/fonts/DMMono-Regular.ttf', './public/hub/**/*.jpg', './public/hub/wordmark.svg']
+const cardAssets = ['./app/fonts/Anton-Regular.ttf', './app/fonts/EpundaSlab-*.ttf', './public/hub/**/*.jpg', './public/hub/wordmark*.svg']
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {

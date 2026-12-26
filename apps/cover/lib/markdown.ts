@@ -101,13 +101,21 @@ const squash = (s: string) => s.replace(/\s+/g, ' ').trim()
 // their order do not change.
 const glue = (a: string, b: string) => /[\p{L}\p{N}?!.:)’”%*]$/u.test(a) && /^[\p{L}\p{N}$£€(‘“[*]/u.test(b) ? a + ' ' + b : a + b
 
+// A headline is set line by line in spans of its own (components/Bill.tsx) that already carry every space between words,
+// and one may start inside a word ("Why make", "yourmind", "up exists"). Its lines join exactly as they are written.
+const setAsWritten = (n: Node | string) => typeof n !== 'string' && /(?:^|\s)bill(?:-|\s|$)/.test(n.attrs.class || '')
+
 function inline(n: Node | string, base: string): string {
   if (typeof n === 'string') return n
   if (hidden(n)) return ''
   if (n.tag === 'br') return '\n'
   let text = ''
   let after = false
-  for (const c of n.children) { text = typeof c === 'string' ? (after ? glue(text, c) : text + c) : glue(text, inline(c, base)); after = typeof c !== 'string' }
+  for (const c of n.children) {
+    const words = inline(c, base)
+    text = setAsWritten(c) || (typeof c === 'string' && !after) ? text + words : glue(text, words)
+    after = typeof c !== 'string' && !setAsWritten(c)
+  }
   if (n.tag === 'a' && n.attrs.href && squash(text)) {
     let href = n.attrs.href
     try { href = new URL(href, base).href } catch { /* keep it as written */ }
@@ -147,8 +155,11 @@ function blocks(n: Node, base: string, list?: 'ul' | 'ol'): string[] {
         out.push(...inner.filter(b => !b.startsWith('| ')), inner.filter(b => b.startsWith('| ')).join('\n'))
       } else if (c.tag === 'blockquote') out.push(...inner.map(b => b.replace(/^/gm, '> ')))
       else out.push(...inner)
-    } else run = typeof c === 'string' ? (after ? glue(run, c) : run + c) : glue(run, inline(c, base))
-    after = typeof c !== 'string'
+    } else {
+      const words = inline(c, base)
+      run = setAsWritten(c) || (typeof c === 'string' && !after) ? run + words : glue(run, words)
+    }
+    after = typeof c !== 'string' && !setAsWritten(c)
   }
   flush()
   return out

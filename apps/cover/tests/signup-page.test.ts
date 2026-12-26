@@ -1,5 +1,6 @@
 import { test, beforeEach, afterEach } from 'node:test'
 import assert from 'node:assert/strict'
+import { TITLE_FACES } from '../lib/anton-caps'
 import { GET, POST } from '../app/subscribe/route'
 import { POST as jsonPost } from '../app/api/subscribe/route'
 import { archiveUrl } from '../lib/sending'
@@ -199,5 +200,14 @@ test('only the initial form can send an anonymous visit, without a URL or email'
   } finally {
     if (previous === undefined) delete process.env.TALLY_SECRET
     else process.env.TALLY_SECRET = previous
+  }
+})
+
+test('each title of the plain page is drawn in the letters the page carries itself', async () => {
+  for (const [query, face] of [['', TITLE_FACES.brainFood], ['?check-inbox', TITLE_FACES.inbox]] as const) {
+    const html = await get(query).text()
+    assert.ok(html.includes(face.src), 'the letters are in the page')
+    const title = html.match(/<h1>([^<]+)<\/h1>/)![1].toUpperCase()
+    for (const letter of title) assert.ok(face.letters.includes(letter), `"${letter}" in "${title}": add it in scripts/anton-caps.py`)
   }
 })

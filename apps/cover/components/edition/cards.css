@@ -1,237 +1,239 @@
-/* The phone edition (CardsEdition.tsx). Shown up to 760px wide; the calm desktop layout takes over above that. */
+/* The phone edition in the News Bill look (CardsEdition.tsx; Ruling, Krish, 2026-12-25: this venture takes the look he
+   approved from pictures). Shown up to 760px wide; the desktop sheets take over above that. A butter header stays at
+   the top of the screen; under it the page is a run of full-width sheets: the butter opening, a sheet of coral, lilac
+   or mint for each of today's stories, cream for the week, big tech moves and the other stories, and butter to close.
+   Rules are 3px of the type's own colour, corners are square, and nothing is smaller than 15px. */
 .k-root { display: none; }
 @media (max-width: 760px) {
   .calm-desktop { display: none !important; }
-  html:has(.k-root) { overscroll-behavior-y: none; background: var(--th-deep); }
+  html:has(.k-root) { overscroll-behavior-y: none; background: var(--butter); }
   .k-root {
-    --band: var(--th-deep); --sheet: var(--th-sheet); --raised: var(--th-raised); --line: var(--th-line);
-    --fg: var(--th-fg); --soft: var(--th-soft); --faint: var(--th-faint); --mint: #7ef0c0; --ink: #0c1512; --accent-text: var(--th-accent-text);
-    display: block; min-height: 100vh; background: var(--band); color: var(--fg);
-    font: 400 16px/1.45 var(--font-sans), system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+    --bar: calc(62px + env(safe-area-inset-top));
+    display: block; min-height: 100vh; background: var(--butter); color: var(--ink);
+    font: 470 17px/1.42 var(--font-text); font-variant-numeric: lining-nums; word-spacing: -0.05em; -webkit-font-smoothing: antialiased;
   }
 }
-.k-root::before { content: ""; position: fixed; inset: 0; z-index: 18; pointer-events: none; opacity: var(--th-grain-op); mix-blend-mode: var(--th-grain-mix);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 .k-root * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-.k-root button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-.k-root a { color: inherit; text-decoration: none; }
+.k-root button { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer; }
+.k-root b, .k-root strong { font-weight: 640; }
 
-.k-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; height: calc(60px + env(safe-area-inset-top)); display: flex; align-items: center;
-  justify-content: space-between; padding: env(safe-area-inset-top) 16px 0; background: var(--th-bar);
-  -webkit-backdrop-filter: saturate(140%) blur(18px); backdrop-filter: saturate(140%) blur(18px);
-  border-bottom: 1px solid transparent; transition: border-color 0.25s, background 0.25s; }
-.k-root.collapsed .k-bar { border-bottom-color: var(--line); }
-.k-round { width: 46px; height: 46px; border-radius: 50%; background: transparent !important; box-shadow: inset 0 0 0 1px var(--th-line-2);
-  display: grid; place-items: center; flex: none; color: var(--fg); }
-.k-round svg { width: 18px; height: 18px; }
+/* The header: the mark on the left, Brain Food and the menu on the right, on butter. A rule closes it once the page has moved. */
+.k-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; height: var(--bar); display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-top: env(safe-area-inset-top); border-bottom: 3px solid transparent; }
+.k-root.collapsed .k-bar { border-bottom-color: var(--ink); }
+.k-lock { flex: 0 1 243px; min-width: 0; min-height: 44px; display: inline-flex; align-items: center; line-height: 0; }
+.k-lock img { display: block; width: 100%; height: auto; }
+.k-acts { flex: none; display: flex; align-items: center; gap: 10px; }
+.k-fab, .k-root .k-round { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; font-size: 15px; line-height: 1.3; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.k-root .k-round { justify-content: flex-end; }
 
-.k-band { position: relative; height: calc(74px + env(safe-area-inset-top)); }
-.k-mark { --open: 0; position: absolute; left: 0; right: 0; top: calc(66px + env(safe-area-inset-top)); height: 110px; display: flex; flex-direction: column;
+/* Pull the page down at its top and this shows behind it. */
+.k-band { position: relative; height: var(--bar); }
+.k-mark { --open: 0; position: absolute; left: 0; right: 0; top: var(--bar); height: 110px; display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 10px; pointer-events: none; opacity: var(--open); }
-.k-spin { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--th-line-2); border-top-color: var(--accent-text);
+.k-spin { width: 26px; height: 26px; border-radius: 50%; border: 3px solid rgba(12, 21, 18, 0.25); border-top-color: var(--ink);
   transform: rotate(calc(var(--open) * 300deg)); }
 .k-mark[data-loading="1"] .k-spin { animation: k-spin 0.8s linear infinite; }
 @keyframes k-spin { to { transform: rotate(360deg); } }
-.k-mark span { font: 500 10.5px/1 var(--font-mono), monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); }
+.k-mark span { font: 600 15px/1 var(--font-text); }
 .k-release, .k-loading, .k-mark[data-ready="1"] .k-pull, .k-mark[data-loading="1"] .k-release { display: none; }
 .k-mark[data-ready="1"] .k-release, .k-mark[data-loading="1"] .k-loading { display: inline; }
 .k-mark[data-loading="1"] .k-pull { display: none; }
-.k-sheet { position: relative; z-index: 2; min-height: 100vh; background: var(--sheet); border-radius: 28px 28px 0 0; padding: 22px 0 140px; will-change: transform; }
+.k-sheet { position: relative; z-index: 2; min-height: 100vh; background: var(--butter); will-change: transform; }
 .k-sheet.spring { transition: transform 0.5s cubic-bezier(0.2, 1.4, 0.4, 1); }
-.k-label { margin: 0; padding: 18px 22px 10px; font: 500 11px/1 var(--font-mono), monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); }
-/* The feed's section headings are Fraunces at its display size, like the desktop front page (Ruling of 2 Dec 2026);
-   the menu's labels stay small capitals. */
-.k-sec { padding: 26px 22px 12px; font: 700 26px/1.08 var(--font-fraunces), Georgia, serif; font-variation-settings: 'opsz' 144;
-  letter-spacing: -0.025em; text-transform: none; color: inherit; text-wrap: balance; }
-.k-chips { display: flex; gap: 8px; padding: 4px 22px 14px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 0 22px; overscroll-behavior-x: contain; }
-.k-chips::-webkit-scrollbar { display: none; }
-.k-chip { flex: none; display: inline-flex !important; align-items: center; gap: 9px; height: 48px; scroll-snap-align: start; padding: 0 16px !important; border-radius: 999px;
-  background: var(--raised) !important; color: var(--fg); font-size: 15px !important; }
-.k-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-text); }
-.k-chip.off { background: transparent !important; box-shadow: inset 0 0 0 1px var(--line); color: var(--soft); }
-.k-chip.off i { background: transparent; box-shadow: inset 0 0 0 1.5px var(--faint); }
 
-.k-tcard { display: block; width: calc(100% - 28px); margin: 4px 14px 12px; text-align: left; border-radius: 20px; overflow: hidden; background: var(--raised) !important; }
-.k-pic { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--th-ph); }
-.k-pic img, .k-card-pic img, .k-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.k-n { position: absolute; left: 12px; top: 12px; height: 28px; padding: 0 11px; border-radius: 999px; display: inline-flex; align-items: center;
-  background: rgba(7, 13, 11, 0.72); color: #f4efe4; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  font: 400 10.5px/1 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; }
-.k-tx { display: flex; gap: 14px; align-items: flex-end; padding: 14px 16px 16px; }
-.k-t { flex: 1; min-width: 0; display: block; }
-.k-h { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font: 400 17px/1.3 var(--font-sans), sans-serif; }
-.k-p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 3px; font-size: 14px; color: var(--faint); overflow-wrap: anywhere; }
-.k-tcard .k-h { font: 450 20px/1.22 var(--font-fraunces), serif; letter-spacing: -0.005em; }
-.k-tcard .k-p { color: var(--soft); }
-.k-dots { flex: none; display: flex; gap: 4px; padding-bottom: 6px; }
-.k-dots b { width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1.4px var(--faint); }
-.k-dots b.on { background: var(--accent-text); box-shadow: none; }
-.k-row { display: flex !important; align-items: center; gap: 14px; width: 100%; padding: 12px 22px !important; text-align: left; min-height: 76px; }
-.k-thumb { flex: none; display: grid; place-items: center; border-radius: 14px; overflow: hidden; background: var(--th-ph); }
-.k-type { padding: 6px; text-align: center; font: 500 10px/1.15 var(--font-mono), monospace; letter-spacing: 0.06em; text-transform: uppercase;
-  color: var(--soft); background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); overflow-wrap: anywhere; }
-.k-icon svg { width: 26px; height: 26px; color: var(--accent-text); }
+/* The opening sheet: the question to the full measure, what the page is, where to start, and today's stories. */
+.k-intro { padding-top: 6px; padding-bottom: 26px; }
+.k-intro h1 { font-weight: 400; }
+.k-lede { margin: 26px 0 0; font-size: 23px; line-height: 1.22; letter-spacing: -0.018em; text-wrap: pretty; }
+.k-when { margin: 12px 0 0; font-size: 15px; line-height: 1.4; }
+.k-when span { margin-right: 6px; font-weight: 640; }
+.k-go { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 28px; margin: 18px 0 26px; }
+.k-intro:has(.bf-first) .k-go { margin: 8px 0 18px; }
+.k-go .nb-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; }
+.k-rows a { display: grid; gap: 3px; padding: 9px 0 12px; text-decoration: none; }
+.k-rows .k-k { font-size: 15px; line-height: 1.4; }
+.k-rows .k-h { font-size: 20px; line-height: 1.16; font-weight: 640; letter-spacing: -0.018em; text-wrap: pretty; }
+.k-pick { margin: 12px 0 0; font-size: 16px; line-height: 1.4; }
+.k-pick h2 { font: inherit; font-weight: 640; }
+.k-pick p { margin: 0; }
+/* The reader's industry: every one as a word to press, the chosen one on a block of ink. */
+.k-intro-l { margin-top: 26px; font: 640 16px/1.4 var(--font-text); }
+.k-chips { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.k-chip { display: inline-flex; align-items: center; min-height: 44px; font-size: 17px; white-space: nowrap; }
+.k-chip span { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.k-chip[aria-pressed="true"] span { margin-inline: -8px; padding: 3px 8px 4px; background: var(--ink); color: var(--butter); font-weight: 800; text-decoration: none; }
+.k-tools { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 6px; padding-top: 6px; border-top: var(--nb-rule); }
+.k-root .k-glance { font-weight: 600; }
+/* A short phone, or any phone on its side: the email box comes straight after the question, so it is whole on arrival,
+   and the line about the page follows it as the hint of what is below. */
+@media (max-height: 700px) and (max-width: 480px), (max-height: 480px) {
+  .k-intro { display: flex; flex-direction: column; padding-top: 2px; }
+  .k-intro > * { order: 3; }
+  .k-intro > h1 { order: 0; }
+  .k-intro > .bf-first { order: 1; margin-top: 10px; }
+  .k-intro .bf-first .bf-first-l { font-size: 16px; line-height: 1.2; }
+  .k-intro .bf-first .bf-form { margin-top: 6px; }
+  .k-intro .bf-first :is(.bf-consent, .bf-error) { margin-top: 5px; }
+  .k-intro .bf-first :is(.bf-note, .bf-error) { line-height: 1.3; }
+  .k-intro > .k-lede { order: 2; margin-top: 18px; }
+}
+@media (min-height: 641px) and (max-height: 700px) and (max-width: 480px) { .k-intro > .bf-first { margin-top: 18px; } }
+/* A story of today's: one sheet of colour, the photograph across the top, then the headline to the measure and every
+   word of the story. Its place in the page is its address, so it stops under the header. */
+.k-root .k-tcard { display: flex; flex-direction: column; padding-inline: 0; scroll-margin-top: var(--bar); }
+.k-tcard:focus-visible { outline-offset: -6px; }
+.k-pic { position: relative; flex: none; margin: 0; height: 300px; overflow: hidden; background: var(--ink); }
+.k-tcard.s1 .k-pic { height: 330px; }
+.k-pic img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; }
+/* A piece's cover has its words in it: shown whole at its own shape, never cropped like a photograph. */
+.k-pic.is-cover, .k-tcard.s1 .k-pic.is-cover { height: auto; aspect-ratio: 40 / 21; background: none; }
+.k-pic.is-cover img, .k-card-pic.is-cover img { object-fit: contain; }
+.k-cap, .k-pic .credit { position: absolute; left: 0; bottom: 0; z-index: 1; max-width: 100%; margin: 0; padding: 8px 14px 0 var(--pad);
+  background: var(--nb-paper); color: var(--ink); font: 470 15px/1.42 var(--font-text); overflow-wrap: anywhere; }
+.k-pic .credit a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+/* When the studio fallback is showing, the original credit is no longer true. */
+.k-pic:has(img[data-fallback]) :is(.credit, .k-cap) { display: none; }
+.k-tx { display: flex; flex-direction: column; min-width: 0; padding: 60px var(--pad) 34px; }
+.k-tcard h2 { font-weight: 400; }
+.k-tcard h2 a { display: block; text-decoration: none; }
+.k-meta { display: flex; flex-wrap: wrap; gap: 0 8px; margin: 40px 0 0; font-size: 15px; line-height: 1.6; }
+.k-meta a, .k-src a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.k-words { margin-top: 10px; font-size: 18px; line-height: 1.42; }
+.k-words p { margin: 0; }
+.k-words p + p { margin-top: 14px; }
+.k-root .k-why b { font-weight: inherit; }
+/* The question stands in the open, in the heaviest text on the sheet after the headline. */
+.k-sit { margin-top: 30px; }
+.k-sit > span { display: block; font-size: 15px; line-height: 1.4; }
+.k-sit p { margin: 10px 0 0; font: 620 27px/1.12 var(--font-text); letter-spacing: -0.024em; text-wrap: pretty; }
+.k-sit ul { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 9px; font-size: 15px; line-height: 2; }
+/* Something to read, not to press: no underline. */
+.k-sit li + li::before { content: '/'; margin-right: 9px; }
+.k-root .k-vx { margin: 26px 0 0; padding-top: 16px; border-top: var(--nb-rule); }
+/* The second story opens on its headline; its picture closes the sheet, inside the margins. */
+.k-tcard.s2 .k-pic { order: 2; margin: 0 var(--pad) 34px; }
+.k-tcard.s2 .k-cap, .k-tcard.s2 .k-pic .credit { padding-left: 14px; }
+.k-tcard.s2 .k-tx { padding-bottom: 30px; }
+
+/* Every other story, and the publication's own pieces: ruled rows on the cream sheet, each with its picture. */
+.k-more { padding-top: 38px; padding-bottom: 40px; }
+.k-sec { padding-bottom: 18px; font: 400 52px/1 var(--font-head); letter-spacing: 0; text-transform: uppercase; }
+.k-list + .k-sec { margin-top: 38px; }
+.k-list { border-bottom: var(--nb-rule); }
+.k-row { display: flex; align-items: flex-start; gap: 14px; min-height: 76px; padding: 9px 0 12px; border-top: var(--nb-rule); text-decoration: none; }
+.k-t { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.k-root .k-h, .k-root .k-p { display: block; overflow-wrap: anywhere; }
+.k-row .k-p { font-size: 15px; line-height: 1.4; }
+.k-row .k-h { font-size: 20px; line-height: 1.16; font-weight: 640; letter-spacing: -0.018em; text-wrap: pretty; }
+.k-thumb { flex: none; display: block; overflow: hidden; background: var(--ink); }
+.k-row .k-thumb { margin-top: 3px; }
+.k-thumb img, .k-card-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .k-mosaic { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 1px; }
-.k-foot { display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 26px 22px 6px; font-size: 14px; color: var(--soft); }
-.k-foot a { min-height: 32px; display: inline-flex; align-items: center; }
-.k-note { margin: 0; padding: 6px 22px 0; font-size: 13px; color: var(--faint); }
 
-.k-fade { position: fixed; left: 0; right: 0; bottom: 0; height: 90px; z-index: 5; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--sheet) 80%); }
-.k-fab { position: fixed; right: 18px; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 30; height: 56px; padding: 0 22px 0 18px !important; border-radius: 999px;
-  background: var(--mint) !important; color: var(--ink) !important; display: inline-flex !important; align-items: center; gap: 10px;
-  font: 600 15px/1 var(--font-sans), sans-serif !important; box-shadow: 0 10px 30px var(--th-shadow); white-space: nowrap; }
-.k-fab .pac { --pac: 20px; color: var(--ink); }
-.k-bar-gap { width: 40px; height: 40px; flex: none; }
-.k-top-k { display: inline-flex; align-items: center; gap: 10px; }
-.k-top-k .pac { --pac: 14px; color: var(--accent-text); }
+/* The closing sheet: Brain Food by name to the measure, the one-step form, the publication's lines. */
+.k-done { padding-top: 36px; padding-bottom: calc(30px + env(safe-area-inset-bottom)); scroll-margin-top: var(--bar); }
+.k-done h2 { font-weight: 400; }
+.k-done-p { margin: 24px 0 0; font-size: 23px; line-height: 1.22; letter-spacing: -0.018em; text-wrap: pretty; }
+.k-done p.bf-members { margin: 12px 0 0; font-size: 16px; font-weight: 600; }
+.k-done-form { margin-top: 22px; }
+.k-done-form.away { visibility: hidden; }
+.k-done .bf-form { margin-top: 0; }
+.k-foot { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 26px; padding-top: 8px; border-top: var(--nb-rule); font-size: 16px; }
+.k-foot a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.k-note { margin: 6px 0 0; font-size: 15px; line-height: 1.42; }
 
+/* What slides over the page. A story's card and the menu come up from the foot on the page's own paper, cream that
+   turns to ink in dark; Brain Food comes down from the top on butter. */
 .k-scrim { position: fixed; inset: 0; z-index: 40; background: rgba(3, 6, 5, 0.6); opacity: 0; pointer-events: none; transition: opacity 0.3s; }
 .k-scrim.on { opacity: 1; pointer-events: auto; }
-.k-card { position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; max-height: calc(100dvh - 28px); display: flex; flex-direction: column;
-  border-radius: 24px 24px 0 0; background: var(--sheet); transform: translateY(105%); visibility: hidden;
+.k-card { --nb-paper: var(--th-bg); --ring: var(--th-fg); position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; max-height: calc(100dvh - 28px); display: flex; flex-direction: column;
+  background: var(--th-bg); color: var(--th-fg); border-top: 3px solid currentColor; transform: translateY(105%); visibility: hidden;
   transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.42s; }
 .k-card.on { transform: none; visibility: visible; transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
 .k-root .k-grab { flex: none; width: 100%; min-height: 44px; padding: 16px 0; display: grid; place-items: center; cursor: grab; }
-.k-grab i { width: 40px; height: 4px; border-radius: 4px; background: var(--faint); }
-.k-root .k-grab:focus-visible { outline-offset: -6px; border-radius: 24px; }
-.k-card-body { overflow-y: auto; padding: 4px 22px 22px; overscroll-behavior: contain; }
+.k-grab i { width: 44px; height: 5px; background: currentColor; }
+.k-root .k-grab:focus-visible { outline-offset: -6px; }
+.k-card-body { overflow-y: auto; padding: 0 var(--pad) 22px; overscroll-behavior: contain; }
 .k-menu .k-card-body { padding: 0 0 calc(18px + env(safe-area-inset-bottom)); }
-.k-card-pic { display: block; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--th-ph); }
-/* a piece's cover has its words in it: shown whole at its own shape, never cropped like a photograph */
-.k-card-pic.is-cover, .k-pic.is-cover { aspect-ratio: 40 / 21; }
-.k-card-pic.is-cover img, .k-pic.is-cover img { object-fit: contain; }
-/* A cover carries its own words, so the story's number sits above the headline, never on the art. */
-.k-n.k-n-in { position: static; display: block; height: auto; padding: 0; margin: 0 0 8px; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--faint); }
-.k-vx { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
-.k-kick { margin-top: 16px; display: flex; justify-content: space-between; gap: 12px; font: 400 11px/1.3 var(--font-mono), monospace; letter-spacing: 0.16em;
-  text-transform: uppercase; color: var(--faint); }
-.k-card-h { margin: 12px 0 0; font: 450 28px/1.12 var(--font-fraunces), serif; letter-spacing: -0.015em; }
-.k-dek { margin: 14px 0 0; font-size: 17px; line-height: 1.55; }
-.k-why { margin: 12px 0 0; color: var(--soft); font-size: 15px; }
-.k-why b { color: var(--fg); font-weight: 500; }
-.k-sit { margin-top: 20px; padding: 20px; border-radius: 16px; background: var(--raised); }
-.k-sit > span { font: 400 11px/1 var(--font-mono), monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); }
-.k-sit p { margin: 10px 0 0; font: 400 21px/1.35 var(--font-fraunces), serif; }
-.k-sit ul { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
-.k-sit li { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line);
-  font: 400 10.5px/1 var(--font-mono), monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soft); }
-.k-sit li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-text); }
-.k-src { margin: 16px 0 0; font: 400 12px/1.4 var(--font-mono), monospace; letter-spacing: 0.08em; color: var(--faint); }
-.k-src a { color: var(--soft); text-decoration: underline; text-underline-offset: 3px; }
-.k-card-foot { flex: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 22px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
-.k-card-foot .ghost, .k-card-foot .go { flex: 1; min-width: max-content; min-height: 56px; padding: 6px 16px; border-radius: 999px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; line-height: 1.2; white-space: nowrap; }
-.k-card-foot .ghost { background: var(--raised) !important; }
-.k-card-foot .go { background: var(--fg) !important; color: var(--sheet) !important; }
+.k-card-pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); }
+.k-card-pic.is-cover { aspect-ratio: 40 / 21; background: none; }
+.k-kick { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; font-size: 15px; line-height: 1.4; }
+.k-card-h { margin-top: 14px; font: 400 40px/0.98 var(--font-head); letter-spacing: 0; text-transform: uppercase; overflow-wrap: anywhere; text-wrap: balance; }
+.k-card-h a { text-decoration: none; }
+.k-dek { margin: 0; }
+.k-card .k-dek { margin-top: 16px; font-size: 18px; line-height: 1.42; }
+.k-card .k-why { margin: 14px 0 0; font-size: 18px; line-height: 1.42; }
+.k-card .k-sit { margin-top: 26px; }
+.k-src { margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 15px; line-height: 1.6; }
+.k-card-foot { flex: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 12px var(--pad) calc(16px + env(safe-area-inset-bottom)); border-top: 3px solid currentColor; }
+.k-root .k-card-foot .ghost, .k-root .k-card-foot .go { flex: 1; min-width: max-content; min-height: 56px; padding: 6px 16px; display: inline-flex; align-items: center; justify-content: center;
+  font: 800 18px/1.2 var(--font-text); white-space: nowrap; }
+.k-root .k-card-foot .ghost { box-shadow: inset 0 0 0 3px currentColor; }
+.k-root .k-card-foot .go { background: var(--th-accent); color: var(--th-on-accent); }
 /* On a short screen the photo can fill the entire area above the fixed controls. */
 @media (max-height: 520px) {
-  .k-card-pic { float: right; width: min(28%, clamp(64px, 50dvh - 45px, 180px)); margin: 0 0 8px 16px; border-radius: 9px; }
+  .k-card-pic { float: right; width: min(28%, clamp(64px, 50dvh - 45px, 180px)); margin: 0 0 8px 16px; }
   .k-card-pic + .k-kick { margin-top: 6px; }
 }
 /* Keep room for the source even when enlarged controls need two rows. */
 @media (max-height: 380px) {
   .k-card:not(.k-menu) { max-height: calc(100dvh - env(safe-area-inset-top)); }
   .k-card-foot { gap: 6px; padding: 6px 16px calc(6px + env(safe-area-inset-bottom)); }
-  .k-card-foot .ghost, .k-card-foot .go { min-height: 44px; padding-block: 2px; }
+  .k-root .k-card-foot .ghost, .k-root .k-card-foot .go { min-height: 44px; padding-block: 2px; }
 }
-.k-mrow { width: 100%; display: flex !important; align-items: center; gap: 14px; min-height: 72px; padding: 6px 22px !important; font-size: 17px; text-align: left; }
-.k-nm { flex: 1; }
-.k-mrow small { color: var(--faint); font: 400 11px/1 var(--font-mono), monospace; letter-spacing: 0.1em; text-transform: uppercase; }
-.k-mrow.on small { color: var(--accent-text); }
-
-/* Brain Food on a phone: a dark panel from the top of the screen. Its field sits high, so the keyboard opens beneath it
-   and nothing on the page moves; the field never grabs focus on its own. */
-.k-top { position: fixed; z-index: 60; left: 0; right: 0; top: 0; padding: calc(14px + env(safe-area-inset-top)) 22px 26px; background: var(--sheet);
-  border-radius: 0 0 26px 26px; box-shadow: 0 24px 60px var(--th-shadow); transform: translateY(-105%); visibility: hidden;
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.42s; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; }
-.k-top.on { transform: none; visibility: visible; transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
-.k-top-bar { display: flex; align-items: center; justify-content: space-between; height: 44px; }
-.k-top-k { font: 500 11px/1 var(--font-mono), monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); }
-.k-x { width: 46px; height: 46px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--th-line-2); display: grid; place-items: center; }
-.k-x svg { width: 14px; height: 14px; }
-.k-bf-h { margin: 10px 0 0; font: 700 34px/1.06 var(--font-fraunces), serif; font-variation-settings: 'opsz' 144; letter-spacing: -0.03em; text-wrap: balance; }
-.k-bf-p { margin: 10px 0 0; color: var(--soft); font-size: 16px; }
-.k-bf-week { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; gap: 12px; }
-.k-bf-q { display: flex; align-items: center; gap: 12px; font: 400 15px/1.35 var(--font-fraunces), serif; color: var(--soft); }
-.k-bf-q > span:last-child { min-width: 0; overflow-wrap: anywhere; }
-.k-top .bf-form { margin-top: 18px; }
-.k-top .bf-form input { background: var(--th-field); border-color: var(--th-line-2); }
-.k-top .bf-form button { background: var(--mint); color: var(--ink); flex: 1 1 100%; }
-.k-top .bf-note { color: var(--faint); }
-.k-top .bf-done { color: var(--fg); }
-
-@media (prefers-reduced-motion: reduce) {
-  .k-top, .k-top.on, .k-card, .k-card.on, .k-scrim, .k-sheet.spring, .k-big { transition: none; }
-}
-
-.k-mark-half { fill: var(--accent-text); }
-.k-glance { width: 46px; height: 46px; min-height: 46px; padding: 0; justify-content: center; flex: none; }
-.k-glance .g-handle-t { display: none; }
-
-/* the bar carries the brand: icon and wordmark together in the middle (Krish, 2 Dec 2026) */
-.k-lock { position: absolute; left: 50%; top: calc(env(safe-area-inset-top) + 30px); transform: translate(-50%, -50%); display: flex; align-items: center;
-  min-height: 44px; line-height: 0; }
-.k-lock img { width: min(163px, calc(100vw - 150px)); height: auto; display: block; }
-
-/* the first card: the day and the industry filter */
-.k-intro { margin: 2px 14px 6px; padding: 18px 0 4px; border-radius: 22px; background: var(--raised); }
-.k-intro-k, .k-intro-l { margin: 0; padding: 0 20px; font: 500 11px/1 var(--font-mono), monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); }
-.k-intro-d { margin: 10px 0 0; padding: 0 20px; font: 700 32px/1.04 var(--font-fraunces), serif; font-variation-settings: 'opsz' 144; letter-spacing: -0.03em; }
-.k-intro-m { margin: 8px 0 0; padding: 0 20px; color: var(--soft); font-size: 15px; }
-.k-intro-l { margin-top: 20px; color: var(--faint); }
-.k-intro .k-chips { padding: 12px 20px 16px; scroll-padding: 0 20px; }
-.k-intro .k-chip { background: var(--sheet) !important; }
-.k-intro .k-chip.off { background: transparent !important; }
-
-/* Elastic press: everything you can tap squashes a little under the thumb and springs back past its size. */
-.k-tcard, .k-row, .k-chip, .k-fab, .k-round, .k-mrow, .k-card-foot .ghost, .k-card-foot .go, .k-x, .k-lock, .g-tile, .g-go, .g-handle, .g-x, .g-days a {
-  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); -webkit-tap-highlight-color: transparent; }
-.k-tcard:active, .k-row:active, .k-mrow:active, .g-tile:active { transform: scale(0.97); transition: transform 0.12s ease-out; }
-.k-chip:active, .k-fab:active, .k-round:active, .k-card-foot .ghost:active, .k-card-foot .go:active, .k-x:active, .k-lock:active, .g-go:active,
-.g-handle:active, .g-x:active, .g-days a:active { transform: scale(0.92); transition: transform 0.1s ease-out; }
-.k-lock:active { transform: translate(-50%, -50%) scale(0.94); }
-.k-card, .k-top, .g-panel { touch-action: pan-y; }
-@media (prefers-reduced-motion: reduce) {
-  .k-tcard, .k-row, .k-chip, .k-fab, .k-round, .k-mrow, .k-card-foot .ghost, .k-card-foot .go, .k-x, .k-lock, .g-tile, .g-go, .g-handle, .g-x, .g-days a { transition: none; }
-}
-
-.k-plain { margin: 32px 22px; scroll-margin-top: 84px; }
-.k-plain h2 { font: 500 28px/1.2 var(--font-fraunces), serif; }
-.k-plain p { margin-block: 12px; }
-.k-plain a { color: var(--accent-text); text-decoration: underline; }
-
-.k-root nav.issue-links { margin: 6px 20px 0; gap: 0 16px; }
-.k-root nav.issue-links span { display: none; }
-.k-root .desk-note { margin: 14px 14px 0; }
-.k-root .desk-note a { text-decoration: underline; }
-.k-root .k-h, .k-root .k-p { display: block; overflow: visible; overflow-wrap: anywhere; }
-.k-root .k-card-body, .k-root .k-top, .k-root .k-intro, .k-root .k-label { overflow-wrap: anywhere; }
-.k-root .k-n { max-width: calc(100% - 24px); height: auto; min-height: 28px; line-height: 1.4; overflow-wrap: anywhere; }
-.k-root .k-n-in { min-height: 0; }
-.k-root [data-story] { scroll-margin-block: 80px 100px; }
-
-.k-card-body .credit { margin: 8px 0 0; color: var(--soft); font: 400 12px/1.45 var(--font-mono), monospace; }
-.k-card-body .credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.k-card-body .credit { margin: 8px 0 0; font-size: 15px; line-height: 1.42; }
+.k-card-body .credit a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 .k-card-pic:has(img[data-fallback]) ~ .credit,
 .k-card-pic:has(img[data-fallback]) ~ .k-kick .k-illustration { display: none; }
+.k-root .k-card-body, .k-root .k-top, .k-root .k-intro, .k-root .k-tx, .k-root .k-label { overflow-wrap: anywhere; }
 
-/* Leave space for the first headline above the fixed sign-up link on short phones. */
-@media (max-width: 760px) and (max-height: 730px) {
-  .k-sheet { padding-top: 10px; }
-  .k-intro { padding-top: 14px; margin-bottom: 0; }
-  .k-intro-d { margin-top: 6px; font-size: clamp(25px, 7vw, 30px); }
-  .k-intro-m { margin-top: 5px; }
-  .k-intro-l { margin-top: 12px; }
-  .k-intro .k-chips { padding-block: 7px 9px; }
-  .k-sec { padding-block: 16px 8px; font-size: 24px; }
-  .k-tcard:first-of-type .k-pic:not(.is-cover) { aspect-ratio: 5 / 2; max-height: 138px; }
-  .k-tcard .k-tx { padding-top: 10px; }
-}
-@media (max-width: 390px) and (max-height: 630px) {
-  .k-tcard:first-of-type .k-pic:not(.is-cover) { aspect-ratio: 10 / 3; }
-  .k-tcard .k-tx { flex-wrap: wrap; gap: 10px; }
-  .k-tcard .k-t { flex-basis: 100%; }
-  .k-tcard .k-h { font-size: 19px; }
-  .k-tcard .k-dots { margin-left: auto; padding-bottom: 0; }
-  .k-fab { bottom: calc(14px + env(safe-area-inset-bottom)); height: 48px; }
-  .k-fade { height: 68px; }
+/* The menu: the industries with how many stories each has, then the publication's pages, as ruled rows. */
+.k-label { padding: 14px var(--pad) 10px; font: 640 16px/1.4 var(--font-text); letter-spacing: 0; text-transform: none; }
+.k-root .k-mrow { width: 100%; display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 8px var(--pad); border-top: 3px solid currentColor;
+  font: 620 20px/1.16 var(--font-text); letter-spacing: -0.018em; text-align: left; text-decoration: none; }
+.k-nm { flex: 1; min-width: 0; }
+.k-mrow small { flex: none; font: 470 15px/1.3 var(--font-text); letter-spacing: 0; }
+.k-mrow.on small { font-weight: 800; }
+.k-icon { display: grid; place-items: center; background: none; box-shadow: inset 0 0 0 3px currentColor; }
+.k-icon svg { width: 26px; height: 26px; }
+
+/* Brain Food on a phone: a butter panel from the top of the screen. Its field sits high, so the keyboard opens beneath
+   it and nothing on the page moves; the field never grabs focus on its own. */
+.k-top { --ring: var(--ink); position: fixed; z-index: 60; left: 0; right: 0; top: 0; padding-top: calc(8px + env(safe-area-inset-top)); padding-bottom: 4px; border-bottom: 3px solid var(--ink);
+  transform: translateY(-105%); visibility: hidden;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.42s; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; }
+.k-top.on { transform: none; visibility: visible; transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+.k-top-bar { display: flex; align-items: center; justify-content: space-between; min-height: 46px; }
+.k-top-k { display: inline-flex; align-items: center; gap: 10px; font: 600 15px/1.2 var(--font-text); }
+.k-top-k .pac { --pac: 16px; }
+.k-x { width: 46px; height: 46px; margin-right: -14px; display: grid; place-items: center; }
+.k-x svg { width: 18px; height: 18px; }
+.k-bf-h { margin-top: 6px; font: 400 46px/0.95 var(--font-head); letter-spacing: 0; text-transform: uppercase; }
+.k-bf-p { margin: 12px 0 0; font-size: 17px; line-height: 1.42; }
+.k-top p.bf-members { font-size: 16px; font-weight: 600; }
+.k-top .bf-form { margin-top: 18px; }
+.k-bf-week { margin-top: 20px; display: grid; }
+.k-bf-week .k-label { padding: 0 0 8px; }
+.k-bf-q { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: var(--nb-rule); font-size: 16px; line-height: 1.3; }
+.k-bf-q > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+
+/* An archived edition's date and way back, and the note when an industry has no story today. */
+.k-root nav.issue-links { margin: 12px 0 0; gap: 0 18px; font: 600 15px/1.4 var(--font-text); }
+.k-root nav.issue-links span { flex-basis: 100%; font-weight: 470; }
+.k-root nav.issue-links a, .k-root .desk-note a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.k-root .desk-note { margin: 0; padding: 0 var(--pad) 22px; border-radius: 0; background: var(--butter); color: var(--ink); font-size: 17px; }
+.k-root .desk-note a { font-weight: 600; }
+.k-root [data-story].k-row { scroll-margin-block: calc(var(--bar) + 12px) 24px; }
+
+/* Elastic press: everything you can tap squashes a little under the thumb and springs back past its size. */
+.k-row, .k-chip, .k-fab, .k-round, .k-mrow, .k-card-foot .ghost, .k-card-foot .go, .k-x, .k-lock, .k-start, .g-tile, .g-go, .g-handle, .g-x, .g-days a {
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); -webkit-tap-highlight-color: transparent; }
+.k-row:active, .k-mrow:active, .g-tile:active { transform: scale(0.97); transition: transform 0.12s ease-out; }
+.k-chip:active, .k-fab:active, .k-round:active, .k-card-foot .ghost:active, .k-card-foot .go:active, .k-x:active, .k-lock:active, .k-start:active, .g-go:active,
+.g-handle:active, .g-x:active, .g-days a:active { transform: scale(0.94); transition: transform 0.1s ease-out; }
+.k-card, .k-top, .g-panel { touch-action: pan-y; }
+@media (prefers-reduced-motion: reduce) {
+  .k-top, .k-top.on, .k-card, .k-card.on, .k-scrim, .k-sheet.spring { transition: none; }
+  .k-row, .k-chip, .k-fab, .k-round, .k-mrow, .k-card-foot .ghost, .k-card-foot .go, .k-x, .k-lock, .k-start, .g-tile, .g-go, .g-handle, .g-x, .g-days a { transition: none; }
 }

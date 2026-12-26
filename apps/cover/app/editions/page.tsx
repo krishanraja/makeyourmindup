@@ -19,7 +19,7 @@ export default async function Page() {
     if (!months.has(month)) months.set(month, [])
     months.get(month)!.push(date)
   }
-  return <SectionPage title="Edition archive" crumb={{ name: 'Edition archive', path: '/editions' }}>
+  return <SectionPage paper="lilac" title="Edition archive" crumb={{ name: 'Edition archive', path: '/editions' }}>
     <Tally />
     {!dates ? <p className="section-empty">The archive is unavailable right now. <a href="/">Read the latest edition</a>.</p>
       : !dates.length && <p className="section-empty">Each morning's edition is filed here as it publishes. None is filed yet. <a href="/">Read the latest edition</a>.</p>}
