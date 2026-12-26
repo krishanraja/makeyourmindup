@@ -34,7 +34,7 @@ export async function POST(request: Request) {
   const email = data.get('email')
   if (typeof email !== 'string' || email.length > 254) return restart()
   const page = landing(data.get('url'))
-  const result = await requestSubscription(email, page.href, 'native')
+  const result = await requestSubscription(email, page.href, 'native', 'site-form')
   if (!result.ok) return signupPage(page, result.reason === 'email' ? 'email' : 'uncertain', email)
   // Reload must not replay an accepted POST. Never carry an address in the URL.
   return new Response(null, { status: 303, headers: { ...signupHeaders, location: '/subscribe?check-inbox' } })

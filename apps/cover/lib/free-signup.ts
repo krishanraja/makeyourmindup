@@ -1,7 +1,7 @@
 import { CONFIG } from '@/lib/content'
-import { fallbackUrl, landing } from '@/lib/attribution'
+import { fallbackUrl, landing, signupSource } from '@/lib/attribution'
 import { sendingUntil } from '@/lib/sending'
-import { fromOf, recordCount, srcOf } from '@/lib/tally'
+import { recordCount } from '@/lib/tally'
 
 // This is Substack's free form, not a supported API. Only its known welcome
 // redirect is an acceptance. Do not follow it or retry a possibly successful POST.
@@ -27,7 +27,7 @@ export type SignupResult =
 
 /** One provider call for both the enhanced Edition and a plain browser form.
  * Only an explicit welcome counts. A missing response is never retried. */
-export async function requestSubscription(address: unknown, page: unknown, form: 'native' | 'edition'): Promise<SignupResult> {
+export async function requestSubscription(address: unknown, page: unknown, form: 'native' | 'edition', surface: unknown): Promise<SignupResult> {
   const email = typeof address === 'string' ? address.trim().toLowerCase() : ''
   if (email.length > 254 || !EMAIL.test(email)) return { ok: false, reason: 'email' }
   const from = landing(page)
@@ -48,7 +48,7 @@ export async function requestSubscription(address: unknown, page: unknown, form:
       const [until] = await Promise.all([
         // Only the Edition shows a date. The inbox page needs no archive read.
         form === 'edition' ? sendingUntil() : 0,
-        recordCount({ event: 'signup', from: fromOf(from.searchParams.get('from')), src: srcOf(from.searchParams.get('src')) }),
+        recordCount({ event: 'signup', ...signupSource(from, surface) }),
       ])
       return { ok: true, until }
     }

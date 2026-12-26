@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { SITE, CONFIG, subscribeUrl } from '@/lib/content'
 import { doneLine, offer } from '@/lib/brain-food'
-import { landing, fallbackUrl } from '@/lib/attribution'
+import { landing, fallbackUrl, type Surface } from '@/lib/attribution'
 import { Pac } from '../Pac'
 import { useUntil } from '../useUntil'
 import { useDialog } from '../useDialog'
@@ -63,6 +63,7 @@ function useSignup(initial: number, inlineOnly: boolean) {
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!ready || locked.current || status === 'done') return
+    const surface: Surface = open ? 'site-sheet' : 'site-end'
     const address = String(new FormData(event.currentTarget).get('email') || '').trim()
     if (!address) return
     locked.current = true
@@ -75,7 +76,7 @@ function useSignup(initial: number, inlineOnly: boolean) {
       const res = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ email: address, url: page().href }),
+        body: JSON.stringify({ email: address, url: page().href, surface }),
         signal: controller.signal, referrerPolicy: 'no-referrer', redirect: 'error',
       })
       const data = await res.json().catch(() => null)

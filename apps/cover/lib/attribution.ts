@@ -23,6 +23,20 @@ export function campaignSource(query: URLSearchParams) {
   return { from: fromOf(campaignTag(query, 'from')), src: srcOf(campaignTag(query, 'src')) }
 }
 
+/** The forms on this site, as the counter's src for a reader who arrived with no tag at all: the Brain Food sheet, the
+ *  form in the page at the end of the Edition, and the plain form at /subscribe. */
+export const SURFACES = ['site-sheet', 'site-end', 'site-form'] as const
+export type Surface = (typeof SURFACES)[number]
+
+/** What an accepted sign-up is counted under. A tagged arrival keeps its own from and src exactly, so a post or a
+ *  profile link is credited as before. Only a sign-up with neither tag, which was src=none, takes the form's name. */
+export function signupSource(page: URL, surface: unknown) {
+  const source = campaignSource(page.searchParams)
+  const tagged = page.searchParams.has('from') || page.searchParams.has('src')
+  const known = (SURFACES as readonly unknown[]).includes(surface)
+  return tagged || !known ? source : { ...source, src: surface as Surface }
+}
+
 /** Rebuild the public page the form was on, with just Growth's validated tags. */
 export function landing(raw: unknown): URL {
   const page = new URL('/', SITE)

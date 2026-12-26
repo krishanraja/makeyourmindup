@@ -76,6 +76,16 @@ To save full-page fixture screenshots of the homepage, dated edition, six desks,
 
 The Vercel project's root directory is `apps/cover`. The project's existing production and preview deployment settings apply.
 
+## Where a sign-up is counted from
+
+A sign-up is counted only when Substack accepts it, as one number by day, `from` and `src`, with no address.
+
+- A reader who arrived with a `from` or `src` tag is counted under those tags exactly, whichever form they used. This is how a post or a profile link is credited, and Growth's `specs/subscribe-route.json` depends on it.
+- A reader with neither tag is counted as `from=mym` and the form they used: `site-sheet` (the Brain Food sheet), `site-end` (the form in the page at the end of the Edition) or `site-form` (the plain form at `/subscribe`). Before this rule they were all `src=none`.
+- A visit does not know which form will be used, so an untagged visit stays `src=none`. Compare untagged sign-ups with visits by `from`, never by `src`.
+
+The names are `SURFACES` in `lib/attribution.ts`. `npm run tally` prints them under "By src".
+
 ## Is Brain Food sending (the send gate and publication.json)
 
 One rule, in `lib/sending.ts`: read Substack's archive (the newest 25 posts, the most it answers), keep the posts titled "Brain Food: ", and
