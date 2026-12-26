@@ -73,7 +73,34 @@ dead back end never takes it down.
 **Gate:** Krish's material approval, shown without commentary, plus Art
 Director 8 or above.
 
-**Open steps, from the plan Krish chose on 26 December 2026:**
+**Open step, from the plan Krish chose on 26 December 2026:**
+
+- [ ] **PS1.** An email box on the first screen, and the counted subscribe route
+  live. Done when a real person subscribes through it and the engine counts them.
+  Counting an untagged sign-up by its form is built. The box changes the approved
+  first screen, so it waits for his yes on the rendered picture.
+
+**State 2026-12-21:** the domain part is done. The cover is on
+`www.makeyourmindup.ai` and Substack is on `home.makeyourmindup.ai`, not the
+`read.` planned below. The rest was not re-checked.
+
+Point brain at CTRL and verify before removing the old domain. Park the
+diagnostic, dated and marked not live. Point `read.` at Substack. Redirect the
+old links. Write the domain constraint into the CTRL naming gate so nobody reads
+a URL as the product name.
+
+**Done when** all three domains resolve and nothing 404s. Approved per action.
+
+## Phase 4: the cover
+
+A magazine front at the apex. Wordmark, line, the formats, current issue, one route into the publication (the verdict archive went
+with scored calls: Ruling, Krish, 2026-11-17). Static, so a
+dead back end never takes it down.
+
+**Gate:** Krish's material approval, shown without commentary, plus Art
+Director 8 or above.
+
+**Open step, from the plan Krish chose on 26 December 2026:**
 
 - [ ] **PS1.** An email box on the first screen, and the counted subscribe route
   live. Done when a real person subscribes through it and the engine counts them.
