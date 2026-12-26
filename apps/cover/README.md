@@ -50,6 +50,18 @@ The archive at `/editions` reads the hub's `?archive=1` list. The six desks link
 
 The Edition has its own RSS feed at `/edition/feed.xml`. The Substack feed continues to carry the publication's longer pieces. Crawlers can follow `/sitemap.xml`, `/news-sitemap.xml`, `/llms.txt` and `/llms-full.txt`. News entries use the issue's original publication day, which remains stable when prices are refreshed.
 
+## Answer pieces
+
+An answer piece is one page at `/answers/<slug>` that answers one reader's question in its first lines, from a piece already published. Growth drafts it (`jobs/answer.md` in growth-makeyourmindup) and Krish approves the exact words. With no approved piece there is no page and nothing changes on the site.
+
+1. **Add it.** Put the approved piece in `content/answers.json`, in a pull request with the `keep` label. The fields are the `Answer` type in `lib/answers.ts`. Copy the question word for word from the win kit, with its `query_id`. The build stops on a missing approval day, an answer over 60 words, a repeated question or a source that is not a published piece. The kill list reads the words, and the layout audit reads the page.
+2. **Name the target.** Before the page is live, Growth tells answers-engine which address is meant to win the question (`targets`). Its engine has the code for this (`engine/ai_answers.py`, read on 26 December 2026).
+3. **Ship it.** Krish's merge puts the page live, with its Markdown copy, and lists it in the sitemap and `llms.txt`.
+4. **Check it.** `npm run check-answer -- <slug> --live-at <date and time>` reads the live page as a stranger would and holds it to answers-engine's `docs/VENTURE-CONTRACT.md`: it answers 200 at its own address, crawlers are allowed, and it carries the approved question and answer. The date and time is when Vercel says the deployment went live, never a guess.
+5. **Declare it.** The command prints the entry for Growth's `config/ai-answer-questions.json`. Growth declares it; this repository sends nothing.
+
+A reader who presses Brain Food on an answer page is counted as `from=mym`, `src=answers`.
+
 ## Daily IndexNow notification
 
 Configure the same `INDEXNOW_SECRET` in the cover and the edition cron's secret store. Once the morning snapshot has been published successfully, the cron should make this request from its server:

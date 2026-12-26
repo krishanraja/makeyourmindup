@@ -1,4 +1,5 @@
 import { CONFIG, SITE } from '@/lib/content'
+import { ANSWERS, answerPath } from '@/lib/answers'
 import { deskKeys, desks, editionPath, fullDate } from '@/lib/desks'
 import { absolute, markdownPath } from '@/lib/discovery'
 import { latestEdition } from '@/lib/published'
@@ -38,6 +39,7 @@ export async function GET() {
     '- Latest edition: ' + absolute('/') + md('/'),
     ...(snapshot ? ['- The Edition, ' + fullDate(snapshot.edition_date) + ': ' + absolute(editionPath(snapshot.edition_date)) + md(editionPath(snapshot.edition_date))] : []),
     '- Why makeyourmindup exists: ' + absolute('/why') + md('/why'),
+    ...ANSWERS.map(a => '- ' + a.question + ' ' + absolute(answerPath(a.slug)) + md(answerPath(a.slug))),
     '',
     '## Read and cite',
     '',
