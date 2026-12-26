@@ -84,6 +84,11 @@ test('a native submission carries valid campaign fields, then refreshes safely a
   assert.deepEqual(counts, [{ p_event: 'signup', p_from: 'ig', p_src: 'bio' }])
 })
 
+test('an untagged reader of the plain form counts under that form', async () => {
+  await send({ email, url: base })
+  assert.deepEqual(counts, [{ p_event: 'signup', p_from: 'mym', p_src: 'site-form' }])
+})
+
 test('the native form preserves a refused draft without leaking it to links or counters', async () => {
   provider = () => new Response(null, { status: 400 })
   const response = await send()

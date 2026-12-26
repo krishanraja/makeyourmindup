@@ -9,7 +9,7 @@ export async function POST(request: Request) {
     return reply({ ok: false, reason: 'request' }, 400)
   }
   const body = await request.json().catch(() => null)
-  const result = await requestSubscription(body?.email, body?.url, 'edition')
+  const result = await requestSubscription(body?.email, body?.url, 'edition', body?.surface)
   if (!result.ok) return reply(result, result.reason === 'email' ? 400 : 502)
   const response = reply({ ok: true, sending: result.until > 0 })
   if (result.until) response.headers.set('x-brain-food-until', String(result.until))

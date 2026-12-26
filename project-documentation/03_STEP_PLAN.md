@@ -73,6 +73,13 @@ dead back end never takes it down.
 **Gate:** Krish's material approval, shown without commentary, plus Art
 Director 8 or above.
 
+**Open step, from the plan Krish chose on 26 December 2026:**
+
+- [ ] **PS1.** An email box on the first screen, and the counted subscribe route
+  live. Done when a real person subscribes through it and the engine counts them.
+  Counting an untagged sign-up by its form is built. The box changes the approved
+  first screen, so it waits for his yes on the rendered picture.
+
 **State 2026-12-21:** live, with the daily Edition as its front page.
 
 **Open step, from the plan Krish chose on 26 December 2026:**
