@@ -111,6 +111,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- The front page has an email box on its first screen, on a phone and a desktop, built from the picture Krish approved on 26 December 2026. It is on a branch with the keep label, so the public site has not changed. (2026-12-26)
 - The site can now tell which of its own forms an untagged sign-up came from: the Brain Food sheet, the end of the Edition or the plain page at /subscribe. A tagged arrival is counted exactly as before. The email box for the first screen exists only as a picture, because it changes the opening Krish approved. (2026-12-26)
 - The two lines in the North Star file that say which of Krish's goals this project helps, and what the project is for, are now plain sentences that make sense to someone who has never seen it. The North Star, its number, target and date are unchanged. (2026-12-25)
 - The North Star file now names the goal of Krish's that this repository serves, and says in one line what the repository is there to do. Its North Star, number, target and date are unchanged. (2026-12-25)
@@ -120,13 +121,14 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
 ## What changed recently
 
+- 2026-12-26 A sign-up from the box is counted as `site-first`. On a desktop "Start reading" and "Why us" are links beside it. The sign-up walk in `npm run check-reader` now covers the box.
 - 2026-12-24 2026-12-24 the browser checks existed and no pull request waited for them, so faults a reader could see reached the site; the README is now an index that reaches every current document, and panel/PANEL.md no longer states a pass rule content-engine has replaced.
 - 2026-12-22 The fault was seen in content-engine (#1065), and this guard reads checks the same way.
 - 2026-12-22 The guard counted only the run named Check, so on 29 November it merged #72 while its Repository operating context check was red. That is the only such merge in the last 60 closed pull requests. A new workflow on pull requests must now be named in the guard's list, and a test fails until it is.
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-26): Krish says yes, no or what to change on the picture of the first screen with the email box; a yes starts the build.
+- Next (2026-12-26): Krish looks at the finished screens and releases the pull request. It must go live before the Instagram profile link test starts or after it ends, never during it.
 - Then recount subscribers (the 20 December Next, still open): Krish, or a session in their signed-in browser, reads the total on the Substack dashboard. Proof: a new dated reading on the North Star line above.
 
 Waiting on Krish, none of which a tool should answer. Each says what closes it:
