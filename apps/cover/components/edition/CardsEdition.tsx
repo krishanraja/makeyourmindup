@@ -288,9 +288,12 @@ export function CardsEdition({
         </a>
         {/* Both stay on screen all the way down, so the menu of industries and pages is always one press away. */}
         <div className="k-acts">
-          <a className="k-fab nb-link" href="#subscribe-cards" aria-haspopup="dialog" onClick={e => { e.preventDefault(); subscription.show() }}>
-            {SITE.brainFood.short}
-          </a>
+          {/* Joined on the first screen: stop asking. */}
+          {!(subscription.status === 'done' && subscription.used === 'site-first') && (
+            <a className="k-fab nb-link" href="#subscribe-cards" aria-haspopup="dialog" onClick={e => { e.preventDefault(); subscription.show() }}>
+              {SITE.brainFood.short}
+            </a>
+          )}
           <button className="k-round nb-link" type="button" aria-haspopup="dialog" onClick={() => setOpen({ kind: 'menu' })}>
             More
           </button>

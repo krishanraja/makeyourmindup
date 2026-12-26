@@ -18,7 +18,9 @@
 .bf-note { color: inherit; font: 470 15px/1.42 var(--font-text); text-wrap: balance; }
 /* Reserve the space before typing so the field stays under the cursor. */
 .bf-consent .bf-clear:disabled { visibility: hidden; }
-.bf-done { margin: 22px 0 0; color: inherit; font: 620 23px/1.2 var(--font-text); letter-spacing: -0.02em; }
+.bf-done { margin: 22px 0 0; color: inherit; font: 470 18px/1.4 var(--font-text); }
+.bf-done strong { display: block; font-size: 27px; font-weight: 640; line-height: 1.2; letter-spacing: -0.02em; }
+.bf-done span { display: block; text-wrap: balance; }
 p.bf-members { text-wrap: pretty; }
 p.bf-members a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 /* The email box on the first screen, in both layouts (the picture Krish approved, 26 December 2026), set as the closing
@@ -27,7 +29,8 @@ p.bf-members a { color: inherit; text-decoration: underline; text-decoration-thi
 .bf-first .bf-first-l { margin: 0; max-width: none; font: 640 17px/1.3 var(--font-text); letter-spacing: -0.01em; }
 .bf-first .bf-form { margin-top: 10px; }
 .bf-first .bf-form .bf-error { margin-top: 8px; }
-.bf-first .bf-result { margin-top: 10px; }
+/* Joined: the box gives way to two calm lines between rules, and asks for nothing more. */
+.bf-first .bf-result { margin: 0; padding: 12px 0 14px; border-block: var(--nb-rule); }
 .bf-first .bf-done { margin: 0; }
 .bf-first .bf-resume { margin-top: 6px; font: 470 17px/1.42 var(--font-text); }
 .calm .bf-first { margin-top: 26px; }
@@ -235,7 +238,8 @@ nav.issue-links a, .desk-note a { display: inline-flex; align-items: center; min
 .calm .c-done .bf-consent .bf-note, .calm .c-done .bf-note { margin: 0; color: inherit; font: 470 17px/1.42 var(--font-text); }
 .calm .c-done .bf-form .bf-error, .calm .c-done .bf-error { grid-column: 1 / -1; margin: 12px 0 0; color: var(--error); font: 640 17px/1.42 var(--font-text); }
 .calm .c-done .bf-form p a, .calm .c-done .bf-result .bf-return { text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
-.calm .c-done .bf-done { margin: 0; color: inherit; font: 620 27px/1.2 var(--font-text); letter-spacing: -0.02em; }
+.calm .c-done .bf-done { margin: 0; color: inherit; font: 470 20px/1.4 var(--font-text); }
+.calm .c-done .bf-done strong { font-size: 34px; line-height: 1.12; letter-spacing: -0.024em; }
 .calm .c-done .bf-resume { font-size: 20px; }
 .calm .c-done .bf-resume p { margin: 0; }
 .calm .c-done .bf-resume button, .calm .c-done .bf-form button.bf-clear, :root[data-theme] .calm .c-done .bf-form button.bf-clear {

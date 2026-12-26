@@ -111,22 +111,22 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
-- The front page has an email box on its first screen, on a phone and a desktop, built from the picture Krish approved on 26 December 2026. It is on a branch with the keep label, so the public site has not changed. (2026-12-26)
-- The site can now tell which of its own forms an untagged sign-up came from: the Brain Food sheet, the end of the Edition or the plain page at /subscribe. A tagged arrival is counted exactly as before. The email box for the first screen exists only as a picture, because it changes the opening Krish approved. (2026-12-26)
+- The screen a reader sees after subscribing in the first-screen email box is redrawn and held with the `keep` label. (2026-12-26)
+- The email box on the first screen is live (#139, first seen at 20:34 UTC on 26 December 2026). Step PS1 stays open until a real person subscribes through it and is counted. #138, the new look for the whole site, redraws the same screen, and a test of the Instagram profile link will compare weeks of sign-ups through it. (2026-12-26)
+- The front page has an email box on its first screen, on a phone and a desktop, built from the picture Krish approved on 26 December 2026. It went live that evening (#139). (2026-12-26)
+- The site can now tell which of its own forms an untagged sign-up came from: the Brain Food sheet, the end of the Edition or the plain page at /subscribe. A tagged arrival is counted exactly as before. (2026-12-26)
 - The two lines in the North Star file that say which of Krish's goals this project helps, and what the project is for, are now plain sentences that make sense to someone who has never seen it. The North Star, its number, target and date are unchanged. (2026-12-25)
 - The North Star file now names the goal of Krish's that this repository serves, and says in one line what the repository is there to do. Its North Star, number, target and date are unchanged. (2026-12-25)
-- docs/QUALITY_MANUAL.md now gives each part of the site and its rules a bar, a good and a bad example, a check, a judge and a last result. The layout audit and the sign-up walk, which only ran by hand, now run in a browser on every pull request on a frozen Edition. (2026-12-24)
-- The Instagram profile link and https://www.makeyourmindup.ai/subscribe serve the Brain Food form without relying on scripts. The first site response on www contains the form. A stall at l.instagram.com can happen before the site receives a request. Dated stories retain their sources and stale newsletter evidence no longer promises a Saturday delivery. A refused address remains editable. Synthetic checks establish no subscriber or delivery count. The held features in #110 stay separate. (2026-12-23)
 
 ## What changed recently
 
+- 2026-12-26 Two short lines replace the offer and the large message, and on a phone the Brain Food button goes once someone has joined there.
+- 2026-12-26 For whoever works on #138: nothing that changes the first screen may go live from the first Monday of the link test until its last week ends. The earliest start is Monday 4 January 2027, and no date is set. #138 now conflicts with main in five files under `apps/cover/components/edition/`: CardsEdition.tsx, Edition.tsx, Opener.tsx, calm.css and opener.css. It needs to carry the email box in its own look: `FirstScreenForm` from `Subscribe.tsx` goes in the opening sheet on a phone and a desktop, and the walk in `npm run check-reader` proves it still works.
 - 2026-12-26 A sign-up from the box is counted as `site-first`. On a desktop "Start reading" and "Why us" are links beside it. The sign-up walk in `npm run check-reader` now covers the box.
-- 2026-12-24 2026-12-24 the browser checks existed and no pull request waited for them, so faults a reader could see reached the site; the README is now an index that reaches every current document, and panel/PANEL.md no longer states a pass rule content-engine has replaced.
-- 2026-12-22 The fault was seen in content-engine (#1065), and this guard reads checks the same way.
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-26): Krish looks at the finished screens and releases the pull request. It must go live before the Instagram profile link test starts or after it ends, never during it.
+- Next (2026-12-26): Krish looks at the picture and decides whether it goes live, before the Instagram profile link test starts.
 - Then recount subscribers (the 20 December Next, still open): Krish, or a session in their signed-in browser, reads the total on the Substack dashboard. Proof: a new dated reading on the North Star line above.
 
 Waiting on Krish, none of which a tool should answer. Each says what closes it:
