@@ -40,7 +40,8 @@ a.g-tile:hover :is(.g-title, .g-you) { text-decoration: underline; text-decorati
   background: var(--th-accent); color: var(--th-on-accent); font: 800 17px/1 var(--font-text); cursor: pointer; text-decoration: none; }
 .g-tile .g-go { margin-top: 12px; }
 .g-piece { grid-row: span 2; }
-.g-piece img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 0; margin: 6px 0 4px; background: var(--ink); }
+/* A piece's cover has its words in it, so it is shown whole, at the shape covers are made in. */
+.g-piece img { width: 100%; aspect-ratio: 40 / 21; object-fit: contain; border-radius: 0; margin: 6px 0 4px; background: var(--ink); }
 .g-days { margin: 8px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
 .g-days a, .g-days span { display: grid; justify-items: center; gap: 8px; min-height: 44px; padding: 6px 0; color: inherit; text-decoration: none; }
 .g-days b { font: 600 16px/1 var(--font-text); }
@@ -66,7 +67,7 @@ a.g-tile:hover :is(.g-title, .g-you) { text-decoration: underline; text-decorati
 .g-grab i { width: 44px; height: 5px; border-radius: 0; background: currentColor; }
 
 /* What this week means for you: the reader's industry, one line, and a tap takes them to the rows below. */
-.g-you { margin: 2px 0 0; font: 470 19px/1.38 var(--font-text); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.g-you { margin: 2px 0 0; font: 470 19px/1.38 var(--font-text); }
 
 @media (max-width: 900px) { .g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; } }
 /* On a phone the whole panel fits one screen, so a flick up always puts it away (Krish, 2 Dec 2026: "easier to use
@@ -82,14 +83,15 @@ a.g-tile:hover :is(.g-title, .g-you) { text-decoration: underline; text-decorati
   .g-title { font-size: 18px; }
   .g-piece { grid-row: auto; grid-column: 1 / -1; display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: 14px; align-items: start; }
   .g-piece h3 { grid-column: 1 / -1; }
-  .g-piece img { grid-row: span 2; width: 72px; margin: 4px 0 0; aspect-ratio: 1; }
+  .g-piece img { grid-row: span 2; width: 72px; margin: 4px 0 0; aspect-ratio: 1; object-fit: cover; }
+  .g-bf h3 .pac { display: none; }
   .g-week, .g-mean { grid-column: 1 / -1; }
   .g-week .g-sm { display: none; }
   .g-days { margin: 2px 0 0; }
   .g-seg { width: 198px; }
   .g-seg button { font-size: 15px; }
   .g-go { min-height: 44px; padding: 0 16px; font-size: 16px; }
-  .g-you { font-size: 16px; -webkit-line-clamp: 3; }
+  .g-you { font-size: 16px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .g-grab { padding-top: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {

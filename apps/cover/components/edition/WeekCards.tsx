@@ -38,7 +38,7 @@ export function WeekCards({ snapshot, desk = 'all', variant, current = true }: {
               <p className="wk-ind">{label(c)}</p>
               <p className="wk-src">
                 <a href={c.url} rel="noopener">
-                  Source: {c.source}, {day(c.date)}
+                  Source: {c.source}, <span className="wk-day">{day(c.date)}</span>
                 </a>
               </p>
               <p className="wk-chg">{c.change}</p>

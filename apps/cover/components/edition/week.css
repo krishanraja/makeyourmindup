@@ -4,7 +4,7 @@
 .wk { margin: 0; font: 470 19px/1.42 var(--font-text); font-variant-numeric: lining-nums; word-spacing: -0.05em; }
 .wk-h { margin: 0; font-weight: 400; }
 .wk-grid { display: block; margin: 0; border-bottom: var(--nb-rule); }
-.wk-card { display: grid; grid-template-columns: 170px minmax(0, 570fr) minmax(0, 500fr); grid-template-rows: auto 1fr; column-gap: 40px;
+.wk-card { display: grid; grid-template-columns: 190px minmax(0, 590fr) minmax(0, 500fr); grid-template-rows: auto 1fr; column-gap: 20px;
   padding: 18px 0 26px; border-top: var(--nb-rule); border-radius: 0; background: none; color: inherit; }
 .wk-ind, .wk-src { grid-column: 1; margin: 0; font: 470 17px/1.45 var(--font-text); letter-spacing: 0; text-transform: none; color: inherit; }
 .wk-ind { grid-row: 1; }
@@ -12,8 +12,10 @@
 .wk-ind span:last-child { color: inherit; }
 .wk-src { grid-row: 2; }
 .wk-src a, .bm-a:hover, .bm-a:focus-visible { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
-.wk-chg { grid-column: 2; grid-row: 1 / span 2; margin: 0; font: 620 27px/1.2 var(--font-text); letter-spacing: -0.02em; text-wrap: pretty; }
-.wk-you { grid-column: 3; grid-row: 1 / span 2; margin: 0; font-size: 19px; line-height: 1.42; color: inherit; }
+/* The day never breaks across two lines. */
+.wk-day { white-space: nowrap; }
+.wk-chg { grid-column: 2; grid-row: 1 / span 2; margin: 0; padding-right: 20px; font: 620 27px/1.2 var(--font-text); letter-spacing: -0.02em; text-wrap: pretty; }
+.wk-you { grid-column: 3; grid-row: 1 / span 2; margin: 0; font-size: 19px; line-height: 1.42; color: inherit; text-wrap: pretty; }
 /* The lead-in ("If you release music,") reads on at the weight of the sentence, as pictured. */
 .wk .wk-you b { color: inherit; font-weight: inherit; }
 .wk-you p { margin: 0; }
@@ -36,6 +38,12 @@
 .bm-chg > div:only-child { grid-column: 1 / -1; }
 .bm-chg p + p { margin-top: 6px; }
 
+/* A move whose page gave no list of changes: its link stands where the list would, and the row is two lines tall. */
+@media (min-width: 1024px) {
+  .bm .wk-card:not(:has(.wk-you)) { padding-bottom: 20px; }
+  .bm .wk-card:not(:has(.wk-you)) .wk-src { grid-column: 3; grid-row: 1 / span 2; font-size: 19px; line-height: 1.42; padding-top: 3px; }
+}
+
 /* On an industry page, the one entry above the stories. */
 .wk-page { margin: 28px 0 8px; }
 /* Its name is set like every other part of the page (discovery.css). */
@@ -50,8 +58,9 @@
   .wk-ind { margin-right: 6px; }
   .wk-ind span { display: inline; margin-right: 6px; }
   .wk-ind span:last-child { margin-right: 0; }
-  .wk-chg { margin: 6px 0 8px; font-size: 22px; }
+  .wk-chg { margin: 6px 0 8px; padding-right: 0; font-size: 22px; }
   .wk-you { font-size: 17px; }
+  .bm .wk-src { display: block; }
   .bm .wk-h { font-size: 52px; }
   .bm-line { margin: 10px 0 18px; font-size: 19px; }
   .bm-chg { grid-template-columns: 78px minmax(0, 1fr); }

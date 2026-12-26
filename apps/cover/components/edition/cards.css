@@ -142,7 +142,7 @@
 .k-card-pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); }
 .k-card-pic.is-cover { aspect-ratio: 40 / 21; background: none; }
 .k-kick { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; font-size: 15px; line-height: 1.4; }
-.k-card-h { margin-top: 14px; font: 400 40px/0.98 var(--font-head); letter-spacing: 0; text-transform: uppercase; overflow-wrap: anywhere; }
+.k-card-h { margin-top: 14px; font: 400 40px/0.98 var(--font-head); letter-spacing: 0; text-transform: uppercase; overflow-wrap: anywhere; text-wrap: balance; }
 .k-card-h a { text-decoration: none; }
 .k-dek { margin: 0; }
 .k-card .k-dek { margin-top: 16px; font-size: 18px; line-height: 1.42; }

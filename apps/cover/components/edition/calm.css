@@ -15,7 +15,7 @@
 .bf-form button[aria-disabled=true] { cursor: progress; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 .bf-consent { grid-column: 1 / -1; display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 14px; margin-top: 8px; }
 .bf-consent .bf-note { margin: 0; min-width: 0; overflow-wrap: anywhere; }
-.bf-note { color: inherit; font: 470 15px/1.42 var(--font-text); }
+.bf-note { color: inherit; font: 470 15px/1.42 var(--font-text); text-wrap: balance; }
 /* Reserve the space before typing so the field stays under the cursor. */
 .bf-consent .bf-clear:disabled { visibility: hidden; }
 .bf-done { margin: 22px 0 0; color: inherit; font: 620 23px/1.2 var(--font-text); letter-spacing: -0.02em; }
@@ -135,20 +135,20 @@ nav.issue-links a, .desk-note a { display: inline-flex; align-items: center; min
 .calm .c-meta, .calm .c-sit-k { margin: 0; font-size: 16px; line-height: 1.42; }
 .calm .c-meta p { margin: 0; }
 .calm .c-kicker { display: block; }
-.calm .c-story .prov { margin: 0; color: inherit; font: inherit; letter-spacing: 0; }
+.calm .c-story .prov { margin: 0; text-wrap: balance; color: inherit; font: inherit; letter-spacing: 0; }
 .calm .c-story .prov a { color: inherit; border: 0; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 .calm .c-story .prov time, .calm .c-story .prov .tk { display: block; }
 /* Up or down is said by the sign; on a sheet of colour the figure stays ink. */
 .calm .c-story .prov .up, .calm .c-story .prov .down { color: inherit; }
 .calm .c-tx { font-size: 20px; line-height: 1.42; }
-.calm .c-tx p { margin: 0; }
+.calm .c-tx p { margin: 0; text-wrap: pretty; }
 .calm .c-tx p + p { margin-top: 14px; }
 .calm .c-dek { font-size: inherit; line-height: inherit; }
 .calm .c-why { color: inherit; }
 .calm .c-why b { color: inherit; font-weight: inherit; }
 /* The question stands in the open, in the heaviest text on the sheet after the headline. */
 .calm .c-sit { margin: 0; padding: 0; background: none; border-radius: 0; }
-.calm .c-sit-k { color: inherit; font-family: inherit; letter-spacing: 0; text-transform: none; }
+.calm .c-sit-k { color: inherit; font-family: inherit; letter-spacing: 0; text-transform: none; text-wrap: balance; }
 .calm .c-q { margin: 0; font: 620 34px/1.12 var(--font-text); letter-spacing: -0.024em; text-wrap: pretty; }
 .calm .c-lens { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 16px; }
 .calm .c-lens li { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
@@ -162,7 +162,7 @@ nav.issue-links a, .desk-note a { display: inline-flex; align-items: center; min
 /* A piece's cover is artwork with its words in it: shown whole on the sheet, never cropped like a photograph. */
 .calm .c-fig.is-cover { background: none; }
 .calm .c-fig.is-cover img { object-fit: contain; background: none; }
-.calm .c-cap, .calm .c-fig .credit { position: absolute; left: 0; bottom: 0; z-index: 1; max-width: 100%; margin: 0; padding: 9px 16px 0; background: var(--nb-paper);
+.calm .c-cap, .calm .c-fig .credit { position: absolute; left: 0; bottom: 0; z-index: 1; max-width: 100%; margin: 0; padding: 7px 16px 8px; background: var(--nb-paper);
   color: var(--ink); font: 470 16px/1.42 var(--font-text); letter-spacing: 0; text-transform: none; }
 .calm .c-fig .credit a { color: inherit; border: 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 /* When the studio fallback is showing, the original credit is no longer true. */
@@ -189,7 +189,12 @@ nav.issue-links a, .desk-note a { display: inline-flex; align-items: center; min
 .calm .s2 .c-vx { grid-column: 1; grid-row: 4; margin-top: 32px; }
 .calm .s2 .c-fig { grid-column: 2; grid-row: 2 / -1; margin-top: 44px; }
 .calm .s2 .c-tx { font-size: 22px; }
-/* The publication's own cover beside the second story: whole, at the top of its column, on the sheet itself. */
+/* The publication's own cover beside the second story: whole, at the top of its column, on the sheet itself. It is a
+   wide picture, so its column is wider than a photograph's, and it ends with the question: what readers say then runs
+   across the whole sheet. */
+.calm .c-story.s2:has(.c-fig.is-cover) { grid-template-columns: minmax(0, 1fr) clamp(300px, 36vw, 640px); }
+.calm .s2 .c-fig.is-cover { grid-row: 2 / 4; min-height: 0; aspect-ratio: 40 / 21; align-self: start; }
+.calm .s2:has(.c-fig.is-cover) .c-vx { grid-column: 1 / -1; }
 .calm .s2 .c-fig.is-cover img { object-position: 50% 0; }
 .calm .s2::after { content: ''; grid-column: 1; grid-row: 5; min-height: 44px; }
 
@@ -198,7 +203,7 @@ nav.issue-links a, .desk-note a { display: inline-flex; align-items: center; min
 .calm .c-done { margin: 0; padding: 0; border-radius: 0; background: none; color: inherit; display: block; scroll-margin-top: 24px; }
 .calm .c-done h2 { margin: 0; font-weight: 400; letter-spacing: 0; }
 .calm .c-done-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; margin: 44px 0 56px; align-items: start; }
-.calm .c-done-in > div > p { margin: 0; max-width: none; color: inherit; font-size: 34px; line-height: 1.22; letter-spacing: -0.018em; }
+.calm .c-done-in > div > p { margin: 0; max-width: none; color: inherit; font-size: 34px; line-height: 1.22; letter-spacing: -0.018em; text-wrap: balance; }
 .calm .c-done-in > div > p.bf-members { margin-top: 14px; font-size: 18px; line-height: 1.42; letter-spacing: 0; font-weight: 600; }
 .calm .c-done p.bf-members a { text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 
@@ -229,7 +234,7 @@ nav.issue-links a, .desk-note a { display: inline-flex; align-items: center; min
 .calm .c-more a, .calm .c-more button { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: 0; width: 100%; min-height: 0;
   padding: 12px 0 15px; border: 0; border-top: var(--nb-rule); border-radius: 0; background: none; color: inherit; text-align: left; text-decoration: none;
   font: 620 26px/1.16 var(--font-text); letter-spacing: -0.018em; cursor: pointer; }
-.calm .c-more span { flex: none; width: 190px; color: inherit; font: 470 17px/1.4 var(--font-text); letter-spacing: 0; text-transform: none; white-space: normal; }
+.calm .c-more span { flex: none; width: 210px; color: inherit; font: 470 17px/1.4 var(--font-text); letter-spacing: 0; text-transform: none; white-space: normal; }
 .calm .c-more a:hover, .calm .c-more button:hover { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
 .calm .c-rest { margin: 0 0 34px; }
 .calm .c-rest h2, .calm .c-pieces h2 { margin: 0 0 10px; color: inherit; font: 640 18px/1.4 var(--font-text); letter-spacing: 0; text-transform: none; }
@@ -238,7 +243,7 @@ nav.issue-links a, .desk-note a { display: inline-flex; align-items: center; min
 .calm .c-pieces li { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: 0; padding: 12px 0 15px; border-top: var(--nb-rule); }
 .calm .c-pieces li a { color: inherit; text-decoration: none; font: 620 26px/1.16 var(--font-text); letter-spacing: -0.018em; }
 .calm .c-pieces li a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
-.calm .c-pieces li span { flex: none; width: 190px; color: inherit; font: 470 17px/1.4 var(--font-text); letter-spacing: 0; text-transform: none; }
+.calm .c-pieces li span { flex: none; width: 210px; color: inherit; font: 470 17px/1.4 var(--font-text); letter-spacing: 0; text-transform: none; }
 .calm .c-foot { margin: 0; padding: 34px 0 0; border: 0; color: inherit; font-size: 16px; line-height: 1.42; display: block; }
 .calm .c-foot nav, .calm .c-foot .edition-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; font: inherit; letter-spacing: 0; text-transform: none; }
 .calm .c-foot p { margin: 14px 0; }
@@ -250,7 +255,7 @@ nav.issue-links a, .desk-note a { display: inline-flex; align-items: center; min
 @media (max-width: 1023px) {
   .calm .c-nav { gap: 20px; }
   .calm .c-story.s1, .calm .c-story.s2, .calm .c-story.s3 { display: block; min-height: 0; padding: 0; }
-  .calm .c-story .c-fig { height: 420px; margin: 0; }
+  .calm .c-story .c-fig { height: 420px; margin: 0; aspect-ratio: auto; }
   .calm .s1 .c-body, .calm .s2 .c-body, .calm .s3 .c-body { display: flex; padding: 32px var(--gutter) 40px; }
   .calm .s2 .c-mg, .calm .s2 .c-sit, .calm .s2 .c-vx { margin-top: 0; }
   .calm .s2::after { content: none; }
