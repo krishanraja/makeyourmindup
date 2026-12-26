@@ -185,6 +185,12 @@ b, strong { font-weight: 640; }
   .util-join .nb-btn { padding-inline: 20px; }
 }
 
+/* In a tall window a short page still fills it: the page's paper grows and its butter footer sits at the foot. */
+html:has(.site-foot), body:has(.site-foot) { background: var(--butter); }
+body:has(.site-foot) { display: flex; flex-direction: column; min-height: 100svh; }
+.util { flex: 1 0 auto; display: flex; flex-direction: column; }
+.util-in { flex: 1 0 auto; }
+
 /* The page that is not there. */
 /* The number's letter slot reaches past the foot of a short window; clipped, so the page never scrolls to nothing. */
 .nf { min-height: 100svh; overflow: clip; display: grid; align-content: center; gap: 32px; padding-block: 36px; }

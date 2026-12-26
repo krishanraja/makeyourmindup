@@ -461,7 +461,8 @@ async function checkSheets(width) {
   }
 }
 
-// A phone on its side and a short window: the whole question is on the first screen, with room for a hint of what follows.
+// The first screen of the front page, on short windows and usual ones: the whole question, the whole email box, and room
+// for a hint of what follows.
 async function checkShort(width, height) {
   const context = await browser.newContext({ viewport: { width, height } })
   const page = await context.newPage()
@@ -470,6 +471,8 @@ async function checkShort(width, height) {
     await page.evaluate(() => document.fonts.ready)
     const foot = await page.evaluate(() => [...document.querySelectorAll('.c-open h1, .k-intro h1')].find((h) => h.getClientRects().length).getBoundingClientRect().bottom)
     assert.ok(foot + 48 <= height, `${width}x${height}: the question ends at ${Math.round(foot)}px, so nothing under it is on the first screen`)
+    const box = await page.evaluate(() => [...document.querySelectorAll('.bf-first')].find((b) => b.getClientRects().length)?.getBoundingClientRect().bottom)
+    assert.ok(box + 16 <= height, `${width}x${height}: the email box ends at ${Math.round(box)}px, so it is not whole on the first screen with a hint of what follows`)
   } finally {
     await context.close()
   }
@@ -644,7 +647,7 @@ try {
   for (const width of [320, 390, 761, 1280, 1920]) await checkNames(width)
   for (const width of [761, 768, 820, 899, 900, 1023, 1024, 1280]) await checkHeader(width)
   for (const width of [761, 768, 799, 820, 1000, 1023]) await checkSheets(width)
-  for (const [w, h] of [[667, 375], [720, 450], [844, 390]]) await checkShort(w, h)
+  for (const [w, h] of [[667, 375], [720, 450], [844, 390], [390, 664], [390, 844], [768, 1024], [1280, 720], [1440, 900]]) await checkShort(w, h)
   for (const width of [320, 390, 1280]) await checkReach(width)
   for (const theme of ['light', 'dark']) for (const width of [390, 1280]) {
     await checkReadable(theme, width)

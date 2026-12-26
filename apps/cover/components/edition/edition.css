@@ -307,7 +307,8 @@
 .calm .feed .close{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;border-radius:0;font:600 19px/1.3 var(--font-text);letter-spacing:0;text-transform:none;
   text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em}
 .calm .feed .close:hover{text-decoration-thickness:3px}
-.calm .feed .chips{gap:0 22px;padding-bottom:6px}
+/* Every industry is in sight: they wrap onto a second line rather than run off the side. */
+.calm .feed .chips{flex-wrap:wrap;overflow:visible;gap:0 22px;padding-bottom:6px}
 .calm .feed .chip{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;border-radius:0;background:none;color:inherit;font:600 17px/1.3 var(--font-text);white-space:nowrap;
   text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em}
 .calm .feed .chip .c{display:inline-block;margin-left:6px;font:470 17px/1.3 var(--font-text);opacity:1;text-decoration:none}
