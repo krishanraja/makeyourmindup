@@ -13,6 +13,11 @@
 .bf-form button[type='submit'] { min-height: 50px; padding: 0 20px; border: 0; border-radius: 0; background: var(--ink); color: var(--butter);
   font: 800 18px/1 var(--font-text); cursor: pointer; }
 .bf-form button[aria-disabled=true] { cursor: progress; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.bf-form.bf-away { grid-template-columns: minmax(0, 1fr); max-width: 34rem; }
+.bf-away .bf-go, .calm .c-done .bf-away .bf-go { display: flex; min-height: 52px; align-items: center; justify-content: center; padding: 10px 24px; background: var(--ink); color: var(--butter);
+  font: 800 18px/1.2 var(--font-text); text-align: center; text-decoration: none; }
+.bf-away .bf-go:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.bf-away .bf-go:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .bf-consent { grid-column: 1 / -1; display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 14px; margin-top: 8px; }
 .bf-consent .bf-note { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .bf-note { color: inherit; font: 470 15px/1.42 var(--font-text); text-wrap: balance; }

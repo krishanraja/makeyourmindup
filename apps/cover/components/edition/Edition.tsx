@@ -292,7 +292,7 @@ function EditionBody({
                     </p>
                     <MembersLine />
                   </div>
-                  <SubscribeForm inline="site-end" />
+                  <SubscribeForm />
                 </div>
               </section>
               {archive && remaining.length > 0 && (

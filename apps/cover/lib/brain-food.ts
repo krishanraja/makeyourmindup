@@ -8,10 +8,6 @@ export const BRAIN_FOOD_PREFIX = 'Brain Food: '
 
 export const isBrainFood = (title: string | null | undefined) => (title || '').startsWith(BRAIN_FOOD_PREFIX)
 
-/** What a reader is told once they are in. The Saturday line is a promise, so it shows only while Brain Food is sending
- * (lib/sending.ts); while it is not, or while that is unknown, the line names no day. */
-export const doneLine = (sending: boolean) => (sending ? site.brainFood.done : site.brainFood.doneWaiting)
-
 /** One offer everywhere. A missing status must never imply a scheduled issue. */
 export function offer(sending = false) {
   const b = site.brainFood
