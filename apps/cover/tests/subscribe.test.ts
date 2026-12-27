@@ -104,7 +104,8 @@ describe('/api/subscribe', () => {
     assert.deepEqual(await (await subscribe()).json(), { ok: true, sending: false })
     archive = () => new Response(null, { status: 500 })
     assert.deepEqual(await (await subscribe()).json(), { ok: true, sending: false })
-    assert.match(doneLine(true), /lands on Saturday/)
+    // Acceptance is not a subscription: Substack can still ask the reader to confirm by email.
+    for (const sending of [true, false]) assert.match(doneLine(sending), /asks you to confirm your email address/)
     assert.doesNotMatch(doneLine(false), /Saturday|tomorrow|today/i)
   })
   test('a slow archive never holds the reader up', async () => {

@@ -147,7 +147,7 @@ try {
     await page.locator('.co-join button').tap()
   }
   await join(long)
-  await page.getByText('You’re in.').or(page.getByText("You're in.")).waitFor()
+  await page.getByText('Check your inbox.').waitFor()
   assert.match(posts.at(-1).url, /[?&]from=mym&src=company$/, 'counted as a sign-up from a company page')
   assert.ok(await page.evaluate(() => document.activeElement?.closest('.co-join[role=status]') !== null), 'the reader keeps their place: focus is on the result')
   await join(long + '?from=ig&src=bio-home')
@@ -173,7 +173,7 @@ try {
   await join(long)
   await page.locator('.co-issue').waitFor()
   assert.ok(await page.evaluate(() => document.activeElement?.classList.contains('co-issue')), 'focus is on the problem')
-  assert.equal(await page.getByText("You're in.").count(), 0, 'nobody is told they are in unless Substack said so')
+  assert.equal(await page.getByText('Check your inbox.').count(), 0, 'nobody is told to look for an email unless Substack accepted the request')
 
   const plain = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } })
   const still = await plain.newPage()

@@ -26,9 +26,9 @@
     "endWaiting": "the week's best in one free email. There's no confirmed date for the next issue.",
     "glanceWaiting": "The week's best stories in one free email. The date is still to be confirmed.",
     "note": "Sent by Substack. Unsubscribe at any time.",
-    "doneHead": "You're in.",
-    "done": "Brain Food lands on Saturday.",
-    "doneWaiting": "We'll email you when the next Brain Food goes out."
+    "doneHead": "Check your inbox.",
+    "done": "If Substack asks you to confirm your email address, follow the link in its message.",
+    "doneWaiting": "If Substack asks you to confirm your email address, follow the link in its message."
   },
   "membersLine": {
     "text": "Members get the working files behind our pieces.",
