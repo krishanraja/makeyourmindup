@@ -466,6 +466,7 @@ export function CardsEdition({
             <SubscribeForm />
           </div>
           <nav className="k-foot" aria-label="Publication">
+            <a href="/numbers">The numbers</a>
             <a href="/editions">Archive</a>
             <a href="/why">Why us</a>
             <a href="/members">Members</a>

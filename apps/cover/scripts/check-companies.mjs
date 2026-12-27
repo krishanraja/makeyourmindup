@@ -374,6 +374,14 @@ try {
   assert.deepEqual(await figures(still), [dated(mondays[77]), '70', 'UK', '40', 'US', OF], 'the figures and the line are there without scripts')
   assert.equal(await still.locator('.nu-field polyline').count(), 3)
   assert.equal(await still.locator('.nu-slide').isVisible(), false, 'and no slider that would not move')
+  // The way to the numbers is in every page's foot, on a phone and on a desk: the front page draws a foot for each.
+  for (const width of [390, 1280]) {
+    await still.setViewportSize({ width, height: 844 })
+    for (const path of ['/', '/edition/' + days[1], '/music', long, '/numbers', '/editions', '/creative-24', '/why', '/members', '/terms', '/privacy']) {
+      await still.goto(origin + path)
+      assert.equal(await still.locator('footer a[href="/numbers"], .k-foot a[href="/numbers"]').filter({ visible: true }).count(), 1, path + ' links the numbers in its foot at ' + width + ' pixels')
+    }
+  }
   // Two hours later. Everything kept is aged on disk and the site started again, so every page refreshes. A past edition
   // is kept for a week and may not be asked for: kept inside another store, all of them were, at every refresh.
   const pages = ['/companies', '/companies/suno', '/music', '/sitemap.xml', '/llms.txt', '/numbers', '/numbers/media-jobs', '/gaming', '/companies/openai']

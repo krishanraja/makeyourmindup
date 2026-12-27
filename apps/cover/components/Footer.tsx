@@ -23,6 +23,7 @@ export function Footer({ onCover = true }: { onCover?: boolean }) {
           <a href={CONFIG.substackUrl} target="_blank" rel="noopener">
             Substack
           </a>
+          <Link href="/numbers">{t.numbers}</Link>
           <Link href="/terms">{t.terms}</Link>
           <Link href="/privacy">{t.privacy}</Link>
           {onCover ? <a href="#top">{t.top}</a> : <Link href="/">{t.home}</Link>}
