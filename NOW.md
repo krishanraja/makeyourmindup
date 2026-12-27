@@ -112,6 +112,8 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- Substack's own email box is built into every place on makeyourmindup.ai that says Subscribe, and Krish said yes to switching it on (27 December 2026). A press opens Substack's form in the same place, the reader types their address once, and Substack signs them up and says so itself; the site never sees the address and counts nothing as a sign-up. Nothing of Substack's form loads before a press, because it weighs 1.6 megabytes and brings Google Analytics. Checked at phone and computer sizes with Substack's live form and invented answers, sending nothing. Not checked: a real iPhone, Safari or Instagram's own browser. If Substack's colours or its form change, `npm run check-signup-box` in `apps/cover` says whether the strip still fits. (2026-12-27)
+- The site now shows its news in pictures: who the AI headlines name, what AI tools cost with a bill that adds itself up, how the shares of 24 creative companies moved, and a photograph or a company's own logo on every story. Every picture updates itself. A reader can save a story, a piece, a company or a number, a Save link in Brain Food lands with the save already made, and the page of saves offers a Brain of the reader's own on the day the Brain starts taking readers. A check walks the live addresses every morning and turns red at the first gap. The folder for the new look of the Substack pages is in apps/cover/substack-kit/look. (2026-12-27)
 - The site's own sign-up form is replaced. From 27 December 2026, 13:17 UTC, every Subscribe button opens Substack's own page, on Krish's yes. Pressed through on the live site at a phone and a computer size, signed out, without subscribing. (2026-12-27)
 - Sign-ups sent to Substack from our own server do not reach the list. A second address, sent once on 27 December 2026 to the route Substack's own page uses, is not on it either, and Krish saw no new subscribers. The live Subscribe buttons open Substack's own page and are not affected. (2026-12-27)
 - The site's own sign-up form is gone. Krish's address of 27 December 2026 never reached Substack's list, and the welcome redirect the form trusted also comes back for a request with no address. Since 13:17 UTC that day every Subscribe button opens Substack's own page, and the site counts no sign-ups: earlier `signup` counts are requests sent, never subscribers. (2026-12-27)
@@ -121,13 +123,15 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
 ## What changed recently
 
+- 2026-12-27 `components/SubstackBox.tsx` and `substack-box.css` (new), `components/edition/Subscribe.tsx`, `components/companies/JoinBox.tsx`, the privacy page's words on the subscribe box, the two sign-up walks, `scripts/check-signup-box.mjs` (new) and the daily Connections workflow.
+- 2026-12-27 the rule that the publication never names the product now has one narrow exception, the page of saves and the privacy page, held by the kill list.
 - 2026-12-27 NOW.md says why. Every `signup` count before that time is a request sent, never a subscriber; after it the site counts none, so a zero means not measured. Krish, the same day: "i dont want a user to enter their email twice for no reason". Any form that returns must take the address once.
 - 2026-12-27 the quality manual's sign-up part says what was tested and rules out sending from the server.
 - 2026-12-27 The first screen, the sheet, the closing block, the company pages, a reader's own answers page and `/subscribe` show one Subscribe button that opens Substack with the campaign tags kept. The privacy page says so. The old form's code is in git, before this change.
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-27): see now-notes/2026-12-27-signup-test-result.md: a server never sends a sign-up again, and Krish tries Substack's embedded form.
+- Next (2026-12-27): Krish signs up one fresh address through the live site, to see Substack's welcome email arrive. If it does not, set `brainFood.box.on` to false in `apps/cover/content/site.json` and every Subscribe goes to Substack's own page again.
 - Then (step PS2, the page route has been on main since 26 December 2026): Growth's answer job brings Krish one drafted answer to a question he approved; once he approves its words, a session adds it to apps/cover/content/answers.json.
 - Then recount subscribers (the 20 December Next, still open): Krish, or a session in their signed-in browser, reads the total on the Substack dashboard. Proof: a new dated reading on the North Star line above.
 
