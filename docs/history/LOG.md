@@ -6,6 +6,12 @@ kill_list_scope: canon
 Older entries rolled out of `NOW.md`. Newest first.
 
 
+## 2026-12-27 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
+
+- The site can now tell which of its own forms an untagged sign-up came from: the Brain Food sheet, the end of the Edition or the plain page at /subscribe. A tagged arrival is counted exactly as before. (2026-12-26)
+- 2026-12-26 For whoever works on #138: nothing that changes the first screen may go live from the first Monday of the link test until its last week ends. The earliest start is Monday 4 January 2027, and no date is set. #138 now conflicts with main in five files under `apps/cover/components/edition/`: CardsEdition.tsx, Edition.tsx, Opener.tsx, calm.css and opener.css. It needs to carry the email box in its own look: `FirstScreenForm` from `Subscribe.tsx` goes in the opening sheet on a phone and a desktop, and the walk in `npm run check-reader` proves it still works.
+
+
 ## 2026-12-26 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
 
 - The two lines in the North Star file that say which of Krish's goals this project helps, and what the project is for, are now plain sentences that make sense to someone who has never seen it. The North Star, its number, target and date are unchanged. (2026-12-25)
