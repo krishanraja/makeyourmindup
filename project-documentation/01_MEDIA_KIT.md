@@ -291,7 +291,9 @@ Executable at `scripts/qa/kill-list.mjs` against
 - AI safety, ethics or regulation commentary
 - A joke at a named person
 - Jargon a twelve-year-old could not follow
-- Mindmake or CTRL inside the editorial
+- Mindmake or CTRL inside the editorial. A reader's own saves may go to an AI
+  Brain in CTRL, and the site says so beside that button and on the privacy page,
+  never in a piece (Ruling, Krish, 2026-12-27)
 - Krish's name, a spelling or a handle of it, anywhere public (the
   `personal_name` veto, from the 28 October ruling under Voice); the one ruled
   exception is his book's own section, apart from the editorial (Ruling, Krish,

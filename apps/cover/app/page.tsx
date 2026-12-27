@@ -1,4 +1,5 @@
 import Edition from '@/components/edition/Edition'
+import { Landed } from '@/components/saves/Landed'
 import { WithAnswers } from '@/components/own/WithAnswers'
 import { SectionPage } from '@/components/edition/SectionPage'
 import { InlineSubscription } from '@/components/edition/Subscribe'
@@ -8,9 +9,14 @@ import { articles } from '@/lib/articles'
 import { latestPosts, postKey, withPosts } from '@/lib/rss'
 import { pageMeta, publication } from '@/lib/discovery'
 import { SITE } from '@/lib/content'
+import { brainOpen } from '@/lib/brain-door'
 import { archiveDates, issueDays, latestEdition, latestLead, today } from '@/lib/published'
 import { ownPick } from '@/lib/edition'
 import { sendingUntil } from '@/lib/sending'
+import { forFront } from '@/components/pictures/NumberSheet'
+import { numberPages } from '@/lib/number-pages'
+import { headlinesFor } from '@/lib/pictures'
+import { headlinePicture, sharePicture, toolPicture } from '@/lib/picture-pages'
 
 export const revalidate = 900
 
@@ -22,8 +28,8 @@ export async function generateMetadata() {
 }
 
 export default async function Page() {
-  const [snapshot, posts, dates, until] = await Promise.all([
-    latestEdition(), latestPosts(12).catch(() => []), archiveDates(), sendingUntil(),
+  const [snapshot, posts, dates, until, headlines, tools, shares, numbers, brain] = await Promise.all([
+    latestEdition(), latestPosts(12).catch(() => []), archiveDates(), sendingUntil(), headlinePicture(), toolPicture(), sharePicture(), numberPages(), brainOpen(),
   ])
   if (!snapshot) return (
     <SectionPage title="The Edition is temporarily unavailable" subscribeHref="#subscribe">
@@ -47,7 +53,9 @@ export default async function Page() {
     <>
       <Splash />
       <Tally />
+      <Landed />
       <WithAnswers until={until} ids={snapshot.items.map(i => i.id)}><Edition snapshot={snapshot} isFixture={false} sendingUntil={until} pieces={pieces} own={ownPick(pieces, snapshot)}
+        pictures={{ headlines: headlines && headlinesFor(headlines, 14), tools, shares, numbers: forFront(numbers) }}
         current={snapshot.edition_date === today()} {...issueDays(dates, snapshot.edition_date)} /></WithAnswers>
     </>
   )

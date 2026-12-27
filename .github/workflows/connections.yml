@@ -1,0 +1,32 @@
+# Is the road from the day's news to a reader's own Brain still whole? Every morning apps/cover/scripts/check-connections.mjs
+# walks the public addresses content-engine, this site and CTRL use to talk to each other, and goes red at the first gap.
+# It reads only: no key, no sign-up, nothing saved and no model.
+name: Connections
+
+on:
+  schedule:
+    - cron: '23 9 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: connections
+  cancel-in-progress: true
+
+jobs:
+  walk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          sparse-checkout: apps/cover/scripts
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Walk every link
+        run: node apps/cover/scripts/check-connections.mjs

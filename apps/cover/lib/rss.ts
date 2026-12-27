@@ -18,6 +18,8 @@ export type Post = {
   video?: Video
   /** The piece's 9:16 cut on YouTube Shorts: always kept apart from the full video. */
   short?: Video
+  /** The piece's id in the content engine's catalogue: what a save calls it (lib/saves.ts). */
+  piece_id?: string
 }
 
 /** Raised when no source answered: the page keeps its last good version instead of rendering an empty newsstand. */
@@ -73,7 +75,7 @@ export function readRss(xml: string): Post[] {
   })
 }
 
-type Entry = { article_url: string | null; series?: string | null; video: Video | null; short: Video | null }
+type Entry = { piece_id?: string | null; article_url: string | null; series?: string | null; video: Video | null; short: Video | null }
 /** The content engine's catalogue: each published piece's article address and its YouTube cuts. */
 export function readCatalogue(raw: unknown): Map<string, Entry> {
   const out = new Map<string, Entry>()
@@ -83,13 +85,16 @@ export function readCatalogue(raw: unknown): Map<string, Entry> {
   return out
 }
 
+/** A catalogue piece id in the shape a save can carry, or nothing. */
+export const pieceId = (raw: unknown) => typeof raw === 'string' && /^[a-z0-9][a-z0-9_-]{0,79}$/i.test(raw) ? raw.toLowerCase() : undefined
+
 /** Which posts the newsstand shows: articles only, from the relaunch on, newest first, with their videos joined by address. */
 export function select(posts: Post[], videos: Map<string, Entry>, limit: number): Post[] {
   return articles(posts)
     .slice(0, limit)
     .map(p => {
       const e = videos.get(postKey(p.link))
-      return { ...p, ...(typeof e?.series === 'string' ? { series: e.series.replaceAll('_','.') } : {}), ...(e?.video && https(e.video.url) ? { video: e.video } : {}), ...(e?.short && https(e.short.url) ? { short: e.short } : {}) }
+      return { ...p, ...(pieceId(e?.piece_id) ? { piece_id: pieceId(e?.piece_id) } : {}), ...(typeof e?.series === 'string' ? { series: e.series.replaceAll('_','.') } : {}), ...(e?.video && https(e.video.url) ? { video: e.video } : {}), ...(e?.short && https(e.short.url) ? { short: e.short } : {}) }
     })
 }
 

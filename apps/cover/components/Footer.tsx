@@ -24,6 +24,7 @@ export function Footer({ onCover = true }: { onCover?: boolean }) {
             Substack
           </a>
           <Link href="/numbers">{t.numbers}</Link>
+          <Link href="/saved">{t.saved}</Link>
           <Link href="/terms">{t.terms}</Link>
           <Link href="/privacy">{t.privacy}</Link>
           {onCover ? <a href="#top">{t.top}</a> : <Link href="/">{t.home}</Link>}

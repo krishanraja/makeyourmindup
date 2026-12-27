@@ -26,7 +26,8 @@ Mono, the v1.5 brand book, the old intro sting and the YouTube watermark. Retire
    with the icon as the O, is the wide mark: mastheads, the email banner and the Substack header. S3h, the square lockup with the icon as the O, is every profile picture (YouTube,
    Instagram, the Facebook Page; Krish, 26 Nov: "Yes insta too"). The Substack logo is the icon.
 3. Ink is the page, always with 7% grain. Mint is the answer and the one accent. No badges, no watermark.
-4. makeyourmindup never names Krish, mind/make, Mindmake or CTRL, and never says "AI Brain". The one exception is the
+4. makeyourmindup never names Krish, mind/make, Mindmake or CTRL, and never says "AI Brain". One exception is the page of a
+   reader's own saves and the privacy page, which say where those saves can go (Krish, 27 Dec 2026). The other is the
    Saturday email's signed footnote and its handwritten opener (growth-makeyourmindup `docs/V5-REBRAND.md`, section 3).
 5. No em dashes.
 

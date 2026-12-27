@@ -173,3 +173,9 @@ test('the privacy page names the one cookie the members page sets', () => {
   assert.doesNotMatch(privacy, /sets no cookies/)
   assert.match(privacy, /sets one cookie, and only when a member enters the members code/)
 })
+
+test('a list item may open on a heading, and an address may hold brackets, and the words still match the page', () => {
+  const html = '<main><ul><li><h3>YouTube</h3><p>Sued. <a href="https://commons.wikimedia.org/wiki/File:A_(cropped).jpg">Photo: A</a></p></li></ul></main>', md = htmlToMarkdown(html, 'https://makeyourmindup.ai/')
+  assert.match(md, /- ### YouTube/); assert.match(md, /\(https:\/\/commons\.wikimedia\.org\/wiki\/File:A_%28cropped%29\.jpg\)/)
+  assert.equal(flat(markdownText(md)), flat(visibleText(readable(html))))
+})

@@ -7,10 +7,13 @@
 
 /** The feature files, as GitHub path patterns: a literal path, or a folder followed by /** for everything under it. */
 export const FEATURE_FILES = [
-  'apps/cover/components/edition/Save.tsx',
-  'apps/cover/components/edition/Saved.tsx',
+  // What a reader saves, and the way from there to a Brain of their own.
+  'apps/cover/components/saves/**',
   'apps/cover/lib/saves.ts',
-  'apps/cover/lib/handoff.ts',
+  'apps/cover/lib/kept.ts',
+  'apps/cover/lib/brain-door.ts',
+  'apps/cover/app/saved/**',
+  'apps/cover/app/api/kept/**',
   'apps/cover/app/q/**',
   // A reader's own answers (Krish, 27 Dec 2026: to be built, and switched off until Brain Food has been sent).
   'apps/cover/lib/own-answers.ts',

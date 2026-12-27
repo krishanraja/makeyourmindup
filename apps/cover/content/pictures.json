@@ -1,0 +1,94 @@
+{
+  "headlines": {
+    "title": "{first} was in more AI headlines than {second}",
+    "titleOne": "{first} was in the most AI headlines",
+    "titleRoom": "Who the AI headlines name",
+    "dek": "Our morning search found {read} different AI headlines about the creative industries between {from} and {to}. This is how many of them named each company. Press a name to see why.",
+    "dekRoom": "How many AI headlines about {room} named each company between {from} and {to}. Press a name to see them.",
+    "all": "All industries",
+    "pick": "Choose an industry",
+    "said": "AI headlines named {name}",
+    "saidRoom": "AI headlines about {room} named {name}",
+    "daily": "Headlines a day, all industries",
+    "dailyOne": "Headlines a day",
+    "one": "AI headlines about the creative industries named {name} between {from} and {to}",
+    "busiest": "Busiest day",
+    "gap": "Not counted: {days}.",
+    "none": "not counted",
+    "newest": "Newest",
+    "from": "In the headlines",
+    "note": "It counts names in headlines, not who matters most. A headline that ran on many sites counts once.",
+    "more": "See every name",
+    "table": "Read every figure",
+    "name": "Company",
+    "total": "All",
+    "pageTitle": "Who the AI headlines name",
+    "metaTitle": "The companies AI headlines name most",
+    "description": "How many AI headlines about music, film, games, sport, publishing and design named each company, day by day, with links to the headlines.",
+    "updated": "Counted every morning. The newest day here is {day}.",
+    "what": "What the headlines said",
+    "rest": "{n} more",
+    "restOf": "headlines that named {name}",
+    "ours": "Our stories about {name}",
+    "unavailable": "The headlines are not available right now."
+  },
+  "tools": {
+    "title": "What your AI tools cost you",
+    "dek": "Press the tools you use and the bill adds itself up.",
+    "jobs": {
+      "write": "Words and work",
+      "picture": "Pictures",
+      "video": "Video",
+      "sound": "Voice and music"
+    },
+    "markets": {
+      "US": "US prices",
+      "GB": "UK prices"
+    },
+    "market": "Whose prices",
+    "bill": "Your AI bill",
+    "month": "a month",
+    "year": "{amount} a year",
+    "empty": "Press a tool to start the bill.",
+    "yearly": "paid once a year",
+    "plan": "Plan for {name}",
+    "seen": "seen {day}",
+    "clear": "Clear the bill",
+    "note": "Each price is the one on the maker's own page on the day shown. Tax, usage charges and offers can change what you pay.",
+    "dollars": "Where a maker lists its UK price in dollars, it stays in dollars.",
+    "missing": "ChatGPT, Midjourney, Suno and Canva are not here yet, because we only show a price we have read on the maker's own page.",
+    "more": "See every price",
+    "pageTitle": "What AI tools cost",
+    "metaTitle": "What AI tools cost in the US and the UK",
+    "description": "Prices of AI tools for writing, pictures, video, voice and music, read on each maker's own page, with a bill that adds itself up.",
+    "read": "Read on {day}.",
+    "unavailable": "The prices are not available right now."
+  },
+  "shares": {
+    "down": "Shares fell at {n} of {of} creative companies",
+    "up": "Shares rose at {n} of {of} creative companies",
+    "even": "Shares rose at {n} creative companies and fell at {n}",
+    "titleRoom": "How the big companies' shares moved",
+    "dek": "How far each share price moved in a month. Press a company to see its line, with the stories we covered pinned to the day each was published.",
+    "month": "in a month",
+    "stories": "What we ran while it moved",
+    "none": "None of our stories named it in these weeks.",
+    "all": "Show all {of} companies",
+    "fewer": "Show fewer",
+    "note": "Prices from Yahoo Finance, {day}. A story on a day does not mean it moved the price. None of this is investment advice.",
+    "more": "See the full table"
+  },
+  "pieces": {
+    "title": "The stories we took apart",
+    "watch": "Watch it",
+    "likes": "people liked this comment",
+    "more": "See every piece"
+  },
+  "numbers": {
+    "title": "The numbers behind the news",
+    "more": "See every number"
+  },
+  "stories": {
+    "title": "The latest in pictures"
+  }
+}

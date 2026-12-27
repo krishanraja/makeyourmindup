@@ -7,6 +7,7 @@ import { companyPages } from '@/lib/company-pages'
 import { fullDate } from '@/lib/desks'
 import { pageMeta, publication } from '@/lib/discovery'
 import '@/components/companies/companies.css'
+import '@/components/pictures/pictures.css'
 
 export const revalidate = 900
 export const metadata = pageMeta('/companies', COPY.index.metaTitle + ' | ' + publication, COPY.index.description)

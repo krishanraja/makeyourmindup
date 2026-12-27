@@ -119,7 +119,8 @@ function inline(n: Node | string, base: string): string {
   if (n.tag === 'a' && n.attrs.href && squash(text)) {
     let href = n.attrs.href
     try { href = new URL(href, base).href } catch { /* keep it as written */ }
-    return '[' + squash(text) + '](' + href + ')'
+    // A bracket in an address, as Wikimedia writes them, would end the link early.
+    return '[' + squash(text) + '](' + href.replace(/\(/g, '%28').replace(/\)/g, '%29') + ')'
   }
   if ((n.tag === 'b' || n.tag === 'strong') && squash(text)) return '**' + squash(text) + '**'
   if (n.tag === 'td' || n.tag === 'th') return squash(text).replace(/\|/g, '\\|') + '\u0000'
@@ -184,7 +185,8 @@ export function markdownText(md: string): string {
   return md
     .replace(/\[([^\]]*)\]\([^)\s]*\)/g, '$1')
     .replace(/^ +/gm, '')
-    .replace(/^(?:#{1,6} |> |- |\d+\. )/gm, '')
+    // A list item may open on a heading of its own.
+    .replace(/^(?:(?:> |- |\d+\. )?#{1,6} |> |- |\d+\. )/gm, '')
     .replace(/^\|(?: --- \|)+$/gm, '')
     // A vertical bar in a headline is visible copy. Only a complete table row has cell separators.
     .replace(/^\| (.*) \|$/gm, (_, cells: string) => cells.replace(/ \| /g, ' '))

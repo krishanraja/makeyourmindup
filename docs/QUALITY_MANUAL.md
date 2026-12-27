@@ -61,6 +61,28 @@ To judge a piece, a script or a story, go to [content-engine's quality manual](h
 - **Raise it.** Once the site can count sign-ups again, read four weeks of those from these pages. Then add the number readers of the industry pages ask for most, once its source's terms have been read. Before summer 2027, have content-engine read only the newest reading of each date: it stops at 20,000 stored readings, and if Indeed revises its whole history every week that is about six months away.
 - **Stop when.** These pages bring sign-ups at least as often as the industry pages do. The bar is proposed, and cannot be read while readers subscribe on Substack's own page.
 
+### The pictures of the week
+
+- **Bar.** A reader sees what happened before reading a sentence: who the AI headlines name, what the tools they use cost, and how the shares of 24 creative companies moved, each one press away from the stories behind it. Every picture updates itself. Every number names who counted it, every price names its maker's page and the day it was read, and nothing says why a number moved. A picture whose source does not answer is left out, and the page stands without it.
+- **Good.** "YouTube was in more AI headlines than OpenAI": 194 of the 1,077 different AI headlines our morning search found between 4 and 27 December 2026, with the busiest day and what the papers said that day (`apps/cover/lib/pictures.ts`; the words are in `apps/cover/content/pictures.json`).
+- **Bad.** Krish on the site as it stood, 27 December 2026: "nowhere near insightful enough" and "its just text everywhere". The front page was then 0% pictures on a computer and 10% on a phone. The first draft of the headlines page listed the same 34 counts twice, one under the other.
+- **Check.** Blocks the merge: `npm test` in `apps/cover` holds the counting, the bill, the share moves, which picture a story gets, and what a broken feed may do (`apps/cover/tests/pictures.test.ts`). No check in the merge draws these pictures in a browser yet: the frozen Edition has no headlines or prices in it.
+- **Judge.** Readers who did not make it. Krish approves every visible change.
+- **Last result.** 27 December 2026: 13 pages at five widths, in light and dark, with nothing cut off and no new words under 14 pixels or under 4.5 to 1. Run by hand on a local build. Never measured with readers.
+- **Raise it.** Give `apps/cover/scripts/check-reader.mjs` a frozen set of headlines, prices and shares, so that the merge draws every picture. Then add the prices of the tools readers ask for and we cannot read yet: ChatGPT, Suno, Midjourney and Canva.
+- **Stop when.** One reader in four presses a picture. The bar is proposed, and nothing counts those presses yet.
+
+### Saves, and a Brain of the reader's own
+
+- **Bar.** A reader keeps a story, a piece, a company or a number in one press, with no account, and finds it again on one page. A Save link in Brain Food lands with the save already made and an Undo. The saves stay in the reader's browser until they press the button that takes them to a Brain of their own, and that button is there only while the Brain takes readers. From then on nobody has to press anything: a company they kept brings its own new stories.
+- **Good.** The company page for OpenAI, kept once, brings its five newest stories each time it is read (`apps/cover/lib/kept.ts`).
+- **Bad.** The first draft, on 27 December 2026, showed the same studio photograph beside every number and every piece a reader had kept, so the page of saves could not be scanned. The save button on a phone had lost its border and said its hidden words aloud and on screen. A second reader then found that with more than twelve saves the button marked one set as taken and sent another.
+- **Check.** Blocks the merge: `npm test` in `apps/cover` holds what may be saved, what a damaged store may do, what leaves with the reader and what a closed door does (`apps/cover/tests/saves.test.ts`). Run by hand: `node apps/cover/scripts/check-connections.mjs`, which walks the live addresses from the day's news to the reader's Brain and fails at the first gap. `.github/workflows/connections.yml` runs it every morning too. Neither signs anybody up.
+- **Judge.** A reader who comes back to something they kept. Krish approves every visible change.
+- **Last result.** 27 December 2026: saved, removed, undone, landed from an email link and handed over on phone and computer, in light and dark, on a local build with a stand-in for the Brain. No real reader has been through it.
+- **Raise it.** After four weeks, read how many saves were made and how many were taken to a Brain. If fewer than one in twenty were, change where the button stands before changing its words.
+- **Stop when.** One reader in ten who saves something takes it to a Brain. The bar is proposed.
+
 ### A reader's own answers
 
 - **Bar.** A reader can answer a story's question in one line, in under a minute, with no account. Their words never leave their browser. When a later story asks something close, their own line comes back under it, once a page, and they say whether it still holds. The site never says who is right. Everything they kept is on one page they can copy or empty.

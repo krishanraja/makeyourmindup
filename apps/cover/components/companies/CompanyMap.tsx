@@ -1,4 +1,6 @@
 import React, { type CSSProperties } from 'react'
+import { Logo } from '@/components/pictures/Logo'
+import { logoFile } from '@/lib/logos'
 import { COPY, MAX_NEIGHBOURS, companyPath, fill, ring, rowsAround, type Company, type Neighbour } from '@/lib/companies'
 
 const stories = (n: number) => n + (n === 1 ? ' story' : ' stories')
@@ -30,11 +32,11 @@ export function NameMap({ label, middle, around: all }: { label: string; middle:
       {around.map((n, i) => <line key={n.slug} x1={50} y1={50} x2={at[i].x} y2={at[i].y} strokeWidth={thick(n.shared)} vectorEffect="non-scaling-stroke" />)}
     </svg>
     <span className="co-node co-me" style={{ '--row': rows.middle, '--x': '50%', '--y': '50%', ...(middle.slug && { viewTransitionName: 'co-' + middle.slug }) } as CSSProperties}>
-      <b>{middle.name}</b> <span>{middle.line}</span>
+      {middle.slug && logoFile(middle.slug) && <Logo of={middle.slug} name={middle.name} />}<b>{middle.name}</b> <span>{middle.line}</span>
     </span>
     {around.map((n, i) => <a key={n.slug} className={'co-node co-' + rows.seats[i].side + ' co-' + rows.seats[i].half + (rows.seats[i].end ? ' co-end' : '')} href={companyPath(n.slug)}
       style={{ '--row': rows.seats[i].row, '--x': at[i].x + '%', '--y': at[i].y + '%', '--thick': thick(n.shared) + 'px', viewTransitionName: 'co-' + n.slug } as CSSProperties}>
-      <b>{n.name}</b> <span>in {n.shared} of these</span>
+      {logoFile(n.slug) && <Logo of={n.slug} name={n.name} />}<b>{n.name}</b> <span>in {n.shared} of these</span>
     </a>)}
   </nav>
 }

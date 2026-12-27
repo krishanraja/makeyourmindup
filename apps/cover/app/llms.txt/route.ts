@@ -6,6 +6,8 @@ import { COPY, companyPath, fill } from '@/lib/companies'
 import { companyPages } from '@/lib/company-pages'
 import { numberPages } from '@/lib/number-pages'
 import { COPY as NUMBERS, counted, numberPath, says, yearAgo } from '@/lib/numbers'
+import { COPY as PICTURES, HEADLINES_PATH, TOOLS_PATH, namedIn } from '@/lib/pictures'
+import { headlinePicture, toolPicture } from '@/lib/picture-pages'
 import { latestEdition } from '@/lib/published'
 import { editionText } from '@/lib/edition-text'
 import { latestPosts } from '@/lib/rss'
@@ -22,7 +24,7 @@ export const revalidate = 900
 const md = (path: string) => ' (Markdown: ' + absolute(markdownPath(path)) + ')'
 
 export async function GET() {
-  const [snapshot, latest, all, numbers] = await Promise.all([latestEdition(), latestPosts(20).catch(() => []), companyPages(), numberPages()])
+  const [snapshot, latest, all, numbers, headlines, tools] = await Promise.all([latestEdition(), latestPosts(20).catch(() => []), companyPages(), numberPages(), headlinePicture(), toolPicture()])
   const posts = latest.length ? latest : snapshot?.pieces || []
   const platforms = Object.entries(CONFIG.platforms).filter(([, url]) => url)
   const lines = [
@@ -48,6 +50,8 @@ export async function GET() {
     ...(numbers?.length ? [
       '## ' + NUMBERS.index.title,
       '- ' + NUMBERS.index.metaTitle + ': ' + absolute('/numbers') + md('/numbers'),
+      ...(headlines ? ['- ' + PICTURES.headlines.metaTitle + ': ' + namedIn(headlines, 'all', 5).map(n => n.name + ' ' + n.total).join(', ') + '. ' + absolute(HEADLINES_PATH) + md(HEADLINES_PATH)] : []),
+      ...(tools ? ['- ' + PICTURES.tools.metaTitle + ': ' + absolute(TOOLS_PATH) + md(TOOLS_PATH)] : []),
       ...numbers.map(n => '- ' + [n.question, says(n), yearAgo(n), counted(n)].filter(Boolean).join(' ') + ' ' + absolute(numberPath(n.slug)) + md(numberPath(n.slug))),
       '',
     ] : []),

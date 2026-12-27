@@ -1,5 +1,5 @@
 import fixture from '../content/edition-snapshot.json'
-import type { Post } from './rss'
+import { pieceId, type Post } from './rss'
 import { articles } from './articles'
 import { https, isEditionDate, isTimestamp, londonDay } from './publication-data'
 export { https, isEditionDate } from './publication-data'
@@ -50,6 +50,10 @@ export type Stock = Omit<Index, 'series'> & {
   price: number | null
   currency: string | null
   spark: number[]
+  /** The day of each point on the line. */
+  spark_dates?: string[]
+  /** The price could not be read for this edition. */
+  missing?: boolean
 }
 export type Piece = Post & { series?: string }
 /** One trend lane above the sectors (content-engine config/hub-sources.json trends): its checked stories and, when
@@ -168,6 +172,7 @@ function piece(x: unknown): Piece[] {
       image: media(x.image) ? String(x.image) : undefined,
       series: string(x.series) ? x.series : undefined,
       seconds: num(x.seconds) ? x.seconds : undefined,
+      ...(pieceId(x.piece_id) ? { piece_id: pieceId(x.piece_id) } : {}),
       video:
         obj(x.video) && https(x.video.url) ? { url: x.video.url, id: String(x.video.id ?? '') } : undefined,
     },
@@ -356,8 +361,10 @@ export async function readHub(params: Record<string, string> = {}, revalidate = 
   for (const [name, value] of Object.entries(params)) url.searchParams.set(name, value)
   return ask(url, revalidate, 1600)
 }
-/** The measured numbers, served beside the editions. No reader waits for them, so a slow answer is given longer. */
-export const readNumbers = (revalidate = 900) => ask(new URL('numbers', hub()), revalidate, 5000)
+/** What is served beside the editions: the measured numbers, who the headlines name and what tools cost. No reader waits
+ *  for them, so a slow answer is given longer. */
+export const readBeside = (what: 'numbers' | 'headlines' | 'tools', revalidate = 900) => ask(new URL(what, hub()), revalidate, 5000)
+export const readNumbers = (revalidate = 900) => readBeside('numbers', revalidate)
 const hub = () => process.env.HUB_URL || 'https://content-engine-flame-nu.vercel.app/api/hub/today'
 async function ask(url: URL, revalidate: number, patience: number) {
   // Two bounded GETs on transient failure. A definitive 404, a rate limit

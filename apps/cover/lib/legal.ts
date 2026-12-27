@@ -1,4 +1,5 @@
 import entities from '@/content/legal-entities.md'
+import { BRAIN_NAME } from '@/lib/brain-name'
 import { SITE } from '@/lib/content'
 
 /**
@@ -22,4 +23,5 @@ export function fill(text: string) {
     .replaceAll('{brand}', SITE.footer.copyright)
     .replaceAll('{llc}', ENTITY.llc)
     .replaceAll('{ltd}', ENTITY.ltd)
+    .replaceAll('{brain}', BRAIN_NAME)
 }

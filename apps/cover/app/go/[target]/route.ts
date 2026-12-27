@@ -1,4 +1,5 @@
 import { after } from 'next/server'
+import { brainOpen } from '@/lib/brain-door'
 import { goTarget } from '@/lib/go'
 import { signupPage } from '@/lib/signup-html'
 import { isCrawler, recordCount } from '@/lib/tally'
@@ -12,7 +13,7 @@ function isClick(request: Request) {
 
 export async function GET(request: Request, { params }: { params: Promise<{ target: string }> }) {
   const { target } = await params
-  const go = goTarget(target, new URL(request.url).searchParams)
+  const go = goTarget(target, new URL(request.url).searchParams, target === 'ctrl-start' && await brainOpen())
   if (!go) return new Response('Not found', { status: 404, headers: { 'cache-control': 'no-store' } })
   if (isClick(request)) {
     // Start once, keep the runtime alive for the bounded write and never put

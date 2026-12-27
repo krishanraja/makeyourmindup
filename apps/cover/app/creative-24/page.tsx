@@ -1,6 +1,8 @@
 import { SectionPage } from '@/components/edition/SectionPage'
 import { Tally } from '@/components/Tally'
 import { MarketTable } from '@/components/edition/MarketTable'
+import { ShareSheet } from '@/components/pictures/Pictures'
+import { sharePicture } from '@/lib/picture-pages'
 import { absolute, indexDescription, pageMeta, publication, publisher } from '@/lib/discovery'
 import { latestEdition } from '@/lib/published'
 
@@ -9,7 +11,7 @@ const path = '/creative-24'
 export const metadata = pageMeta(path, 'Creative 24: the creative industries stock index | ' + publication, indexDescription, '/creative-24/opengraph-image', 'The Creative 24')
 
 export default async function Page() {
-  const snapshot = await latestEdition()
+  const [snapshot, shares] = await Promise.all([latestEdition(), sharePicture()])
   const dataset = {
     '@type': 'Dataset', '@id': absolute(path + '#dataset'), url: absolute(path),
     name: 'Creative 24', description: indexDescription, creator: publisher, publisher,
@@ -17,7 +19,7 @@ export default async function Page() {
     variableMeasured: ['Index level', 'Daily percentage change', 'Monthly percentage change'],
     ...(snapshot && { dateModified: snapshot.generated_at, keywords: Object.keys(snapshot.ticker.stocks) }),
   }
-  return <SectionPage paper="mint" title="Creative business shares" crumb={{ name: 'Creative business shares', path }} nodes={[dataset]}>
+  return <SectionPage paper="mint" title="Creative business shares" crumb={{ name: 'Creative business shares', path }} nodes={[dataset]} sheets={<ShareSheet shares={shares} place="page" />}>
     <Tally />
     <p className="section-dek">How the share prices of 24 big creative companies moved, from Disney and Netflix to Spotify and Nintendo.</p>
     <section className="method"><h2>How the average works</h2>

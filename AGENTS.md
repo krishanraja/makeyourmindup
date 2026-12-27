@@ -83,8 +83,10 @@ test before the quality test, not after.
   figure.
 - Use a retired name. The complete list is in
   `project-documentation/02_REPO_BRIEF.md`.
-- Put Mindmake or CTRL inside an editorial piece. CTRL beta access in the paid
-  tier is the only permitted connection.
+- Put Mindmake or CTRL inside an editorial piece. Two connections are permitted:
+  CTRL beta access in the paid tier, and a reader's own saves, which they can take
+  into an AI Brain in CTRL (Ruling, Krish, 2026-12-27). The second is named only on
+  the page of saves and the privacy page, from `apps/cover/content/brain-door.md`.
 - Close a decision the media kit marks OPEN.
 - Overrule a panel veto by out-voting it. A veto clears by fixing the work.
 - Run only the friendly judges. The gate runs whole or not at all.

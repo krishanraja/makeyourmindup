@@ -15,6 +15,8 @@ This file names Krish, as an operator's checklist does, so it is marked canon fo
 meant for a reader (each fenced block below, except the Ruling line) is run through the kill list, in the paid-tier
 scope, by `tests/paid-promise.test.ts`.
 
+How the site looks (colours, fonts, pictures and post covers) is a separate list: `look/LOOK.md`.
+
 Settings live at `https://home.makeyourmindup.ai/publish/settings`. If a setting is not where a row says, find it
 and write where it was in the read-back. No subscriber name or address goes in a read-back: counts only.
 
