@@ -163,7 +163,7 @@ test('the sitemap dates the terms and privacy pages from the line those pages sh
   assert.equal(legalUpdated('Last updated: 9 December 2026'), '2026-12-09')
   assert.throws(() => legalUpdated('Last updated: soon'))
   hub(() => raw)
-  for (const page of (await sitemap()).filter(e => /\/(terms|privacy)$/.test(e.url))) assert.equal(page.lastModified, legalUpdated())
+  for (const page of (await sitemap()).filter(e => /\/(terms|privacy)$/.test(e.url))) assert.equal(page.lastModified, legalUpdated(page.url.endsWith('/privacy') ? SITE.legal.privacy.updated : undefined))
 })
 
 test('the privacy page names the one cookie the members page sets', () => {

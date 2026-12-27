@@ -12,6 +12,7 @@ export const desks = {
 export const deskKeys = Object.keys(desks) as Sector[]
 export const editionPath = (date: string) => '/edition/' + date
 export const storyPath = (date: string, id: string) => editionPath(date) + '#' + encodeURIComponent(id)
+/** In full, and with no day when the source gave only the month. */
 export const fullDate = (date: string) => new Intl.DateTimeFormat('en-GB', {
-  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+  ...(date.length > 7 && { day: 'numeric' as const }), month: 'long', year: 'numeric', timeZone: 'UTC',
 }).format(new Date(date))

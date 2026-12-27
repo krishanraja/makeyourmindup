@@ -5,9 +5,13 @@
 // computer, and answers the sign-up itself: it spends nothing and reaches nobody. It checks, at every width, text size
 // and theme, that nothing overflows, no two names on the map touch, no line runs behind another company's name, and
 // every word is at least 14 pixels and 4.5 to 1; then it walks from one company to the next and back, and signs up.
+//
+// It also keeps a reader's own answers honest (components/own). This build is told Brain Food went out yesterday, so the
+// boxes are on: a reader answers, meets the answer again under a later story, changes their mind, reads it all back and
+// removes it, and nothing they typed may leave the browser. Eight days on, the boxes must have switched themselves off.
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
-import { existsSync, readdirSync, readFileSync, utimesSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, rmSync, utimesSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -26,6 +30,11 @@ function edition(day) {
     headline: 'An independent broadcaster renegotiates redistribution of its soundtrack catalogue with everyone', dek: companies.join(', ') + ' renegotiate international redistribution of a soundtrack that three composers say they never agreed to share.',
     question: 'If nobody in the room can say who made the recording, who should be paid when it is played again next year?' })
   const items = [story('all-' + n, n < 3 ? CAST : ['Suno', LONG], 0), story('pair-' + n, n < 3 ? ['Paradox', 'Tidal', 'Unity'] : ['Solo'], 1)]
+  // Two stories, eight days apart, that ask nearly the same thing in words no other story here uses.
+  const words = { 9: ['Streaming service flags songs with little human input', 'How much human input does a song need to count as human-made?'], 1: ['Label verifies human input on every song', 'How will a label verify how much human input a song contains?'] }[n]
+  // More stories on the newest day than the three that lead, so the phone's story card has somewhere to go next.
+  if (!n) for (const i of [3, 4, 5]) items.push({ ...story('more-' + i, ['Solo'], i), headline: ['Orchard', 'Lighthouse', 'Quarry'][i - 3] + ' opens to visitors', question: 'Who looks after the ' + ['orchard', 'lighthouse', 'quarry'][i - 3] + '?' })
+  if (words) items.push({ ...story('song-' + n, ['Suno', 'Deezer'], 2), headline: words[0], dek: 'Suno and Deezer disagree about it.', question: words[1] })
   return { ...snapshot, edition_date: day, generated_at: new Date(Date.parse(day) + 6 * 3_600_000).toISOString(), items, pieces: [], week_cards: [],
     subsectors: rooms.map(r => ({ ...r, story_count: items.filter(i => i.subsector === r.key).length })),
     trends: [
@@ -33,6 +42,9 @@ function edition(day) {
     ] }
 }
 const listen = server => new Promise(done => server.listen(0, '127.0.0.1', () => done(server.address().port)))
+/** The answers the site has stored are kept under the real addresses, so an invented Brain Food left behind here would
+ *  switch the boxes on in the next check to build in this folder. It did, on 27 December 2026. */
+const forget = () => rmSync(join(root, '.next/cache/fetch-cache'), { recursive: true, force: true })
 const asked = {}
 let down = false
 const hub = createServer((req, res) => {
@@ -44,6 +56,7 @@ const hub = createServer((req, res) => {
   res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(query.has('archive') ? { ok: true, dates: days } : edition(day)))
 })
 const offline = "const real=globalThis.fetch;globalThis.fetch=(input,init)=>{const url=new URL(input.url??input);" +
+  "if(url.hostname==='home.makeyourmindup.ai'&&url.pathname==='/api/v1/archive')return Promise.resolve(Response.json([{title:'Brain Food: An invented week',subtitle:'A line',post_date:'" + new Date(Date.now() - 86_400_000).toISOString() + "',canonical_url:'https://home.makeyourmindup.ai/p/an-invented-week'}]));" +
   "return ['localhost','127.0.0.1'].includes(url.hostname)?real(input,init):Promise.reject(new TypeError('check-companies: no outside network'))}"
 const executable = process.env.CHROME_PATH || chromium.executablePath()
 if (!existsSync(executable)) throw new Error('No browser at ' + executable + '. Set CHROME_PATH, or run: npx playwright-core install chromium')
@@ -61,12 +74,12 @@ const faults = () => {
     if (!text || el.closest('.sr,script,svg,[aria-hidden]')) continue
     const range = document.createRange(); range.selectNodeContents(walk.currentNode)
     for (const r of range.getClientRects()) if (r.width && (r.right > wide + 1 || r.left < -1)) out.add('runs off the screen: ' + text.slice(0, 40))
-    if (!el.closest('[class^="co-"],[class*=" co-"]')) continue
+    if (!el.closest('[class^="co-"],[class*=" co-"],.oa,.oa-page')) continue
     const s = getComputedStyle(el), [a, b] = [light(rgb(s.color)), light(behind(el))].sort((x, y) => y - x)
     if (parseFloat(s.fontSize) < 14) out.add('under 14 pixels: ' + text.slice(0, 40))
     if ((a + 0.05) / (b + 0.05) < 4.5) out.add('under 4.5 to 1: ' + text.slice(0, 40))
   }
-  for (const el of document.querySelectorAll('.co-map a, .co-join button, .co-join input[type=email], .co-name, .co-all a')) if (el.getBoundingClientRect().height < 43.5) out.add('too short to press: ' + (el.textContent || el.name))
+  for (const el of document.querySelectorAll('.co-map a, .co-join button, .co-join input[type=email], .co-name, .co-all a, .oa button, .oa-page button, .oa-do a, .oa textarea')) if (el.checkVisibility() && el.getBoundingClientRect().height < 43.5) out.add('too short to press: ' + (el.textContent || el.name))
   const map = document.querySelector('.co-map')
   if (map) {
     const box = map.getBoundingClientRect(), names = [...map.querySelectorAll('.co-node')].map(el => ({ el, r: el.getBoundingClientRect(), name: el.querySelector('b').textContent }))
@@ -91,8 +104,11 @@ const faults = () => {
 
 let site, browser
 try {
-  const env = { ...process.env, HUB_URL: 'http://127.0.0.1:' + (await listen(hub)) + '/today', NODE_OPTIONS: '--import=data:text/javascript,' + encodeURIComponent(offline), NEXT_TELEMETRY_DISABLED: '1' }
-  const build = await new Promise(done => spawn('npx', ['next', 'build'], { cwd: root, stdio: 'inherit', env }).on('exit', done))
+  const env = { ...process.env, HUB_URL: 'http://127.0.0.1:' + (await listen(hub)) + '/today', NODE_OPTIONS: '--import=data:text/javascript,' + encodeURIComponent(offline), NEXT_TELEMETRY_DISABLED: '1', TALLY_SECRET: 'an-invented-secret-for-this-check' }
+  // For the minutes when only this file is changing: --built looks again at the build already here, and --walk leaves
+  // out the screens.
+  if (!process.argv.includes('--built')) forget()
+  const build = !process.argv.includes('--built') && await new Promise(done => spawn('npx', ['next', 'build'], { cwd: root, stdio: 'inherit', env }).on('exit', done))
   if (build) throw new Error('The site did not build')
   const spare = createServer(), port = await listen(spare)
   await new Promise(done => spare.close(done))
@@ -109,21 +125,32 @@ try {
   browser = await chromium.launch({ executablePath: executable })
   const long = '/companies/interscope-geffen-entertainment-holdings'
   let looked = 0
-  for (const theme of ['light', 'dark']) for (const width of [320, 360, 390, 412, 768, 1280]) for (const scale of [1, 1.3]) {
-    const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'reduce' })
-    await context.addInitScript(t => localStorage.setItem('mymu-theme', t), theme)
-    for (const path of ['/companies', long, '/companies/paradox', '/companies/solo', '/companies/openai']) {
-      const page = await context.newPage()
-      // A page that is missing or empty has nothing to overflow, so it must never count as a pass.
-      assert.equal((await page.goto(origin + path)).status(), 200, path + ' is there')
-      assert.ok(await page.locator(path === '/companies' ? '.co-list > li' : '.co-stories article').count() >= 3, path + ' has its stories')
-      await page.evaluate(async s => { document.documentElement.style.fontSize = s * 100 + '%'; await document.fonts.ready }, scale)
-      assert.deepEqual(await page.evaluate(faults), [], path + ' at ' + width + ' pixels, ' + scale + ' text, ' + theme)
-      looked++
-      await page.close()
+  /** Answers a reader could have kept, with the longest words the box allows. */
+  const kept = [0, 1, 2, 3].map(i => ({ id: 'all-' + (i + 3), q: 'If nobody in the room can say who made the recording, who should be paid when it is played again next year?', h: 'An independent broadcaster renegotiates redistribution of its soundtrack catalogue with everyone',
+    href: '/edition/' + days[i + 3] + '#all-' + (i + 3), day: days[i + 3], cast: CAST.map(name => ({ slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''), name })), at: 1000 + i, text: 'Whoever can show their drafts. ' + 'Donaudampfschifffahrtsgesellschaft '.repeat(5).trim(), ...(i && { after: 'all-' + (i + 2), mind: i % 2 ? 'changed' : 'same' }) }))
+  kept.push({ id: 'song-9', q: 'How much human input does a song need to count as human-made?', h: 'Streaming service flags songs with little human input', href: '/edition/' + days[9] + '#song-9', day: days[9], cast: [{ slug: 'suno', name: 'Suno' }], at: 1, text: 'If a person wrote the words, it is their song.' })
+  const screens = ['light', 'dark'].flatMap(theme => [320, 360, 390, 412, 768, 1280].flatMap(width => [1, 1.3].map(scale => ({ theme, width, scale })))).slice(process.argv.includes('--walk') ? 48 : 0)
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    for (let screen; (screen = screens.shift());) {
+      const { theme, width, scale } = screen
+      const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'reduce' })
+      await context.addInitScript(([t, k]) => { localStorage.setItem('mymu-theme', t); localStorage.setItem('mymu-answers', k) }, [theme, JSON.stringify(kept)])
+      for (const path of ['/companies', long, '/companies/paradox', '/companies/suno', '/companies/solo', '/companies/openai', '/your-answers']) {
+        const page = await context.newPage()
+        // A page that is missing or empty has nothing to overflow, so it must never count as a pass.
+        assert.equal((await page.goto(origin + path)).status(), 200, path + ' is there')
+        const rows = page.locator(path === '/companies' ? '.co-list > li' : path === '/your-answers' ? '.oa-log > li' : '.co-stories article')
+        await rows.nth(2).waitFor()
+        if (path === '/companies/solo') { await page.getByRole('button', { name: 'Answer it' }).first().click(); await page.locator('.oa textarea').waitFor() }
+        if (path === '/companies/suno') await page.getByRole('button', { name: 'Still true' }).first().waitFor()
+        await page.evaluate(async s => { document.documentElement.style.fontSize = s * 100 + '%'; await document.fonts.ready }, scale)
+        assert.deepEqual(await page.evaluate(faults), [], path + ' at ' + width + ' pixels, ' + scale + ' text, ' + theme)
+        looked++
+        await page.close()
+      }
+      await context.close()
     }
-    await context.close()
-  }
+  }))
 
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
   const page = await context.newPage()
@@ -175,6 +202,138 @@ try {
   assert.ok(await page.evaluate(() => document.activeElement?.classList.contains('co-issue')), 'focus is on the problem')
   assert.equal(await page.getByText("You're in.").count(), 0, 'nobody is told they are in unless Substack said so')
 
+  // A reader's own answers, on a phone. The site's counter keeps quiet in a driven browser, so this one does not say it is
+  // driven: a check that cannot see the counter cannot promise that nothing typed goes into it.
+  const SECRET = 'If a person wrote the words it is their song', LATER = 'Whoever can show <b>their</b> drafts'
+  const sent = []
+  const opened = async options => {
+    const context = await browser.newContext(options)
+    await context.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }))
+    await context.route('**/api/tally', route => route.fulfill({ status: 204 }))
+    context.on('request', r => sent.push(r.url() + ' ' + (r.postData() ?? '')))
+    return context
+  }
+  const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, permissions: ['clipboard-read', 'clipboard-write'] }
+  const inBox = page => page.evaluate(() => document.activeElement?.closest('.oa') !== null)
+  const reader = await opened(phone), mine = await reader.newPage()
+  const song = n => mine.locator('.co-stories article', { hasText: n === 9 ? 'Streaming service flags songs' : 'Label verifies human input' })
+  await mine.goto(origin + '/companies/deezer')
+  await song(9).getByRole('button', { name: 'Answer it' }).tap()
+  assert.ok(await mine.evaluate(() => document.activeElement?.tagName === 'TEXTAREA'), 'the field is ready to type in')
+  await song(9).getByRole('button', { name: 'Keep it' }).tap()
+  assert.equal(await mine.evaluate(() => localStorage.getItem('mymu-answers')), null, 'an empty answer is not kept')
+  await mine.keyboard.type(SECRET); await mine.keyboard.press('Enter')
+  await song(9).locator('blockquote', { hasText: SECRET }).waitFor()
+  assert.ok(await inBox(mine), 'the reader keeps their place')
+  await song(1).getByText('How much human input does a song need').waitFor()
+  assert.equal(await song(1).locator('blockquote').textContent(), SECRET, 'their own line comes back under the later story')
+  await song(1).getByRole('button', { name: 'Still true' }).tap()
+  await song(1).getByRole('button', { name: 'Change it' }).waitFor()
+  assert.deepEqual(await mine.evaluate(() => JSON.parse(localStorage.getItem('mymu-answers')).map(o => o.mind ?? '')), ['same', ''], 'still true is kept as that')
+  await song(1).getByRole('button', { name: 'Change it' }).tap()
+  await song(1).locator('textarea').fill(LATER); await song(1).getByRole('button', { name: 'Keep it' }).tap()
+  await song(1).getByText('You changed your mind').waitFor()
+  await song(1).getByRole('link', { name: 'Your answers' }).tap()
+  await mine.waitForURL('**/your-answers')
+  await mine.getByText('2 answers. You changed your mind once.').waitFor()
+  assert.deepEqual(await mine.locator('.oa-log blockquote').allTextContents(), [LATER, SECRET], 'newest first, and typed marks are only words')
+  const today = await mine.evaluate(() => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()))
+  assert.deepEqual(await mine.locator('.oa-log time').allTextContents(), [today, today], 'dated by the day they were written, not the day of the story')
+  await mine.getByRole('button', { name: 'Copy all' }).tap()
+  await mine.getByText('Copied', { exact: true }).waitFor()
+  assert.ok((await mine.evaluate(() => navigator.clipboard.readText())).includes(SECRET), 'and they can be taken away')
+  await mine.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error('refused')) })
+  await mine.getByRole('button', { name: 'Copy all' }).tap()
+  await mine.getByText('This browser would not copy them.').waitFor()
+  await mine.getByRole('button', { name: /^Remove:/ }).last().tap()
+  assert.equal(await mine.locator('.oa-log blockquote').count(), 1)
+  assert.ok(await mine.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return document.activeElement.textContent === 'Undo' && r.top >= 0 && r.bottom <= innerHeight }), 'Undo is where the answer was, on the screen and ready')
+  await mine.keyboard.press('Enter')
+  assert.equal(await mine.locator('.oa-log blockquote').count(), 2, 'a removed answer can come back')
+  assert.ok(await mine.evaluate(() => document.activeElement?.closest('.oa-log > li')?.textContent.includes('How much human input')), 'and the reader is on it')
+  await mine.reload(); await mine.locator('.oa-log > li').nth(1).waitFor()
+  await mine.getByRole('button', { name: 'Remove all' }).tap()
+  await mine.getByText('Nothing here yet.').waitFor()
+  assert.equal(await mine.evaluate(() => localStorage.getItem('mymu-answers')), null, 'nothing is left behind')
+
+  // The phone's story card shows one story after another. Words belong to the story they were typed under.
+  await mine.goto(origin + '/')
+  await mine.locator('.k-row[data-story]').first().tap()
+  const card = mine.locator('.k-card.on')
+  const first = await card.locator('.k-sit > p').textContent()
+  await card.getByRole('button', { name: 'Answer it' }).tap()
+  await mine.keyboard.type('Half a thou')
+  await card.getByRole('button', { name: 'Next story' }).tap()
+  await mine.waitForFunction(q => document.querySelector('.k-card.on .k-sit > p')?.textContent !== q, first)
+  assert.equal(await card.locator('textarea').count(), 0, 'the next story has a box of its own, still shut')
+  await card.locator('.k-card-foot button').first().tap()
+  await mine.waitForFunction(() => !document.querySelector('.k-card.on'))
+  await mine.locator('.k-row[data-story]').first().tap()
+  assert.equal(await card.locator('textarea').inputValue(), 'Half a thou', 'and the words are where they were left')
+  await card.locator('textarea').focus(); await mine.keyboard.press('Escape')
+  assert.equal(await card.count(), 1, 'Escape shuts the field and not the card')
+  assert.equal(await card.locator('textarea').count(), 0)
+
+  // A browser that will not keep anything: the words stay in the field and the reader is told.
+  await mine.goto(origin + '/companies/deezer')
+  await song(9).getByRole('button', { name: 'Answer it' }).tap()
+  await mine.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError') } })
+  await mine.keyboard.type(SECRET); await mine.keyboard.press('Enter')
+  await song(9).getByText('This browser would not keep it.').waitFor()
+  assert.equal(await song(9).locator('textarea').inputValue(), SECRET)
+
+  // Two boxes open at once, in two tabs: keeping one never pulls the reader out of the other.
+  const [one, two] = [await reader.newPage(), await reader.newPage()]
+  for (const tab of [one, two]) { await tab.goto(origin + '/companies/deezer'); await tab.locator('.oa button').first().waitFor() }
+  await one.locator('.co-stories article').nth(2).getByRole('button', { name: 'Answer it' }).tap()
+  await one.locator('.co-join input[type=email]').focus()
+  await two.locator('.co-stories article').nth(3).getByRole('button', { name: 'Answer it' }).tap()
+  await two.keyboard.type('From the other tab'); await two.keyboard.press('Enter')
+  await one.getByText('From the other tab').first().waitFor()
+  assert.equal(await one.evaluate(() => document.activeElement?.getAttribute('type')), 'email', 'the reader is left where they were')
+
+  // The box comes after the page, so it must come into space already kept for it. Held back here, it may not move a single
+  // story when it arrives: boxes that pushed the page down left a reader who had chosen a story short of it.
+  const early = await opened(phone)
+  let late = 0
+  await early.route('**/_next/static/chunks/**', async route => {
+    const got = await route.fetch(), body = await got.text()
+    if (body.includes('Answer it')) { late++; await new Promise(done => setTimeout(done, 1500)) }
+    await route.fulfill({ response: got, body })
+  })
+  await Promise.all([['/', '.k-tcard'], ['/companies/deezer', '.co-stories article']].map(async ([path, stories]) => {
+    const page = await early.newPage()
+    await page.goto(origin + path)
+    await page.evaluate(() => document.fonts.ready)
+    const tops = () => page.evaluate(which => [...document.querySelectorAll(which)].map(el => Math.round(el.getBoundingClientRect().top + scrollY)), stories)
+    const before = await tops()
+    assert.equal(await page.locator('.oa').count(), 0, path + ': the boxes are still on their way')
+    assert.ok(before.length > 2, path + ' has stories to move')
+    await page.locator(stories + ' .oa').first().waitFor()
+    assert.deepEqual(await tops(), before, path + ': no story moves when the boxes arrive')
+  }))
+  assert.ok(late > 0, 'the box was held back')
+
+  for (const width of [390, 1280]) {
+    const at = await opened({ viewport: { width, height: 844 }, reducedMotion: 'reduce' })
+    const front = await at.newPage()
+    await front.goto(origin + '/')
+    const open = front.locator('.oa button:visible').first()
+    await open.waitFor()
+    assert.ok(await open.evaluate(el => el.getBoundingClientRect().top + scrollY > innerHeight), 'the box is below the first screen at ' + width)
+    await open.click(); await front.keyboard.type(SECRET); await front.keyboard.press('Enter')
+    await front.locator('.oa blockquote:visible', { hasText: SECRET }).waitFor()
+    assert.deepEqual(await front.evaluate(faults), [], 'the front page at ' + width)
+    await front.clock.install({ time: Date.now() + 8 * 86_400_000 }); await front.reload(); await front.waitForLoadState('networkidle')
+    assert.equal(await front.locator('.oa').count(), 0, 'eight days after the last Brain Food the boxes are off')
+    await front.goto(origin + '/your-answers'); await front.locator('.oa-log blockquote', { hasText: SECRET }).waitFor()
+    await at.close()
+  }
+  const counted = sent.filter(r => r.includes('/api/tally'))
+  assert.ok(counted.some(r => r.includes('"save"')), 'an answer kept is counted')
+  for (const r of counted) assert.deepEqual(Object.keys(JSON.parse(r.slice(r.indexOf('{')))).sort(), ['event', 'from', 'src', 'token'], 'and the count carries nothing else')
+  assert.deepEqual(sent.filter(r => /person(%20|\+| )wrote|their.{0,12}drafts|Half a|other tab/i.test(decodeURIComponent(r.replace(/%(?![0-9a-f]{2})/gi, '')))), [], 'nothing a reader typed leaves the browser')
+
   const plain = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } })
   const still = await plain.newPage()
   await still.goto(origin + long)
@@ -208,5 +367,6 @@ try {
 } finally {
   await browser?.close()
   site?.kill()
+  forget()
   hub.close()
 }

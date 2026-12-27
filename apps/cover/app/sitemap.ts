@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 import { ANSWERS, answerPath } from '@/lib/answers'
 import { absolute } from '@/lib/discovery'
 import { deskKeys, desks, editionPath } from '@/lib/desks'
-import { legalUpdated } from '@/lib/content'
+import { legalUpdated, SITE } from '@/lib/content'
 import { companyPath } from '@/lib/companies'
 import { companyPages } from '@/lib/company-pages'
 import { archiveDates, latestEdition } from '@/lib/published'
@@ -19,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...dates.map(date => ({ url: absolute(editionPath(date)), lastModified: latest?.edition_date === date ? latest.generated_at : date })),
     ...(all?.companies.length ? ['/companies', ...all.companies.map(c => companyPath(c.slug))].map(path => ({ url: absolute(path), lastModified: modified })) : []),
     ...ANSWERS.map(a => ({ url: absolute(answerPath(a.slug)), lastModified: a.approved_on })),
-    ...['/terms', '/privacy'].map(path => ({ url: absolute(path), lastModified: legalUpdated() })),
+    { url: absolute('/terms'), lastModified: legalUpdated() },
+    { url: absolute('/privacy'), lastModified: legalUpdated(SITE.legal.privacy.updated) },
   ]
 }

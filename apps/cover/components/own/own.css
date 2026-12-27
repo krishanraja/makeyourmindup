@@ -1,0 +1,31 @@
+/* A reader's own answers. No typeface and no colour of its own: on a story it takes the ink of the sheet it sits on, and
+   on its own page the site's theme tokens. */
+.oa { margin: 22px 0 0; max-width: 34rem; color: inherit; }
+.oa:focus, .oa-log > li:focus { outline: none; }
+/* Said twice, so that a story's own rules for its paragraphs never reach in here, whichever stylesheet arrives last. */
+.oa.oa p, .oa label, .oa.oa blockquote, .oa-log blockquote { display: block; margin: 0; font: inherit; font-size: 1.0625rem; line-height: 1.42; letter-spacing: 0; text-wrap: pretty; overflow-wrap: anywhere; }
+.oa.oa p + p { margin-top: 10px; }
+.oa.oa blockquote, .oa-log blockquote { margin: 6px 0 10px; padding: 2px 0 2px 14px; border-left: 3px solid currentColor; font-size: 1.3125rem; line-height: 1.25; }
+.oa textarea { box-sizing: border-box; display: block; width: 100%; margin: 6px 0 8px; padding: 12px 14px; border: 3px solid currentColor; border-radius: 0; resize: vertical;
+  background: var(--th-field); font: inherit; font-size: 1.125rem; line-height: 1.35; }
+/* The field is light in both themes, so its words are dark in both, as in the email box. */
+.oa textarea { color: #0c1512; border-color: #0c1512; }
+.oa [role='alert'] { font-weight: 640; }
+.oa a, .oa-page a, .oa-do a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.oa.oa .oa-do, .oa.oa-do, .oa-page .oa-do { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.oa.oa .oa-do { margin-top: 12px; }
+.section-page .oa.oa-do, .oa.oa-do { margin-top: 16px; }
+.oa-do button, .oa-gone button { min-height: 48px; padding: 0 18px; border: 3px solid currentColor; border-radius: 0; background: none; color: inherit; font: inherit; font-size: 1.0625rem; font-weight: 700; letter-spacing: 0; cursor: pointer; }
+.oa-do button:hover, .oa-gone button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.oa-do a { display: inline-flex; align-items: center; min-height: 48px; font-size: 1.0625rem; }
+
+.oa-page > p, .oa-log p { margin: 0.7rem 0 0; font-size: 1.0625rem; line-height: 1.5; }
+.oa-page > p a { display: inline-flex; align-items: center; min-height: 44px; }
+.oa-log { margin: 2rem 0 0; padding: 0; list-style: none; border-bottom: 3px solid var(--th-fg); }
+.oa-log > li { padding: 16px 0 20px; border-top: 3px solid var(--th-fg); }
+.oa-log time { font-size: 1rem; }
+.section-page .oa-log h3 { margin: 4px 0 0; max-width: 34rem; font-size: 1.3125rem; line-height: 1.2; text-wrap: balance; }
+.oa-log blockquote { max-width: 34rem; margin-top: 10px; }
+.oa-log p a { padding-block: 10px; }
+.oa-page > .oa-do { margin-top: 1.5rem; }
+.oa-gone button { margin-left: 10px; }

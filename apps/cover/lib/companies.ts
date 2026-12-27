@@ -7,6 +7,8 @@
 import data from '../content/companies.json'
 import { desks, storyPath } from './desks'
 import type { Item, Sector, Snapshot, TrendStory } from './hub'
+import type { Asks } from './own-answers'
+import { threads } from './threads'
 
 export const COPY = data.copy
 /** The fewest different stories that make a page. */
@@ -35,7 +37,8 @@ export type CompanyStory = {
 }
 export type Neighbour = Named & { shared: number }
 export type Company = Named & { stories: CompanyStory[]; rooms: { room: Sector; stories: number }[]; neighbours: Neighbour[] }
-export type Companies = { since: string; companies: Company[] }
+/** `asks` holds every story's question, the companies in it that have a page, and the earlier questions it comes back to. */
+export type Companies = { since: string; companies: Company[]; asks: Asks }
 
 export const slugOf = (name: string) =>
   name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
@@ -114,7 +117,14 @@ export function companies(editions: Edition[]): Companies | null {
       neighbours: [...shared].map(([other, n]) => ({ slug: other, name: spelling.get(other)!, shared: n })).sort((a, b) => b.shared - a.shared || a.name.localeCompare(b.name)),
     }
   }).sort((a, b) => b.stories.length - a.stories.length || a.name.localeCompare(b.name))
-  return { since, companies: out }
+  // A question can only be answered by a reader who meets it, so a story without one is left out.
+  const asked = list.flatMap(s => s.item?.question ? [{ raw: s, id: s.id, date: s.date, edition: s.edition, item: s.item, question: s.item.question }] : [])
+  const earlier = threads(asked.map(s => ({ id: s.id, day: s.date, room: s.item.subsector, companies: cast.get(s.raw)!, names: s.item.companies, text: s.item.headline + ' ' + s.item.dek, question: s.question })))
+  const asks: Asks = Object.fromEntries(asked.map(s => [s.id, {
+    q: s.question, h: s.item.headline, href: storyPath(s.edition, s.id), day: s.date, earlier: earlier.get(s.id) ?? [],
+    cast: [...cast.get(s.raw)!].filter(slug => kept.has(slug)).map(slug => ({ slug, name: spelling.get(slug)! })),
+  }]))
+  return { since, companies: out, asks }
 }
 
 /** The companies that keep coming up in one industry: two or more stories there, most first. */

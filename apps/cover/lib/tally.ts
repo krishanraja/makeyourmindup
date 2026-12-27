@@ -15,7 +15,8 @@ import { fromOf, srcOf, type From } from './attribution'
 export { FROM, SRC, fromOf, srcOf, type From } from './attribution'
 
 /** Every event the database admits. beat is the site's own daily proof that the counter wrote (app/api/beat, run by
- *  a Vercel cron), so a quiet day with no reader is never read as a day the counter was down. q_open is reserved for the week's question card (Build 5). */
+ *  a Vercel cron), so a quiet day with no reader is never read as a day the counter was down. q_open is reserved for the week's question card (Build 5).
+ *  save is one answer kept under a story's question (components/own): that it was kept, never what it says. */
 export const EVENTS = ['visit', 'save', 'signup', 'q_open', 'beat', 'go:upgrade', 'go:subscribe', 'go:ctrl-start'] as const
 export type TallyEvent = (typeof EVENTS)[number]
 

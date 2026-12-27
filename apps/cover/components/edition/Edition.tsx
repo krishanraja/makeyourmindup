@@ -21,6 +21,7 @@ import { Glance, GlanceButton } from '../Glance'
 import { Wordmark } from '../Wordmark'
 import { WeekCards } from './WeekCards'
 import { BigMoves } from './BigMoves'
+import { OwnAnswer } from '@/components/own/OwnAnswer'
 import { Voices } from './Voices'
 import { Bill } from '../Bill'
 import { BILL } from '@/lib/bill'
@@ -117,6 +118,7 @@ function Three({ story: s, n, snapshot, dated, whyIn }: { story: Story; n: numbe
                   ))}
                 </ul>
               )}
+              {!s.own && <OwnAnswer id={s.item.id} />}
             </div>
           </div>
         )}

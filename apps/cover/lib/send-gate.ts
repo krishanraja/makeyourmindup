@@ -12,6 +12,10 @@ export const FEATURE_FILES = [
   'apps/cover/lib/saves.ts',
   'apps/cover/lib/handoff.ts',
   'apps/cover/app/q/**',
+  // A reader's own answers (Krish, 27 Dec 2026: to be built, and switched off until Brain Food has been sent).
+  'apps/cover/lib/own-answers.ts',
+  'apps/cover/components/own/**',
+  'apps/cover/app/your-answers/**',
   'apps/cover/app/[desk]/feed.xml/**',
   // Where Ask and Listen live. They are mounted nowhere today; a mount anywhere is caught by MOUNT below.
   'apps/cover/components/edition/Reading.tsx',

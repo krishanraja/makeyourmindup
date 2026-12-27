@@ -1,5 +1,6 @@
 import { MissingEdition } from '@/components/edition/MissingEdition'
 import { sendingUntil } from '@/lib/sending'
+import { WithAnswers } from '@/components/own/WithAnswers'
 import { SectionPage } from '@/components/edition/SectionPage'
 import Edition from '@/components/edition/Edition'
 import { ownPick } from '@/lib/edition'
@@ -44,6 +45,6 @@ export default async function Page({ params }: Props) {
       breadcrumbs({ name: 'Edition archive', path: '/editions' }, { name: fullDate(date), path: editionPath(date) }),
       editionSchema(snapshot),
     ]} />
-    <Edition snapshot={snapshot} sendingUntil={until} isFixture={false} pieces={pieces} own={ownPick(pieces, snapshot)} dated current={date === today()} {...issueDays(dates, date)} />
+    <WithAnswers until={until} ids={snapshot.items.map(i => i.id)}><Edition snapshot={snapshot} sendingUntil={until} isFixture={false} pieces={pieces} own={ownPick(pieces, snapshot)} dated current={date === today()} {...issueDays(dates, date)} /></WithAnswers>
   </>
 }
