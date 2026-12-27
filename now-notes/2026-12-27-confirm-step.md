@@ -1,4 +1,0 @@
-Status: Krish subscribed through the site on 27 December 2026 and the address did not reach Substack's subscriber list, so step PS1 is not met. The site counts Substack's welcome redirect as a sign-up. Substack's own form also reads a reply that can say an email confirmation is still required, and the site's route never sees that reply. Whether that is what happened to this address is not yet known.
-Changed: The message after subscribing says to check the inbox and follow Substack's link if it asks, in place of "You're in." It is held with the `keep` label. Read every `signup` count as requests Substack accepted, never as subscribers.
-Next: Krish looks for a Substack email at the address he used, spam included; the answer decides whether the site needs a clearer confirm step or a different handover to Substack.
-North Star check (2026-12-27): holds.
