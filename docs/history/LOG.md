@@ -8,6 +8,8 @@ Older entries rolled out of `NOW.md`. Newest first.
 
 ## 2026-12-27 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
 
+- The front page has an email box on its first screen, on a phone and a desktop, built from the picture Krish approved on 26 December 2026. It went live that evening (#139). (2026-12-26)
+- 2026-12-26 Two short lines replace the offer and the large message, and on a phone the Brain Food button goes once someone has joined there.
 - The site can now tell which of its own forms an untagged sign-up came from: the Brain Food sheet, the end of the Edition or the plain page at /subscribe. A tagged arrival is counted exactly as before. (2026-12-26)
 - 2026-12-26 For whoever works on #138: nothing that changes the first screen may go live from the first Monday of the link test until its last week ends. The earliest start is Monday 4 January 2027, and no date is set. #138 now conflicts with main in five files under `apps/cover/components/edition/`: CardsEdition.tsx, Edition.tsx, Opener.tsx, calm.css and opener.css. It needs to carry the email box in its own look: `FirstScreenForm` from `Subscribe.tsx` goes in the opening sheet on a phone and a desktop, and the walk in `npm run check-reader` proves it still works.
 
