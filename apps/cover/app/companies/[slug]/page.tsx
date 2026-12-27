@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import { CompanyMap } from '@/components/companies/CompanyMap'
 import { CompanyStories } from '@/components/companies/CompanyParts'
 import { JoinBox } from '@/components/companies/JoinBox'
+import { NumberRows } from '@/components/numbers/NumberParts'
 import { WithAnswers } from '@/components/own/WithAnswers'
 import { SectionPage } from '@/components/edition/SectionPage'
 import { Tally } from '@/components/Tally'
@@ -9,6 +10,8 @@ import { COPY, companyPath, fill } from '@/lib/companies'
 import { companyPages } from '@/lib/company-pages'
 import { fullDate } from '@/lib/desks'
 import { absolute, missingPage, pageMeta, publication, publisher } from '@/lib/discovery'
+import { numberPages } from '@/lib/number-pages'
+import { COPY as NUMBERS, forCompany } from '@/lib/numbers'
 import { sendingUntil } from '@/lib/sending'
 import '@/components/companies/companies.css'
 
@@ -36,6 +39,7 @@ export default async function Page({ params }: Props) {
   const found = await find(params)
   if (!found) notFound()
   const { company, words } = found
+  const numbers = forCompany(await numberPages(), company.slug)
   const url = absolute(companyPath(company.slug)), title = fill(COPY.company.title, words)
   return <SectionPage title={title} crumb={{ name: company.name, path: companyPath(company.slug) }} subscribeHref="/?subscribe&from=mym&src=company"
     nodes={[{
@@ -46,6 +50,7 @@ export default async function Page({ params }: Props) {
     <p className="section-dek co-dek">{fill(COPY.company.dek, words)}</p>
     <CompanyMap company={company} />
     <WithAnswers until={await sendingUntil()} ids={company.stories.map(s => s.id)}><CompanyStories company={company} /></WithAnswers>
+    {numbers.length > 0 && <section><h2>{NUMBERS.company}</h2><NumberRows numbers={numbers} /><p className="co-all"><a href="/numbers">{NUMBERS.all}</a></p></section>}
     <JoinBox />
     <p className="co-all"><a href="/companies">{COPY.company.all}</a></p>
   </SectionPage>

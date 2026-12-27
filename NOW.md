@@ -112,6 +112,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- The site now has a page called The numbers, at /numbers, and one page for each of eight measured numbers, such as how media job adverts have changed and how many US businesses use AI. Each says the answer in one sentence, names its source, says what it leaves out, and has a chart a reader can slide along. The figures come from the AI observatory through content-engine, which checks for newer ones every day. The industry pages show the numbers that belong to them, the OpenAI and Anthropic pages show how often their code is fetched, and the companies page links to them all. A link at the foot of every page waits for Krish, because that part of the site belongs to the redesign session. Krish asked for the numbers on 27 December 2026. (2026-12-27)
 - A reader can answer a story's question in one line, built and switched off. The line stays in their own browser. When a later story asks something close, their line comes back under it, or waits for them on /your-answers, and they say whether it is still true or they have changed their mind. One page, /your-answers, holds everything they have answered, a map of the companies in those stories, and the Brain Food box. Nothing is live: no Brain Food email has ever been sent, and the boxes appear only while one has gone out in the last seven days. (2026-12-27)
 - The company pages are live, and a fault in how they read past editions is repaired. Each refresh asked the news feed for every past edition again; now each is asked for once a week. If the feed is down, the sitemap, the industry pages and llms.txt keep their companies, where the first version dropped them. No reader sees any difference. (2026-12-27)
 - The site now shows who keeps coming up in the news. A company that three or more stories name gets a page with all of those stories, who else is in each one, the question each one left open, a map from one company to the next, and a box to join Brain Food. Eleven companies had one on 27 December 2026, the day Krish said the pages could go live. (2026-12-26)
@@ -126,7 +127,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-27): with Krish's yes, one test address of his goes to Substack's scripted route; a form returns only when an address it sent is seen on Substack's list.
+- Next (2026-12-27): Check that the three job advert pages (media, arts, software) appeared by themselves after the AI observatory's next daily run, and read one of them on a phone. Sign-ups from these pages cannot be counted while readers subscribe on Substack's own page, so which number to add or drop waits for that.
 - Then (step PS2, the page route has been on main since 26 December 2026): Growth's answer job brings Krish one drafted answer to a question he approved; once he approves its words, a session adds it to apps/cover/content/answers.json.
 - Then recount subscribers (the 20 December Next, still open): Krish, or a session in their signed-in browser, reads the total on the Substack dashboard. Proof: a new dated reading on the North Star line above.
 

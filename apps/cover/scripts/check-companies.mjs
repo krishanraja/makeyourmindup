@@ -9,6 +9,9 @@
 // It also keeps a reader's own answers honest (components/own). This build is told Brain Food went out yesterday, so the
 // boxes are on: a reader answers, meets the answer again under a later story, changes their mind, reads it all back and
 // removes it, and nothing they typed may leave the browser. Eight days on, the boxes must have switched themselves off.
+//
+// And it reads the measured numbers (components/numbers) with invented figures as long as a figure can be: by slider, by
+// arrow key, by mouse and by thumb, in the table and with no script, and again while their feed is down.
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, rmSync, utimesSync } from 'node:fs'
@@ -41,6 +44,13 @@ function edition(day) {
       { key: 'technology', label: 'Technology', line: '', items: [{ id: 't' + n, date: day, source: 'Example Broadcasting Corporation', url: url + 't' + n, headline: 'OpenAI and the Communications Workers of America sign an agreement', dek: 'd', why: 'w' }] },
     ] }
 }
+// The numbers as content-engine serves them: a long count, a share and an index over 78 weeks, up to three weeks ago.
+const measures = JSON.parse(readFileSync(join(root, 'content/numbers.json'), 'utf8')).numbers
+const monday = Date.now() - ((new Date().getUTCDay() + 6) % 7 + 21) * 86_400_000
+const mondays = Array.from({ length: 78 }, (_, i) => new Date(monday - (77 - i) * 604_800_000).toISOString().slice(0, 10))
+const numbers = { ok: true, version: 1, series: measures.flatMap(n => n.lines.map((l, k) => ({ key: l.key, producer: 'The Office for Independent Broadcasting Statistics', url: 'https://www.example.com/numbers', terms: 'Invented', unit: n.unit,
+  points: mondays.map((day, i) => [day, n.unit === 'percent' ? 88.8 - i / 10 - k * 9 : n.unit === 'index' ? 108 - i / 2 - k * 30 : (n.slug === 'ai-building-kits' ? 1e6 : 1) * (188.8 - i - k * 40)]) }))) }
+let askedNumbers = 0
 const listen = server => new Promise(done => server.listen(0, '127.0.0.1', () => done(server.address().port)))
 /** The answers the site has stored are kept under the real addresses, so an invented Brain Food left behind here would
  *  switch the boxes on in the next check to build in this folder. It did, on 27 December 2026. */
@@ -51,7 +61,9 @@ const hub = createServer((req, res) => {
   const query = new URL(req.url, 'http://hub').searchParams
   const day = query.get('date') ?? days[0]
   if (query.has('date')) asked[day] = (asked[day] ?? 0) + 1
+  if (req.url.startsWith('/numbers')) askedNumbers++
   if (down) return res.writeHead(503).end()
+  if (req.url.startsWith('/numbers')) return res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(numbers))
   if (!days.includes(day)) return res.writeHead(404).end()
   res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(query.has('archive') ? { ok: true, dates: days } : edition(day)))
 })
@@ -71,15 +83,26 @@ const faults = () => {
   const walk = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT)
   while (walk.nextNode()) {
     const el = walk.currentNode.parentElement, text = walk.currentNode.textContent.trim()
-    if (!text || el.closest('.sr,script,svg,[aria-hidden]')) continue
+    // A chart's labels are kept from a screen reader, which has the table, but a reader sees them: they are looked at too.
+    if (!text || el.closest('.sr,script,svg') || el.closest('[aria-hidden]') && !el.closest('.nu-plot,.nu-now') || getComputedStyle(el).visibility === 'hidden') continue
     const range = document.createRange(); range.selectNodeContents(walk.currentNode)
     for (const r of range.getClientRects()) if (r.width && (r.right > wide + 1 || r.left < -1)) out.add('runs off the screen: ' + text.slice(0, 40))
-    if (!el.closest('[class^="co-"],[class*=" co-"],.oa,.oa-page')) continue
+    if (!el.closest('[class^="co-"],[class*=" co-"],[class^="nu-"],[class*=" nu-"],.oa,.oa-page')) continue
     const s = getComputedStyle(el), [a, b] = [light(rgb(s.color)), light(behind(el))].sort((x, y) => y - x)
     if (parseFloat(s.fontSize) < 14) out.add('under 14 pixels: ' + text.slice(0, 40))
     if ((a + 0.05) / (b + 0.05) < 4.5) out.add('under 4.5 to 1: ' + text.slice(0, 40))
   }
-  for (const el of document.querySelectorAll('.co-map a, .co-join .co-go, .co-name, .co-all a, .oa button, .oa-page button, .oa-do a, .oa textarea')) if (el.checkVisibility() && el.getBoundingClientRect().height < 43.5) out.add('too short to press: ' + (el.textContent || el.name))
+  for (const el of document.querySelectorAll('.co-map a, .co-join .co-go, .co-name, .co-all a, .oa button, .oa-page button, .oa-do a, .oa textarea, .nu-slide input, .nu-all summary, .nu-name')) if (el.checkVisibility() && el.getBoundingClientRect().height < 43.5) out.add('too short to press: ' + (el.textContent || el.name))
+  const chart = document.querySelector('.nu-chart')
+  if (chart) {
+    const at = el => el.getBoundingClientRect(), side = [...chart.querySelectorAll('.nu-side span:not(:first-child)')].map(at).sort((a, b) => a.top - b.top), field = at(chart.querySelector('.nu-field'))
+    for (const [i, r] of side.entries()) if (i && r.top < side[i - 1].bottom) out.add('the labels beside the chart touch')
+    if (side.some(r => r.right > field.left)) out.add('a label runs into the chart')
+    const [a, b] = [...chart.querySelectorAll('.nu-months span')].map(at)
+    if (a.right > b.left - 8 && a.bottom > b.top + 1) out.add('the dates under the chart touch')
+    for (const dot of chart.querySelectorAll('.nu-dot')) { const r = at(dot); if (r.left < field.left - 9 || r.right > field.right + 9 || r.top < field.top - 9 || r.bottom > field.bottom + 9) out.add('a point is off the chart') }
+  }
+  for (const b of document.querySelectorAll('.nu-now b')) if (b.scrollWidth > b.clientWidth + 1) out.add('a figure is wider than its place: ' + b.textContent)
   const map = document.querySelector('.co-map')
   if (map) {
     const box = map.getBoundingClientRect(), names = [...map.querySelectorAll('.co-node')].map(el => ({ el, r: el.getBoundingClientRect(), name: el.querySelector('b').textContent }))
@@ -135,14 +158,15 @@ try {
       const { theme, width, scale } = screen
       const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'reduce' })
       await context.addInitScript(([t, k]) => { localStorage.setItem('mymu-theme', t); localStorage.setItem('mymu-answers', k) }, [theme, JSON.stringify(kept)])
-      for (const path of ['/companies', long, '/companies/paradox', '/companies/suno', '/companies/solo', '/companies/openai', '/your-answers']) {
+      for (const path of ['/companies', long, '/companies/paradox', '/companies/suno', '/companies/solo', '/companies/openai', '/your-answers', '/numbers', '/numbers/ai-building-kits', '/numbers/media-jobs']) {
         const page = await context.newPage()
         // A page that is missing or empty has nothing to overflow, so it must never count as a pass.
         assert.equal((await page.goto(origin + path)).status(), 200, path + ' is there')
-        const rows = page.locator(path === '/companies' ? '.co-list > li' : path === '/your-answers' ? '.oa-log > li' : '.co-stories article')
+        const rows = page.locator(path === '/companies' ? '.co-list > li' : path === '/your-answers' ? '.oa-log > li' : path === '/numbers' ? '.nu-list > li' : path.startsWith('/numbers/') ? '.nu-side span' : '.co-stories article')
         await rows.nth(2).waitFor()
         if (path === '/companies/solo') { await page.getByRole('button', { name: 'Answer it' }).first().click(); await page.locator('.oa textarea').waitFor() }
         if (path === '/companies/suno') await page.getByRole('button', { name: 'Still true' }).first().waitFor()
+        if (path.startsWith('/numbers/')) { await page.locator('.nu-slide[data-ready]').waitFor(); await page.locator('.nu-all summary').click() }
         await page.evaluate(async s => { document.documentElement.style.fontSize = s * 100 + '%'; await document.fonts.ready }, scale)
         assert.deepEqual(await page.evaluate(faults), [], path + ' at ' + width + ' pixels, ' + scale + ' text, ' + theme)
         looked++
@@ -166,11 +190,48 @@ try {
 
   // The way to subscribe goes to Substack's own page with this page's public tags. Nothing here asks for an address.
   const away = 'https://home.makeyourmindup.ai/subscribe'
-  for (const [query, tags] of [['', ''], ['?utm_source=instagram&utm_campaign=bio&email=reader%40example.org', '?utm_source=instagram&utm_campaign=bio']]) {
-    await page.goto(origin + long + query)
+  for (const path of [long, '/numbers/media-jobs']) for (const [query, tags] of [['', ''], ['?utm_source=instagram&utm_campaign=bio&email=reader%40example.org', '?utm_source=instagram&utm_campaign=bio']]) {
+    await page.goto(origin + path + query)
     await page.waitForFunction(href => document.querySelector('.co-join .co-go')?.href === href, away + tags)
     assert.equal(await page.locator('.co-join input').count(), 0)
   }
+
+  // The numbers, on a phone and then with a mouse. The figures on top follow whichever way the reader moves.
+  await page.goto(origin + '/numbers')
+  assert.equal(await page.locator('.nu-list > li').count(), measures.length, 'every number is listed')
+  await page.locator('.nu-name', { hasText: 'media job adverts' }).tap()
+  await page.waitForURL('**/numbers/media-jobs')
+  const figures = async p => (await p.locator('.nu-now').innerText()).split('\n').map(s => s.trim()).filter(Boolean)
+  const dated = day => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(day))
+  const slider = page.getByRole('slider'), OF = 'for every 100 in February 2020'
+  await slider.waitFor()
+  assert.deepEqual(await figures(page), [dated(mondays[77]), '70', 'UK', '40', 'US', OF], 'it opens on the newest date')
+  await slider.focus(); await page.keyboard.press('ArrowLeft')
+  assert.deepEqual(await figures(page), [dated(mondays[76]), '70', 'UK', '40', 'US', OF], 'one press is one week')
+  await page.keyboard.press('Home')
+  assert.deepEqual(await figures(page), [dated(mondays[0]), '108', 'UK', '78', 'US', OF], 'Home is the first date')
+  assert.equal(await slider.getAttribute('aria-valuetext'), dated(mondays[0]) + ': UK 108, US 78, ' + OF, 'and it is said aloud')
+  await page.locator('.nu-field').tap({ position: { x: (await page.locator('.nu-field').boundingBox()).width / 2, y: 40 } })
+  assert.ok([mondays[38], mondays[39]].map(dated).includes((await figures(page))[0]), 'a tap on the chart reads that date')
+  // A thumb that lands on the chart to scroll the page changes nothing it reads.
+  await page.locator('.nu-field').evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  const said = await figures(page), field = await page.locator('.nu-field').boundingBox(), top = await page.evaluate(() => scrollY)
+  const thumb = await context.newCDPSession(page), press = (type, y) => thumb.send('Input.dispatchTouchEvent', { type, touchPoints: y === undefined ? [] : [{ x: field.x + 30, y }] })
+  await press('touchStart', field.y + 150)
+  for (let y = 145; y > 20; y -= 5) await press('touchMove', field.y + y)
+  await press('touchEnd')
+  await page.waitForFunction(from => scrollY > from + 40, top)
+  assert.deepEqual(await figures(page), said, 'a scroll that starts on the chart leaves the date alone')
+  await page.locator('.nu-all summary').tap()
+  assert.equal(await page.locator('.nu-all tbody tr').count(), 78, 'the table holds every figure')
+  assert.match(await page.locator('.nu-all tbody tr').first().innerText(), new RegExp(dated(mondays[77]) + '\\s+70\\s+40'), 'newest first')
+  const desk = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage()
+  await desk.goto(origin + '/numbers/ai-building-kits'); await desk.locator('.nu-slide[data-ready]').waitFor()
+  await desk.locator('.nu-field').hover({ position: { x: 1, y: 20 } })
+  assert.deepEqual(await figures(desk), ['Week of ' + dated(mondays[0]), '188.8 million', 'OpenAI', '148.8 million', 'Anthropic'], 'a mouse over the chart reads that week')
+  await desk.mouse.move(5, 5)
+  assert.equal((await figures(desk))[0], 'Week of ' + dated(mondays[77]), 'and leaving goes back to the newest')
+  assert.equal((await desk.goto(origin + '/numbers/nothing-at-all')).status(), 404)
 
   // A reader's own answers, on a phone. The site's counter keeps quiet in a driven browser, so this one does not say it is
   // driven: a check that cannot see the counter cannot promise that nothing typed goes into it.
@@ -309,30 +370,40 @@ try {
   await still.goto(origin + long)
   assert.equal(await still.locator('.co-map a').count(), 8, 'the whole map is there without scripts')
   assert.equal(await still.locator('.co-join .co-go').getAttribute('href'), away, 'subscribing works without scripts')
+  await still.goto(origin + '/numbers/media-jobs')
+  assert.deepEqual(await figures(still), [dated(mondays[77]), '70', 'UK', '40', 'US', OF], 'the figures and the line are there without scripts')
+  assert.equal(await still.locator('.nu-field polyline').count(), 3)
+  assert.equal(await still.locator('.nu-slide').isVisible(), false, 'and no slider that would not move')
   // Two hours later. Everything kept is aged on disk and the site started again, so every page refreshes. A past edition
   // is kept for a week and may not be asked for: kept inside another store, all of them were, at every refresh.
-  const pages = ['/companies', '/companies/suno', '/music', '/sitemap.xml', '/llms.txt']
+  const pages = ['/companies', '/companies/suno', '/music', '/sitemap.xml', '/llms.txt', '/numbers', '/numbers/media-jobs', '/gaming', '/companies/openai']
+  const shows = { '/numbers': ['/numbers/media-jobs'], '/numbers/media-jobs': ['there are now 70 in the UK'], '/gaming': ['/numbers/software-jobs'], '/companies/openai': ['/numbers/ai-building-kits'], '/sitemap.xml': ['/companies/suno', '/numbers/media-jobs'], '/llms.txt': ['/companies/suno', '/numbers/media-jobs'] }
   const refresh = async () => {
     site.kill()
     await new Promise(done => site.once('exit', done))
     const old = new Date(Date.now() - 2 * 3_600_000)
     for (const dir of ['.next/cache/fetch-cache', '.next/server/app']) for (const f of readdirSync(root + '/' + dir, { recursive: true, withFileTypes: true })) if (f.isFile()) utimesSync(f.parentPath + '/' + f.name, old, old)
     for (const day of days) asked[day] = 0
+    askedNumbers = 0
     site = start()
     await up()
     // The first visit is given the old page and starts the refresh. The second is given what the refresh made.
     const get = async () => Object.fromEntries(await Promise.all(pages.map(async path => { const r = await fetch(origin + path); return [path, r.ok ? await r.text() : ''] })))
-    await get(); await new Promise(done => setTimeout(done, 2500))
+    await get()
+    // Wait for the feed to be asked, however busy the machine is, and then for the pages to be drawn from the answer.
+    for (let i = 0; i < 80 && !(asked[days[0]] && askedNumbers); i++) await new Promise(done => setTimeout(done, 250))
+    await new Promise(done => setTimeout(done, 2500))
     return get()
   }
-  const holds = (texts, when) => { for (const path of pages) assert.ok(texts[path].includes('/companies/suno'), path + ' lost its companies ' + when) }
+  const holds = (texts, when) => { for (const path of pages) for (const what of shows[path] ?? ['/companies/suno']) assert.ok(texts[path].includes(what), path + ' lost ' + what + ' ' + when) }
   holds(await refresh(), 'two hours later')
   assert.ok(asked[days[0]] > 0, 'the newest edition was asked for again, so the pages did refresh')
+  assert.ok(askedNumbers > 0 && askedNumbers <= 4, 'the numbers were asked for again, once for all the pages and not once for each: ' + askedNumbers)
   // An industry page reads the last fourteen editions for itself, once an hour.
   assert.deepEqual(days.slice(14).filter(d => asked[d]), [], 'no older edition was asked for again')
   down = true
   holds(await refresh(), 'when the feed stopped answering')
-  console.log('PASS companies: ' + looked + ' screens, the walk and the sign-up')
+  console.log('PASS companies: ' + looked + ' screens, the walk, the sign-up and the numbers')
 } finally {
   await browser?.close()
   site?.kill()

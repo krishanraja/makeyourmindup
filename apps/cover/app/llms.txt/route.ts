@@ -4,6 +4,8 @@ import { deskKeys, desks, editionPath, fullDate } from '@/lib/desks'
 import { absolute, markdownPath } from '@/lib/discovery'
 import { COPY, companyPath, fill } from '@/lib/companies'
 import { companyPages } from '@/lib/company-pages'
+import { numberPages } from '@/lib/number-pages'
+import { COPY as NUMBERS, counted, numberPath, says, yearAgo } from '@/lib/numbers'
 import { latestEdition } from '@/lib/published'
 import { editionText } from '@/lib/edition-text'
 import { latestPosts } from '@/lib/rss'
@@ -20,7 +22,7 @@ export const revalidate = 900
 const md = (path: string) => ' (Markdown: ' + absolute(markdownPath(path)) + ')'
 
 export async function GET() {
-  const [snapshot, latest, all] = await Promise.all([latestEdition(), latestPosts(20).catch(() => []), companyPages()])
+  const [snapshot, latest, all, numbers] = await Promise.all([latestEdition(), latestPosts(20).catch(() => []), companyPages(), numberPages()])
   const posts = latest.length ? latest : snapshot?.pieces || []
   const platforms = Object.entries(CONFIG.platforms).filter(([, url]) => url)
   const lines = [
@@ -41,6 +43,12 @@ export async function GET() {
       '## Companies named in three or more stories',
       '- ' + COPY.index.title + ': ' + absolute('/companies') + md('/companies'),
       ...all.companies.map(c => '- ' + fill(COPY.company.title, { name: c.name }) + ': ' + absolute(companyPath(c.slug)) + md(companyPath(c.slug))),
+      '',
+    ] : []),
+    ...(numbers?.length ? [
+      '## ' + NUMBERS.index.title,
+      '- ' + NUMBERS.index.metaTitle + ': ' + absolute('/numbers') + md('/numbers'),
+      ...numbers.map(n => '- ' + [n.question, says(n), yearAgo(n), counted(n)].filter(Boolean).join(' ') + ' ' + absolute(numberPath(n.slug)) + md(numberPath(n.slug))),
       '',
     ] : []),
     '## Pages',

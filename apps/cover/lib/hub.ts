@@ -352,19 +352,31 @@ export async function loadEdition(read: () => Promise<unknown> = readHub, backup
   } // If both fail, ISR retains the last successful page.
 }
 export async function readHub(params: Record<string, string> = {}, revalidate = 900) {
-  const url = new URL(process.env.HUB_URL || 'https://content-engine-flame-nu.vercel.app/api/hub/today')
+  const url = new URL(hub())
   for (const [name, value] of Object.entries(params)) url.searchParams.set(name, value)
+  return ask(url, revalidate, 1600)
+}
+/** The measured numbers, served beside the editions. No reader waits for them, so a slow answer is given longer. */
+export const readNumbers = (revalidate = 900) => ask(new URL('numbers', hub()), revalidate, 5000)
+const hub = () => process.env.HUB_URL || 'https://content-engine-flame-nu.vercel.app/api/hub/today'
+async function ask(url: URL, revalidate: number, patience: number) {
   // Two bounded GETs on transient failure. A definitive 404, a rate limit
   // or a malformed payload is never retried as if it were a network hiccup.
+  // The time limit runs until the last word has arrived, so an answer that starts
+  // and then stalls is a failure like any other. A build asks for every page at
+  // once and keeps no reader waiting, so there a slow answer is given longer.
+  const limit = process.env.NEXT_PHASE === 'phase-production-build' ? 10_000 : patience
   for (let attempt = 0; attempt < 2; attempt++) {
-    let res
+    let res, body = ''
     try {
-      res = await fetch(url, { next: { revalidate }, signal: AbortSignal.timeout(1600) })
+      res = await fetch(url, { next: { revalidate }, signal: AbortSignal.timeout(limit) })
+      if (res.ok) body = await res.text()
     } catch {
       if (attempt) throw Error('Hub connection failed')
+      res = undefined
     }
     if (res?.status === 404) return null
-    if (res?.ok) return res.json()
+    if (res?.ok) return JSON.parse(body)
     if (res && res.status < 500) break
     if (!attempt) await new Promise(resolve => setTimeout(resolve, 150))
   }
