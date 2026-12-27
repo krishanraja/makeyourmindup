@@ -83,14 +83,15 @@
     "privacy": {
       "title": "Privacy",
       "description": "What makeyourmindup.ai does and does not collect.",
+      "updated": "Last updated: 27 December 2026",
       "responsible": "{llc} and {ltd} are responsible for the personal information described in this policy.",
       "sections": [
         {
           "heading": "What this site collects",
           "body": [
-            "This site has no reader accounts or advertising. Your browser remembers your choice of industry, appearance and the last day you saw the opening animation. You can remove these preferences by clearing site data.",
+            "This site has no reader accounts or advertising. Your browser remembers your choice of industry, appearance, the last day you saw the opening animation and any answer you write under a story’s question. Your answers stay in your browser and are never sent to us. You can remove them at makeyourmindup.ai/your-answers, and everything here by clearing site data.",
             "This site sets one cookie, and only when a member enters the members code correctly. It holds a hash of the code and keeps the members page open for up to a year or until we change the code.",
-            "We count visits, sign-up requests accepted by Substack and certain link clicks by day, channel and page. These counts contain no name, email address or reader identifier.",
+            "We count visits, answers kept, sign-up requests accepted by Substack and certain link clicks by day, channel and page. These counts contain no name, email address or reader identifier.",
             "Our host, Vercel, keeps standard server logs, such as your IP address and the page you asked for, so it can run the site and keep it safe."
           ]
         },

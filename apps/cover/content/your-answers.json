@@ -1,0 +1,41 @@
+{
+  "box": {
+    "open": "Answer it",
+    "label": "Your answer, in one line",
+    "now": "What do you think now?",
+    "keep": "Keep it",
+    "close": "Not now",
+    "private": "It stays in this browser. We never see it.",
+    "wrote": "You wrote",
+    "change": "Change it",
+    "all": "Your answers",
+    "next": "When a later story asks something close, you will find it on Your answers.",
+    "failed": "This browser would not keep it.",
+    "back": "A story from {day} asked:",
+    "same": "Still true",
+    "changed": "Changed it",
+    "stillTrue": "Still true",
+    "changedMind": "You changed your mind"
+  },
+  "page": {
+    "title": "Your answers",
+    "dek": "What you thought, and the day you wrote it. Kept in this browser only.",
+    "empty": "Nothing here yet.",
+    "how": "Each story ends on a question. Answer one and it is kept here.",
+    "start": "Read today’s stories",
+    "map": "Who is in your stories",
+    "you": "You",
+    "later": "A later story asks something close:",
+    "under": "Under",
+    "cleared": "Safari can clear these if you stay away for a week. Copy them to be sure of keeping them.",
+    "copy": "Copy all",
+    "notCopied": "This browser would not copy them.",
+    "failed": "This browser would not change them.",
+    "copied": "Copied",
+    "remove": "Remove",
+    "removeAll": "Remove all",
+    "removed": "Removed.",
+    "undo": "Undo",
+    "scripts": "This page needs JavaScript to read them."
+  }
+}

@@ -1,4 +1,5 @@
 import Edition from '@/components/edition/Edition'
+import { WithAnswers } from '@/components/own/WithAnswers'
 import { SectionPage } from '@/components/edition/SectionPage'
 import { InlineSubscription } from '@/components/edition/Subscribe'
 import { Splash } from '@/components/Splash'
@@ -46,8 +47,8 @@ export default async function Page() {
     <>
       <Splash />
       <Tally />
-      <Edition snapshot={snapshot} isFixture={false} sendingUntil={until} pieces={pieces} own={ownPick(pieces, snapshot)}
-        current={snapshot.edition_date === today()} {...issueDays(dates, snapshot.edition_date)} />
+      <WithAnswers until={until} ids={snapshot.items.map(i => i.id)}><Edition snapshot={snapshot} isFixture={false} sendingUntil={until} pieces={pieces} own={ownPick(pieces, snapshot)}
+        current={snapshot.edition_date === today()} {...issueDays(dates, snapshot.edition_date)} /></WithAnswers>
     </>
   )
 }

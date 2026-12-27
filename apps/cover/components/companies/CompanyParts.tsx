@@ -1,6 +1,7 @@
 import React from 'react'
 import { COPY, companyPath, roomLabel, type Company, type CompanyStory } from '@/lib/companies'
 import { fullDate } from '@/lib/desks'
+import { OwnAnswer } from '@/components/own/OwnAnswer'
 
 const CAST = 6
 /** Who else is in a story, so that the reader sees why two companies meet on the map. */
@@ -19,6 +20,7 @@ export function CompanyStories({ company }: { company: Company }) {
       <h3><a href={s.href}>{s.headline}</a></h3>
       <p>{s.dek}</p>
       {s.question && <p className="co-q"><span>{COPY.company.question}</span> {s.question}</p>}
+      {s.question && <OwnAnswer id={s.id} />}
       <Cast cast={s.cast} />
       <p className="co-prov"><a className="desk-source" href={s.url}>{s.source}</a>{s.room && <> · <a href={'/' + roomLabel(s.room).slug}>{roomLabel(s.room).label}</a></>}</p>
     </article>)}</div>

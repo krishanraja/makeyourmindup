@@ -17,6 +17,7 @@ import { useElastic } from '../elastic'
 import { Wordmark } from '../Wordmark'
 import { WeekCards } from './WeekCards'
 import { BigMoves } from './BigMoves'
+import { OwnAnswer } from '@/components/own/OwnAnswer'
 import { Voices } from './Voices'
 import { Bill, BillTitle } from '../Bill'
 import { BILL, billLines } from '@/lib/bill'
@@ -403,6 +404,7 @@ export function CardsEdition({
                         ))}
                       </ul>
                     )}
+                    {!s.own && <OwnAnswer id={s.item.id} />}
                   </div>
                 )}
                 {s.item.voices && <Voices voices={s.item.voices} className="k-vx" />}
@@ -516,6 +518,7 @@ export function CardsEdition({
                       ))}
                     </ul>
                   )}
+                  {!current.own && <OwnAnswer id={current.item.id} />}
                 </div>
               )}
               <p className="k-src">

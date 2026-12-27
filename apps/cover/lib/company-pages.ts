@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { cache } from 'react'
 import { companies, trimmed, type Companies, type Edition } from './companies'
 import { parseSnapshot, readHub } from './hub'
+import type { Asks, Later } from './own-answers'
 import { archiveDates } from './published'
 
 /** How far back the company pages read: about six months of mornings. */
@@ -57,3 +58,21 @@ export function join(editions: Edition[]): Companies | null {
 /** The companies so far, for every page that asks: the company pages, the six industry pages, the sitemap and llms.txt.
  *  Null only when there has never been a good read. */
 export const companyPages = cache((): Promise<Companies | null> => readEditions(store).then(join, () => null))
+
+/** The questions of these stories, or none when the editions cannot be had in time. A page refreshes behind the one the
+ *  reader is already looking at, so it can wait a little; each edition read is kept, so the next refresh waits for less. */
+export async function asksOf(ids: string[], limitMs = 8000): Promise<Asks> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const late = new Promise<null>(done => { timer = setTimeout(() => done(null), limitMs) })
+  const all = await Promise.race([companyPages(), late])
+  clearTimeout(timer)
+  return Object.fromEntries(ids.flatMap(id => all?.asks[id] ? [[id, all.asks[id]]] : []))
+}
+
+/** For an earlier question, the newest story that comes back to it. The newest `most` of them, so the page stays small. */
+export async function laterStories(most = 300): Promise<Record<string, Later>> {
+  const asks = Object.entries((await companyPages())?.asks ?? {}).sort(([, a], [, b]) => b.day.localeCompare(a.day))
+  const out: Record<string, Later> = {}
+  for (const [id, { h, href, day, earlier }] of asks) for (const from of earlier) if (!(from in out) && Object.keys(out).length < most) out[from] = { id, h, href, day }
+  return out
+}

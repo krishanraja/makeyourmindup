@@ -1,5 +1,6 @@
 import React from 'react'
 import { fullDate, storyPath } from '@/lib/desks'
+import { OwnAnswer } from '@/components/own/OwnAnswer'
 import { dateOf } from './Story'
 import type { Item } from '@/lib/hub'
 
@@ -16,6 +17,7 @@ export function StoryList({ stories, anchors = false, dated = true }: { stories:
             <div className="c-sit">
               <span className="c-sit-k">A question to think about</span>
               <p className="c-q">{item.question}</p>
+              <OwnAnswer id={item.id} />
             </div>
           )}
         </>

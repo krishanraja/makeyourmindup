@@ -2,12 +2,14 @@ import { notFound } from 'next/navigation'
 import { CompanyMap } from '@/components/companies/CompanyMap'
 import { CompanyStories } from '@/components/companies/CompanyParts'
 import { JoinBox } from '@/components/companies/JoinBox'
+import { WithAnswers } from '@/components/own/WithAnswers'
 import { SectionPage } from '@/components/edition/SectionPage'
 import { Tally } from '@/components/Tally'
 import { COPY, companyPath, fill } from '@/lib/companies'
 import { companyPages } from '@/lib/company-pages'
 import { fullDate } from '@/lib/desks'
 import { absolute, missingPage, pageMeta, publication, publisher } from '@/lib/discovery'
+import { sendingUntil } from '@/lib/sending'
 import '@/components/companies/companies.css'
 
 export const revalidate = 900
@@ -43,7 +45,7 @@ export default async function Page({ params }: Props) {
     <Tally />
     <p className="section-dek co-dek">{fill(COPY.company.dek, words)}</p>
     <CompanyMap company={company} />
-    <CompanyStories company={company} />
+    <WithAnswers until={await sendingUntil()} ids={company.stories.map(s => s.id)}><CompanyStories company={company} /></WithAnswers>
     <JoinBox />
     <p className="co-all"><a href="/companies">{COPY.company.all}</a></p>
   </SectionPage>
