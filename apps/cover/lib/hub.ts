@@ -352,14 +352,20 @@ export async function loadEdition(read: () => Promise<unknown> = readHub, backup
   } // If both fail, ISR retains the last successful page.
 }
 export async function readHub(params: Record<string, string> = {}, revalidate = 900) {
-  const url = new URL(process.env.HUB_URL || 'https://content-engine-flame-nu.vercel.app/api/hub/today')
+  const url = new URL(hub())
   for (const [name, value] of Object.entries(params)) url.searchParams.set(name, value)
+  return ask(url, revalidate, 1600)
+}
+/** The measured numbers, served beside the editions. No reader waits for them, so a slow answer is given longer. */
+export const readNumbers = (revalidate = 900) => ask(new URL('numbers', hub()), revalidate, 5000)
+const hub = () => process.env.HUB_URL || 'https://content-engine-flame-nu.vercel.app/api/hub/today'
+async function ask(url: URL, revalidate: number, patience: number) {
   // Two bounded GETs on transient failure. A definitive 404, a rate limit
   // or a malformed payload is never retried as if it were a network hiccup.
   for (let attempt = 0; attempt < 2; attempt++) {
     let res
     try {
-      res = await fetch(url, { next: { revalidate }, signal: AbortSignal.timeout(1600) })
+      res = await fetch(url, { next: { revalidate }, signal: AbortSignal.timeout(patience) })
     } catch {
       if (attempt) throw Error('Hub connection failed')
     }

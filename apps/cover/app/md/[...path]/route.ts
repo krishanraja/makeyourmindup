@@ -1,6 +1,7 @@
 import { companyPage } from '@/lib/companies'
 import { absolute } from '@/lib/discovery'
 import { htmlToMarkdown, pageFor } from '@/lib/markdown'
+import { numberPage } from '@/lib/numbers'
 
 // The Markdown copy of a page, at the page's own path with .md on the end (next.config.mjs rewrites /why.md here, and
 // /index.md for the home page). It is made from the HTML this same deployment serves to people at that path, so it
@@ -14,7 +15,7 @@ const missing = () => new Response('Not found\n', { status: 404, headers: { 'con
 type Props = { params: Promise<{ path: string[] }> }
 export async function GET(request: Request, { params }: Props) {
   const path = '/' + (await params).path.join('/')
-  const page = companyPage(path) ? path : pageFor(path + '.md')
+  const page = companyPage(path) || numberPage(path) ? path : pageFor(path + '.md')
   if (page === null) return missing()
   const url = new URL(page, request.url)
   const revalidate = page.startsWith('/edition/') ? 3600 : 900

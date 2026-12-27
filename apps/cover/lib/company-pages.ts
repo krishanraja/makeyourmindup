@@ -55,9 +55,12 @@ export function join(editions: Edition[]): Companies | null {
   return joined.all
 }
 
+/** The past editions, newest first, for every page that looks back through them. */
+export const pastEditions = cache(() => readEditions(store))
+
 /** The companies so far, for every page that asks: the company pages, the six industry pages, the sitemap and llms.txt.
  *  Null only when there has never been a good read. */
-export const companyPages = cache((): Promise<Companies | null> => readEditions(store).then(join, () => null))
+export const companyPages = cache((): Promise<Companies | null> => pastEditions().then(join, () => null))
 
 /** The questions of these stories, or none when the editions cannot be had in time. A page refreshes behind the one the
  *  reader is already looking at, so it can wait a little; each edition read is kept, so the next refresh waits for less. */
