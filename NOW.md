@@ -112,6 +112,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- The site's own sign-up form is replaced. From 27 December 2026, 13:17 UTC, every Subscribe button opens Substack's own page, on Krish's yes. Pressed through on the live site at a phone and a computer size, signed out, without subscribing. (2026-12-27)
 - Sign-ups sent to Substack from our own server do not reach the list. A second address, sent once on 27 December 2026 to the route Substack's own page uses, is not on it either, and Krish saw no new subscribers. The live Subscribe buttons open Substack's own page and are not affected. (2026-12-27)
 - The site's own sign-up form is gone. Krish's address of 27 December 2026 never reached Substack's list, and the welcome redirect the form trusted also comes back for a request with no address. Since 13:17 UTC that day every Subscribe button opens Substack's own page, and the site counts no sign-ups: earlier `signup` counts are requests sent, never subscribers. (2026-12-27)
 - A link called The numbers now stands at the foot of every page of the site that has a foot, on phones and on computers, so a reader can reach the measured numbers from anywhere. It was approved on 27 December 2026. It touches three small places that belong to the redesign session: the shared link row, the members and legal footer, and the foot of the phone front page. (2026-12-27)
@@ -121,13 +122,14 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
 ## What changed recently
 
+- 2026-12-27 NOW.md says why. Every `signup` count before that time is a request sent, never a subscriber; after it the site counts none, so a zero means not measured. Krish, the same day: "i dont want a user to enter their email twice for no reason". Any form that returns must take the address once.
 - 2026-12-27 the quality manual's sign-up part says what was tested and rules out sending from the server.
 - 2026-12-27 The first screen, the sheet, the closing block, the company pages, a reader's own answers page and `/subscribe` show one Subscribe button that opens Substack with the campaign tags kept. The privacy page says so. The old form's code is in git, before this change.
 - 2026-12-27 The privacy page says that answers stay in the browser and that we count answers kept, never what they say. Set its date to the day this goes live. The terms page keeps its own date. The three files under the edition's own components each gain one line, below the first screen, so the Instagram link test is not affected.
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-27): the session "Makeyourmindup.ai site overhaul" builds Substack's embedded form into the site, at Krish's direction, and shows it to Krish before it goes live. That form works: a fresh address entered there got Substack's welcome email at 14:33 UTC on 27 December 2026.
+- Next (2026-12-27): see now-notes/2026-12-27-signup-test-result.md: a server never sends a sign-up again, and Krish tries Substack's embedded form.
 - Then (step PS2, the page route has been on main since 26 December 2026): Growth's answer job brings Krish one drafted answer to a question he approved; once he approves its words, a session adds it to apps/cover/content/answers.json.
 - Then recount subscribers (the 20 December Next, still open): Krish, or a session in their signed-in browser, reads the total on the Substack dashboard. Proof: a new dated reading on the North Star line above.
 
