@@ -1,4 +1,4 @@
-// The profile is already linked. A reader must reach the form without running the Edition.
+// The profile is already linked. A reader must reach the way to subscribe without running the Edition.
 import { afterEach, beforeEach, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { GET as go } from '../app/go/[target]/route'
@@ -42,10 +42,9 @@ test('the Instagram profile delivers usable HTML on the first www response, incl
     const html = await res.text()
     assert.match(html, /<use href="#oneline"/)
     assert.doesNotMatch(html, /<(?:link|img)\b/)
-    assert.match(html, /<form[^>]*method="post"[^>]*action="\/subscribe"/)
-    assert.match(html, /<input[^>]*type="email"[^>]*name="email"[^>]*required/)
+    assert.match(html, /<a class="go" href="https:\/\/home\.makeyourmindup\.ai\/subscribe\?utm_source=ig&amp;utm_medium=bio/)
+    assert.doesNotMatch(html, /<form|<input/)
     assert.match(html, /href="\/privacy"/)
-    assert.match(html, /from=ig&amp;src=bio/)
     assert.doesNotMatch(html, /<script[^>]*src=|_next\/|splash-on|every saturday/i)
     assert.ok(Buffer.byteLength(html) < 16 * 1024)
   }

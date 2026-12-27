@@ -1,17 +1,9 @@
-import { requestSubscription } from '@/lib/free-signup'
+import { fallbackUrl, landing } from '@/lib/attribution'
 
-const reply = (data: object, status = 200) =>
-  Response.json(data, { status, headers: { 'cache-control': 'private, no-store' } })
-
+/** A page opened before the site stopped taking addresses can still post here. It is told the request was not made and
+ *  given Substack's own page. The address is never read, kept or passed on, and nothing is counted as a sign-up. */
 export async function POST(request: Request) {
-  if (request.headers.get('sec-fetch-site') === 'cross-site' ||
-      request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
-    return reply({ ok: false, reason: 'request' }, 400)
-  }
   const body = await request.json().catch(() => null)
-  const result = await requestSubscription(body?.email, body?.url, 'edition', body?.surface)
-  if (!result.ok) return reply(result, result.reason === 'email' ? 400 : 502)
-  const response = reply({ ok: true, sending: result.until > 0 })
-  if (result.until) response.headers.set('x-brain-food-until', String(result.until))
-  return response
+  return Response.json({ ok: false, reason: 'unavailable', fallback: fallbackUrl(landing(body?.url)) },
+    { status: 503, headers: { 'cache-control': 'private, no-store' } })
 }

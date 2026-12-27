@@ -289,12 +289,9 @@ export function CardsEdition({
         </a>
         {/* Both stay on screen all the way down, so the menu of industries and pages is always one press away. */}
         <div className="k-acts">
-          {/* Joined on the first screen: stop asking. */}
-          {!(subscription.status === 'done' && subscription.used === 'site-first') && (
-            <a className="k-fab nb-link" href="#subscribe-cards" aria-haspopup="dialog" onClick={e => { e.preventDefault(); subscription.show() }}>
-              {SITE.brainFood.short}
-            </a>
-          )}
+          <a className="k-fab nb-link" href="#subscribe-cards" aria-haspopup="dialog" onClick={e => { e.preventDefault(); subscription.show() }}>
+            {SITE.brainFood.short}
+          </a>
           <button className="k-round nb-link" type="button" aria-haspopup="dialog" onClick={() => setOpen({ kind: 'menu' })}>
             More
           </button>
@@ -466,7 +463,7 @@ export function CardsEdition({
           <p className="k-done-p">Get {subscription.sending ? SITE.brainFood.end : SITE.brainFood.endWaiting}</p>
           <MembersLine />
           <div className={'k-done-form' + (open?.kind === 'bf' ? ' away' : '')}>
-            <SubscribeForm inline="site-end" />
+            <SubscribeForm />
           </div>
           <nav className="k-foot" aria-label="Publication">
             <a href="/editions">Archive</a>
@@ -559,7 +556,7 @@ export function CardsEdition({
         </div>
         <h2 id="k-bf-h" className="k-bf-h">{SITE.brainFood.name}</h2>
         <p className="k-bf-p" id="k-about">{copy.sheet}</p>
-        {open?.kind === 'bf' && <SubscribeForm tone="dark" />}
+        {open?.kind === 'bf' && <SubscribeForm />}
         <MembersLine className="k-bf-p" />
         <div className="k-bf-week">
           <h3 className="k-label">In this Edition</h3>

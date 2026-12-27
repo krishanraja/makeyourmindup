@@ -62,6 +62,9 @@
 .co-join input[type='email']::placeholder { color: #4a4326; opacity: 1; }
 .co-join button { padding: 0 22px; background: var(--th-fg); color: var(--th-bg); font-weight: 700; cursor: pointer; }
 .co-join button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.co-join .co-go { display: flex; max-width: 34rem; min-height: 60px; align-items: center; justify-content: center; margin: 16px 0 12px; padding: 10px 22px; background: var(--th-fg); color: var(--th-bg);
+  font-weight: 700; text-align: center; text-decoration: none; }
+.co-join .co-go:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 .section-page .co-join .co-note, .section-page .co-join .co-issue { font-size: 1rem; }
 .section-page .co-join .co-issue { margin-bottom: 8px; font-weight: 640; }
 .co-note a { display: inline-block; padding-block: 8px; }

@@ -79,7 +79,7 @@ const faults = () => {
     if (parseFloat(s.fontSize) < 14) out.add('under 14 pixels: ' + text.slice(0, 40))
     if ((a + 0.05) / (b + 0.05) < 4.5) out.add('under 4.5 to 1: ' + text.slice(0, 40))
   }
-  for (const el of document.querySelectorAll('.co-map a, .co-join button, .co-join input[type=email], .co-name, .co-all a, .oa button, .oa-page button, .oa-do a, .oa textarea')) if (el.checkVisibility() && el.getBoundingClientRect().height < 43.5) out.add('too short to press: ' + (el.textContent || el.name))
+  for (const el of document.querySelectorAll('.co-map a, .co-join .co-go, .co-name, .co-all a, .oa button, .oa-page button, .oa-do a, .oa textarea')) if (el.checkVisibility() && el.getBoundingClientRect().height < 43.5) out.add('too short to press: ' + (el.textContent || el.name))
   const map = document.querySelector('.co-map')
   if (map) {
     const box = map.getBoundingClientRect(), names = [...map.querySelectorAll('.co-node')].map(el => ({ el, r: el.getBoundingClientRect(), name: el.querySelector('b').textContent }))
@@ -164,43 +164,13 @@ try {
   assert.equal(await page.locator('.co-map a', { hasText: LONG }).count(), 1, 'and the way back is on its map')
   assert.equal((await page.goto(origin + '/companies/nobody-at-all')).status(), 404)
 
-  // The sign-up, answered here. The address is in the request body and nowhere else.
-  const posts = []
-  let answer = { status: 200, body: { ok: true, sending: false } }
-  await context.route('**/api/subscribe', route => { posts.push(route.request().postDataJSON()); return route.fulfill({ status: answer.status, json: answer.body }) })
-  const join = async path => {
-    await page.goto(origin + path)
-    await page.locator('.co-join input[type=email]').fill('reader@example.org')
-    await page.locator('.co-join button').tap()
+  // The way to subscribe goes to Substack's own page with this page's public tags. Nothing here asks for an address.
+  const away = 'https://home.makeyourmindup.ai/subscribe'
+  for (const [query, tags] of [['', ''], ['?utm_source=instagram&utm_campaign=bio&email=reader%40example.org', '?utm_source=instagram&utm_campaign=bio']]) {
+    await page.goto(origin + long + query)
+    await page.waitForFunction(href => document.querySelector('.co-join .co-go')?.href === href, away + tags)
+    assert.equal(await page.locator('.co-join input').count(), 0)
   }
-  await join(long)
-  await page.getByText('You’re in.').or(page.getByText("You're in.")).waitFor()
-  assert.match(posts.at(-1).url, /[?&]from=mym&src=company$/, 'counted as a sign-up from a company page')
-  assert.ok(await page.evaluate(() => document.activeElement?.closest('.co-join[role=status]') !== null), 'the reader keeps their place: focus is on the result')
-  await join(long + '?from=ig&src=bio-home')
-  await page.locator('.co-join[role=status]').waitFor()
-  assert.match(posts.at(-1).url, /[?&]from=ig&src=bio-home$/, 'a tagged arrival keeps its own tags')
-  await join(long + '?utm_source=instagram&utm_campaign=bio')
-  await page.locator('.co-join[role=status]').waitFor()
-  assert.match(posts.at(-1).url, /from=mym&src=company/, 'a campaign with no door is counted here')
-  assert.match(posts.at(-1).url, /utm_source=instagram/, 'and keeps its campaign')
-  assert.ok(!page.url().includes('example.org'), 'the address is never in a link')
-  // Two presses in the moment between the answer and the page redrawing are one sign-up.
-  await page.goto(origin + long)
-  const before = posts.length
-  await page.evaluate(async () => {
-    const form = document.querySelector('.co-join form'), real = window.fetch
-    window.fetch = (...a) => { const p = real(...a); void p.then(r => r.clone().json()).then(() => { for (let i = 0; i < 5; i++) queueMicrotask(() => form.requestSubmit()) }); return p }
-    form.querySelector('input[type=email]').value = 'reader@example.org'
-    form.requestSubmit(); form.requestSubmit()
-  })
-  await page.locator('.co-join[role=status]').waitFor()
-  assert.equal(posts.length - before, 1, 'one sign-up is sent once')
-  answer = { status: 502, body: { ok: false, reason: 'unknown' } }
-  await join(long)
-  await page.locator('.co-issue').waitFor()
-  assert.ok(await page.evaluate(() => document.activeElement?.classList.contains('co-issue')), 'focus is on the problem')
-  assert.equal(await page.getByText("You're in.").count(), 0, 'nobody is told they are in unless Substack said so')
 
   // A reader's own answers, on a phone. The site's counter keeps quiet in a driven browser, so this one does not say it is
   // driven: a check that cannot see the counter cannot promise that nothing typed goes into it.
@@ -286,11 +256,11 @@ try {
   const [one, two] = [await reader.newPage(), await reader.newPage()]
   for (const tab of [one, two]) { await tab.goto(origin + '/companies/deezer'); await tab.locator('.oa button').first().waitFor() }
   await one.locator('.co-stories article').nth(2).getByRole('button', { name: 'Answer it' }).tap()
-  await one.locator('.co-join input[type=email]').focus()
+  await one.locator('.co-join .co-go').focus()
   await two.locator('.co-stories article').nth(3).getByRole('button', { name: 'Answer it' }).tap()
   await two.keyboard.type('From the other tab'); await two.keyboard.press('Enter')
   await one.getByText('From the other tab').first().waitFor()
-  assert.equal(await one.evaluate(() => document.activeElement?.getAttribute('type')), 'email', 'the reader is left where they were')
+  assert.equal(await one.evaluate(() => document.activeElement?.className), 'co-go', 'the reader is left where they were')
 
   // The box comes after the page, so it must come into space already kept for it. Held back here, it may not move a single
   // story when it arrives: boxes that pushed the page down left a reader who had chosen a story short of it.
@@ -338,8 +308,7 @@ try {
   const still = await plain.newPage()
   await still.goto(origin + long)
   assert.equal(await still.locator('.co-map a').count(), 8, 'the whole map is there without scripts')
-  assert.equal(await still.locator('.co-join form').getAttribute('action'), '/subscribe')
-  assert.match(await still.locator('.co-join input[name=url]').getAttribute('value'), /src=company$/)
+  assert.equal(await still.locator('.co-join .co-go').getAttribute('href'), away, 'subscribing works without scripts')
   // Two hours later. Everything kept is aged on disk and the site started again, so every page refreshes. A past edition
   // is kept for a week and may not be asked for: kept inside another store, all of them were, at every refresh.
   const pages = ['/companies', '/companies/suno', '/music', '/sitemap.xml', '/llms.txt']

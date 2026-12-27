@@ -140,9 +140,8 @@ async function checkCards(width) {
     await page.locator('.k-menu .k-mrow').nth(1).click()
     assert.equal(await page.locator('.k-chip[aria-pressed="true"]').textContent().then((t) => t.trim() !== 'All industries'), true, 'menu recuts the edition')
     await page.locator('.k-fab').click()
-    await page.locator('.k-top.on input[type=email]').waitFor()
-    assert.notEqual(await page.evaluate(() => document.activeElement?.type), 'email', 'Brain Food never grabs focus on its own')
-    assert.equal(await page.locator('.k-done input[type=email]:visible').count(), 0, 'one address field at a time: the closing sheet\'s steps aside while the panel is open')
+    await page.locator('.k-top.on .bf-go').waitFor()
+    assert.notEqual(await page.evaluate(() => document.activeElement?.className), 'bf-go', 'Brain Food never grabs focus on its own')
     const y = await page.evaluate(() => document.body.style.top)
     await page.keyboard.press('Escape')
     assert.equal(await page.evaluate(() => document.body.style.position), '', 'the page is unpinned on close')
@@ -176,8 +175,8 @@ async function checkFront(width) {
     assert.equal(await page.locator('.c-story .c-kicker').first().textContent().then(t => name.test(t)), true, value + ' cut leads with ' + value)
     assert.notEqual(await page.locator('.c-story h2').first().textContent(), first)
     await page.locator('.c-sub').click()
-    await page.locator('.bf-sheet input[type=email]').waitFor()
-    assert.equal(await page.locator('.bf-sheet input[type=email]').evaluate(el => el === document.activeElement), true, 'sheet focuses the email field')
+    await page.locator('.bf-sheet .bf-go').waitFor()
+    assert.equal(await page.locator('.bf-sheet .bf-go').evaluate(el => el === document.activeElement), true, 'the sheet focuses the way to subscribe')
     await page.keyboard.press('Escape')
     assert.equal(await page.locator('.bf-sheet').count(), 0, 'Escape closes the sheet')
     await page.locator('.c-feed').click()
@@ -206,7 +205,7 @@ async function checkFront(width) {
 // Krish's two standing rules for every screen (2 Dec 2026): a button never says more than two words or wraps to a second
 // line ("buttons should never have 3 words, they sprawl to two lines on mobile"), and every picture slot shows a picture
 // ("Everything must always have imagery even fallbacks").
-const PILLS = '.op-go, .op-ghost, .mf-go, .mf-ghost, .k-fab, .k-start, .k-why-us, .k-round, .k-glance, .k-card-foot .ghost, .k-card-foot .go, .c-sub, .c-glance, .sp-sub, .bf-form button, .g-go, .g-more, .g-seg button'
+const PILLS = '.op-go, .op-ghost, .mf-go, .mf-ghost, .k-fab, .k-start, .k-why-us, .k-round, .k-glance, .k-card-foot .ghost, .k-card-foot .go, .c-sub, .c-glance, .sp-sub, .bf-go, .g-go, .g-more, .g-seg button'
 async function checkRules(width) {
   const context = await browser.newContext({ viewport: { width, height: 844 }, hasTouch: width <= 760, isMobile: width <= 760 })
   const page = await context.newPage()
@@ -318,10 +317,10 @@ async function checkReadable(theme, width) {
     if (phone) {
       await open('.k-row[data-story]', '.k-card.on .k-card-h', 'story card')
       await open('.k-round', '.k-menu.on', 'menu')
-      await open('.k-fab', '.k-top.on input[type=email]', 'Brain Food panel')
+      await open('.k-fab', '.k-top.on .bf-go', 'Brain Food panel')
       await open('.k-glance', '.g-panel.on', 'Overview')
     } else {
-      await open('.c-sub', '.bf-sheet input[type=email]', 'Brain Food sheet')
+      await open('.c-sub', '.bf-sheet .bf-go', 'Brain Food sheet')
       await open('.c-glance', '.g-panel.on', 'Overview')
       await page.locator('.c-feed').click()
       await page.locator('.flist').waitFor()
@@ -397,10 +396,10 @@ async function checkRings(theme, width) {
     if (phone) {
       await open('.k-row[data-story]', '.k-card.on .k-card-h', 'story card')
       await open('.k-round', '.k-menu.on', 'menu')
-      await open('.k-fab', '.k-top.on input[type=email]', 'Brain Food panel')
+      await open('.k-fab', '.k-top.on .bf-go', 'Brain Food panel')
       await open('.k-glance', '.g-panel.on', 'Overview')
     } else {
-      await open('.c-sub', '.bf-sheet input[type=email]', 'Brain Food sheet')
+      await open('.c-sub', '.bf-sheet .bf-go', 'Brain Food sheet')
       await open('.c-glance', '.g-panel.on', 'Overview')
       await page.locator('.c-feed').click()
       await page.locator('.flist').waitFor()
@@ -465,7 +464,7 @@ async function checkSheets(width) {
   }
 }
 
-// The first screen of the front page, on short windows and usual ones: the whole question, the whole email box, and room
+// The first screen of the front page, on short windows and usual ones: the whole question, the whole Brain Food block, and room
 // for a hint of what follows.
 async function checkShort(width, height) {
   const context = await browser.newContext({ viewport: { width, height } })
@@ -476,7 +475,7 @@ async function checkShort(width, height) {
     const foot = await page.evaluate(() => [...document.querySelectorAll('.c-open h1, .k-intro h1')].find((h) => h.getClientRects().length).getBoundingClientRect().bottom)
     assert.ok(foot + 48 <= height, `${width}x${height}: the question ends at ${Math.round(foot)}px, so nothing under it is on the first screen`)
     const box = await page.evaluate(() => [...document.querySelectorAll('.bf-first')].find((b) => b.getClientRects().length)?.getBoundingClientRect().bottom)
-    assert.ok(box + 16 <= height, `${width}x${height}: the email box ends at ${Math.round(box)}px, so it is not whole on the first screen with a hint of what follows`)
+    assert.ok(box + 16 <= height, `${width}x${height}: the Brain Food block ends at ${Math.round(box)}px, so it is not whole on the first screen with a hint of what follows`)
   } finally {
     await context.close()
   }
