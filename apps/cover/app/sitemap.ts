@@ -3,11 +3,13 @@ import { ANSWERS, answerPath } from '@/lib/answers'
 import { absolute } from '@/lib/discovery'
 import { deskKeys, desks, editionPath } from '@/lib/desks'
 import { legalUpdated } from '@/lib/content'
+import { companyPath } from '@/lib/companies'
+import { companyPages } from '@/lib/company-pages'
 import { archiveDates, latestEdition } from '@/lib/published'
 
 export const revalidate = 900
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [archive, latest] = await Promise.all([archiveDates(), latestEdition()])
+  const [archive, latest, all] = await Promise.all([archiveDates(), latestEdition(), companyPages()])
   const dates = archive || []
   const modified = latest?.generated_at || dates[0]
   return [
@@ -15,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: absolute(path), lastModified: modified,
     })),
     ...dates.map(date => ({ url: absolute(editionPath(date)), lastModified: latest?.edition_date === date ? latest.generated_at : date })),
+    ...(all?.companies.length ? ['/companies', ...all.companies.map(c => companyPath(c.slug))].map(path => ({ url: absolute(path), lastModified: modified })) : []),
     ...ANSWERS.map(a => ({ url: absolute(answerPath(a.slug)), lastModified: a.approved_on })),
     ...['/terms', '/privacy'].map(path => ({ url: absolute(path), lastModified: legalUpdated() })),
   ]

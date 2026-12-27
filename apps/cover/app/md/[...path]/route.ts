@@ -1,3 +1,4 @@
+import { companyPage } from '@/lib/companies'
 import { absolute } from '@/lib/discovery'
 import { htmlToMarkdown, pageFor } from '@/lib/markdown'
 
@@ -12,7 +13,8 @@ const missing = () => new Response('Not found\n', { status: 404, headers: { 'con
 
 type Props = { params: Promise<{ path: string[] }> }
 export async function GET(request: Request, { params }: Props) {
-  const page = pageFor('/' + (await params).path.join('/') + '.md')
+  const path = '/' + (await params).path.join('/')
+  const page = companyPage(path) ? path : pageFor(path + '.md')
   if (page === null) return missing()
   const url = new URL(page, request.url)
   const revalidate = page.startsWith('/edition/') ? 3600 : 900
