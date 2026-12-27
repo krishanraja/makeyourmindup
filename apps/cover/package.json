@@ -19,6 +19,7 @@
     "tally": "node --import tsx scripts/tally-read.mjs",
     "check-sending": "node --import tsx scripts/check-sending.mjs",
     "check-connections": "node scripts/check-connections.mjs",
+    "check-signup-box": "node scripts/check-signup-box.mjs",
     "check-answer": "node --import tsx scripts/check-answer.mts",
     "check-mirrors": "node --import tsx scripts/check-mirrors.mts",
     "check-subscribe-journey": "node scripts/check-subscribe-journey.mjs"

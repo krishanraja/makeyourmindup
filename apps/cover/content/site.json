@@ -27,7 +27,15 @@
     "sheetWaiting": "Get the week's best stories in one free email. There's no confirmed date for the next issue.",
     "endWaiting": "the week's best in one free email. There's no confirmed date for the next issue.",
     "glanceWaiting": "The week's best stories in one free email. The date is still to be confirmed.",
-    "note": "Opens our Substack. Unsubscribe at any time."
+    "note": "Opens our Substack. Unsubscribe at any time.",
+    "box": {
+      "on": false,
+      "before": "Free. Unsubscribe at any time.",
+      "title": "Subscribe to Brain Food, on Substack",
+      "wait": "Opening the email box.",
+      "note": "This box is Substack’s. A new tab opens when you subscribe.",
+      "away": "No box? Use Substack’s page."
+    }
   },
   "membersLine": {
     "text": "Members get the working files behind our pieces.",
@@ -98,7 +106,7 @@
         {
           "heading": "The subscribe box",
           "body": [
-            "This site does not ask for your email address. When you press Subscribe, we take you to Substack's own page and pass on any recognised campaign tags."
+            "This site does not ask for your email address and never sees it. When you press Subscribe, you deal with Substack, on its own page or in its own form opened on ours, and we pass on any recognised campaign tags. From that moment Substack can see your visit, set cookies and use Google Analytics. Nothing from its form loads before you press."
           ]
         },
         {
