@@ -56,10 +56,20 @@ const names = (text: string, name: string) =>
   [name, ...(known.find(c => c.name === name)?.aliases ?? [])]
     .some(n => new RegExp('(?<![\\p{L}\\p{N}-])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}\\p{N}-])', 'u').test(text))
 
-type Raw = { id: string; date: string; edition: string; words: string; lane?: TrendStory; item?: Item }
+/** What these pages need of an edition, and no more: it is a tenth of the size, and one is kept for every past day. */
+export type Edition = { edition_date: string; items: Story[]; trends: { key: string; items: Lane[] }[] }
+type Story = Pick<Item, 'id' | 'date' | 'subsector' | 'headline' | 'dek' | 'why' | 'question' | 'companies' | 'source' | 'url'>
+type Lane = Omit<TrendStory, 'why'>
+export const trimmed = (e: Snapshot): Edition => ({
+  edition_date: e.edition_date,
+  items: e.items.map(({ id, date, subsector, headline, dek, why, question, companies, source, url }) => ({ id, date, subsector, headline, dek, why, question, companies, source, url })),
+  trends: e.trends.filter(t => LANES.includes(t.key)).map(t => ({ key: t.key, items: t.items.map(({ id, date, source, url, headline, dek }) => ({ id, date, source, url, headline, dek })) })),
+})
+
+type Raw = { id: string; date: string; edition: string; words: string; lane?: Lane; item?: Story }
 
 /** The companies in these editions, most stories first. Editions arrive newest first, as lib/published.ts reads them. */
-export function companies(editions: Snapshot[]): Companies | null {
+export function companies(editions: Edition[]): Companies | null {
   if (!editions.length) return null
   // A story is carried forward on a thin day. Its newest printing is the one that holds any correction.
   const all = new Map<string, Raw>()

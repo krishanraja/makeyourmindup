@@ -33,11 +33,13 @@ function edition(day) {
     ] }
 }
 const listen = server => new Promise(done => server.listen(0, '127.0.0.1', () => done(server.address().port)))
+const asked = {}
 const hub = createServer((req, res) => {
-  const asked = new URL(req.url, 'http://hub').searchParams
-  const day = asked.get('date') ?? days[0]
+  const query = new URL(req.url, 'http://hub').searchParams
+  const day = query.get('date') ?? days[0]
+  if (query.has('date')) asked[day] = (asked[day] ?? 0) + 1
   if (!days.includes(day)) return res.writeHead(404).end()
-  res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(asked.has('archive') ? { ok: true, dates: days } : edition(day)))
+  res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(query.has('archive') ? { ok: true, dates: days } : edition(day)))
 })
 const offline = "const real=globalThis.fetch;globalThis.fetch=(input,init)=>{const url=new URL(input.url??input);" +
   "return ['localhost','127.0.0.1'].includes(url.hostname)?real(input,init):Promise.reject(new TypeError('check-companies: no outside network'))}"
@@ -174,6 +176,10 @@ try {
   assert.equal(await still.locator('.co-map a').count(), 8, 'the whole map is there without scripts')
   assert.equal(await still.locator('.co-join form').getAttribute('action'), '/subscribe')
   assert.match(await still.locator('.co-join input[name=url]').getAttribute('value'), /src=company$/)
+  // A past edition is kept on its own and asked for once a week. Kept inside another store it was asked for again by every
+  // page that refreshed: about eighteen times each in one build, against one or two.
+  const past = days.slice(4).map(d => asked[d] ?? 0)
+  assert.ok(Math.max(...past) <= 6, 'a past edition was asked for ' + Math.max(...past) + ' times')
   console.log('PASS companies: ' + looked + ' screens, the walk and the sign-up')
 } finally {
   await browser?.close()
