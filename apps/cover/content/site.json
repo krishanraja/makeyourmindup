@@ -25,17 +25,14 @@
     "sheetWaiting": "Get the week's best stories in one free email. There's no confirmed date for the next issue.",
     "endWaiting": "the week's best in one free email. There's no confirmed date for the next issue.",
     "glanceWaiting": "The week's best stories in one free email. The date is still to be confirmed.",
-    "note": "Sent by Substack. Unsubscribe at any time.",
-    "doneHead": "You're in.",
-    "done": "Brain Food lands on Saturday.",
-    "doneWaiting": "We'll email you when the next Brain Food goes out."
+    "note": "Opens our Substack. Unsubscribe at any time."
   },
   "membersLine": {
     "text": "Members get the working files behind our pieces.",
     "href": "/go/upgrade?from=mym&src=members"
   },
   "legal": {
-    "updated": "Last updated: 22 December 2026",
+    "updated": "Last updated: 27 December 2026",
     "who": "Who we are",
     "operator": "{brand} is operated by {llc}, a United States company, and {ltd}, a United Kingdom company (together, \"we\" and \"us\").",
     "terms": {
@@ -98,7 +95,7 @@
         {
           "heading": "The subscribe box",
           "body": [
-            "When you press Subscribe, we send your email address to Substack to request the free Brain Food email. We include the public page and any recognised campaign tags. We do not store your address on this site or put it in a link."
+            "This site does not ask for your email address. When you press Subscribe, we take you to Substack's own page and pass on any recognised campaign tags."
           ]
         },
         {

@@ -79,7 +79,7 @@ async function homeShots(name, width, height) {
     await shot('menu')
     await close()
     await page.locator('.k-fab').click()
-    await page.locator('.k-top.on input[type=email]').waitFor()
+    await page.locator('.k-top.on .bf-go').waitFor()
     await shot('brain-food')
     await close()
     await page.locator('.k-glance').click()
@@ -87,7 +87,7 @@ async function homeShots(name, width, height) {
     await shot('overview')
   } else {
     await page.locator('.c-sub').click()
-    await page.locator('.bf-sheet input[type=email]').waitFor()
+    await page.locator('.bf-sheet .bf-go').waitFor()
     await shot('brain-food')
     await close()
     await page.locator('.c-glance').click()
