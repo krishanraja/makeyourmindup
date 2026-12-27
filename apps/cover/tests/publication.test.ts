@@ -66,6 +66,20 @@ describe('the publication clock and source boundary', () => {
     assert.equal(reads, 5)
   })
 
+  test('an answer that starts and then stalls gets the same one retry, and a garbled one gets none', async () => {
+    const stalled = () => new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode('{')); c.error(new DOMException('The operation was aborted due to timeout', 'TimeoutError')) } }))
+    let reads = 0
+    globalThis.fetch = async () => ++reads === 1 ? stalled() : Response.json(raw)
+    assert.equal((await readHub()).edition_date, day)
+    assert.equal(reads, 2)
+    globalThis.fetch = async () => { reads++; return stalled() }
+    await assert.rejects(readHub(), /Hub connection failed/)
+    assert.equal(reads, 4)
+    globalThis.fetch = async () => { reads++; return new Response('<html>') }
+    await assert.rejects(readHub(), SyntaxError)
+    assert.equal(reads, 5)
+  })
+
   test('a failed current endpoint can recover only a matching published issue', async () => {
     globalThis.fetch = async url => {
       const q = new URL(String(url)).searchParams

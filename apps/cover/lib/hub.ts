@@ -362,15 +362,21 @@ const hub = () => process.env.HUB_URL || 'https://content-engine-flame-nu.vercel
 async function ask(url: URL, revalidate: number, patience: number) {
   // Two bounded GETs on transient failure. A definitive 404, a rate limit
   // or a malformed payload is never retried as if it were a network hiccup.
+  // The time limit runs until the last word has arrived, so an answer that starts
+  // and then stalls is a failure like any other. A build asks for every page at
+  // once and keeps no reader waiting, so there a slow answer is given longer.
+  const limit = process.env.NEXT_PHASE === 'phase-production-build' ? 10_000 : patience
   for (let attempt = 0; attempt < 2; attempt++) {
-    let res
+    let res, body = ''
     try {
-      res = await fetch(url, { next: { revalidate }, signal: AbortSignal.timeout(patience) })
+      res = await fetch(url, { next: { revalidate }, signal: AbortSignal.timeout(limit) })
+      if (res.ok) body = await res.text()
     } catch {
       if (attempt) throw Error('Hub connection failed')
+      res = undefined
     }
     if (res?.status === 404) return null
-    if (res?.ok) return res.json()
+    if (res?.ok) return JSON.parse(body)
     if (res && res.status < 500) break
     if (!attempt) await new Promise(resolve => setTimeout(resolve, 150))
   }
