@@ -8,6 +8,7 @@ Older entries rolled out of `NOW.md`. Newest first.
 
 ## 2026-12-27 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
 
+- The first real sign-up through the first-screen email box was made on an Android phone on 26 December 2026, and the counter recorded it as `site-first`. Nobody has yet read the address on Substack's subscriber list, and Safari on an iPhone is unchecked. (2026-12-26)
 - The site can now turn an approved answer piece into a page at /answers/ and check that the live page may be declared to answers-engine. No piece is approved, so no page exists and nothing a visitor sees has changed. (2026-12-26)
 - 2026-12-26 Every pull request now fails if any text on the site is smaller than 14 pixels or stands less than 4.5 to 1 against its background. Two things still carry the old look and are the next jobs after this one: pull request 110 (saving stories and the question card) must be redrawn on top of this look before it can merge, and it stays held until Brain Food has been sent; and the brand kit, the email signature and the Substack page, which content-engine redraws first.
 - The screen a reader sees after subscribing in the first-screen email box is redrawn and live (#142, deployed by 21:51 UTC on 26 December 2026). (2026-12-26)
