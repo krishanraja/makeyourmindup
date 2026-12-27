@@ -1,0 +1,141 @@
+{
+  "copy": {
+    "index": {
+      "title": "The numbers",
+      "metaTitle": "AI and creative work in numbers",
+      "description": "Measured numbers about AI, business and creative jobs. Each one names its source and shows how it has moved.",
+      "dek": "How AI and creative work are moving. Each number names its source and is checked every day for a newer figure.",
+      "unavailable": "The numbers could not be read just now."
+    },
+    "slide": "Slide along to read any date",
+    "slideWeek": "Slide along to read any week",
+    "table": "Read every figure",
+    "counts": "What it counts",
+    "leaves": "What it leaves out",
+    "by": "Counted by",
+    "from": "Counted from",
+    "of100": "for every 100 in February 2020",
+    "reworded": "before the question was reworded,",
+    "why": "It does not say why the number moved.",
+    "all": "See every number",
+    "desk": "The numbers",
+    "company": "The number",
+    "linked": "The story so far",
+    "licence": { "text": "Creative Commons licence (CC BY 4.0)", "url": "https://creativecommons.org/licenses/by/4.0/" }
+  },
+  "numbers": [
+    {
+      "slug": "media-jobs",
+      "question": "How have media job adverts changed?",
+      "name": "Media and communications job adverts",
+      "unit": "index",
+      "lines": [{ "key": "indeed.postings.media_gb", "label": "UK" }, { "key": "indeed.postings.media_us", "label": "US" }],
+      "says": "For every 100 media and communications jobs, such as photographers and writers, advertised on Indeed in February 2020, there are now {0} in the UK and {1} in the US.",
+      "counts": "Job adverts that Indeed files under media and communications, adjusted for the time of year. The jobs it gives as examples are photographer and writer. The number on 1 February 2020 is set to 100, so 50 means half as many.",
+      "leaves": "Jobs advertised somewhere other than Indeed, and freelance work that is never advertised. It does not say why the number moved, so a fall here is not a count of what AI did.",
+      "terms": "It shares its figures under a {licence}. We show one day a week and round to whole numbers.",
+      "rooms": ["publishing_media", "film_tv"],
+      "stories": "jobs"
+    },
+    {
+      "slug": "arts-jobs",
+      "question": "How have arts job adverts changed?",
+      "name": "Arts and entertainment job adverts",
+      "unit": "index",
+      "lines": [{ "key": "indeed.postings.arts_gb", "label": "UK" }, { "key": "indeed.postings.arts_us", "label": "US" }],
+      "says": "For every 100 arts and entertainment jobs, such as designers and artists, advertised on Indeed in February 2020, there are now {0} in the UK and {1} in the US.",
+      "counts": "Job adverts that Indeed files under arts and entertainment, adjusted for the time of year. The jobs it gives as examples are designer and artist. The number on 1 February 2020 is set to 100, so 50 means half as many.",
+      "leaves": "Jobs advertised somewhere other than Indeed, and freelance work that is never advertised. It does not say why the number moved, so a fall here is not a count of what AI did.",
+      "terms": "It shares its figures under a {licence}. We show one day a week and round to whole numbers.",
+      "rooms": ["music", "art_design", "film_tv"],
+      "stories": "jobs"
+    },
+    {
+      "slug": "software-jobs",
+      "question": "How have software job adverts changed?",
+      "name": "Software job adverts",
+      "unit": "index",
+      "lines": [{ "key": "indeed.postings.software_gb", "label": "UK" }, { "key": "indeed.postings.software_us", "label": "US" }],
+      "says": "For every 100 software jobs, at every kind of company, advertised on Indeed in February 2020, there are now {0} in the UK and {1} in the US.",
+      "counts": "Job adverts that Indeed files under software development, adjusted for the time of year. The number on 1 February 2020 is set to 100, so 50 means half as many. Game studios are not counted separately.",
+      "leaves": "Jobs advertised somewhere other than Indeed. It does not say why the number moved, so a fall here is not a count of what AI did.",
+      "terms": "It shares its figures under a {licence}. We show one day a week and round to whole numbers.",
+      "rooms": ["gaming"],
+      "stories": "jobs"
+    },
+    {
+      "slug": "ai-in-job-adverts",
+      "question": "How many job adverts mention AI?",
+      "name": "Job adverts that mention AI",
+      "unit": "percent",
+      "lines": [{ "key": "indeed.ai_share.gb", "label": "UK" }, { "key": "indeed.ai_share.us", "label": "US" }],
+      "says": "{0} of UK job adverts on Indeed mention AI. In the US it is {1}.",
+      "counts": "The share of all job adverts on Indeed that use words about AI, such as machine learning, data science or artificial intelligence. Each figure is an average of seven days.",
+      "leaves": "What the job does with AI. An advert that mentions it once counts the same as a job spent building it.",
+      "terms": "It shares its figures under a {licence}. We show one day a week and round to one decimal place.",
+      "rooms": [],
+      "stories": "jobs"
+    },
+    {
+      "slug": "businesses-using-ai",
+      "question": "How many US businesses use AI?",
+      "name": "US businesses that use AI",
+      "unit": "percent",
+      "every": "fortnight",
+      "reworded": "2026-12-01",
+      "lines": [{ "key": "census.btos.ai_use", "label": "Use it now" }, { "key": "census.btos.ai_expected", "label": "Within six months" }],
+      "says": "{0} of US businesses with employees had used AI in the two weeks before they were asked, and {1} expected to be using it within six months.",
+      "counts": "Businesses with employees, outside farming, that answered yes when the US Census Bureau asked whether they use AI in any part of the business. It asks again every two weeks, and each figure is dated by the first day of asking.",
+      "leaves": "How much they use it and what for. The Census Bureau changed the wording of its question in autumn 2026 and prints one line across the change, so part of a move around then may be the wording.",
+      "terms": "From the Business Trends and Outlook Survey, a work of the US government.",
+      "rooms": []
+    },
+    {
+      "slug": "new-ai-companies",
+      "question": "How many new UK companies are named after AI?",
+      "name": "New UK companies with AI in their name",
+      "unit": "count",
+      "average": 4,
+      "lines": [{ "key": "companies_house.weekly.ai_named", "label": "New companies" }],
+      "says": "About {0} companies with AI in their name join the UK register each week.",
+      "counts": "Companies set up in the UK, Monday to Sunday, with AI as a word in their name. The weekly figure jumps about, so the sentence above is an average of the last four weeks counted.",
+      "leaves": "Whether a company trades, or has anything to do with AI. A company that builds AI and does not say so in its name is not here.",
+      "terms": "We search its public register for the word AI and count what was set up that week. Companies House does not publish this count itself.",
+      "from": true,
+      "rooms": [],
+      "stories": "startups"
+    },
+    {
+      "slug": "ai-building-kits",
+      "question": "How often are AI building kits fetched?",
+      "name": "Weekly downloads of OpenAI's and Anthropic's kits",
+      "unit": "count",
+      "average": 4,
+      "lines": [{ "key": "npm.weekly.openai", "label": "OpenAI" }, { "key": "npm.weekly.anthropic", "label": "Anthropic" }],
+      "says": "Programmers who build with OpenAI or Anthropic can start from a free kit of code. OpenAI's is fetched about {0} times a week and Anthropic's about {1}.",
+      "counts": "Downloads of each company's own JavaScript kit from npm, the public library programmers fetch code from, Monday to Sunday. The sentence above is an average of the last four weeks counted.",
+      "leaves": "How many people or products there are. A computer fetches the kit again each time it rebuilds a product, so one team is counted many times. OpenAI's kit can also be pointed at other companies' models, so the two figures do not say who is used more. Kits in other programming languages are not here.",
+      "terms": "From npm's public download counts.",
+      "rooms": [],
+      "companies": ["openai", "anthropic"]
+    },
+    {
+      "slug": "ai-research-papers",
+      "question": "How many AI research papers come out?",
+      "name": "New AI research papers",
+      "unit": "count",
+      "average": 4,
+      "lines": [{ "key": "arxiv.weekly.cs_ai", "label": "New papers" }],
+      "says": "About {0} research papers are posted to arXiv's artificial intelligence section each week.",
+      "counts": "Papers listed in the artificial intelligence section of arXiv, the free library where researchers post their work, Monday to Sunday. A paper listed there and in another section is counted once. The sentence above is an average of the last four weeks counted.",
+      "leaves": "Papers listed only in a neighbouring section, such as machine learning or language. Nor does it say whether a paper is any good: many are posted before other researchers have checked them.",
+      "terms": "We ask its public search for the total each week. Thank you to arXiv for use of its open access interoperability.",
+      "from": true,
+      "rooms": []
+    }
+  ],
+  "words": {
+    "jobs": { "title": "Stories that mention jobs or hiring", "but": "Steve Jobs", "find": "\\b(jobs?|hiring|lay-?offs?|laid[- ]off|redundanc(y|ies)|workforce|(cutting|cut|cuts) staff|staff cuts)\\b" },
+    "startups": { "title": "Stories that mention a start-up", "find": "\\bstart-?ups?\\b" }
+  }
+}

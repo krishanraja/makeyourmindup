@@ -1,0 +1,87 @@
+/* The measured numbers. They set no typeface and name no colour of their own: every surface reads the site's theme
+   tokens (--th-*) and inherits its type, so they follow whichever look the site wears, in light and in dark. One ink:
+   the first line is solid and the second hollow, so nobody has to tell two colours apart. */
+.section-page .nu-says { text-wrap: pretty; }
+.section-page .nu-was { margin: 0.8rem 0 0; font-size: 1.3125rem; line-height: 1.3; }
+
+.nu-chart { margin: 2.4rem 0 0; padding-top: 14px; border-top: var(--nb-rule); }
+.nu-now { display: flex; flex-wrap: wrap; align-items: end; gap: 4px 2.4rem; }
+.section-page .nu-now p { margin: 0; max-width: none; }
+.nu-now .nu-date, .nu-now .nu-of { flex: 0 0 100%; font-size: 1.0625rem; }
+.nu-now b { display: block; min-width: 2.6em; font: 400 clamp(3.25rem, 9vw, 6rem)/1 var(--font-head); word-spacing: 0; }
+.nu-now span { display: inline-flex; align-items: center; gap: 10px; font-size: 1.0625rem; }
+.nu-key { flex: none; box-sizing: border-box; width: 30px; height: 9px; background: currentColor; }
+.nu-key-1 { background: none; border: 3px solid; }
+
+/* The plot. The side holds the longest of its own labels, so it is as wide as they need at any text size. */
+.nu-plot { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; margin-top: 30px; }
+.nu-side { position: relative; font-size: 1rem; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+.nu-side span { position: absolute; right: 0; transform: translateY(50%); }
+.nu-side span:first-child { position: static; visibility: hidden; }
+.nu-field { position: relative; height: clamp(220px, 34vw, 380px); touch-action: pan-y; cursor: crosshair; }
+.nu-line { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid; opacity: 0.28; }
+.nu-line.nu-hundred { border-top-width: 2px; opacity: 1; }
+.nu-field svg, .nu-spark { display: block; width: 100%; height: 100%; overflow: visible; }
+.nu-field svg { position: absolute; inset: 0; }
+.nu-chart polyline, .nu-spark polyline { fill: none; stroke: var(--th-fg); stroke-width: 5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.nu-chart .nu-path-1 polyline { stroke-width: 7px; }
+.nu-chart .nu-path-1 .nu-hollow, .nu-spark .nu-hollow { stroke: var(--th-bg); stroke-width: 2.5px; }
+.nu-at { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1.5px solid; }
+.nu-dot { position: absolute; box-sizing: border-box; width: 16px; height: 16px; background: var(--th-fg); outline: 2px solid var(--th-bg); transform: translate(-50%, 50%); }
+.nu-dot-1 { background: var(--th-bg); border: 4px solid var(--th-fg); }
+.section-page .nu-months { grid-column: 2; display: flex; justify-content: space-between; margin: 10px 0 0; max-width: none; font-size: 1rem; }
+
+/* The slider needs a script, so until there is one its place is kept and nothing dead is shown. */
+/* Two bars on the block, so it looks like something to take hold of. */
+.nu-slide { --nu-grip: linear-gradient(90deg, transparent 13px, var(--th-on-accent) 13px 16px, transparent 16px 22px, var(--th-on-accent) 22px 25px, transparent 25px) no-repeat; display: grid; gap: 0; margin-top: 14px; visibility: hidden; }
+.nu-slide[data-ready] { visibility: visible; }
+.nu-slide label { justify-self: start; font-size: 1.0625rem; }
+.nu-slide input { appearance: none; width: 100%; height: 48px; margin: 0; background: none; color: inherit; cursor: grab; touch-action: pan-y; }
+.nu-slide input:active { cursor: grabbing; }
+.nu-slide input::-webkit-slider-runnable-track { height: 3px; background: var(--th-fg); }
+.nu-slide input::-moz-range-track { height: 3px; background: var(--th-fg); }
+.nu-slide input::-webkit-slider-thumb { appearance: none; box-sizing: border-box; width: 44px; height: 34px; margin-top: -15.5px; border: 3px solid var(--th-fg); border-radius: 0; background: var(--nu-grip), var(--th-accent); }
+.nu-slide input::-moz-range-thumb { box-sizing: border-box; width: 44px; height: 34px; border: 3px solid var(--th-fg); border-radius: 0; background: var(--nu-grip), var(--th-accent); }
+.nu-slide input:focus-visible { outline: 3px solid var(--th-fg); outline-offset: 2px; }
+
+.nu-all { margin-top: 1.2rem; border-block: var(--nb-rule); }
+.nu-all summary { display: flex; align-items: center; min-height: 52px; font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.nu-all table { width: 100%; max-width: 44rem; margin: 0 0 1rem; border-collapse: collapse; font-size: 1.0625rem; font-variant-numeric: lining-nums tabular-nums; }
+.nu-all th, .nu-all td { padding: 0.5rem 0; border-top: 1px solid; text-align: right; font-weight: 470; }
+.nu-all thead th { border-top: 0; font-weight: 640; }
+.nu-all th:first-child { text-align: left; }
+
+.nu-facts { display: grid; gap: 1.6rem; margin-top: 3rem; }
+.sp-rest .nu-facts h2 { margin: 0 0 0.4rem; font: 640 1.4375rem/1.2 var(--font-text); letter-spacing: -0.018em; text-transform: none; }
+.section-page .nu-facts p { margin: 0; }
+
+.nu-list { margin: 0; padding: 0; list-style: none; border-bottom: var(--nb-rule); }
+.nu-lead { margin-top: 2rem; }
+.nu-list > li { display: grid; grid-template-columns: minmax(0, 1fr); padding: 14px 0 22px; border-top: var(--nb-rule); }
+.sp-rest .nu-list .nu-name { justify-self: start; margin-block: -4px; padding-block: 10px; font: 640 clamp(1.5rem, 3vw, 2.125rem)/1.14 var(--font-text); letter-spacing: -0.02em; text-wrap: balance; text-decoration: none; }
+.sp-rest .nu-list .nu-name:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.section-page .nu-list p { margin: 4px 0 0; }
+.section-page p.nu-by { margin-top: 0.6rem; font-size: 1rem; }
+p.nu-by a { display: inline-block; padding-block: 10px; font-weight: 600; }
+.nu-look { margin: 8px 0 10px; }
+.nu-look .nu-now b { min-width: 0; font-size: clamp(2.75rem, 5vw, 3.75rem); }
+/* The rule under a shape is nought, so a small move looks small. */
+.nu-spark { height: 84px; margin-top: 16px; border-bottom: 1px solid; }
+
+@media (min-width: 761px) {
+  .nu-list > li { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); column-gap: 56px; }
+  .nu-list > li > * { grid-column: 1; }
+  .nu-list .nu-look { grid-column: 2; grid-row: 1 / span 4; align-self: center; margin: 4px 0; }
+  /* The last row takes the height that is left, so the text keeps together beside a taller picture. */
+  .nu-list > li { grid-template-rows: auto auto auto 1fr; }
+}
+@media (min-width: 1000px) {
+  .nu-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4rem; }
+}
+/* A reader's own high-contrast colours remove backgrounds, which is what the blocks and the slider are drawn with. */
+@media (forced-colors: active) {
+  .nu-key-0, .nu-dot-0 { forced-color-adjust: none; background: CanvasText; }
+  .nu-chart polyline, .nu-spark polyline { forced-color-adjust: none; stroke: CanvasText; }
+  .nu-chart .nu-path-1 .nu-hollow, .nu-spark .nu-hollow { stroke: Canvas; }
+  .nu-slide input { appearance: auto; }
+}

@@ -2,6 +2,7 @@ import { CompanyRows } from '@/components/companies/CompanyParts'
 import { SectionPage } from '@/components/edition/SectionPage'
 import { Tally } from '@/components/Tally'
 import { COPY, fill } from '@/lib/companies'
+import { COPY as NUMBERS } from '@/lib/numbers'
 import { companyPages } from '@/lib/company-pages'
 import { fullDate } from '@/lib/desks'
 import { pageMeta, publication } from '@/lib/discovery'
@@ -19,6 +20,7 @@ export default async function Page() {
     {all?.companies.length ? <>
       <p className="section-dek co-dek">{fill(COPY.index.dek, { since: fullDate(all.since) })}</p>
       <CompanyRows companies={all.companies} />
+      <p className="co-all"><a href="/numbers">{NUMBERS.all}</a></p>
     </> : <p className="section-empty">{COPY.index.unavailable} <a href="/companies">Try again</a> or <a href="/editions">choose an edition</a>.</p>}
   </SectionPage>
 }
