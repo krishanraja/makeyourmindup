@@ -87,7 +87,7 @@
 }
 /* The ring needs the width: eight long names at large text do not fit it on a tablet. */
 @media (min-width: 1000px) {
-  .co-map { display: block; height: 30rem; max-width: 70rem; }
+  .co-map { display: block; height: var(--tall); max-width: 70rem; }
   .co-lines { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
   .co-map .co-node { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); width: max-content; max-width: 24%; padding: 12px 18px; }
   .co-map .co-node::before, .co-map .co-node::after { content: none; }

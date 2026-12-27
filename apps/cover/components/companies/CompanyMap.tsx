@@ -19,7 +19,7 @@ export function CompanyMap({ company }: { company: Company }) {
   return <section className="co-net">
     <h2>{COPY.company.map}</h2>
     <p>{COPY.company.mapNote}{company.neighbours.length > around.length && ' ' + fill(COPY.company.mapMore, { shown: around.length })}</p>
-    <nav className="co-map" aria-label={COPY.company.map}>
+    <nav className="co-map" aria-label={COPY.company.map} style={{ '--tall': around.length < 3 ? '11rem' : around.length < 5 ? '21rem' : '30rem' } as CSSProperties}>
       <svg className="co-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         {around.map((n, i) => <line key={n.slug} x1={50} y1={50} x2={at[i].x} y2={at[i].y} strokeWidth={thick(n.shared)} vectorEffect="non-scaling-stroke" />)}
       </svg>
