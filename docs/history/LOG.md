@@ -8,6 +8,8 @@ Older entries rolled out of `NOW.md`. Newest first.
 
 ## 2026-12-27 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
 
+- The screen a reader sees after subscribing in the first-screen email box is redrawn and live (#142, deployed by 21:51 UTC on 26 December 2026). (2026-12-26)
+- 2026-12-26 `NOW.md` and the build list asked for an iPhone; they now record the Android sign-up. #110 (saving a story and the weekly question page, built on 9 December) is closed on Krish's yes: it was built around a Brain Food email that has not gone out, and it conflicted with the site in 19 files. Its commits stay readable at `refs/pull/110/head`. Start fresh from its notes if Brain Food sends and readers ask to save stories.
 - The email box on the first screen is live (#139, first seen at 20:34 UTC on 26 December 2026). Step PS1 stays open until a real person subscribes through it and is counted. #138, the new look for the whole site, redraws the same screen, and a test of the Instagram profile link will compare weeks of sign-ups through it. (2026-12-26)
 - The front page has an email box on its first screen, on a phone and a desktop, built from the picture Krish approved on 26 December 2026. It went live that evening (#139). (2026-12-26)
 - 2026-12-26 Two short lines replace the offer and the large message, and on a phone the Brain Food button goes once someone has joined there.
