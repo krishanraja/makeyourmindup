@@ -24,7 +24,7 @@ To judge a piece, a script or a story, go to [content-engine's quality manual](h
 - **Bad.** 4 December 2026: the first live reader quotes were four Korean comments, one person was quoted twice, and one story's source was named in Korean (5f1b48a). Krish ruled out news that is not in English that day.
 - **Check.** Blocks the merge: `npm run check-reader` builds the site on a frozen Edition, with the longest text the site accepts, and starts the layout audit in a browser: five widths at two text sizes, every industry, the six industry pages, the archive and `/why`. `npm test` in `apps/cover` holds what an Edition must contain to be shown. Neither knows whether a story is worth reading. Run by hand: `node apps/cover/scripts/audit-layout.mjs https://www.makeyourmindup.ai`, which reads the live site on the day's own news.
 - **Judge.** Readers in the creative industries who did not make it. Krish approves every visible change.
-- **Last result.** 24 December 2026: the audit passes on the frozen Edition. With the cream-on-cream words of 2 December put back, it fails and quotes them. Until that day it was run by hand and no pull request waited for it. Never measured with readers.
+- **Last result.** 26 December 2026: passes on the frozen Edition in the new look, now also refusing text under 14 pixels or under 4.5 to 1 against its background. 24 December 2026: the audit passes on the frozen Edition. With the cream-on-cream words of 2 December put back, it fails and quotes them. Until that day it was run by hand and no pull request waited for it. Never measured with readers.
 - **Raise it.** Save ten real Editions beside the frozen one, have `apps/cover/scripts/check-reader.mjs` serve them as its archive, and add their dated pages to the audit. Then show one Edition and two rivals, unnamed, to twenty readers.
 - **Stop when.** Ten real Editions pass and readers put it first half the time. Do not restyle it before a reader has been asked. Krish set that aside once, on 26 December 2026, for the email box on the first screen, which he approved from a picture.
 
@@ -36,7 +36,7 @@ To judge a piece, a script or a story, go to [content-engine's quality manual](h
 - **Check.** Blocks the merge: `npm run check-reader` opens, swipes and closes a card with real touch input, and walks to the next story. It uses one phone size and Chromium. It does not try Safari, and it would not notice two buttons with the same name.
 - **Judge.** Somebody using their own phone with one thumb. The maker already knows where to press.
 - **Last result.** 24 December 2026: passes. With the scroll fault of 3 December put back, it fails: "closing a story moves the page".
-- **Raise it.** Add the two-buttons case to `apps/cover/scripts/audit-layout.mjs`: no open card or panel may show the same button label twice. Then try one Edition on a real iPhone.
+- **Raise it.** Add the two-buttons case to `apps/cover/scripts/audit-layout.mjs`: no open card or panel may show the same button label twice. Then try one Edition on a borrowed iPhone, because this check never opens Safari and Krish's own phone is an Android.
 - **Stop when.** Five people each read three stories on their own phones and nobody loses their place.
 
 ### The company pages

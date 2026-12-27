@@ -3,48 +3,63 @@
 @tailwind utilities;
 
 /*
-  makeyourmindup cover. Grammar borrowed from the retired Builder Economy page
-  (full-bleed colour blocks, hard offset shadows, highlighter swipes, grain),
-  re-keyed to the logo. Each colour has one job:
-    mint   the brand, every primary action, the answer
-    coral  mind.the.gap, the headliner and the loudest block
-    butter follow.the.money
-    lilac  under.the.hood
+  makeyourmindup cover: the News Bill look (Ruling, Krish, 2026-12-25: this venture takes the look he approved from
+  pictures). A page is a run of full-bleed sheets of flat colour, butter, coral, lilac, mint and cream, with near-black
+  type on every one. Headlines are Anton, set line by line to the full measure (components/Bill.tsx); everything else
+  is Epunda Slab. Rules are 3px of the ink, buttons are square, links are plain underlines. No colour belongs to one
+  series any more: the sheets take the colours in turn. The sheet classes and the headline setter's styles are in
+  components/edition/bill.css.
 */
+
+/* What an accented letter in a headline is drawn in until the full face arrives, and the whole headline if a reader
+   blocks every font: the device's plain face, narrowed until no line is wider than its place and given Anton's own
+   height above and below the line, so nothing is cut off and nothing moves. */
+@font-face {
+  font-family: 'Bill Fallback';
+  src: local('Arial'), local('ArialMT'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 65%;
+  ascent-override: 180.96%;
+  descent-override: 50.63%;
+  line-gap-override: 0%;
+}
 
 :root {
   --ink: #0c1512;
-  --ink-deep: #070d0b;
   --mint: #7ef0c0;
   --cream: #f4efe4;
   --coral: #ff6a4d;
   --butter: #ffd84d;
   --lilac: #b7a6ff;
+  /* The two families (app/layout.tsx loads the files). */
+  /* The extended half comes first: it answers only for its own letters, and the Latin half brings a stand-in with it. */
+  --font-text: var(--font-slab-ext), var(--font-slab), Rockwell, Georgia, serif;
+  --font-head: 'Bill Caps', var(--font-bill), 'Bill Fallback', Impact, 'Arial Narrow', sans-serif;
+  /* A form field on butter and its placeholder, the one rule, and the gutter either side of the measure. */
+  --field: #fff3c2;
+  --field-ph: #4a4326;
+  --error: #8a1c12;
+  --nb-rule: 3px solid currentColor;
+  --ring: var(--th-fg);
+  --pad: 40px;
   color-scheme: dark;
   /* Theme tokens (Krish, 2 Dec 2026: "I want light mode and dark mode"). Ink is the default; the reader's choice is
      held in localStorage 'mymu-theme' and set as data-theme on <html> before paint (layout.tsx), and with no choice the
-     device setting decides. Every themed surface (the calm page, the phone cards, section pages) reads these. */
-  --th-bg: #0c1512; --th-deep: #070d0b; --th-sheet: #101b17; --th-raised: #17241f; --th-raised-2: #111d19;
-  --th-fg: #f4efe4; --th-soft: rgba(244, 239, 228, 0.72); --th-faint: rgba(244, 239, 228, 0.66);
-  --th-line: rgba(244, 239, 228, 0.1); --th-line-2: rgba(244, 239, 228, 0.18);
-  --th-accent: #7ef0c0; --th-on-accent: #0c1512; --th-accent-text: #7ef0c0;
-  --th-bar: rgba(7, 13, 11, 0.8); --th-ph: #1c2a24; --th-field: #f4efe4;
-  --th-card: #f4efe4; --th-card-fg: #0c1512; --th-card-soft: rgba(12, 21, 18, 0.74);
-  --th-shadow: rgba(0, 0, 0, 0.45); --th-grain-op: 0.07; --th-grain-mix: screen;
+     device setting decides. Every themed surface reads these. */
+  --th-bg: #0c1512;
+  --th-fg: #f4efe4;
+  --th-accent: #ffd84d; --th-on-accent: #0c1512;
+  --th-field: #fff3c2;
   --th-up: #7ef0c0; --th-down: #ff6a4d;
 }
-/* Light: warm paper, ink type, the card inverted to ink, and mint kept for fills while text in the accent darkens so it
-   stays readable on paper. */
+/* Light: cream paper and ink type. Marks, links and labels are ink in light and butter in dark: the old deep green
+   failed on every colour sheet (1.89 to 3.86 to 1), so no text is set in it any more. */
 :root[data-theme='light'] {
   color-scheme: light;
-  --th-bg: #f4efe4; --th-deep: #ebe4d5; --th-sheet: #f9f6ef; --th-raised: #ffffff; --th-raised-2: #ece6d8;
-  --th-fg: #0c1512; --th-soft: rgba(12, 21, 18, 0.74); --th-faint: rgba(12, 21, 18, 0.67);
-  --th-line: rgba(12, 21, 18, 0.11); --th-line-2: rgba(12, 21, 18, 0.2);
-  --th-accent-text: #0f7a53;
-  --th-bar: rgba(244, 239, 228, 0.84); --th-ph: #e3dac7; --th-field: #ffffff;
-  --th-card: #0c1512; --th-card-fg: #f4efe4; --th-card-soft: rgba(244, 239, 228, 0.74);
-  --th-shadow: rgba(12, 21, 18, 0.18); --th-grain-op: 0.05; --th-grain-mix: multiply;
-  --th-up: #0f7a53; --th-down: #c93e22;
+  --th-bg: #f4efe4;
+  --th-fg: #0c1512;
+  --th-accent: #0c1512; --th-on-accent: #ffd84d;
+  --th-field: #fff3c2;
+  --th-up: #0f7a53; --th-down: #b3361c;
 }
 .th-light { display: none !important; }
 :root[data-theme='light'] .th-light { display: revert !important; }
@@ -62,139 +77,43 @@ html {
 @media (max-width: 767px) and (max-height: 600px) {
   html { font-size: 93.75%; }
 }
+@media (max-width: 760px) {
+  :root { --pad: 18px; }
+}
 
 body {
   background: var(--ink);
   color: var(--cream);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-text);
+  font-weight: 470;
+  font-variant-numeric: lining-nums;
   text-rendering: optimizeLegibility;
+  /* No paragraph anywhere ends on a word standing alone. */
+  text-wrap: pretty;
   -webkit-font-smoothing: antialiased;
 }
+b, strong { font-weight: 640; }
 
 ::selection {
   background: var(--butter);
   color: var(--ink);
 }
 
+/* The focus ring takes the colour of the type on the sheet it is drawn over (--ring, set by each sheet), never the
+   colour of the words inside: a button's butter words would draw a butter ring on butter. */
 :focus-visible {
-  outline: 3px solid var(--th-accent-text);
+  outline: 3px solid var(--ring);
   outline-offset: 3px;
-  border-radius: 2px;
-}
-
-.on-light :focus-visible {
-  outline-color: var(--ink);
 }
 
 @layer components {
-  .display {
-    font-family: var(--font-fraunces), Georgia, serif;
-    font-weight: 400;
-    text-transform: uppercase;
-    line-height: 0.88;
-    letter-spacing: 0.005em;
-  }
-
-  /* The heavy rounded face of the logo's UP. */
-  .heavy {
-    font-family: var(--font-sans), system-ui, sans-serif;
-    font-weight: 900;
-    font-variation-settings: 'wdth' 112;
-    letter-spacing: -0.02em;
-  }
-
-  .dek {
-    font-family: var(--font-fraunces), Georgia, serif;
-    font-style: normal;
-    font-weight: 400;
-  }
-
+  /* A small label, in sentence case at a size that reads: never tracked-out capitals. */
   .mono-label {
-    font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    font-weight: 500;
+    font-family: var(--font-text);
+    font-size: 1rem;
+    letter-spacing: 0;
+    font-weight: 470;
   }
-
-  .page {
-    @apply mx-auto w-full max-w-page px-4 sm:px-6 md:px-10;
-  }
-
-  /* Hard offset shadows, the brutal look. */
-  .brutal {
-    box-shadow: 6px 6px 0 0 var(--ink);
-  }
-  .brutal-mint {
-    box-shadow: 6px 6px 0 0 var(--mint);
-  }
-  .brutal-cream {
-    box-shadow: 6px 6px 0 0 var(--cream);
-  }
-  .brutal-sm {
-    box-shadow: 3px 3px 0 0 var(--ink);
-  }
-
-  /* Highlighter swipe behind a word. */
-  .swipe {
-    position: relative;
-    z-index: 0;
-    white-space: nowrap;
-  }
-  .swipe::before {
-    content: '';
-    position: absolute;
-    inset: 20% -0.06em 4% -0.06em;
-    background: var(--swipe, var(--mint));
-    transform: skewX(-8deg) rotate(-1deg);
-    z-index: -1;
-  }
-
-  /* Film grain over dark blocks. */
-  .grain {
-    position: relative;
-    isolation: isolate;
-  }
-  .grain::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.07;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-    z-index: 1;
-  }
-
-  /* Halftone dots for the colour blocks, printed-page texture. */
-  .halftone {
-    background-image: radial-gradient(rgba(12, 21, 18, 0.13) 1.1px, transparent 1.2px);
-    background-size: 14px 14px;
-  }
-
-  .sticker {
-    @apply mono-label inline-flex max-w-full items-center justify-center rounded-full border-2 border-ink px-4 py-2 text-center text-ink;
-    font-weight: 600;
-    box-shadow: 3px 3px 0 0 var(--ink);
-  }
-
-  .stamp {
-    @apply mono-label inline-block border-[3px] px-2 py-1;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-  }
-
-  .dot-leader {
-    flex: 1;
-    border-bottom: 2px dotted currentColor;
-    opacity: 0.35;
-    transform: translateY(-0.35em);
-  }
-}
-
-@keyframes marquee {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -207,112 +126,87 @@ body {
   }
 }
 
-/* Money moving along its flow. */
-@keyframes money-flow {
-  to { stroke-dashoffset: -32; }
-}
-.money-flow {
-  animation: money-flow 0.9s linear infinite;
-  transition: opacity 0.4s 1.2s;
-}
-
-/* The torn edge of a till roll. */
-.receipt {
-  --tooth: 8px;
-  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--tooth)) 100%;
-  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--tooth)) 100%;
-}
-.receipt-shadow {
-  filter: drop-shadow(5px 5px 0 #0c1512);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .money-flow { animation: none; }
-}
-
-/*
-  Entrance motion. Every hidden starting state is scoped to html.js, which an
-  inline script sets before paint. Without it (no JavaScript, a failed bundle)
-  everything simply shows. Reduced motion collapses every animation to its end.
-*/
-.reveal {
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s);
-}
-.js .reveal:not(.is-in) {
-  opacity: 0;
-  transform: translateY(28px);
-}
-/* In a swipe row the panels off to the side never come into view, so a rise
-   would leave them hanging below the row and the row would scroll vertically. */
-@media (max-width: 1023px) {
-  .js [data-swipe] > .reveal:not(.is-in) {
-    transform: none;
-  }
-}
-
-@keyframes rise {
-  from { opacity: 0; transform: translateY(70px); filter: blur(14px); }
-  to { opacity: 1; transform: none; filter: none; }
-}
-@keyframes drop {
-  from { opacity: 0; transform: translateY(-24px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes slide {
-  from { opacity: 0; transform: translateX(40px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes slap {
-  from { opacity: 0; transform: scale(1.8) rotate(calc(var(--r, 0deg) - 18deg)); }
-  to { opacity: 1; transform: scale(1) rotate(var(--r, 0deg)); }
-}
-.enter, .drop, .slide, .slap { animation-fill-mode: both; }
-.js .enter { animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both; }
-.js .drop { animation: drop 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.js .slide { animation: slide 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both; }
-.slap { transform: rotate(var(--r, 0deg)); }
-.js .slap { animation: slap 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) both; }
-
-/* The receipt prints itself. */
-.receipt {
-  transition: clip-path 1.6s linear 0.5s;
-  clip-path: inset(0 0 0 0);
-}
-.js .receipt-wrap:not(.is-in) .receipt {
-  clip-path: inset(0 0 100% 0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .js .reveal:not(.is-in),
-  .js .receipt-wrap:not(.is-in) .receipt {
-    opacity: 1;
-    transform: none;
-    clip-path: none;
-  }
-}
-
-/* The panel card rises from the bottom of a phone and settles mid-screen on a desktop. */
-@keyframes card-in {
-  from { opacity: 0; transform: translateY(32px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes backdrop-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-.panel-card[open] { animation: card-in 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
-.panel-card[open]::backdrop { animation: backdrop-in 0.3s ease-out; }
-@media (prefers-reduced-motion: reduce) {
-  .panel-card[open], .panel-card[open]::backdrop { animation: none; }
-}
-
 /* No italics anywhere on the site (Ruling, Krish, 2026-12-01: "the italic does not look good, anywhere").
    Emphasis, quotes and asides stay upright; this also stops the browser's default italic on em, i, q and cite. */
 *, *::before, *::after { font-style: normal !important; }
 
-.members :focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
-.members button:focus-visible { outline-color: var(--ink, #0c1512); }
-.members input[aria-invalid] { border-width: 3px; }
+/* The utility pages (members, terms, privacy) in the News Bill look: the title on a band of one sheet colour, then the
+   page's own paper, cream that turns to ink in dark, with everything as ruled rows, a name on the left and its words
+   on the right, and one square field and button. */
+.util { font-size: 1.1875rem; line-height: 1.42; word-spacing: -0.05em; overflow-wrap: anywhere; }
+.util-band { padding-top: 20px; padding-bottom: 44px; }
+.util-band h1 { margin: 20px 0 0; font-weight: 400; }
+.util-band .mono-label { margin: 22px 0 0; font-size: 1.0625rem; }
+.util-in { padding-top: 40px; padding-bottom: 64px; }
+.util-in p { margin: 0; max-width: 38em; }
+.util-in p + p { margin-top: 0.8rem; }
+.util-in p.util-lead { max-width: 34em; font-size: clamp(1.4375rem, 2.6vw, 2.125rem); line-height: 1.22; letter-spacing: -0.018em; }
+.util-h { font: 620 1.6875rem/1.2 var(--font-text); letter-spacing: -0.02em; }
+.util a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.util-rows > section { padding: 14px 0 30px; border-top: var(--nb-rule); }
+.util-rows > section:last-child { border-bottom: var(--nb-rule); }
+.util-rows > section > :last-child { margin-top: 0.6rem; }
+.util-rows li { padding: 2px 0; }
+.util-rows li a { display: inline-block; padding-block: 8px; font-weight: 600; }
+/* The code and its button are one square block, as the Brain Food form is. */
+.util-two { display: grid; gap: 32px; margin-top: 44px; }
+.util-label { display: block; margin-bottom: 8px; font-weight: 640; }
+.util-join { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.util-field { min-width: 0; min-height: 60px; padding: 10px 16px; border: 3px solid currentColor; border-radius: 0; background: var(--th-field); color: var(--ink); font: 500 1.125rem/1.3 var(--font-text); }
+.util-join .nb-btn { background: var(--ink); color: var(--butter); border: 3px solid var(--ink); }
+:root:not([data-theme='light']) .util-field { border-color: var(--butter); }
+:root:not([data-theme='light']) .util-join .nb-btn { background: var(--butter); border-color: var(--butter); color: var(--ink); }
+.util .util-field[aria-invalid], :root:not([data-theme='light']) .util .util-field[aria-invalid] { border-color: var(--th-down); }
+.util-in p.util-hint { margin-top: 12px; font-size: 1.0625rem; }
+.util-aside { border-top: var(--nb-rule); }
+.util-aside > * + * { border-top: var(--nb-rule); }
+.util-aside summary { display: flex; align-items: center; min-height: 56px; cursor: pointer; font-weight: 640; font-size: 1.375rem; letter-spacing: -0.018em; }
+.util-aside summary::before { content: '+'; width: 1.2em; font-weight: 640; }
+.util-aside details[open] summary::before { content: '\2212'; }
+.util-aside summary::-webkit-details-marker { display: none; }
+.util-aside summary:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.util-aside details[open] { padding-bottom: 18px; }
+.util-aside p.util-plans { max-width: none; padding: 14px 0; border-bottom: var(--nb-rule); font-weight: 600; }
+.util-aside > details:last-child { border-bottom: var(--nb-rule); }
 .members, .members + footer { overflow-wrap: anywhere; }
-.members h1 { hyphens: auto; }
-.members + footer .heavy { max-width: 100%; line-height: 1.15; }
+@media (min-width: 761px) {
+  .util-rows > section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .util-rows > section > :last-child { margin-top: 0; }
+  .util-rows .util-h { padding-right: 28px; }
+}
+@media (min-width: 1024px) {
+  .util-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; }
+  /* The rows beside the form start level with the field, under its label. */
+  .util-two > form + .util-aside { margin-top: calc(1.42em + 8px); }
+}
+@media (max-width: 760px) {
+  .util-band { padding-top: 10px; padding-bottom: 28px; }
+  .util-in { padding-top: 28px; padding-bottom: 44px; }
+  .util-join .nb-btn { padding-inline: 20px; }
+}
+
+/* In a tall window a short page still fills it: the page's paper grows and its butter footer sits at the foot. */
+html:has(.site-foot), body:has(.site-foot) { background: var(--butter); }
+body:has(.site-foot) { display: flex; flex-direction: column; min-height: 100svh; }
+.util { flex: 1 0 auto; display: flex; flex-direction: column; }
+.util-in { flex: 1 0 auto; }
+
+/* The page that is not there. */
+/* The number's letter slot reaches past the foot of a short window; clipped, so the page never scrolls to nothing. */
+.nf { min-height: 100svh; overflow: clip; display: grid; align-content: center; gap: 32px; padding-block: 36px; }
+.nf p, .nf h1 { margin: 0; font-weight: 400; }
+.nf .nf-b { margin: 28px 0; max-width: 24em; font-size: 1.6875rem; line-height: 1.22; letter-spacing: -0.018em; font-weight: 470; }
+@media (min-width: 761px) {
+  .nf { grid-template-columns: minmax(0, 850fr) minmax(0, 430fr); gap: 80px; align-items: end; }
+  .nf .nf-b { margin: 32px 0; }
+}
+
+/* Their footer: one butter sheet, and the only mark on the page. */
+.site-foot { padding-top: 40px; padding-bottom: 36px; font-size: 1.1875rem; line-height: 1.42; word-spacing: -0.05em; overflow-wrap: anywhere; }
+.sf-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; }
+.sf-top p { margin: 0; max-width: 24em; font-size: clamp(1.4375rem, 2.6vw, 2.125rem); line-height: 1.22; letter-spacing: -0.018em; text-wrap: pretty; }
+.sf-lines { margin-top: 36px; padding-top: 10px; border-top: var(--nb-rule); font-size: 1rem; }
+.sf-lines nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.sf-lines a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.sf-lines p { margin: 2px 0 0; text-wrap: balance; }
+.sf-mark { display: block; width: 100%; height: auto; margin-top: 32px; }

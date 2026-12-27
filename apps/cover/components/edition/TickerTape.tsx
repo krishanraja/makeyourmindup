@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import type { Snapshot, Stock } from '@/lib/hub'
 import { Spark } from './MarketValues'
 import { capital, closeDay, moveClass, moveWords, plainName } from '@/lib/plain-market'
+import './motion.css'
 
 type Props = {
   index: Snapshot['ticker']['index']

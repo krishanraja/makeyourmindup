@@ -27,7 +27,7 @@ export default async function Page({ params }: Props) {
   if (!a) notFound()
   const url = absolute(answerPath(a.slug))
   // A sign-up that starts here is counted as src=answers.
-  return <SectionPage title={a.question} crumb={{ name: a.question, path: answerPath(a.slug) }} subscribeHref="/?subscribe&from=mym&src=answers"
+  return <SectionPage question paper="coral" title={a.question} crumb={{ name: a.question, path: answerPath(a.slug) }} subscribeHref="/?subscribe&from=mym&src=answers"
     nodes={[{ '@type': 'Article', '@id': url, url, headline: a.question, abstract: a.answer, author: publisher, publisher, isBasedOn: a.source.url }]}>
     <Tally />
     <AnswerBody answer={a} />

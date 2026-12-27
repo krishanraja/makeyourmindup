@@ -125,7 +125,7 @@ export function Splash() {
       <button className="sp-skip" type="button">
         Skip
       </button>
-      <svg className="sp-mark" viewBox="0 0 700 700" aria-hidden="true" color="#F4EFE4" fill="#7EF0C0">
+      <svg className="sp-mark" viewBox="0 0 700 700" aria-hidden="true" color="#0C1512" fill="#0C1512">
         <defs dangerouslySetInnerHTML={{ __html: SQUARE_DEFS }} />
         <defs>
           <filter id="sp-bleed" x="-5%" y="-10%" width="110%" height="120%">
@@ -139,8 +139,8 @@ export function Splash() {
             </g>
           </mask>
         </defs>
-        <use href="#sq-three-h" x={26} y={35} width={645} height={631.237} color="rgba(244,239,228,.09)" fill="rgba(126,240,192,.12)" />
-        <use href="#sq-three-h" x={26} y={35} width={645} height={631.237} color="#F4EFE4" fill="#7EF0C0" mask="url(#sp-rise)" />
+        <use href="#sq-three-h" x={26} y={35} width={645} height={631.237} color="rgba(12,21,18,.14)" fill="rgba(12,21,18,.14)" />
+        <use href="#sq-three-h" x={26} y={35} width={645} height={631.237} color="#0C1512" fill="#0C1512" mask="url(#sp-rise)" />
       </svg>
       <svg width="0" height="0" className="sp-filters" aria-hidden="true">
         {[4, 9].map((seed, i) => (

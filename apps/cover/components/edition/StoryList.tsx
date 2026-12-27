@@ -20,7 +20,7 @@ export function StoryList({ stories, anchors = false, dated = true }: { stories:
           )}
         </>
       )}
-      <a className="desk-source" href={item.url}>{item.source} ↗</a>{' · '}<time dateTime={item.date}>{dateOf(item.date)}</time>
+      <p className="desk-prov"><a className="desk-source" href={item.url}>{item.source}</a>{' · '}<time dateTime={item.date}>{dateOf(item.date)}</time></p>
     </article>
   ))}</div>
 }
