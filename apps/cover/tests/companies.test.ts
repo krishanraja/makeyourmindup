@@ -3,9 +3,9 @@
 import { afterEach, describe, test } from 'node:test'
 import assert from 'node:assert/strict'
 import raw from '../content/edition-snapshot.json'
-import { companies, companyPage, companyPath, fill, inRoom, ring, rowsAround, slugOf, MAX_NEIGHBOURS } from '../lib/companies'
-import { readCompanies } from '../lib/company-pages'
-import type { Item, Snapshot, Trend } from '../lib/hub'
+import { companies, companyPage, companyPath, fill, inRoom, ring, rowsAround, slugOf, trimmed, MAX_NEIGHBOURS } from '../lib/companies'
+import { join, readEditions } from '../lib/company-pages'
+import { parseSnapshot, type Item, type Snapshot, type Trend } from '../lib/hub'
 
 const item = (id: string, names: string[], extra: Partial<Item> = {}): Item => ({
   id, subsector: 'music', date: '2026-12-10', source: 'Example', url: 'https://example.com/' + id, headline: 'Story ' + id, dek: names.join(', ') + ' met.', why: 'Why',
@@ -77,6 +77,7 @@ describe('who sits beside whom', () => {
 })
 
 describe('a feed that fails', () => {
+  const companiesOf = async () => join(await readEditions())!
   const real = globalThis.fetch
   afterEach(() => { globalThis.fetch = real })
   const days = Array.from({ length: 24 }, (_, i) => '2025-01-' + String(i + 1).padStart(2, '0'))
@@ -89,20 +90,36 @@ describe('a feed that fails', () => {
   }
   test('one edition that does not answer stops the whole read, so no page is drawn from a part of it', async () => {
     feed({ '2025-01-09': () => new Response(null, { status: 500 }) })
-    await assert.rejects(readCompanies())
+    await assert.rejects(companiesOf())
     globalThis.fetch = async () => { throw new TypeError('offline') }
-    await assert.rejects(readCompanies())
+    await assert.rejects(companiesOf())
   })
   test('one edition that is not there, or does not parse, is left out and the rest stand', async () => {
     for (const bad of [() => new Response(null, { status: 404 }), () => Response.json({ ok: true, version: 1 })]) {
       feed({ '2025-01-09': bad })
-      assert.equal((await readCompanies()).companies[0].stories.length, 23 * raw.items.length)
+      assert.equal((await companiesOf()).companies[0].stories.length, 23 * raw.items.length)
     }
   })
   test('a feed that has suddenly lost many editions is a fault, not news', async () => {
     const gone = () => new Response(null, { status: 404 })
     feed({ '2025-01-09': gone, '2025-01-10': gone })
-    await assert.rejects(readCompanies())
+    await assert.rejects(companiesOf())
+  })
+})
+
+describe('what is kept of an edition', () => {
+  const full = parseSnapshot(raw)
+  test('it is far smaller, and gives the same pages', () => {
+    const list = Array.from({ length: 4 }, (_, i) => ({ ...full, items: full.items.map(x => ({ ...x, id: i + x.id })) }))
+    const small = JSON.parse(JSON.stringify(list.map(trimmed)))
+    assert.ok(JSON.stringify(small).length * 2 < JSON.stringify(list).length)
+    assert.ok(companies(list)!.companies.length > 0)
+    assert.deepEqual(companies(small), companies(list))
+  })
+  test('the join is done again only when an edition has changed', () => {
+    const a = join([trimmed(full)])
+    assert.equal(join([trimmed(full)]), a)
+    assert.notEqual(join([trimmed({ ...full, items: full.items.slice(1) })]), a)
   })
 })
 

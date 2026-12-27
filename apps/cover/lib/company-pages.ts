@@ -1,42 +1,59 @@
 import { unstable_cache } from 'next/cache'
+import { createHash } from 'node:crypto'
 import { cache } from 'react'
-import { companies, type Companies } from './companies'
-import { parseSnapshot, readHub, type Snapshot } from './hub'
+import { companies, trimmed, type Companies, type Edition } from './companies'
+import { parseSnapshot, readHub } from './hub'
 import { archiveDates } from './published'
 
 /** How far back the company pages read: about six months of mornings. */
 export const EDITIONS_READ = 180
 const AT_ONCE = 8, HOUR = 3600, WEEK = 604_800, DAY_MS = 86_400_000
 
-/** Reads the editions and joins them. A past edition no longer changes, so it is asked for once a week.
- *
- *  An edition that is not there, or that no longer parses, is left out: waiting for it would hold every page hostage to
- *  one bad day. Any other failure throws, because a feed that did not answer says nothing about a story, and neither
- *  does one that has suddenly lost many. */
-export async function readCompanies(now = Date.now()): Promise<Companies> {
-  const dates = (await archiveDates())?.slice(0, EDITIONS_READ)
-  if (!dates?.length) throw new Error('The list of editions could not be read')
-  const editions: Snapshot[] = []
-  for (let i = 0; i < dates.length; i += AT_ONCE) {
-    const rows = await Promise.all(dates.slice(i, i + AT_ONCE).map(async day => {
-      const raw = await readHub({ date: day }, now - Date.parse(day) > 3 * DAY_MS ? WEEK : HOUR)
-      try {
-        const edition = raw === null ? null : parseSnapshot(raw)
-        return edition?.edition_date === day ? edition : null
-      } catch { return null }
-    }))
-    editions.push(...rows.filter((e): e is Snapshot => e !== null))
-  }
-  if (dates.length - editions.length > Math.max(1, dates.length * 0.05)) throw new Error('Too many editions are missing')
-  const all = companies(editions)
-  if (!all) throw new Error('No edition could be read')
-  return all
+/** One edition from the feed, cut to what these pages use. Null when it is not there or no longer parses: waiting for it
+ *  would hold every page hostage to one bad day. Any other failure throws, because a feed that did not answer says
+ *  nothing about a story. */
+async function edition(day: string): Promise<Edition | null> {
+  const raw = await readHub({ date: day })
+  try {
+    const got = raw === null ? null : parseSnapshot(raw)
+    return got?.edition_date === day ? trimmed(got) : null
+  } catch { return null }
+}
+async function dates(): Promise<string[]> {
+  const all = await archiveDates()
+  if (!all?.length) throw new Error('The list of editions could not be read')
+  return all.slice(0, EDITIONS_READ)
+}
+type Reader = { dates: typeof dates; edition: typeof edition }
+
+/** Reads the editions, newest first. One that has suddenly lost many is a fault, not news. */
+export async function readEditions(from: Reader = { dates, edition }): Promise<Edition[]> {
+  const days = await from.dates(), out: Edition[] = []
+  for (let i = 0; i < days.length; i += AT_ONCE) out.push(...(await Promise.all(days.slice(i, i + AT_ONCE).map(from.edition))).filter(e => e !== null))
+  if (days.length - out.length > Math.max(1, days.length * 0.05)) throw new Error('Too many editions are missing')
+  return out
 }
 
-// One joined answer for every page that asks: the company pages, the six industry pages, the sitemap and llms.txt. A
-// read that throws is never stored, so while the feed is down they all keep the last good answer. The answer outlives a
-// build, so it is filed under the feed it came from; change the number when the shape of the answer changes.
-const stored = unstable_cache(() => readCompanies(), ['company-pages', '1', process.env.HUB_URL ?? ''], { revalidate: 900 })
+// Each edition is kept on its own, because Next ignores every store inside another: kept as one answer, all of them were
+// asked for again at every refresh. A past edition no longer changes, so it is asked for once a week, and a recent one
+// or one that was missing once an hour. A read that fails is never kept, and the last good one is used in its place, so
+// while the feed is down every page keeps its companies. What is kept outlives a build, so it is filed under the feed it
+// came from; change the number when the shape of a kept edition changes.
+const kept = <T>(name: string, read: (...of: string[]) => Promise<T>, revalidate: number) => unstable_cache(read, [name, '1', process.env.HUB_URL ?? ''], { revalidate })
+const listed = kept('company-dates', dates, 900), recent = kept('company-edition-recent', edition as (...of: string[]) => Promise<Edition | null>, HOUR), past = kept('company-edition-past', edition as (...of: string[]) => Promise<Edition | null>, WEEK)
+const store: Reader = {
+  dates: listed,
+  edition: async day => (Date.now() - Date.parse(day) > 3 * DAY_MS ? await past(day) : null) ?? recent(day),
+}
 
-/** The companies so far, or null when there has never been a good read. */
-export const companyPages = cache((): Promise<Companies | null> => stored().catch(() => null))
+// Joining them takes no network but some thought, so one server does it once for the same editions.
+let joined: { of: string; all: Companies | null } | undefined
+export function join(editions: Edition[]): Companies | null {
+  const of = createHash('sha1').update(JSON.stringify(editions)).digest('hex')
+  if (joined?.of !== of) joined = { of, all: companies(editions) }
+  return joined.all
+}
+
+/** The companies so far, for every page that asks: the company pages, the six industry pages, the sitemap and llms.txt.
+ *  Null only when there has never been a good read. */
+export const companyPages = cache((): Promise<Companies | null> => readEditions(store).then(join, () => null))

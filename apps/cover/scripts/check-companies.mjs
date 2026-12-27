@@ -1,13 +1,13 @@
 // The company pages, checked in a browser on the built site (npm run check-companies).
 //
 // check-reader builds on one frozen edition, where no company is in three stories, so it never sees these pages. This
-// builds on fourteen invented editions with the longest names the pages can meet, refuses every address outside this
+// builds on twenty invented editions with the longest names the pages can meet, refuses every address outside this
 // computer, and answers the sign-up itself: it spends nothing and reaches nobody. It checks, at every width, text size
 // and theme, that nothing overflows, no two names on the map touch, no line runs behind another company's name, and
 // every word is at least 14 pixels and 4.5 to 1; then it walks from one company to the next and back, and signs up.
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, utimesSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -15,7 +15,7 @@ import { chromium } from 'playwright-core'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const snapshot = JSON.parse(readFileSync(join(root, 'content/edition-snapshot.json'), 'utf8'))
-const days = Array.from({ length: 14 }, (_, i) => new Date(Date.now() - (i + 1) * 86_400_000).toISOString().slice(0, 10))
+const days = Array.from({ length: 20 }, (_, i) => new Date(Date.now() - (i + 1) * 86_400_000).toISOString().slice(0, 10))
 const LONG = 'Interscope Geffen Entertainment Holdings'
 const CAST = [LONG, 'Universal Music Publishing Group', 'Communications Workers of America', 'Warner Bros. Discovery', 'Take-Two Interactive', 'Suno', 'Deezer', 'The Washington Post', 'OpenAI']
 const url = 'https://www.example.com/story'
@@ -33,11 +33,15 @@ function edition(day) {
     ] }
 }
 const listen = server => new Promise(done => server.listen(0, '127.0.0.1', () => done(server.address().port)))
+const asked = {}
+let down = false
 const hub = createServer((req, res) => {
-  const asked = new URL(req.url, 'http://hub').searchParams
-  const day = asked.get('date') ?? days[0]
+  const query = new URL(req.url, 'http://hub').searchParams
+  const day = query.get('date') ?? days[0]
+  if (query.has('date')) asked[day] = (asked[day] ?? 0) + 1
+  if (down) return res.writeHead(503).end()
   if (!days.includes(day)) return res.writeHead(404).end()
-  res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(asked.has('archive') ? { ok: true, dates: days } : edition(day)))
+  res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(query.has('archive') ? { ok: true, dates: days } : edition(day)))
 })
 const offline = "const real=globalThis.fetch;globalThis.fetch=(input,init)=>{const url=new URL(input.url??input);" +
   "return ['localhost','127.0.0.1'].includes(url.hostname)?real(input,init):Promise.reject(new TypeError('check-companies: no outside network'))}"
@@ -93,12 +97,15 @@ try {
   const spare = createServer(), port = await listen(spare)
   await new Promise(done => spare.close(done))
   const origin = 'http://localhost:' + port
-  site = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-p', String(port)], { cwd: root, stdio: 'ignore', env })
-  for (let tries = 0; ; tries++) {
-    if (await fetch(origin + '/companies').then(r => r.ok).catch(() => false)) break
-    if (tries > 60) throw new Error('The site did not start')
-    await new Promise(done => setTimeout(done, 500))
+  const start = () => spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-p', String(port)], { cwd: root, stdio: 'ignore', env })
+  const up = async () => {
+    for (let tries = 0; !await fetch(origin + '/robots.txt').then(r => r.ok).catch(() => false); tries++) {
+      if (tries > 60) throw new Error('The site did not start')
+      await new Promise(done => setTimeout(done, 500))
+    }
   }
+  site = start()
+  await up()
   browser = await chromium.launch({ executablePath: executable })
   const long = '/companies/interscope-geffen-entertainment-holdings'
   let looked = 0
@@ -174,6 +181,29 @@ try {
   assert.equal(await still.locator('.co-map a').count(), 8, 'the whole map is there without scripts')
   assert.equal(await still.locator('.co-join form').getAttribute('action'), '/subscribe')
   assert.match(await still.locator('.co-join input[name=url]').getAttribute('value'), /src=company$/)
+  // Two hours later. Everything kept is aged on disk and the site started again, so every page refreshes. A past edition
+  // is kept for a week and may not be asked for: kept inside another store, all of them were, at every refresh.
+  const pages = ['/companies', '/companies/suno', '/music', '/sitemap.xml', '/llms.txt']
+  const refresh = async () => {
+    site.kill()
+    await new Promise(done => site.once('exit', done))
+    const old = new Date(Date.now() - 2 * 3_600_000)
+    for (const dir of ['.next/cache/fetch-cache', '.next/server/app']) for (const f of readdirSync(root + '/' + dir, { recursive: true, withFileTypes: true })) if (f.isFile()) utimesSync(f.parentPath + '/' + f.name, old, old)
+    for (const day of days) asked[day] = 0
+    site = start()
+    await up()
+    // The first visit is given the old page and starts the refresh. The second is given what the refresh made.
+    const get = async () => Object.fromEntries(await Promise.all(pages.map(async path => { const r = await fetch(origin + path); return [path, r.ok ? await r.text() : ''] })))
+    await get(); await new Promise(done => setTimeout(done, 2500))
+    return get()
+  }
+  const holds = (texts, when) => { for (const path of pages) assert.ok(texts[path].includes('/companies/suno'), path + ' lost its companies ' + when) }
+  holds(await refresh(), 'two hours later')
+  assert.ok(asked[days[0]] > 0, 'the newest edition was asked for again, so the pages did refresh')
+  // An industry page reads the last fourteen editions for itself, once an hour.
+  assert.deepEqual(days.slice(14).filter(d => asked[d]), [], 'no older edition was asked for again')
+  down = true
+  holds(await refresh(), 'when the feed stopped answering')
   console.log('PASS companies: ' + looked + ' screens, the walk and the sign-up')
 } finally {
   await browser?.close()
