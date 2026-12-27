@@ -56,6 +56,6 @@ export function OwnPage({ later, site, until }: { later: Record<string, Later>; 
     })}</ol></section>
     <p>{COPY.cleared}</p>
     <p className="oa-do"><button type="button" onClick={take}>{COPY.copy}</button> <button type="button" onClick={() => remove(list)}>{COPY.removeAll}</button> <span role="status">{note}</span></p>
-    <JoinBox />
+    <JoinBox src="your-answers" />
   </div>
 }
