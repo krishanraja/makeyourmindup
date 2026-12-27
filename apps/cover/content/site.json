@@ -29,7 +29,7 @@
     "glanceWaiting": "The week's best stories in one free email. The date is still to be confirmed.",
     "note": "Opens our Substack. Unsubscribe at any time.",
     "box": {
-      "on": false,
+      "on": true,
       "before": "Free. Unsubscribe at any time.",
       "title": "Subscribe to Brain Food, on Substack",
       "wait": "Opening the email box.",
