@@ -2,7 +2,7 @@
 kill_list_scope: canon
 repo: krishanraja/makeyourmindup
 product: makeyourmindup
-as_of: 2026-12-26
+as_of: 2026-12-27
 head: 45f76de
 lifecycle: building
 production_url: https://makeyourmindup.ai
@@ -49,7 +49,7 @@ optimises this channel for click-through. Its second job is public proof that
 the operator opens the machine rather than talking about it. Its third is its
 own revenue through paid subscriptions.
 
-## Where it is right now (as of 2026-12-26)
+## Where it is right now (as of 2026-12-27)
 
 <!-- north-star-state {"week_of": "2026-11-30", "week_target": null, "current": 497, "current_as_of": "2026-12-02", "current_source": "the Substack dashboard (its default date range), read in Krish's own signed-in browser by his Cowork session on 2 Dec 2026: 497 subscribers, 6 paid and about 491 free", "urgency": 4, "urgency_reason": "first reading taken on 2 Dec 2026 (497, the same as on 16 Nov); the weekly ladder is not drawn from it yet, so there is no target to judge it against"} --> **North Star number: U4, far behind.** Publication subscribers: 497 on 2 Dec 2026 (6 paid), read from the Substack dashboard, flat since 16 Nov through three silent weeks; this is week one, and the front-loaded weekly ladder to 50,000 by 27 December 2027 is drawn from it next. A bold swing every day; work that does not move the number waits.
 
@@ -112,6 +112,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- The company pages are live, and a fault in how they read past editions is repaired. Each refresh asked the news feed for every past edition again; now each is asked for once a week. If the feed is down, the sitemap, the industry pages and llms.txt keep their companies, where the first version dropped them. No reader sees any difference. (2026-12-27)
 - The site now shows who keeps coming up in the news. A company that three or more stories name gets a page with all of those stories, who else is in each one, the question each one left open, a map from one company to the next, and a box to join Brain Food. Eleven companies had one on 27 December 2026, the day Krish said the pages could go live. (2026-12-26)
 - The whole of makeyourmindup.ai now wears the look Krish approved from pictures on 25 December 2026, called the News Bill: sheets of flat yellow, coral, lilac and mint, headlines that fill the width of the page, and one plain text face. It covers the home page on desks and phones, every page beside it, the sign-up pages, the opening animation and the share pictures, in light and dark. The front page keeps the email box that went live earlier the same day, drawn in the new look and whole on the first screen. It is on the branch claude/venture-look and is not live until that branch merges. (2026-12-26)
 - The first real sign-up through the first-screen email box was made on an Android phone on 26 December 2026, and the counter recorded it as `site-first`. Nobody has yet read the address on Substack's subscriber list, and Safari on an iPhone is unchecked. (2026-12-26)
@@ -127,7 +128,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-26): Build the reader's own map, switched off until Brain Food has been sent, which Krish said yes to the same day.
+- Next (2026-12-27): Finish the reader's own answers, switched off until Brain Food has been sent, which Krish said yes to on 27 December 2026.
 - Then (step PS2, the page route has been on main since 26 December 2026): Growth's answer job brings Krish one drafted answer to a question he approved; once he approves its words, a session adds it to apps/cover/content/answers.json.
 - Then recount subscribers (the 20 December Next, still open): Krish, or a session in their signed-in browser, reads the total on the Substack dashboard. Proof: a new dated reading on the North Star line above.
 
