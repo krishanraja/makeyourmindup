@@ -112,6 +112,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- The whole of makeyourmindup.ai now wears the look Krish approved from pictures on 25 December 2026, called the News Bill: sheets of flat yellow, coral, lilac and mint, headlines that fill the width of the page, and one plain text face. It covers the home page on desks and phones, every page beside it, the sign-up pages, the opening animation and the share pictures, in light and dark. The front page keeps the email box that went live earlier the same day, drawn in the new look and whole on the first screen. It is on the branch claude/venture-look and is not live until that branch merges. (2026-12-26)
 - The first real sign-up through the first-screen email box was made on an Android phone on 26 December 2026, and the counter recorded it as `site-first`. Nobody has yet read the address on Substack's subscriber list, and Safari on an iPhone is unchecked. (2026-12-26)
 - The site can now turn an approved answer piece into a page at /answers/ and check that the live page may be declared to answers-engine. No piece is approved, so no page exists and nothing a visitor sees has changed. (2026-12-26)
 - The screen a reader sees after subscribing in the first-screen email box is redrawn and live (#142, deployed by 21:51 UTC on 26 December 2026). (2026-12-26)
@@ -121,13 +122,14 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
 ## What changed recently
 
+- 2026-12-26 Every pull request now fails if any text on the site is smaller than 14 pixels or stands less than 4.5 to 1 against its background. Two things still carry the old look and are the next jobs after this one: pull request 110 (saving stories and the question card) must be redrawn on top of this look before it can merge, and it stays held until Brain Food has been sent; and the brand kit, the email signature and the Substack page, which content-engine redraws first.
 - 2026-12-26 `NOW.md` and the build list asked for an iPhone; they now record the Android sign-up. #110 (saving a story and the weekly question page, built on 9 December) is closed on Krish's yes: it was built around a Brain Food email that has not gone out, and it conflicted with the site in 19 files. Its commits stay readable at `refs/pull/110/head`. Start fresh from its notes if Brain Food sends and readers ask to save stories.
 - 2026-12-26 Two short lines replace the offer and the large message, and on a phone the Brain Food button goes once someone has joined there.
 - 2026-12-26 For whoever works on #138: nothing that changes the first screen may go live from the first Monday of the link test until its last week ends. The earliest start is Monday 4 January 2027, and no date is set. #138 now conflicts with main in five files under `apps/cover/components/edition/`: CardsEdition.tsx, Edition.tsx, Opener.tsx, calm.css and opener.css. It needs to carry the email box in its own look: `FirstScreenForm` from `Subscribe.tsx` goes in the opening sheet on a phone and a desktop, and the walk in `npm run check-reader` proves it still works.
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-26): Krish checks that the address he signed up with is on Substack's subscriber list, which closes step PS1.
+- Next (2026-12-26): Open the pull request for claude/venture-look, look at its preview on a real phone, and merge it before the Instagram link test starts (Monday 4 January 2027 at the earliest); a merge puts the site live. This look changes the first screen, and nothing that does so may go live from the first Monday of that test until its last week ends, so if it is not live by then it waits for the test to finish.
 - Then (step PS2, the page route has been on main since 26 December 2026): Growth's answer job brings Krish one drafted answer to a question he approved; once he approves its words, a session adds it to apps/cover/content/answers.json.
 - Then recount subscribers (the 20 December Next, still open): Krish, or a session in their signed-in browser, reads the total on the Substack dashboard. Proof: a new dated reading on the North Star line above.
 
