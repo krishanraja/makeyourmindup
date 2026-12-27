@@ -11,6 +11,9 @@ on (sections, welcome emails, plan benefits, old post buttons, the gift message)
 each with a read-back column, plus the copy that waits on Krish's perks ruling. This README is
 marked canon because it quotes the old tagline in order to remove it.
 
+**The look was redrawn on 27 December 2026** to match makeyourmindup.ai. `look/LOOK.md` lists every setting, picture and
+post cover to press, in order. Once Krish has done it, it replaces "The images" and "Colours" below.
+
 ## Why it exists
 
 Read live on 2026-12-21: the short description and the About page carry the v5 words, so steps 2 and 4 below are done.

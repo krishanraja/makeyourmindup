@@ -51,7 +51,8 @@
 .k-go { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 28px; margin: 18px 0 26px; }
 .k-intro:has(.bf-first) .k-go { margin: 8px 0 18px; }
 .k-go .nb-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; }
-.k-rows a { display: grid; gap: 3px; padding: 9px 0 12px; text-decoration: none; }
+.k-rows a { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; column-gap: 14px; row-gap: 3px; padding: 12px 0; text-decoration: none; }
+.k-rows .k-thumb { grid-column: 2; grid-row: 1 / span 2; }
 .k-rows .k-k { font-size: 15px; line-height: 1.4; }
 .k-rows .k-h { font-size: 20px; line-height: 1.16; font-weight: 640; letter-spacing: -0.018em; text-wrap: pretty; }
 .k-pick { margin: 12px 0 0; font-size: 16px; line-height: 1.4; }

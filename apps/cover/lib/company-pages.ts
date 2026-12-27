@@ -40,7 +40,7 @@ export async function readEditions(from: Reader = { dates, edition }): Promise<E
 // or one that was missing once an hour. A read that fails is never kept, and the last good one is used in its place, so
 // while the feed is down every page keeps its companies. What is kept outlives a build, so it is filed under the feed it
 // came from; change the number when the shape of a kept edition changes.
-const kept = <T>(name: string, read: (...of: string[]) => Promise<T>, revalidate: number) => unstable_cache(read, [name, '1', process.env.HUB_URL ?? ''], { revalidate })
+const kept = <T>(name: string, read: (...of: string[]) => Promise<T>, revalidate: number) => unstable_cache(read, [name, '3', process.env.HUB_URL ?? ''], { revalidate })
 const listed = kept('company-dates', dates, 900), recent = kept('company-edition-recent', edition as (...of: string[]) => Promise<Edition | null>, HOUR), past = kept('company-edition-past', edition as (...of: string[]) => Promise<Edition | null>, WEEK)
 const store: Reader = {
   dates: listed,

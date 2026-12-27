@@ -1,14 +1,18 @@
-// Every way to subscribe on a running local cover leads to Substack's own page. No address is asked for, nothing leaves
-// this computer and no sign-up is made.
+// Every way to subscribe on a running local cover leads to Substack with this page's public tags, and nothing of Substack's
+// is asked for before the press. While `box.on` in content/site.json is true a press opens Substack's own form in the
+// link's place; otherwise, and always with scripts off, it goes to Substack's own page. Substack is a stand-in here: nothing
+// leaves this computer and no sign-up is made. scripts/check-signup-box.mjs reads the real form.
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
+import { readFileSync } from 'node:fs'
 import { mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
 
 const origin = new URL(process.argv[2] || 'http://localhost:3100').origin
 assert.ok(['localhost', '127.0.0.1', '[::1]'].includes(new URL(origin).hostname), 'Local test server required')
-const AWAY = 'https://home.makeyourmindup.ai/subscribe'
+const AWAY = 'https://home.makeyourmindup.ai/subscribe', BOX = 'https://home.makeyourmindup.ai/embed'
 const TAGS = 'utm_source=ig&utm_campaign=qa'
+const boxed = JSON.parse(readFileSync(new URL('../content/site.json', import.meta.url), 'utf8')).brainFood.box.on
 const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM || '/usr/bin/chromium' })
 const shot = async (page, name) => {
   if (!process.env.QA_DIR) return
@@ -31,6 +35,21 @@ async function open(options) {
   })
   return { page, went, errors }
 }
+/** Pressed, the link gives way to Substack's form, the keyboard goes into it, and the way to Substack's page stays. */
+const opens = async (page, link, went) => {
+  const before = went.length
+  assert.equal(await page.locator('iframe').count(), 0, 'Substack is asked for before a press')
+  await link.click()
+  if (!boxed) { await page.waitForURL(AWAY + '**'); return }
+  const frame = page.locator('.ss iframe:visible')
+  await frame.waitFor()
+  await page.waitForFunction(() => document.activeElement?.tagName === 'IFRAME')
+  assert.equal(await frame.getAttribute('src'), BOX + '?' + TAGS)
+  assert.equal(await page.locator('.ss[data-open] a[target=_blank]').first().getAttribute('href'), AWAY + '?' + TAGS)
+  const strip = await page.locator('.ss-box:visible').boundingBox()
+  assert.ok(strip.width >= 272 && strip.height >= 116, `The box is too small for the form: ${strip.width} by ${strip.height}`)
+  assert.deepEqual(went.slice(before), ['GET ' + BOX + '?' + TAGS])
+}
 const honest = async page => {
   assert.equal(await page.locator('input[type=email]').count(), 0, 'The site asks for an address')
   assert.doesNotMatch(await page.locator('body').innerText(), /you.re in\b|check your inbox/i, 'A reader is told they have joined')
@@ -52,8 +71,8 @@ try {
         assert.ok(box.y >= 0 && box.y + box.height <= height, width + 'px: the Brain Food block must be whole on arrival')
         await shot(page, 'first-' + width)
       }
-      await link.click()
-      await page.waitForURL(AWAY + '**')
+      await opens(page, link, went)
+      if (boxed) await shot(page, name + '-open-' + width)
     }
     // The sheet a tagged link opens on its own.
     await page.goto(origin + '/?subscribe&from=ig&src=qa&' + TAGS, { waitUntil: 'load' })
@@ -66,11 +85,11 @@ try {
     assert.ok(!page.url().includes('subscribe'), 'Closing the sheet leaves its address behind')
     await page.locator(width > 760 ? '.c-sub' : '.k-fab').click()
     await ready(sheet + ' .bf-go')
-    await page.locator(sheet + ' .bf-go').click()
-    await page.waitForURL(AWAY + '**')
-    assert.deepEqual(went, Array(3).fill('GET ' + AWAY + '?' + TAGS))
+    await opens(page, page.locator(sheet + ' .bf-go'), went)
+    if (boxed) await shot(page, 'sheet-open-' + width)
+    assert.deepEqual(went, Array(3).fill('GET ' + (boxed ? BOX : AWAY) + '?' + TAGS))
     assert.deepEqual(errors, [])
-    console.log(JSON.stringify({ width, height, wentToSubstack: went.length }))
+    console.log(JSON.stringify({ width, height, [boxed ? 'openedTheBox' : 'wentToSubstack']: went.length }))
     await page.close()
   }
 

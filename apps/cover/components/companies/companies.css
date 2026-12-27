@@ -9,7 +9,7 @@
 .co-map { --gap: 22px; --stem: 20px; position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap) calc(var(--stem) * 2); margin-top: 1.5rem; }
 .co-lines { display: none; stroke: var(--th-fg); }
 .co-map .co-node { position: relative; grid-row: var(--row); box-sizing: border-box; min-height: 56px; padding: 9px 10px; display: grid; align-content: center; justify-items: center; gap: 2px;
-  text-align: center; line-height: 1.15; background: var(--th-accent); color: var(--th-on-accent); text-decoration: none; overflow-wrap: anywhere; }
+  text-align: center; line-height: 1.15; background: var(--butter); color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
 .co-map .co-left { grid-column: 1; }
 .co-map .co-right { grid-column: 2; }
 .co-map .co-alone { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--stem)); }

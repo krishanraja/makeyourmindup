@@ -1,0 +1,47 @@
+{
+  "button": {
+    "save": "Save",
+    "saved": "Saved",
+    "all": "Your saves",
+    "failed": "This browser would not keep it."
+  },
+  "landed": {
+    "saved": "Saved from Brain Food:",
+    "had": "Already in your saves:",
+    "missing": "That one could not be found, so it was not saved.",
+    "down": "That could not be looked up just now. Press Save in the email again in a few minutes.",
+    "undo": "Undo",
+    "undone": "Taken out of your saves.",
+    "close": "Close"
+  },
+  "page": {
+    "title": "Your saves",
+    "dek": "Everything you pressed Save on, newest first. Kept in this browser only.",
+    "empty": "Nothing saved yet.",
+    "how": "Press Save on a story, a company or a number and it waits here.",
+    "start": "Read today’s stories",
+    "copy": "Copy all as notes",
+    "copied": "Copied",
+    "notCopied": "This browser would not copy them.",
+    "heading": "Saved from makeyourmindup.ai",
+    "remove": "Remove",
+    "removed": "Removed.",
+    "undo": "Undo",
+    "failed": "This browser would not change them.",
+    "cleared": "Safari can clear these if you stay away for a week. Copy them, or put them in your AI Brain, to be sure of keeping them.",
+    "clearedAlone": "Safari can clear these if you stay away for a week. Copy them to be sure of keeping them.",
+    "scripts": "This page needs JavaScript to read them.",
+    "kinds": { "story": "Story", "piece": "Our piece", "company": "Company", "number": "Number" }
+  },
+  "brain": {
+    "title": "Make your own AI Brain",
+    "line": "It keeps what you save beside your own words, and joins the two. Save a company here and its new stories go on arriving there by themselves. It is free for everything you save here.",
+    "one": "Put this save in your Brain",
+    "many": "Put {n} saves in your Brain",
+    "some": "Put {n} of {of} saves in your Brain",
+    "again": "Take them again",
+    "all": "You have taken all of these to your Brain.",
+    "open": "Open your Brain",
+    "note": "This opens {brain}, by mind/make, a separate site. It takes the list of what you saved and nothing else about you."
+  }
+}

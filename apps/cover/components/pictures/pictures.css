@@ -1,0 +1,356 @@
+/* The pictures (components/pictures): each is one full-width sheet in the News Bill look, with its headline set to the
+   measure, a real logo beside every name, and figures big enough to be the picture. The colours are the site's own flat
+   sheets, and every mark is ink on them, so nothing is told by colour alone. A cream sheet that carries logos stays
+   cream in dark, like the colour sheets, because a company's black mark cannot be turned to white. */
+.paper-ink { --nb-paper: var(--ink); --ring: var(--butter); color: var(--cream); --btn-bg: var(--butter); --btn-fg: var(--ink); }
+.pi { padding-block: 60px 70px; font: 470 19px/1.42 var(--font-text); font-variant-numeric: lining-nums; word-spacing: -0.05em; }
+.pi *, .pi *::before { box-sizing: border-box; }
+.pi button, .pi select { font: inherit; color: inherit; letter-spacing: inherit; word-spacing: inherit; }
+.pi button { cursor: pointer; }
+.pi .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.pi .pi-h { margin: 0; font-weight: 400; font-size: inherit; line-height: inherit; }
+.pi .pi-dek { margin: 24px 0 0; max-width: 46rem; font-size: 24px; line-height: 1.3; letter-spacing: -0.014em; text-wrap: pretty; }
+.pi .pi-note { margin: 34px 0 0; max-width: 52rem; font-size: 17px; }
+.pi .pi-more { margin: 14px 0 0; }
+.pi .pi-more a, .pi a { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.pi .pi-more a { display: inline-flex; align-items: center; min-height: 44px; font-size: 19px; }
+.pi a:hover { text-decoration-thickness: 3px; }
+.pi h3 { margin: 0; font: 640 17px/1.3 var(--font-text); letter-spacing: -0.01em; text-transform: none; }
+.pi :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+.pi ul, .pi ol { margin: 0; padding: 0; list-style: none; }
+/* On a page of its own a sheet still runs the full width of the window. */
+.sp-rest > .pi { margin-inline: calc(var(--gutter) * -1); }
+.sp-rest > :not(.pi) + .pi:not(.paper-cream) { margin-top: 56px; }
+.sp-rest .pi :is(.hl-ends, .sh-ends) { max-width: none; }
+/* A stand-in photograph is not the one the credit names. */
+:is(.sc-list figure, .ds-pic):has(img[data-fallback]) .credit { display: none; }
+.sp-rest > .pi:first-child { margin-top: -40px; }
+.sp-rest > .pi:last-child { margin-bottom: -64px; }
+
+.pi-logo { display: grid; place-items: center; width: 72px; height: 40px; flex: none; }
+.pi-logo img { display: block; width: auto; height: auto; max-width: 100%; max-height: var(--lh, 40px); }
+.pi-logo b { font: 400 15px/1 var(--font-head); text-transform: uppercase; text-align: center; overflow-wrap: normal; word-break: normal; }
+
+/* A row of choices: words to press, the chosen one a block of ink. */
+.pi-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 26px 0 0 -14px; }
+.pi .pi-chips button { min-height: 44px; padding: 0 14px; border: 0; background: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.pi .pi-chips button[aria-pressed='true'] { background: var(--ink); color: var(--butter); text-decoration: none; }
+.pi-chips:has(button:first-child[aria-pressed='true']) { margin-left: 0; }
+
+/* Who the AI headlines name. The open name's row and its details are one block of butter, like a tab and its page. */
+.hl { margin-top: 10px; }
+.hl .hl-list { margin-top: 26px; }
+.pi .hl-row { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; column-gap: 16px; align-items: center; width: 100%; min-height: 62px; padding: 8px 10px 8px 0; border: 0; background: none; text-align: left; }
+.hl-row .pi-logo { grid-row: 1 / span 2; }
+.hl-name { align-self: end; font-weight: 640; line-height: 1.2; letter-spacing: -0.014em; }
+.hl-track { align-self: start; margin-top: 5px; height: 14px; }
+.hl-track i { display: block; height: 100%; background: var(--ink); transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.hl-row > b { grid-column: 3; grid-row: 1 / span 2; min-width: 1.6em; font: 400 34px/1 var(--font-head); text-align: right; }
+.hl-row:hover .hl-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.hl .on .hl-row, .hl-open { background: var(--butter); }
+.hl-open { padding: 18px 18px 26px; }
+.hl .hl-big { display: flex; align-items: end; gap: 16px; margin: 0; }
+.hl-big b { font: 400 112px/0.86 var(--font-head); padding-block: 0.04em; }
+.hl-big span { max-width: 11rem; font-size: 20px; line-height: 1.2; font-weight: 620; letter-spacing: -0.014em; text-wrap: balance; }
+.hl-days { margin: 24px 0 0; }
+.hl-days figcaption { font-size: 17px; font-weight: 640; }
+.hl .hl-at { margin: 6px 0 0; font-size: 17px; }
+.hl-at b { font: 400 26px/1 var(--font-head); }
+.hl-bars { display: flex; align-items: flex-end; gap: 2px; height: 130px; margin-top: 8px; border-bottom: 3px solid; touch-action: pan-y; }
+.hl-bars i { flex: 1; min-width: 0; background: var(--ink); }
+.hl-bars i.on { background: var(--coral); outline: 2px solid var(--ink); outline-offset: -2px; }
+.pi .hl-ends, .pi .sh-ends { display: flex; justify-content: space-between; margin: 6px 0 0; font-size: 16px; }
+.hl-bars i.none { background: repeating-linear-gradient(135deg, currentColor 0 1.5px, transparent 1.5px 6px); opacity: 0.4; }
+.hl .hl-gap, .one .hl-gap { margin: 6px 0 0; font-size: 16px; }
+.hl-said { margin-top: 22px; }
+.hl-said ul + h3 { margin-top: 20px; }
+.hl-said li { padding: 10px 0; line-height: 1.28; }
+.hl-said li + li { border-top: 1.5px solid; }
+.hl-said li a { text-decoration-thickness: 1.5px; }
+.hl-said li span { display: block; margin-top: 3px; font-size: 16px; }
+
+/* What AI tools cost: the shelf, and the bill beside it. */
+.tb { display: grid; gap: 34px; margin-top: 8px; }
+.tb fieldset { min-width: 0; margin: 24px 0 0; padding: 0; border: 0; }
+.tb legend { padding: 0; font-weight: 640; }
+.tb-tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 8px; margin-top: 10px; }
+.pi .tb-tools button { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; align-items: center; min-height: 72px; padding: 12px; border: 3px solid var(--ink); background: none; text-align: left; line-height: 1.15; }
+.tb-tools .pi-logo { grid-row: 1 / span 2; width: 40px; height: 40px; }
+.tb-tools button > span:nth-child(2) { align-self: end; font-size: 17px; font-weight: 600; letter-spacing: -0.014em; }
+.tb-tools button > b { align-self: start; margin-top: 4px; font: 400 21px/1 var(--font-head); }
+.pi .tb-tools button:hover { background: var(--cream); }
+.pi .tb-tools button[aria-pressed='true'] { background: var(--ink); color: var(--butter); }
+.tb-bill { align-self: start; padding: 24px 22px 14px; background: var(--cream); }
+.pi .tb-bill h3 { padding-bottom: 14px; font: 400 40px/1 var(--font-head); letter-spacing: 0; text-transform: uppercase; }
+.tb-bill li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; padding: 12px 0; border-top: 1.5px solid; line-height: 1.3; }
+.tb-tool { font-weight: 640; }
+.tb-bill li > b { font: 400 28px/1 var(--font-head); text-align: right; }
+.tb-plan { min-width: 0; font-size: 16px; }
+.pi .tb-plan select { max-width: 100%; min-height: 44px; margin-left: -4px; padding: 0 4px; border: 0; background: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+.tb-plan i { display: block; font-style: normal; }
+.tb-bill li > a { align-self: center; display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 470; text-align: right; }
+.tb-sum { border-top: 3px solid; padding-top: 16px; }
+.tb .tb-sum p { margin: 0; }
+.tb-sum b { font: 400 92px/0.9 var(--font-head); }
+.tb-sum span { white-space: nowrap; font-size: 24px; font-weight: 620; letter-spacing: -0.014em; }
+.tb-sum em { display: block; margin-top: 4px; font-style: normal; font-size: 20px; }
+.tb .tb-sum .tb-also { margin-top: 12px; }
+.tb-also b { font-size: 48px; }
+.pi .tb-clear, .pi .sh-all { min-height: 44px; margin-top: 8px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.tb .tb-empty { margin: 0; padding: 14px 0 18px; border-top: 1.5px solid; }
+
+/* How the shares moved. The strip of cream is nought: a company up on the month rises off it, one that is down falls. */
+.sh { margin-top: 34px; }
+.sh-row li.mid { display: none; }
+.sh-row[data-whole] li.mid { display: block; }
+.sh-row { position: relative; }
+.sh-row::before { content: ''; position: absolute; inset: 0 auto 0 calc(50% - 42px); width: 84px; background: var(--cream); }
+.pi .sh-row button { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr); align-items: center; width: 100%; height: 50px; padding: 0; border: 0; background: none; }
+.sh-row .pi-logo { --lh: 34px; grid-column: 2; grid-row: 1; justify-self: center; width: 60px; height: 34px; color: var(--ink); }
+.sh-name { grid-row: 1; font-size: 16px; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; }
+.sh-row .rise .sh-name { grid-column: 1; text-align: right; padding-right: 12px; }
+.sh-row .fall .sh-name { grid-column: 3; text-align: left; padding-left: 12px; }
+.sh-bar { grid-row: 1; display: flex; height: 26px; width: calc((100% - 62px) * var(--v)); min-width: 3px; }
+.sh-bar i { flex: 1; }
+.rise .sh-bar { grid-column: 3; --bar: var(--mint); }
+.fall .sh-bar { grid-column: 1; margin-left: auto; --bar: var(--coral); }
+.sh-bar i { background: var(--bar); }
+.sh-row button > b { grid-row: 1; font: 400 19px/1 var(--font-head); letter-spacing: 0.01em; }
+.sh-row .rise > b { grid-column: 3; justify-self: start; margin-left: calc((100% - 62px) * var(--v) + 9px); }
+.sh-row .fall > b { grid-column: 1; justify-self: end; margin-right: calc((100% - 62px) * var(--v) + 9px); }
+.sh-row button[aria-pressed='true'] .sh-name { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
+.sh-row button[aria-pressed='true'] .sh-bar { outline: 3px solid var(--butter); }
+.sh-open { margin-top: 26px; padding-top: 22px; border-top: 3px solid; }
+.sh-open.rise { --bar: var(--mint); }
+.sh-open.fall { --bar: var(--coral); }
+.sh .sh-who { margin: 0; font-size: 27px; font-weight: 640; line-height: 1.15; letter-spacing: -0.02em; }
+.sh .sh-big { margin: 6px 0 0; }
+.sh-big b { color: var(--bar); font: 400 84px/1 var(--font-head); }
+.sh-big span { font-size: 20px; }
+.sh-line { margin: 18px 0 0; }
+.pi .sh-ends { margin-left: 52px; }
+.sh-plot { --pin: 31.5px; position: relative; height: 210px; margin-left: 52px; margin-top: 34px; border-bottom: 1.5px solid; cursor: crosshair; touch-action: pan-y; }
+.sh-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sh-plot polyline { fill: none; stroke: var(--bar); stroke-width: 4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.sh-plot polygon { fill: var(--bar); opacity: 0.18; }
+.sh-pin, .sh-told ol a::before { display: grid; place-items: center; width: 26px; height: 26px; background: var(--butter); color: var(--ink); font: 400 17px/1 var(--font-head); font-style: normal; text-decoration: none; }
+.sh-out { scroll-margin-top: 84px; }
+.sh-pin { position: absolute; transform: translate(-50%, calc(-50% + var(--step, 0) * var(--pin))); outline: 2px solid var(--ink); }
+.sh-pin:is(.under, .over)::after { content: ''; position: absolute; left: calc(50% - 1px); width: 2px; height: calc(var(--far) * var(--pin) - 13px); background: var(--butter); }
+.sh-pin.under::after { bottom: 100%; }
+.sh-pin.over::after { top: 100%; }
+.sh-at { position: absolute; top: 0; bottom: 0; border-left: 1.5px solid; }
+.sh-nought { position: absolute; left: 0; right: 0; border-top: 1.5px dashed; opacity: 0.7; }
+.sh-side { position: absolute; right: calc(100% + 10px); transform: translateY(-50%); font-size: 16px; line-height: 1; white-space: nowrap; }
+.sh-tip { position: absolute; bottom: calc(100% + 6px); transform: translateX(-50%); font-size: 16px; white-space: nowrap; }
+.sh-tip b { font: 400 19px/1 var(--font-head); }
+.sh-told { margin-top: 24px; }
+.sh .sh-told p { margin: 8px 0 0; }
+.sh-told ol { counter-reset: pin; }
+.sh-told li { position: relative; padding: 11px 0 11px 40px; line-height: 1.28; counter-increment: pin; }
+.sh-told li + li { border-top: 1.5px solid; }
+.sh-told ol a::before { content: counter(pin); position: absolute; left: 0; top: 11px; }
+.sh-told li span { display: block; margin-top: 3px; font-size: 16px; }
+
+@media (max-width: 760px) {
+  .pi { padding-block: 38px 40px; font-size: 18px; }
+  .pi .pi-dek { margin-top: 16px; font-size: 19px; line-height: 1.34; }
+  .sp-rest > .pi:first-child { margin-top: -28px; }
+  .sp-rest > .pi:last-child { margin-bottom: -44px; }
+  .hl .on .hl-row, .hl-open { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .pi .on .hl-row { width: auto; min-width: calc(100% + var(--gutter) * 2); }
+  .pi-note { font-size: 16px; }
+}
+@media (min-width: 900px) {
+  .pi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 25rem); column-gap: 64px; }
+  .pi > * { grid-column: 1 / -1; }
+  .pi > .pi-dek { grid-column: 1; grid-row: 2; }
+  .pi > .pi-note { grid-column: 2; grid-row: 2; margin: 28px 0 0; }
+  .pi > .pi-body { grid-row: 3; }
+  .pi > .pi-more { grid-row: 4; }
+  .hl-list { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: repeat(var(--rows), min-content) 1fr; }
+  .hl-list li { display: contents; }
+  .hl-list .hl-said li { display: block; }
+  .pi .hl-row { grid-column: 1; grid-template-columns: 84px 11.5rem minmax(0, 1fr) 3.6rem; min-height: 58px; padding: 9px 26px 9px 0; column-gap: 18px; }
+  .pi .hl-list .on .hl-row { margin-left: -20px; padding-left: 20px; width: calc(100% + 20px); }
+  .hl-row .pi-logo { grid-row: 1; width: 84px; }
+  .hl-name { align-self: center; font-size: 20px; }
+  .hl-track { align-self: center; margin: 0; height: 30px; }
+  .hl-row > b { grid-column: 4; grid-row: 1; font-size: 40px; }
+  .hl-open { grid-column: 2; grid-row: 1 / -1; padding: 34px 40px 34px; }
+  /* On the page of every name the list is far taller than the details, so the details stay in view beside it. */
+  .hl-list[data-long] .hl-open { position: sticky; top: 0; align-self: start; }
+  .hl-big b { font-size: 168px; }
+  .hl-big span { max-width: 14rem; font-size: 26px; padding-bottom: 6px; }
+  .hl-bars { height: 150px; }
+
+  .tb { grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: 64px; }
+  .tb-tools { grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); }
+  .tb-tools button > span:nth-child(2) { font-size: 19px; }
+  .tb-tools button > b { font-size: 24px; }
+  .tb-bill { margin-top: 26px; padding: 30px 32px 16px; }
+  .tb-sum b { font-size: 124px; }
+}
+@media (min-width: 1024px) {
+  /* --tall is the height the bars share; the strip of nought lies under the tallest rise (--rise of it). */
+  .sh-cols { --tall: 330px; --nought: calc(30px + var(--tall) * var(--rise)); display: grid; grid-template-columns: repeat(var(--n), minmax(0, 170px)); height: calc(var(--tall) + 128px); }
+  .sh-cols li.mid { display: block; }
+  .sh-cols li.less { display: none; }
+  .sh-cols::before { inset: var(--nought) calc(var(--gutter) * -1) auto; width: auto; height: 68px; }
+  .pi .sh-row.sh-cols button { display: block; height: 100%; }
+  .sh-cols .pi-logo { --lh: 44px; position: absolute; top: calc(var(--nought) + 12px); left: 4px; width: calc(100% - 8px); height: 44px; }
+  .sh-cols .pi-logo b { font-size: 14px; letter-spacing: 0; }
+  .sh-cols .sh-name { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .sh-cols .sh-bar { position: absolute; left: 5px; right: 5px; width: auto; height: calc(var(--tall) * var(--reach) * var(--v)); min-height: 3px; }
+  .sh-cols .rise .sh-bar { bottom: calc(100% - var(--nought)); }
+  .sh-cols .fall .sh-bar { top: calc(var(--nought) + 68px); }
+  .sh-cols .rise > b, .sh-cols .fall > b { position: absolute; left: -4px; right: -4px; justify-self: stretch; margin: 0; font-size: clamp(14px, 1.25vw, 18px); text-align: center; }
+  .sh-cols .rise > b { bottom: calc(100% - var(--nought) + var(--tall) * var(--reach) * var(--v) + 8px); }
+  .sh-cols .fall > b { top: calc(var(--nought) + 68px + var(--tall) * var(--reach) * var(--v) + 8px); }
+  .sh-cols button:hover .sh-bar i { background: var(--butter); }
+  .pi .sh-all.few { display: none; }
+  /* Every company at once stands as rows, as on a phone: side by side their names would run into each other. */
+  .sh-row:not(.sh-cols) { max-width: 60rem; }
+  .sh-open { display: grid; grid-template-columns: 15rem minmax(0, 1fr) minmax(0, 24rem); gap: 48px; padding-top: 30px; }
+  .sh-line, .sh-told { margin-top: 0; }
+  .sh-plot { --pin: 36px; height: 240px; }
+  .sh-big span { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { .hl-track i { transition: none; } }
+/* A reader's own high-contrast colours remove backgrounds, which is what the bars are drawn with. */
+@media (forced-colors: active) {
+  .hl-track i, .hl-bars i, .sh-bar i, .sh-pin { forced-color-adjust: none; background: CanvasText; }
+  .sh-row::before { display: none; }
+  .pi-logo img { forced-color-adjust: none; background: #fff; }
+}
+
+/* The publication's own pieces: the covers are the picture. */
+.pi .pw-list { display: grid; gap: 34px; margin-top: 26px; }
+.pw-cover { display: block; background: var(--ink); }
+.pw-cover img { display: block; width: 100%; height: auto; }
+.pi .pw-list h3 { margin-top: 14px; font: 640 24px/1.16 var(--font-text); letter-spacing: -0.02em; text-wrap: pretty; }
+.pi .pw-list h3 a { font-weight: inherit; text-decoration: none; }
+.pi .pw-list h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.pi .pw-list p { display: flex; align-items: center; gap: 22px; margin: 4px 0 0; min-height: 44px; font-size: 17px; }
+.pw-list p a { display: inline-flex; align-items: center; min-height: 44px; }
+.pw-said { margin: 40px 0 0; padding-top: 22px; border-top: 3px solid; }
+.pi .pw-likes { margin: 0; }
+.pw-likes b { display: block; font: 400 84px/1 var(--font-head); }
+.pw-likes span { font-size: 19px; font-weight: 620; }
+.pw-said blockquote { margin: 18px 0 0; }
+.pi .pw-said blockquote p { margin: 0; font-size: 27px; line-height: 1.18; font-weight: 620; letter-spacing: -0.02em; text-wrap: pretty; }
+.pw-said figcaption { margin-top: 12px; font-size: 17px; }
+
+/* Measured numbers, large. */
+.pi .nt { display: grid; gap: 40px; margin-top: 26px; }
+.nt > li { min-width: 0; padding-top: 18px; border-top: 3px solid; }
+.pi .nt > li > a { display: block; font-weight: inherit; text-decoration: none; }
+.nt-big { display: block; font: 400 104px/1 var(--font-head); }
+.nt svg { display: block; width: 100%; height: 130px; margin-top: 10px; border-bottom: 3px solid; }
+.nt polygon { fill: var(--ink); }
+.nt-ends { display: flex; justify-content: space-between; margin-top: 6px; font-size: 16px; }
+.nt strong { display: block; margin-top: 14px; font-size: 24px; line-height: 1.16; font-weight: 640; letter-spacing: -0.02em; }
+.nt a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.pi .nt p { margin: 8px 0 0; }
+.pi .nt .nt-by { font-size: 16px; }
+@media (min-width: 761px) {
+  .pi .pw-list { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .pi .nt { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 48px; }
+  .pw-said { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); column-gap: 48px; }
+  .pw-said blockquote { margin: 6px 0 0; }
+  .pi .pw-said blockquote p { font-size: 38px; }
+  .pw-said figcaption { grid-column: 2; }
+  .pw-likes b { font-size: 120px; }
+  .nt-big { font-size: 128px; }
+}
+
+/* An industry's newest stories: the newest large, the next two beside it. */
+.pi .sc-list { display: grid; gap: 34px; margin-top: 26px; }
+.sc-list figure { margin: 0; }
+.sc-list img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.pi .sc-list .credit { margin: 6px 0 0; font-size: 15px; line-height: 1.35; }
+.pi .sc-day { margin: 12px 0 0; font-size: 17px; }
+.pi .sc-list h3 { margin-top: 2px; font: 640 26px/1.14 var(--font-text); letter-spacing: -0.02em; text-wrap: pretty; }
+.pi .sc-list h3 a { font-weight: inherit; text-decoration: none; }
+.pi .sc-list h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.pi .sc-q { margin: 10px 0 0; font-size: 19px; line-height: 1.35; }
+@media (min-width: 761px) {
+  .pi .sc-list { grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); gap: 34px 40px; }
+  .sc-list img { aspect-ratio: 2 / 1; }
+  .sc-list li:first-child img { aspect-ratio: 4 / 3; }
+  .sc-list li:first-child { grid-row: 1 / span 2; }
+  .pi .sc-list li:first-child h3 { font-size: 46px; line-height: 1.04; }
+  .pi .sc-list li:first-child .sc-q { font-size: 23px; }
+}
+
+/* Every name in the headlines, as a table and as what was said. */
+.ht-wrap { overflow-x: auto; }
+.ht { overflow-wrap: normal; width: 100%; border-collapse: collapse; font-size: 1.0625rem; font-variant-numeric: tabular-nums lining-nums; }
+.ht th, .ht td { padding: 11px 14px 11px 0; border-top: 3px solid var(--th-fg); text-align: right; font-weight: inherit; white-space: nowrap; }
+.ht th:first-child { text-align: left; font-weight: 640; }
+.ht thead th { border-top: 0; vertical-align: bottom; }
+.ht td b { font-weight: 700; }
+.ht-said { margin: 0; padding: 0; list-style: none; border-bottom: 3px solid var(--th-fg); }
+.ht-said > li { display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: 18px; align-items: start; padding: 16px 0 14px; border-top: 3px solid var(--th-fg); font-size: 1.1875rem; line-height: 1.35; }
+@media (min-width: 1000px) { .ht-said { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; } }
+.ht-said h3 { margin: 0; font: 640 1.5rem/1.2 var(--font-text); letter-spacing: -0.018em; }
+.ht-said p { margin: 6px 0 0; max-width: 46rem; font-size: inherit; line-height: inherit; }
+.ht-said p span, .ht-said details li span { display: block; margin-top: 2px; font-size: 1rem; }
+.ht-more { display: flex; flex-wrap: wrap; column-gap: 28px; align-items: baseline; margin-top: 4px; }
+.ht-more details[open] { flex: 1 0 100%; }
+.ht-more summary, .ht-more > a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.0625rem; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; cursor: pointer; list-style: none; }
+.ht-more summary::-webkit-details-marker { display: none; }
+.ht-more details ul { margin: 0; padding: 0 0 8px; list-style: none; }
+.ht-more details li { max-width: 46rem; padding: 7px 0; }
+
+/* Every price held. */
+.tt { margin: 0; padding: 0; list-style: none; border-bottom: 3px solid var(--th-fg); }
+.tt > li { display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: 18px; align-items: center; padding: 16px 0 20px; border-top: 3px solid var(--th-fg); }
+.tt h3 { margin: 0; font: 640 1.625rem/1.16 var(--font-text); letter-spacing: -0.018em; }
+.tt h4 { margin: 0 0 4px; font: 470 1rem/1.4 var(--font-text); }
+.tt-m, .sp-rest .tt p { grid-column: 2; }
+.tt-m { margin-top: 12px; }
+.tt-m ul { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; padding: 0; list-style: none; }
+.tt-m li b { display: block; font: 400 2.125rem/1.05 var(--font-head); }
+.sp-rest .tt p { margin: 12px 0 0; font-size: 1rem; }
+@media (min-width: 761px) {
+  .tt > li { grid-template-columns: 84px minmax(0, 15rem) repeat(2, minmax(0, 1fr)); align-items: start; }
+  .tt-m { grid-column: auto; margin: 0; }
+  .sp-rest .tt p { grid-column: 2; grid-row: 2; }
+}
+
+/* On the dark page a logo drawn in black or navy is shown in white, the way its owner shows it on black. On a colour sheet,
+   and on the light page, every logo keeps its own colours. */
+:root:not([data-theme='light']) :is(.co-me, .co-name, .co-desk, .ht-said, .wk-pic, .ds-pic, .tt) .pi-logo img[data-ink] { filter: brightness(0) invert(1); }
+
+/* A company's logo beside its name on the company pages: on the page's own light paper, never in a box. */
+.co-name .pi-logo { margin-right: 18px; }
+.co-desk .pi-logo { width: auto; min-width: 28px; height: 28px; margin-right: 10px; --lh: 28px; }
+.co-node .pi-logo { width: 84px; height: 34px; --lh: 34px; }
+
+/* A name's headlines on its own page: the figure, the days, and the way to every other name. */
+.one { display: grid; gap: 26px; margin-top: 26px; }
+.one .hl-days { margin: 0; }
+.one .hl-big { display: flex; align-items: end; gap: 18px; margin: 0; }
+.pi-one { padding-block: 34px 10px; }
+@media (min-width: 761px) { .one { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 64px; align-items: end; } .one .hl-bars { height: 220px; } }
+
+/* A story's picture where stories stand in a list: its own photograph, or the logo of a company it names, standing on
+   the page with nothing round it. */
+.desk-stories .ds-pic { grid-column: 1; grid-row: 2 / span 8; margin-top: 10px; }
+/* Where stories have pictures the picture is worth its column, and the headline grows to match it. */
+@media (min-width: 1000px) {
+  .section-page .desk-stories:has(.ds-pic) article { grid-template-columns: 300px minmax(0, 1fr); column-gap: 40px; padding: 22px 0 32px; }
+  .section-page .desk-stories:has(.ds-pic) h3 { font-size: 2.125rem; line-height: 1.1; }
+  .desk-stories .ds-pic .pi-logo { height: 110px; --lh: 110px; }
+  .desk-stories .ds-pic .pi-logo img { min-height: 64px; max-width: 240px; }
+}
+.ds-pic img:not(.pi-logo img) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.ds-pic .credit { margin: 4px 0 0; font-size: 14px; line-height: 1.3; }
+.ds-pic .pi-logo { justify-content: start; width: 100%; height: 72px; --lh: 72px; }
+.ds-pic .pi-logo img { width: auto; height: auto; max-width: 150px; min-height: 34px; }
+.wk-pic .pi-logo { justify-content: start; width: 100%; height: 100px; --lh: 100px; }
+.wk-pic .pi-logo img { width: auto; height: auto; min-height: 44px; max-width: 200px; aspect-ratio: auto; object-fit: contain; }
+
+/* A share move beside a story keeps the sheet's own ink in dark mode, where the page's light text cannot be read on colour. */
+.calm .c-story .prov .tk { color: inherit; }

@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import type { Desk, Item, Piece, Sector, Snapshot } from '@/lib/hub'
 import { storyHeading, type editionView, type Story } from '@/lib/edition'
 import { DeskNote, IssueLinks } from './Issue'
@@ -18,10 +18,16 @@ import { Wordmark } from '../Wordmark'
 import { WeekCards } from './WeekCards'
 import { BigMoves } from './BigMoves'
 import { OwnAnswer } from '@/components/own/OwnAnswer'
+import { Save } from '@/components/saves/Save'
+import { ofShown } from '@/lib/saves'
 import { Voices } from './Voices'
 import { Bill, BillTitle } from '../Bill'
 import { BILL, billLines } from '@/lib/bill'
-import { QUESTION, PICKED, openingLine } from './Opener'
+import { QUESTION, PICKED, openingLine, pictureOf } from './Opener'
+import type { PictureData } from '../pictures/Pictures'
+import { NumberSheet } from '../pictures/NumberSheet'
+import { PieceSheet } from '../pictures/PieceSheet'
+import { Between } from './Between'
 import './cards.css'
 
 /**
@@ -46,8 +52,6 @@ const day = (d: string, form: 'long' | 'week' | 'short' = 'short') =>
     })
     .replace(',', '')
 
-const pictureOf = (s: Story) => s.art?.url || s.portrait?.url || roomImage(s.item.subsector)
-
 /** A square picture. It always shows one: the given image, else the fallback, and the fallback again if it fails. */
 function Thumb({ src, fallback = DEFAULT_IMAGE, size = 64 }: { src: string | null; fallback?: string; label?: string; size?: number }) {
   return (
@@ -70,6 +74,7 @@ export function CardsEdition({
   dated,
   current: isCurrent,
   next,
+  pictures,
 }: {
   snapshot: Snapshot
   isFixture: boolean
@@ -80,6 +85,7 @@ export function CardsEdition({
   dated: boolean
   current: boolean
   next?: string
+  pictures: PictureData
 }) {
   const subscription = useSubscription()
   const copy = offer(subscription.sending)
@@ -333,6 +339,7 @@ export function CardsEdition({
                 <a href={'#k-' + s.item.id} onClick={e => toStory(e, s.item.id)}>
                   <span className="k-k">{s.own?.label ?? roomLabel(s.item.subsector)}</span>
                   <span className="k-h">{s.item.headline}</span>
+                  <Thumb src={pictureOf(s)} fallback={roomImage(s.item.subsector)} size={88} />
                 </a>
               </li>
             ))}
@@ -361,7 +368,8 @@ export function CardsEdition({
           const label = s.own?.label ?? roomLabel(s.item.subsector)
           const whyIn = cut.room && s.item.subsector === desk ? cut.whyIn : 'across the creative industries'
           return (
-            <article key={s.item.id} tabIndex={-1} id={'k-' + s.item.id} data-story={s.item.id}
+            <Fragment key={s.item.id}>
+            <article tabIndex={-1} id={'k-' + s.item.id} data-story={s.item.id}
               className={'k-tcard paper paper-' + PAPERS[shape - 1] + ' s' + shape}>
               <figure className={'k-pic' + (s.own?.cover ? ' is-cover' : '')}>
                 <Picture src={pictureOf(s)} fallback={roomImage(s.item.subsector)} priority={i === 0} large />
@@ -404,16 +412,19 @@ export function CardsEdition({
                     {!s.own && <OwnAnswer id={s.item.id} />}
                   </div>
                 )}
+                <Save it={ofShown(snapshot.edition_date, s)} place="three" />
                 {s.item.voices && <Voices voices={s.item.voices} className="k-vx" />}
               </div>
             </article>
+            <Between i={i} place="phone" pictures={pictures} rooms={snapshot.subsectors} />
+            </Fragment>
           )
         })}
 
         <WeekCards current={isCurrent} snapshot={snapshot} desk={desk} variant="phone" />
         {desk === 'all' && <BigMoves snapshot={snapshot} variant="phone" />}
 
-        {(rest.length > 0 || morePieces.length > 0) && (
+        {rest.length > 0 && (
           <div className="k-more paper-page">
             {rest.length > 0 && (
               <>
@@ -433,26 +444,11 @@ export function CardsEdition({
                 </div>
               </>
             )}
-            {morePieces.length > 0 && (
-              <>
-                <h2 className="k-sec">More pieces</h2>
-                <div className="k-list">
-                  {morePieces.map((p) => (
-                    <a key={p.link} className="k-row" href={p.link}>
-                      <span className="k-t">
-                        <span className="k-p">
-                          {day(p.date)}
-                        </span>
-                        <span className="k-h">{p.title}</span>
-                      </span>
-                      <Thumb src={p.image || null} />
-                    </a>
-                  ))}
-                </div>
-              </>
-            )}
           </div>
         )}
+
+        <PieceSheet pieces={morePieces} voices={snapshot.piece_voices} place="phone" />
+        <NumberSheet numbers={pictures.numbers} place="phone" />
 
         {/* The closing sheet: Brain Food by name, the one-step form, and the publication's lines. The form steps aside
             while the panel is open, so one address is never in two fields at once. */}
@@ -467,6 +463,7 @@ export function CardsEdition({
           </div>
           <nav className="k-foot" aria-label="Publication">
             <a href="/numbers">The numbers</a>
+            <a href="/saved">Your saves</a>
             <a href="/editions">Archive</a>
             <a href="/why">Why us</a>
             <a href="/members">Members</a>
@@ -519,6 +516,7 @@ export function CardsEdition({
                   {!current.own && <OwnAnswer id={current.item.id} />}
                 </div>
               )}
+              <Save key={current.item.id} it={ofShown(snapshot.edition_date, current)} place="card" />
               <p className="k-src">
                 <a href={current.item.url} target={current.own ? undefined : '_blank'} rel="noopener">
                   {current.own ? 'Read the piece on Substack' : current.item.source}

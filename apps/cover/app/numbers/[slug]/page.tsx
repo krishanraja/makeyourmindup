@@ -3,12 +3,14 @@ import { JoinBox } from '@/components/companies/JoinBox'
 import { SectionPage } from '@/components/edition/SectionPage'
 import { NumberChart } from '@/components/numbers/NumberChart'
 import { NumberStories, NumberTable } from '@/components/numbers/NumberParts'
+import { Save } from '@/components/saves/Save'
 import { Tally } from '@/components/Tally'
 import { companyPath } from '@/lib/companies'
 import { companyPages, pastEditions } from '@/lib/company-pages'
 import { absolute, missingPage, pageMeta, publication, publisher } from '@/lib/discovery'
 import { numberPages } from '@/lib/number-pages'
 import { COPY, newest, numberPath, says, sourced, storiesFor, storiesTitle, yearAgo } from '@/lib/numbers'
+import { written } from '@/lib/number-format'
 import '@/components/companies/companies.css'
 
 export const revalidate = 900
@@ -42,6 +44,7 @@ export default async function Page({ params }: Props) {
     <Tally />
     <p className="section-dek nu-says">{says(n)}</p>
     {yearAgo(n) && <p className="nu-was">{yearAgo(n)}</p>}
+    <Save it={{ id: 'number:' + n.slug, title: n.question, by: n.producer, href: numberPath(n.slug), day: newest(n), fig: written(n.lines[0].now, n.unit) }} place="number" />
     <NumberChart days={n.days} lines={n.lines.map(({ label, values }) => ({ label, values }))} unit={n.unit} week={n.unit === 'count'} hint={n.unit === 'count' ? COPY.slideWeek : COPY.slide} name={n.name} of={n.unit === 'index' ? COPY.of100 : undefined} />
     <NumberTable n={n} />
     <div className="nu-facts">

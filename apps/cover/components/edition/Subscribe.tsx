@@ -1,10 +1,10 @@
 'use client'
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
-import { SITE, CONFIG, subscribeUrl } from '@/lib/content'
+import { SITE } from '@/lib/content'
 import { offer } from '@/lib/brain-food'
-import { landing, fallbackUrl } from '@/lib/attribution'
 import { Pac } from '../Pac'
+import { SubstackBox } from '../SubstackBox'
 import { useUntil } from '../useUntil'
 import { useDialog } from '../useDialog'
 import { useScrollLock } from '../elastic'
@@ -51,21 +51,9 @@ export function useSubscription() {
   return subscription
 }
 
-/** The way to subscribe: Substack's own page, with this page's public campaign tags. The site's own form told readers
- *  they had joined when Substack had not added them (27 December 2026). It returns only when an address sent from this
- *  site has been seen on Substack's subscriber list. Without scripts the link works, and carries no tags. */
+/** The way to subscribe, wherever the Edition offers it: components/SubstackBox.tsx. */
 export function SubscribeForm({ autoFocus = false }: { autoFocus?: boolean }) {
-  const [href, setHref] = useState(subscribeUrl())
-  // A preview host is never a campaign destination.
-  useEffect(() => setHref(fallbackUrl(landing(CONFIG.siteUrl + location.pathname + location.search))), [])
-  return (
-    <div className="bf-form bf-away">
-      <a className="bf-go" href={href} rel="noreferrer" data-first={autoFocus ? '' : undefined}>Subscribe</a>
-      <div className="bf-consent">
-        <p className="bf-note">{SITE.brainFood.note} <a href="/privacy" target="_blank" rel="noreferrer">Privacy</a></p>
-      </div>
-    </div>
-  )
+  return <div className="bf-form bf-away"><SubstackBox link="bf-go" note="bf-note" autoFocus={autoFocus} /></div>
 }
 
 /** The Brain Food block on the first screen. Both layouts use it. */

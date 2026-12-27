@@ -1,0 +1,286 @@
+{
+ "about": "Each company's own logo, exactly as the company draws it. Files marked commons come from Wikimedia Commons; the rest are the makers' own files already held in krishanraja/ctrl (public/brands/vendors) and krishanraja/content-engine (assets/logos).",
+ "ink": ["amazon", "anthropic", "apple", "bbc", "comcast", "deezer", "disney", "imax", "meta", "nvidia", "openai", "paramount", "roblox", "samsung", "sirius-xm", "sony", "take-two", "tiktok", "ubisoft", "universal-music", "warner-music", "xai"],
+ "commons": {
+  "youtube": "https://commons.wikimedia.org/wiki/File:YouTube_full-color_icon_(2024).svg",
+  "spotify": "https://commons.wikimedia.org/wiki/File:Spotify_icon.svg",
+  "nvidia": "https://commons.wikimedia.org/wiki/File:Nvidia_logo.svg",
+  "google": "https://commons.wikimedia.org/wiki/File:Google_Favicon_2025.svg",
+  "epic-games": "https://commons.wikimedia.org/wiki/File:Epic_Games_logo.svg",
+  "adobe": "https://commons.wikimedia.org/wiki/File:Adobe_Corporate_logo.svg",
+  "figma": "https://commons.wikimedia.org/wiki/File:Figma-logo.svg",
+  "netflix": "https://commons.wikimedia.org/wiki/File:Netflix_icon.svg",
+  "roblox": "https://commons.wikimedia.org/wiki/File:Roblox_Logo_2022.svg",
+  "microsoft": "https://commons.wikimedia.org/wiki/File:Microsoft_logo.svg",
+  "samsung": "https://commons.wikimedia.org/wiki/File:Samsung_wordmark.svg",
+  "tiktok": "https://commons.wikimedia.org/wiki/File:TikTok_logo.svg",
+  "sony": "https://commons.wikimedia.org/wiki/File:Sony_logo.svg",
+  "nintendo": "https://commons.wikimedia.org/wiki/File:Nintendo.svg",
+  "steam": "https://commons.wikimedia.org/wiki/File:Steam_icon_logo.svg",
+  "take-two": "https://commons.wikimedia.org/wiki/File:Take-Two_Interactive_Logo.svg",
+  "ubisoft": "https://commons.wikimedia.org/wiki/File:Ubisoft_logo.svg",
+  "bbc": "https://commons.wikimedia.org/wiki/File:BBC_Logo_2021.svg",
+  "sirius-xm": "https://commons.wikimedia.org/wiki/File:Sirius_XM_logo_2023.svg",
+  "imax": "https://commons.wikimedia.org/wiki/File:IMAX.svg",
+  "paramount": "https://commons.wikimedia.org/wiki/File:Paramount_Global_Logo.svg",
+  "openai": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_2025_(symbol).svg",
+  "deezer": "https://commons.wikimedia.org/wiki/File:Deezer_logo,_2023.svg"
+ },
+ "logos": {
+  "adobe": {
+   "file": "adobe.svg",
+   "w": 84,
+   "h": 22
+  },
+  "adobe-firefly": {
+   "file": "adobe-firefly.svg",
+   "w": 41,
+   "h": 40
+  },
+  "amazon": {
+   "file": "amazon.svg",
+   "w": 39,
+   "h": 40
+  },
+  "anthropic": {
+   "file": "anthropic.svg",
+   "w": 57,
+   "h": 40
+  },
+  "apple": {
+   "file": "apple.svg",
+   "w": 33,
+   "h": 40
+  },
+  "bbc": {
+   "file": "bbc.svg",
+   "w": 84,
+   "h": 24
+  },
+  "claude": {
+   "file": "claude.webp",
+   "w": 40,
+   "h": 40
+  },
+  "comcast": {
+   "file": "comcast.svg",
+   "w": 84,
+   "h": 33
+  },
+  "creatify": {
+   "file": "creatify.webp",
+   "w": 40,
+   "h": 40
+  },
+  "deezer": {
+   "file": "deezer.svg",
+   "w": 84,
+   "h": 23
+  },
+  "disney": {
+   "file": "disney.svg",
+   "w": 84,
+   "h": 35
+  },
+  "elevenlabs": {
+   "file": "elevenlabs.webp",
+   "w": 40,
+   "h": 40
+  },
+  "epic-games": {
+   "file": "epic-games.svg",
+   "w": 34,
+   "h": 40
+  },
+  "figma": {
+   "file": "figma.svg",
+   "w": 27,
+   "h": 40
+  },
+  "gemini": {
+   "file": "gemini.webp",
+   "w": 40,
+   "h": 40
+  },
+  "google": {
+   "file": "google.svg",
+   "w": 39,
+   "h": 40
+  },
+  "grammarly": {
+   "file": "grammarly.webp",
+   "w": 40,
+   "h": 40
+  },
+  "heygen": {
+   "file": "heygen.webp",
+   "w": 40,
+   "h": 40
+  },
+  "imax": {
+   "file": "imax.svg",
+   "w": 84,
+   "h": 16
+  },
+  "jasper": {
+   "file": "jasper.webp",
+   "w": 40,
+   "h": 40
+  },
+  "kapwing": {
+   "file": "kapwing.webp",
+   "w": 40,
+   "h": 40
+  },
+  "microsoft": {
+   "file": "microsoft.svg",
+   "w": 40,
+   "h": 40
+  },
+  "microsoft-copilot": {
+   "file": "microsoft-copilot.webp",
+   "w": 40,
+   "h": 40
+  },
+  "murf": {
+   "file": "murf.webp",
+   "w": 40,
+   "h": 40
+  },
+  "netflix": {
+   "file": "netflix.svg",
+   "w": 40,
+   "h": 40
+  },
+  "nintendo": {
+   "file": "nintendo.svg",
+   "w": 84,
+   "h": 28
+  },
+  "notion": {
+   "file": "notion.webp",
+   "w": 40,
+   "h": 40
+  },
+  "nvidia": {
+   "file": "nvidia.svg",
+   "w": 84,
+   "h": 16
+  },
+  "openai": {
+   "file": "openai.svg",
+   "w": 40,
+   "h": 40
+  },
+  "opusclip": {
+   "file": "opusclip.webp",
+   "w": 40,
+   "h": 40
+  },
+  "paramount": {
+   "file": "paramount.svg",
+   "w": 84,
+   "h": 23
+  },
+  "pika": {
+   "file": "pika.webp",
+   "w": 40,
+   "h": 40
+  },
+  "recraft": {
+   "file": "recraft.webp",
+   "w": 40,
+   "h": 40
+  },
+  "roblox": {
+   "file": "roblox.svg",
+   "w": 84,
+   "h": 16
+  },
+  "runway": {
+   "file": "runway.webp",
+   "w": 40,
+   "h": 40
+  },
+  "samsung": {
+   "file": "samsung.svg",
+   "w": 84,
+   "h": 13
+  },
+  "sirius-xm": {
+   "file": "sirius-xm.svg",
+   "w": 84,
+   "h": 13
+  },
+  "sonix": {
+   "file": "sonix.webp",
+   "w": 40,
+   "h": 40
+  },
+  "sony": {
+   "file": "sony.svg",
+   "w": 84,
+   "h": 15
+  },
+  "spotify": {
+   "file": "spotify.svg",
+   "w": 39,
+   "h": 40
+  },
+  "steam": {
+   "file": "steam.svg",
+   "w": 40,
+   "h": 40
+  },
+  "suno": {
+   "file": "suno.webp",
+   "w": 40,
+   "h": 40
+  },
+  "take-two": {
+   "file": "take-two.svg",
+   "w": 48,
+   "h": 40
+  },
+  "tiktok": {
+   "file": "tiktok.svg",
+   "w": 84,
+   "h": 24
+  },
+  "ubisoft": {
+   "file": "ubisoft.svg",
+   "w": 44,
+   "h": 40
+  },
+  "udio": {
+   "file": "udio.webp",
+   "w": 40,
+   "h": 40
+  },
+  "universal-music": {
+   "file": "universal-music.svg",
+   "w": 84,
+   "h": 32
+  },
+  "warner-music": {
+   "file": "warner-music.svg",
+   "w": 84,
+   "h": 33
+  },
+  "xai": {
+   "file": "xai.svg",
+   "w": 84,
+   "h": 32
+  },
+  "youtube": {
+   "file": "youtube.svg",
+   "w": 58,
+   "h": 40
+  },
+  "meta": {
+   "file": "meta.webp",
+   "w": 84,
+   "h": 17
+  }
+ }
+}

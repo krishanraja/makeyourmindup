@@ -185,12 +185,12 @@ describe('which pull requests the gate holds (lib/send-gate.ts)', () => {
   })
 
   test('the feature builds are held: Save, the question card, the desk feeds and the hand-off', () => {
-    assert.ok(gated({ files: ['apps/cover/components/edition/Save.tsx', 'apps/cover/lib/saves.ts'] }).gated)
-    assert.ok(gated({ files: ['apps/cover/components/edition/Saved.tsx'] }).gated)
+    assert.ok(gated({ files: ['apps/cover/components/saves/Save.tsx', 'apps/cover/lib/saves.ts'] }).gated)
+    assert.ok(gated({ files: ['apps/cover/app/saved/page.tsx'] }).gated)
     assert.ok(gated({ files: ['apps/cover/app/q/page.tsx'] }).gated)
     assert.ok(gated({ files: ['apps/cover/app/q/[date]/opengraph-image.tsx'] }).gated)
     assert.ok(gated({ files: ['apps/cover/app/[desk]/feed.xml/route.ts'] }).gated)
-    assert.ok(gated({ files: ['apps/cover/lib/handoff.ts'] }).gated)
+    assert.ok(gated({ files: ['apps/cover/lib/brain-door.ts'] }).gated)
     assert.ok(gated({ files: ['apps/cover/components/edition/Reading.tsx'] }).gated)
     // Near misses are not features.
     assert.equal(gated({ files: ['apps/cover/app/quiet/page.tsx', 'apps/cover/lib/saves.test.ts', 'apps/cover/app/[desk]/page.tsx'] }).gated, false)

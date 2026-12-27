@@ -6,7 +6,7 @@
 // Pure, so it is tested without a network (tests/companies.test.ts); lib/company-pages.ts reads the editions.
 import data from '../content/companies.json'
 import { desks, storyPath } from './desks'
-import type { Item, Sector, Snapshot, TrendStory } from './hub'
+import type { HubImage, Item, Sector, Snapshot, TrendStory } from './hub'
 import type { Asks } from './own-answers'
 import { threads } from './threads'
 
@@ -22,6 +22,8 @@ const LANES = ['behaviour', 'technology']
 export type Named = { slug: string; name: string }
 export type CompanyStory = {
   id: string
+  /** The photograph the story ran with. */
+  photo?: HubImage
   /** The day the story is dated, and where its headline leads: the edition that ran it, or its publisher. */
   day: string
   href: string
@@ -61,11 +63,15 @@ const names = (text: string, name: string) =>
 
 /** What these pages need of an edition, and no more: it is a tenth of the size, and one is kept for every past day. */
 export type Edition = { edition_date: string; items: Story[]; trends: { key: string; items: Lane[] }[] }
-type Story = Pick<Item, 'id' | 'date' | 'subsector' | 'headline' | 'dek' | 'why' | 'question' | 'companies' | 'source' | 'url'>
+type Story = Pick<Item, 'id' | 'date' | 'subsector' | 'headline' | 'dek' | 'why' | 'question' | 'companies' | 'source' | 'url'> & Partial<Pick<Item, 'tickers' | 'image'>>
 type Lane = Omit<TrendStory, 'why'>
+/** A photograph of a place or a thing. A person's is shown only where the edition has checked who it is. */
+const placed = (image?: HubImage | null) => !!image?.url && image.kind !== 'person'
+/** What a page needs of it: the file, and who to credit. */
+const photoOf = ({ kind, url, credit, file_page }: HubImage): HubImage => ({ kind, url, ...(credit && { credit }), ...(file_page && { file_page }) })
 export const trimmed = (e: Snapshot): Edition => ({
   edition_date: e.edition_date,
-  items: e.items.map(({ id, date, subsector, headline, dek, why, question, companies, source, url }) => ({ id, date, subsector, headline, dek, why, question, companies, source, url })),
+  items: e.items.map(({ id, date, subsector, headline, dek, why, question, companies, source, url, tickers, image }) => ({ id, date, subsector, headline, dek, why, question, companies, source, url, ...(tickers.length && { tickers }), ...(placed(image) && { image: photoOf(image!) }) })),
   trends: e.trends.filter(t => LANES.includes(t.key)).map(t => ({ key: t.key, items: t.items.map(({ id, date, source, url, headline, dek }) => ({ id, date, source, url, headline, dek })) })),
 })
 
@@ -103,7 +109,7 @@ export function companies(editions: Edition[]): Companies | null {
       const story = s.item ?? s.lane!
       return {
         id: s.id, day: s.date, href: s.item ? storyPath(s.edition, s.id) : story.url, headline: story.headline, dek: story.dek, source: story.source, url: story.url,
-        ...(s.item?.question && { question: s.item.question }), ...(s.item && { room: s.item.subsector }),
+        ...(s.item?.question && { question: s.item.question }), ...(s.item && { room: s.item.subsector }), ...(placed(s.item?.image) && { photo: photoOf(s.item!.image!) }),
         cast: [...cast.get(s)!].filter(other => other !== slug).map(other => ({ slug: other, name: spelling.get(other)!, page: kept.has(other) })).sort((a, b) => Number(b.page) - Number(a.page)),
       }
     })

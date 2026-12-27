@@ -1,0 +1,49 @@
+/* What a reader saves. No typeface and no colour of its own: the button takes the ink of the sheet it stands on. */
+.sv.sv { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 18px 0 0; font-size: 1.0625rem; line-height: 1.3; letter-spacing: 0; color: inherit; }
+.sv.sv button, .sv-do button, .sv-gone button, .sv-list button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 16px; border: 3px solid currentColor; border-radius: 0;
+  background: none; color: inherit; font: inherit; font-size: 1.0625rem; font-weight: 700; letter-spacing: 0; cursor: pointer; touch-action: manipulation; }
+.sv button:hover, .sv-do button:hover, .sv-gone button:hover, .sv-list button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.sv a, .sv-do a:not(.nb-btn) { display: inline-flex; align-items: center; min-height: 48px; color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+/* The mark's right half is an outline until the thing is saved, then it slides home and fills. */
+.sv-mark { flex: none; overflow: visible; fill: currentColor; }
+.sv-mark .half { fill: transparent; stroke: currentColor; stroke-width: 9; transition: transform 160ms ease-out, fill 160ms ease-out; }
+.sv button[aria-pressed='true'] .half, .sv-brain .half { fill: currentColor; stroke-width: 0; transform: translate(0, -10px); }
+@media (prefers-reduced-motion: reduce) { .sv-mark .half { transition: none; } }
+
+/* One bar at the foot of the page, where a Save link in Brain Food lands. */
+.sv-bar { position: fixed; inset: auto 0 0; z-index: 60; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding: 14px clamp(18px, 4vw, 56px) calc(14px + env(safe-area-inset-bottom)); border-top: 3px solid currentColor; font-size: 1.0625rem; line-height: 1.35; }
+.sv-bar p { margin: 0; max-width: 46rem; text-wrap: pretty; }
+.sv-do { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.sv-bar .nb-btn, .sv-page .nb-btn { min-height: 48px; padding: 0 20px; font-size: 1.0625rem; white-space: normal; }
+
+/* The page of everything saved. */
+.sv-page > p { margin: 1rem 0 0; font-size: 1.0625rem; line-height: 1.5; max-width: 44rem; }
+.sv-list { margin: 2rem 0 0; padding: 0; list-style: none; border-bottom: 3px solid var(--th-fg); }
+.sv-list > li { display: grid; grid-template-columns: 148px minmax(0, 1fr) auto; align-items: center; gap: 8px 26px; padding: 16px 0; border-top: 3px solid var(--th-fg); }
+.sv-tile { display: grid; place-items: center; width: 148px; height: 99px; overflow: hidden; background: #f4efe4; color: #0c1512; }
+.sv-tile img { width: 100%; height: 100%; object-fit: cover; }
+.sv-tile .pi-logo img { width: auto; height: auto; object-fit: contain; }
+.sv-tile > b { font: 400 2.5rem/1 var(--font-head); letter-spacing: 0; }
+/* The phone's cards set every span inside a button; the words for a screen reader stay out of sight there too. */
+.sv.sv .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sv-tile .pi-logo { width: 100%; height: 100%; padding: 14px; box-sizing: border-box; }
+.sv-list .sv-by { margin: 0; font-size: 1rem; line-height: 1.4; }
+.section-page .sv-list h2 { margin: 4px 0 0; max-width: 40rem; font: 700 1.3125rem/1.22 var(--font-text); letter-spacing: 0; text-transform: none; text-wrap: balance; }
+.sv-list h2 a { display: inline-block; padding-block: 6px; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.sv-gone { grid-column: 1 / -1; margin: 0; }
+.sv-gone button { margin-left: 10px; }
+.sv-page > .sv-do { margin-top: 1.5rem; }
+.sv-brain { position: relative; margin: 2rem 0 0; padding: clamp(22px, 3vw, 38px); overflow: hidden; }
+.sv-brain > * { position: relative; max-width: 38rem; }
+.sv-brain > .sv-mark { position: absolute; right: -2%; top: 50%; width: auto; height: 118%; max-width: none; transform: translateY(-50%); }
+.section-page .sv-brain h2 { margin: 0; font: 400 clamp(2.25rem, 4.6vw, 4rem)/0.98 var(--font-head); text-transform: uppercase; letter-spacing: 0; }
+.sv-brain p { margin: 14px 0 0; font-size: 1.1875rem; line-height: 1.42; }
+.sv-brain .sv-note { font-size: 1rem; }
+@media (max-width: 760px) {
+  .sv-list > li { grid-template-columns: 92px minmax(0, 1fr); gap: 10px 16px; align-items: start; }
+  .sv-tile { width: 92px; height: 92px; }
+  .sv-tile .pi-logo { padding: 9px; }
+  .sv-tile > b { font-size: 1.625rem; }
+  .sv-list > li > button { grid-column: 2; justify-self: start; }
+  .sv-brain > .sv-mark { display: none; }
+}

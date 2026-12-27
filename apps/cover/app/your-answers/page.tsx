@@ -8,6 +8,7 @@ import { CONFIG } from '@/lib/content'
 import { publication } from '@/lib/discovery'
 import { sendingUntil } from '@/lib/sending'
 import '@/components/companies/companies.css'
+import '@/components/pictures/pictures.css'
 import '@/components/own/own.css'
 
 // A reader's own answers. The server sends the same page to everyone and never learns what is on it, so it is kept out

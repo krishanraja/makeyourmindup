@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { keys, type Desk, type Lens, type Piece, type Snapshot } from '@/lib/hub'
 import { EditionLinks } from './EditionLinks'
 import { StoryList } from './StoryList'
@@ -21,7 +21,13 @@ import { Glance, GlanceButton } from '../Glance'
 import { Wordmark } from '../Wordmark'
 import { WeekCards } from './WeekCards'
 import { BigMoves } from './BigMoves'
+import type { PictureData } from '../pictures/Pictures'
+import { NumberSheet } from '../pictures/NumberSheet'
+import { PieceSheet } from '../pictures/PieceSheet'
+import { Between } from './Between'
 import { OwnAnswer } from '@/components/own/OwnAnswer'
+import { Save } from '@/components/saves/Save'
+import { ofShown } from '@/lib/saves'
 import { Voices } from './Voices'
 import { Bill } from '../Bill'
 import { BILL } from '@/lib/bill'
@@ -122,6 +128,7 @@ function Three({ story: s, n, snapshot, dated, whyIn }: { story: Story; n: numbe
             </div>
           </div>
         )}
+        <Save it={ofShown(snapshot.edition_date, s)} place="three" />
         {s.item.voices && <Voices voices={s.item.voices} className="c-vx" />}
       </div>
     </article>
@@ -139,7 +146,11 @@ type EditionProps = {
   days?: string[]
   /** The publication's own piece for today's three, and its place (lib/edition.ts ownPick). */
   own?: { piece: OwnPiece; at: number } | null
+  /** The pictures between the stories. The archive has none: they show today, not the day of the edition. */
+  pictures?: PictureData
 }
+
+const NO_PICTURES: PictureData = { headlines: null, tools: null, shares: null, numbers: [] }
 
 export default function Edition({ sendingUntil = 0, ...props }: EditionProps & { sendingUntil?: number }) {
   const current = useUntil(props.current ? editionEnds(props.snapshot.edition_date) : 0)
@@ -155,6 +166,7 @@ function EditionBody({
   dated = false,
   days = [],
   own = null,
+  pictures = NO_PICTURES,
 }: EditionProps) {
   const { sending, phone, ready, show } = useSubscription()
   const [desk, setDesk] = useState<Desk>('all'),
@@ -228,7 +240,7 @@ function EditionBody({
     </noscript>
     <SubscribeSheet />
     <Glance current={current} snapshot={snapshot} piece={pieces[0]} days={days} isFixture={isFixture} desk={desk} />
-    {!feed && <CardsEdition view={view} current={current} dated={dated} next={next} snapshot={snapshot} isFixture={isFixture} pieces={pieces} desk={desk} select={select} />}
+    {!feed && <CardsEdition view={view} current={current} dated={dated} next={next} snapshot={snapshot} isFixture={isFixture} pieces={pieces} desk={desk} select={select} pictures={pictures} />}
     <div className="edition-page calm evening calm-desktop">
       {feed ? (
         <FullFeed snapshot={snapshot} initial="all" close={closeFeed} dated={!isFixture} />
@@ -274,12 +286,18 @@ function EditionBody({
             {!current && <IssueLinks date={snapshot.edition_date} dated={dated} next={next} />}
             <Opener three={three} current={current} snapshot={snapshot} signup={!dated} />
             <DeskNote room={cut.room} />
+            {/* A picture follows each story, so the page never runs on as words alone. */}
             {three.map((s, i) => (
-              <Three key={s.item.id} story={s} n={i + 1} snapshot={snapshot} dated={!isFixture && !archive}
-                whyIn={cut.room && s.item.subsector === desk ? cut.whyIn : 'across the creative industries'} />
+              <Fragment key={s.item.id}>
+                <Three story={s} n={i + 1} snapshot={snapshot} dated={!isFixture && !archive}
+                  whyIn={cut.room && s.item.subsector === desk ? cut.whyIn : 'across the creative industries'} />
+                <Between i={i} place="desk" pictures={pictures} rooms={snapshot.subsectors} />
+              </Fragment>
             ))}
             <WeekCards current={current} snapshot={snapshot} desk={desk} variant="desk" />
             {desk === 'all' && <BigMoves snapshot={snapshot} variant="desk" />}
+            <PieceSheet pieces={pieces.length > 1 ? pieces.filter((p) => p.link !== own?.piece.link).slice(0, 3) : []} voices={snapshot.piece_voices} place="desk" />
+            <NumberSheet numbers={pictures.numbers} place="desk" />
             {/* The closing sheet: Brain Food by name to the full measure, the one-step form, then everything else the
                 edition leads to as ruled rows, and the publication's lines. */}
             <div className="c-end paper paper-butter">
@@ -298,7 +316,7 @@ function EditionBody({
               {archive && remaining.length > 0 && (
                 <section aria-labelledby="more-stories" className="c-rest">
                   <h2 id="more-stories">More from this edition</h2>
-                  <StoryList anchors dated={!isFixture} stories={remaining.map((item) => ({ date: snapshot.edition_date, item }))} />
+                  <StoryList pictures anchors dated={!isFixture} stories={remaining.map((item) => ({ date: snapshot.edition_date, item }))} />
                 </section>
               )}
               <nav className="c-more" aria-label="More from this edition">
@@ -312,21 +330,6 @@ function EditionBody({
                   The archive <span>Every edition</span>
                 </a>
               </nav>
-              {pieces.length > 1 && (
-                <section className="c-pieces" aria-labelledby="piecesH">
-                  <h2 id="piecesH">More pieces</h2>
-                  <ul>
-                    {pieces.filter((p) => p.link !== own?.piece.link).slice(0, 3).map((p) => (
-                      <li key={p.link}>
-                        <a href={p.link}>{p.title}</a>
-                        <span>
-                          {dayLabel(p.date, true)}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
               <footer className="c-foot">
                 <EditionLinks date={isFixture ? undefined : snapshot.edition_date} />
                 <p>Summaries are written by machine and checked against the linked sources. Some images are illustrations.</p>

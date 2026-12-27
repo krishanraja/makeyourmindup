@@ -5,6 +5,8 @@ import { JoinBox } from '@/components/companies/JoinBox'
 import { NumberRows } from '@/components/numbers/NumberParts'
 import { WithAnswers } from '@/components/own/WithAnswers'
 import { SectionPage } from '@/components/edition/SectionPage'
+import { NameSheet } from '@/components/pictures/Pictures'
+import { Save } from '@/components/saves/Save'
 import { Tally } from '@/components/Tally'
 import { COPY, companyPath, fill } from '@/lib/companies'
 import { companyPages } from '@/lib/company-pages'
@@ -12,6 +14,7 @@ import { fullDate } from '@/lib/desks'
 import { absolute, missingPage, pageMeta, publication, publisher } from '@/lib/discovery'
 import { numberPages } from '@/lib/number-pages'
 import { COPY as NUMBERS, forCompany } from '@/lib/numbers'
+import { headlinePicture } from '@/lib/picture-pages'
 import { sendingUntil } from '@/lib/sending'
 import '@/components/companies/companies.css'
 
@@ -48,6 +51,8 @@ export default async function Page({ params }: Props) {
     }]}>
     <Tally />
     <p className="section-dek co-dek">{fill(COPY.company.dek, words)}</p>
+    <Save it={{ id: 'company:' + company.slug, title: company.name, by: 'makeyourmindup', href: companyPath(company.slug), day: company.stories[0]?.day }} place="company" />
+    <NameSheet data={await headlinePicture()} slug={company.slug} />
     <CompanyMap company={company} />
     <WithAnswers until={await sendingUntil()} ids={company.stories.map(s => s.id)}><CompanyStories company={company} /></WithAnswers>
     {numbers.length > 0 && <section><h2>{NUMBERS.company}</h2><NumberRows numbers={numbers} /><p className="co-all"><a href="/numbers">{NUMBERS.all}</a></p></section>}

@@ -4,6 +4,7 @@ import { CONFIG, SITE } from '@/lib/content'
 import './fonts/anton-caps.css'
 import './globals.css'
 import '@/components/edition/bill.css'
+import '@/components/saves/saves.css'
 
 // The News Bill look (the ruling of 25 December 2026, quoted in app/globals.css; this file is on the kill list run).
 // Two families carry the whole site: Anton for every headline and Epunda Slab for everything else, both open-licence

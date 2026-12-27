@@ -188,12 +188,17 @@ try {
   assert.equal(await page.locator('.co-map a', { hasText: LONG }).count(), 1, 'and the way back is on its map')
   assert.equal((await page.goto(origin + '/companies/nobody-at-all')).status(), 404)
 
-  // The way to subscribe goes to Substack's own page with this page's public tags. Nothing here asks for an address.
+  // The way to subscribe is a link to Substack's own page with this page's public tags; pressed, Substack's form opens in
+  // its place (scripts/check-subscribe-journey.mjs). Nothing here asks for an address.
   const away = 'https://home.makeyourmindup.ai/subscribe'
+  const boxed = JSON.parse(readFileSync(new URL('../content/site.json', import.meta.url), 'utf8')).brainFood.box.on
   for (const path of [long, '/numbers/media-jobs']) for (const [query, tags] of [['', ''], ['?utm_source=instagram&utm_campaign=bio&email=reader%40example.org', '?utm_source=instagram&utm_campaign=bio']]) {
     await page.goto(origin + path + query)
     await page.waitForFunction(href => document.querySelector('.co-join .co-go')?.href === href, away + tags)
-    assert.equal(await page.locator('.co-join input').count(), 0)
+    assert.equal(await page.locator('.co-join input, .co-join iframe').count(), 0)
+    if (!boxed) continue
+    await page.locator('.co-join .co-go').click()
+    assert.equal(await page.locator('.co-join iframe').getAttribute('src'), away.replace('/subscribe', '/embed') + tags)
   }
 
   // The numbers, on a phone and then with a mouse. The figures on top follow whichever way the reader moves.

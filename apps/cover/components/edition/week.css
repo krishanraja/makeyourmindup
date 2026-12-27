@@ -6,6 +6,14 @@
 .wk-grid { display: block; margin: 0; border-bottom: var(--nb-rule); }
 .wk-card { display: grid; grid-template-columns: 190px minmax(0, 590fr) minmax(0, 500fr); grid-template-rows: auto 1fr; column-gap: 20px;
   padding: 18px 0 26px; border-top: var(--nb-rule); border-radius: 0; background: none; color: inherit; }
+.wk:not(.bm) .wk-card { grid-template-columns: 270px 170px minmax(0, 590fr) minmax(0, 430fr); column-gap: 28px; }
+.wk:not(.bm) .wk-ind, .wk:not(.bm) .wk-src { grid-column: 2; }
+.wk:not(.bm) .wk-chg { grid-column: 3; }
+.wk:not(.bm) .wk-you { grid-column: 4; }
+.wk .wk-pic, .wk .wk-fig { grid-column: 1; grid-row: 1 / span 2; margin: 0; max-width: none; }
+.wk-pic img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.wk-fig { container-type: inline-size; }
+.wk-fig span { display: block; font: 400 min(112px, calc(212cqi / var(--ch)))/0.95 var(--font-head); white-space: nowrap; }
 .wk-ind, .wk-src { grid-column: 1; margin: 0; font: 470 17px/1.45 var(--font-text); letter-spacing: 0; text-transform: none; color: inherit; }
 .wk-ind { grid-row: 1; }
 .wk-ind span { display: block; }
@@ -54,6 +62,9 @@
 /* A narrow page, and the phone: the parts of a row stack, label and source on one line. */
 @media (max-width: 1023px) {
   .wk-card { display: block; padding: 12px 0 20px; }
+  .wk .wk-pic, .wk .wk-fig { margin: 4px 0 12px; }
+  .wk-pic img { aspect-ratio: 2 / 1; }
+  .wk-fig span { font-size: min(128px, calc(212cqi / var(--ch))); }
   .wk-ind, .wk-src { display: inline; font-size: 15px; }
   .wk-ind { margin-right: 6px; }
   .wk-ind span { display: inline; margin-right: 6px; }
