@@ -8,6 +8,7 @@ Older entries rolled out of `NOW.md`. Newest first.
 
 ## 2026-12-27 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
 
+- The email box on the first screen is live (#139, first seen at 20:34 UTC on 26 December 2026). Step PS1 stays open until a real person subscribes through it and is counted. #138, the new look for the whole site, redraws the same screen, and a test of the Instagram profile link will compare weeks of sign-ups through it. (2026-12-26)
 - The front page has an email box on its first screen, on a phone and a desktop, built from the picture Krish approved on 26 December 2026. It went live that evening (#139). (2026-12-26)
 - 2026-12-26 Two short lines replace the offer and the large message, and on a phone the Brain Food button goes once someone has joined there.
 - The site can now tell which of its own forms an untagged sign-up came from: the Brain Food sheet, the end of the Edition or the plain page at /subscribe. A tagged arrival is counted exactly as before. (2026-12-26)

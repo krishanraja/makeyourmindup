@@ -118,7 +118,6 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 - The first real sign-up through the first-screen email box was made on an Android phone on 26 December 2026, and the counter recorded it as `site-first`. Nobody has yet read the address on Substack's subscriber list, and Safari on an iPhone is unchecked. (2026-12-26)
 - The site can now turn an approved answer piece into a page at /answers/ and check that the live page may be declared to answers-engine. No piece is approved, so no page exists and nothing a visitor sees has changed. (2026-12-26)
 - The screen a reader sees after subscribing in the first-screen email box is redrawn and live (#142, deployed by 21:51 UTC on 26 December 2026). (2026-12-26)
-- The email box on the first screen is live (#139, first seen at 20:34 UTC on 26 December 2026). Step PS1 stays open until a real person subscribes through it and is counted. #138, the new look for the whole site, redraws the same screen, and a test of the Instagram profile link will compare weeks of sign-ups through it. (2026-12-26)
 
 ## What changed recently
 
