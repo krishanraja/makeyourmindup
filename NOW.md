@@ -2,7 +2,7 @@
 kill_list_scope: canon
 repo: krishanraja/makeyourmindup
 product: makeyourmindup
-as_of: 2026-12-27
+as_of: 2026-12-28
 head: 45f76de
 lifecycle: building
 production_url: https://makeyourmindup.ai
@@ -49,7 +49,7 @@ optimises this channel for click-through. Its second job is public proof that
 the operator opens the machine rather than talking about it. Its third is its
 own revenue through paid subscriptions.
 
-## Where it is right now (as of 2026-12-27)
+## Where it is right now (as of 2026-12-28)
 
 <!-- north-star-state {"week_of": "2026-11-30", "week_target": null, "current": 497, "current_as_of": "2026-12-02", "current_source": "the Substack dashboard (its default date range), read in Krish's own signed-in browser by his Cowork session on 2 Dec 2026: 497 subscribers, 6 paid and about 491 free", "urgency": 4, "urgency_reason": "first reading taken on 2 Dec 2026 (497, the same as on 16 Nov); the weekly ladder is not drawn from it yet, so there is no target to judge it against"} --> **North Star number: U4, far behind.** Publication subscribers: 497 on 2 Dec 2026 (6 paid), read from the Substack dashboard, flat since 16 Nov through three silent weeks; this is week one, and the front-loaded weekly ladder to 50,000 by 27 December 2027 is drawn from it next. A bold swing every day; work that does not move the number waits.
 
@@ -112,6 +112,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- Everything this repository owes to the way from the news to a reader's own Brain is live: pages for companies and pieces, the measured numbers, saves a reader can keep, the page of saves, Save links that Brain Food can carry, and Substack's own sign-up box. On 28 December 2026 every live address in that chain answered. The Brain itself is in CTRL, which still takes only people it has invited, so the site offers no Brain. No Brain Food email had been sent when Substack's archive was read that day. The quality manual now says all of this. (2026-12-28)
 - Substack's own email box is built into every place on makeyourmindup.ai that says Subscribe, and Krish said yes to switching it on (27 December 2026). A press opens Substack's form in the same place, the reader types their address once, and Substack signs them up and says so itself; the site never sees the address and counts nothing as a sign-up. Nothing of Substack's form loads before a press, because it weighs 1.6 megabytes and brings Google Analytics. Checked at phone and computer sizes with Substack's live form and invented answers, sending nothing. Not checked: a real iPhone, Safari or Instagram's own browser. If Substack's colours or its form change, `npm run check-signup-box` in `apps/cover` says whether the strip still fits. (2026-12-27)
 - The site now shows its news in pictures: who the AI headlines name, what AI tools cost with a bill that adds itself up, how the shares of 24 creative companies moved, and a photograph or a company's own logo on every story. Every picture updates itself. A reader can save a story, a piece, a company or a number, a Save link in Brain Food lands with the save already made, and the page of saves offers a Brain of the reader's own on the day the Brain starts taking readers. A check walks the live addresses every morning and turns red at the first gap. The folder for the new look of the Substack pages is in apps/cover/substack-kit/look. (2026-12-27)
 - The site's own sign-up form is replaced. From 27 December 2026, 13:17 UTC, every Subscribe button opens Substack's own page, on Krish's yes. Pressed through on the live site at a phone and a computer size, signed out, without subscribing. (2026-12-27)
@@ -127,7 +128,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-27): Krish signs up one fresh address through the live site, to see Substack's welcome email arrive. If it does not, set `brainFood.box.on` to false in `apps/cover/content/site.json` and every Subscribe goes to Substack's own page again.
+- Next (2026-12-28): Krish signs up one fresh address from a phone and says whether Substack's welcome email arrives. If it does not, turn the box off (`box.on`) in `apps/cover/content/site.json`.
 - Then (step PS2, the page route has been on main since 26 December 2026): Growth's answer job brings Krish one drafted answer to a question he approved; once he approves its words, a session adds it to apps/cover/content/answers.json.
 - Then recount subscribers (the 20 December Next, still open): Krish, or a session in their signed-in browser, reads the total on the Substack dashboard. Proof: a new dated reading on the North Star line above.
 
@@ -158,7 +159,7 @@ Waiting on Krish, none of which a tool should answer. Each says what closes it:
 - **The story shape collision.** One name is left, `The Artifact`: a retired
   publication format and a live story shape in content-engine's `_formats.ts`.
   Listed in `project-documentation/02_REPO_BRIEF.md`; closes with a ruling there.
-- North Star check (2026-12-27): holds.
+- North Star check (2026-12-28): holds.
 
 ## Read next
 
