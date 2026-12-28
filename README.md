@@ -56,7 +56,7 @@ Current:
 | [`apps/cover/README.md`](apps/cover/README.md) | **The cover**, the publication's front door at makeyourmindup.ai: how it is built and checked. It is a public page, never a dashboard |
 | [`apps/cover/substack-kit/README.md`](apps/cover/substack-kit/README.md) | What to paste into Substack: `COPY.md`, `PAID.md`, and `SETTINGS.md`, the checklist with its read-backs |
 | [`apps/cover/substack-kit/email-signature/README.md`](apps/cover/substack-kit/email-signature/README.md) | The email signature banner and how to redraw it |
-| [`brand-kit/README.md`](brand-kit/README.md) | The v5 marks, fonts, colours and Channel art, and how the zip is packaged |
+| [`brand-kit/README.md`](brand-kit/README.md) | The News Bill kit: marks, fonts, colours, a web page to start from, the live Substack pictures and covers, the brand book, and how the zip is built |
 | `calibration/` | Krish's recorded votes and weights, from one day, 17 September 2026. The only calibration there is |
 | [`dry-runs/PITCHES.md`](dry-runs/PITCHES.md) | The pitches, one of three picked; `dry-runs/UNVERIFIED.md` guards their numbers. Whether they still have a job waits on Krish (`NOW.md`) |
 | [`docs/HARNESS_CONTEXT.md`](docs/HARNESS_CONTEXT.md) | The shared operating context, written by ai-harness |

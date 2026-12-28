@@ -1,0 +1,10 @@
+<!-- @dsCard group="Page" height=1738 subtitle="Flat colour from edge to edge" -->
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>Sheet</title><style>html,body{margin:0;background:var(--th-bg);color:var(--th-fg)}.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 28px;align-items:start}.g>div>.nb-small{margin-top:12px}.pad{padding-block:32px}.mt{margin-top:28px}@media(max-width:760px){.g{grid-template-columns:minmax(0,1fr)}.pad{padding-block:24px}}</style></head><body>
+<div id="root"></div>
+<script>
+const h = React.createElement, M = window.MakeyourmindupDesignSystem_c95a6b;
+const S = (colour, ...k) => h(M.Sheet, { colour, bare: true, className: "pad" }, ...k);
+const One = (words, piece) => h("div", null, piece, h("p", { className: "nb-small" }, words));
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", null, [['butter','It opens and closes a page.'],['coral','A story.'],['lilac','A story, or a part of the page.'],['mint','A story.'],['cream','Always cream.'],['page','The reader’s choice: ink with cream words, or cream with ink words.']].map(([c,t]) => h(M.Sheet, { key: c, colour: c }, h(M.Bill, { place: "section", text: c }), h("p", { className: "nb-lead", style: { marginTop: 30 } }, t)))));
+</script>
+</body></html>

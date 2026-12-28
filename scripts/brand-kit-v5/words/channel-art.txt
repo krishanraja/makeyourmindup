@@ -1,0 +1,21 @@
+Make Your Mind Up, Channel art. These pictures have the older look of November 2026. They are still live on the profiles
+below, so use them as they are and make nothing new in that look. Checked on 28 December 2026.
+
+FILE                                  WHERE IT GOES
+profile-picture-1080.png              Profile picture on YouTube, Instagram and the Facebook Page: the square mark
+youtube-banner-2560x1440.png          YouTube banner
+facebook-cover-1640x856.png           Facebook Page cover
+x-header-1500x500.png                 Header on X
+bios-and-descriptions.txt             Every bio and description, word for word
+how-they-crop.jpg                     What each platform shows of each picture
+
+NOT USED ANY MORE. The Substack changed its look on 28 December 2026. Its pictures are in the folder Substack, under site.
+substack-logo-1024.png                now Substack/site/square-logo.png
+substack-wordmark-wide-1280x256.png   now Substack/site/wordmark-wide.png
+substack-email-banner-2200x440.png    now Substack/site/email-banner.png
+substack-cover-1080.png               now Substack/site/welcome.png
+social-card-1200x630.png              the website draws its own share card for each page
+
+MANIFEST.sha256                       The sha256 of every picture above. Check before uploading.
+
+One mark on each picture, and no headline on a banner: the headline is in each profile's own bio.

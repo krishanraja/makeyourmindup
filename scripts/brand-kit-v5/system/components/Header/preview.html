@@ -1,0 +1,12 @@
+<!-- @dsCard group="Page" height=252 subtitle="The top of the first sheet" -->
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>Header</title><style>html,body{margin:0;background:var(--th-bg);color:var(--th-fg)}.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 28px;align-items:start}.g>div>.nb-small{margin-top:12px}.pad{padding-block:32px}.mt{margin-top:28px}@media(max-width:760px){.g{grid-template-columns:minmax(0,1fr)}.pad{padding-block:24px}}</style></head><body>
+<div id="root"></div>
+<script>
+const h = React.createElement, M = window.MakeyourmindupDesignSystem_c95a6b;
+const S = (colour, ...k) => h(M.Sheet, { colour, bare: true, className: "pad" }, ...k);
+const One = (words, piece) => h("div", null, piece, h("p", { className: "nb-small" }, words));
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", null, h(M.Header, { when: "Monday 28 December Morning edition", links: [{label:"All industries",href:"#"},{label:"Overview",href:"#"},{label:"Brain Food",href:"#"}] }),
+  h(M.Header, { colour: "page", when: "Members", links: [{label:"The numbers",href:"#"},{label:"Your saves",href:"#"}] }),
+  h(M.Header, { colour: "cream", when: "Your saves", links: [{label:"The edition",href:"#"}] })));
+</script>
+</body></html>
