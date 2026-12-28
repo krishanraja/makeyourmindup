@@ -1,0 +1,11 @@
+<!-- @dsCard group="Lists" height=530 subtitle="A label, the words, a rule over each" -->
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>RuledRow</title><style>html,body{margin:0;background:var(--th-bg);color:var(--th-fg)}.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 28px;align-items:start}.g>div>.nb-small{margin-top:12px}.pad{padding-block:32px}.mt{margin-top:28px}@media(max-width:760px){.g{grid-template-columns:minmax(0,1fr)}.pad{padding-block:24px}}</style></head><body>
+<div id="root"></div>
+<script>
+const h = React.createElement, M = window.MakeyourmindupDesignSystem_c95a6b;
+const S = (colour, ...k) => h(M.Sheet, { colour, bare: true, className: "pad" }, ...k);
+const One = (words, piece) => h("div", null, piece, h("p", { className: "nb-small" }, words));
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", null, S("butter", h(M.RuledRow, { rows: [{label:"Publishing & Media",title:"Publishers disagree on when AI use in books needs declaring",href:"#",note:"24 December"},{label:"Music",title:"A Reiki master wrote a UK number two, and it’s both AI and human",href:"#"},{label:"Gaming",title:"Steam players mark down games that disclose AI use",href:"#"}] })),
+  S("page", h(M.RuledRow, { rows: [{label:"Website",title:"makeyourmindup.ai",note:"The daily edition, the numbers and the archive"},{label:"Email",title:"Brain Food",note:"The week’s best stories in one free email"}] }))));
+</script>
+</body></html>

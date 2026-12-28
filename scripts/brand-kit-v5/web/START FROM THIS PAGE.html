@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<!-- A page in the look of Make Your Mind Up. Keep the folders web, colours and fonts beside each other.
+     Change the words, copy a section, or take one out. A headline sets itself: write the words, and choose a place with
+     data-bill (opening, story, story-wide, section, question or closing). data-theme="dark" gives the dark page. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make Your Mind Up</title>
+<meta name="theme-color" content="#FFD84D">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../colours/tokens.css">
+<link rel="stylesheet" href="news-bill.css">
+<style>
+body { margin: 0; background: var(--th-bg); }
+.top { padding-block: 0 56px; }
+.under { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); gap: 40px 80px; align-items: start; margin-top: 44px; }
+.under > *, .story > * { min-width: 0; }
+.story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 20px 40px; margin-top: 32px; }
+.sign { margin-top: 26px; }
+.links { margin-top: 20px; }
+.name { display: block; width: 305px; max-width: 60vw; height: auto; }
+@media (max-width: 900px) { .under, .story { grid-template-columns: minmax(0, 1fr); } .under { margin-top: 28px; } .name { width: 200px; } }
+</style>
+</head>
+<body>
+<section class="paper paper-butter top">
+  <header class="nb-head">
+    <a class="nb-head-home" href="https://www.makeyourmindup.ai/"><img class="name" src="../logos/makeyourmindup-oneline-on-colour.svg" alt="Make Your Mind Up"></a>
+    <span class="nb-head-when">Monday 28 December</span>
+    <nav class="nb-links" aria-label="This page"><a class="nb-link" href="#stories">Stories</a><a class="nb-link" href="#brain-food">Brain Food</a></nav>
+  </header>
+  <h1 data-bill="opening">Who gets paid when AI makes the work?</h1>
+  <div class="under">
+    <div>
+      <p class="nb-lead">AI news for the creative industries, every morning. Three stories, each with a question to take into your day.</p>
+      <div class="nb-sign sign">
+        <p class="nb-sign-l">Brain Food: the week's best in one free email.</p>
+        <a class="nb-btn" href="https://home.makeyourmindup.ai/subscribe">Subscribe</a>
+        <p class="nb-sign-n">Free. Unsubscribe at any time.</p>
+      </div>
+    </div>
+    <ul class="nb-rows" id="stories">
+      <li><span>Publishing &amp; Media</span><span><a class="nb-row-t" href="#story">Publishers disagree on when AI use in books needs declaring</a></span></li>
+      <li><span>Music</span><span><span class="nb-row-t">A Reiki master wrote a UK number two, and it’s both AI and human</span></span></li>
+      <li><span>Gaming</span><span><span class="nb-row-t">Steam players mark down games that disclose AI use</span></span></li>
+    </ul>
+  </div>
+</section>
+<section class="paper paper-coral nb-sheet" id="story">
+  <h2 data-bill="story-wide">Publishers disagree on when AI use in books needs declaring</h2>
+  <div class="story">
+    <p class="nb-small">Publishing &amp; Media<br>24 December</p>
+    <div>
+      <p>A University of Liverpool review of five major publishers found none offer clear public guidance on when authors must disclose AI use for research, drafting or editing.</p>
+      <p class="nb-q" style="margin-top: 28px">If a chatbot suggests one telling detail, who deserves credit for the sentence?</p>
+    </div>
+  </div>
+</section>
+<section class="paper-page nb-sheet">
+  <h2 data-bill="section">What this page is</h2>
+  <p class="nb-lead" style="margin-top: 24px">This part follows the reader’s own choice of dark or light. The colour sheets do not change.</p>
+  <p class="links"><a class="nb-btn" href="https://www.makeyourmindup.ai/">Open today’s edition</a></p>
+</section>
+<footer class="paper paper-butter nb-foot" id="brain-food">
+  <div class="nb-foot-top"><p>Corrections are welcome in the Substack comments.</p><a class="nb-btn" href="https://home.makeyourmindup.ai/subscribe">Subscribe free</a></div>
+  <div class="nb-foot-lines"><nav class="nb-links" aria-label="Publication"><a class="nb-link" href="https://home.makeyourmindup.ai/">Substack</a><a class="nb-link" href="https://www.makeyourmindup.ai/numbers">The numbers</a><a class="nb-link" href="https://www.makeyourmindup.ai/privacy">Privacy</a></nav></div>
+</footer>
+<script src="bill.js"></script>
+</body>
+</html>

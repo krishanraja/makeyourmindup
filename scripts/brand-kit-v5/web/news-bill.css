@@ -1,0 +1,114 @@
+/* Make Your Mind Up, the News Bill look: sheets of flat colour, headlines that fill their line, one button, one link.
+   Load tokens.css first. The sheet, headline, button, link and row rules are the live site's own. */
+
+.paper, .paper-page { overflow: clip; --gutter: max(var(--pad), calc(50vw - 800px)); box-sizing: border-box; padding-inline: var(--gutter); font: 470 1.1875rem/1.42 var(--font-text); word-spacing: -.05em; font-variant-numeric: lining-nums; overflow-wrap: anywhere; }
+.paper *, .paper-page * { box-sizing: border-box; }
+.paper { --ring: var(--ink); --btn-bg: var(--ink); --btn-fg: var(--butter); --mark: var(--ink); --mark-up: var(--ink); --edge: var(--ink); --bad: var(--error); background: var(--nb-paper); color: var(--ink); }
+.paper-butter { --nb-paper: var(--butter); }
+/* The dark red of a warning cannot be read on coral or lilac, so there it is ink. */
+.paper-coral { --nb-paper: var(--coral); --bad: var(--ink); }
+.paper-lilac { --nb-paper: var(--lilac); --bad: var(--ink); }
+.paper-mint { --nb-paper: var(--mint); }
+/* The page itself. In the dark it is ink with cream words, in the light it is cream with ink words. */
+.paper-page { --ring: var(--th-fg); --btn-bg: var(--th-accent); --btn-fg: var(--th-on-accent); --mark: var(--th-fg); --mark-up: var(--th-up); --edge: var(--th-accent); --bad: var(--th-down); background: var(--th-bg); color: var(--th-fg); }
+/* Cream that stays cream whatever the reader has chosen. */
+.paper-cream { --nb-paper: var(--cream); --mark-up: var(--mint-deep); }
+:where(.paper, .paper-page) p { margin: 0; }
+:where(.paper, .paper-page) p + p { margin-top: .8rem; }
+.nb-sheet { padding-block: 52px 56px; }
+.nb-lead { max-width: 34em; font-size: clamp(1.4375rem, 2.6vw, 2.125rem); line-height: 1.22; letter-spacing: -.018em; text-wrap: pretty; }
+.nb-h { margin: 0; font: 620 1.6875rem/1.2 var(--font-text); letter-spacing: -.02em; }
+.nb-q { margin: 0; font: 620 2.125rem/1.12 var(--font-text); letter-spacing: -.024em; text-wrap: pretty; }
+.nb-small { font-size: 1.0625rem; line-height: 1.4; }
+.paper :focus-visible, .paper-page :focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+
+/* A headline set line by line to the full measure. The script works out the lines and each line's width; the size
+   follows from the width of the place, so nothing moves after it is drawn. Never give it a font size by hand. */
+.nb-bill { container-type: inline-size; margin: 0; font-weight: 400; }
+.nb-bill > .bill-phone { display: grid; }
+.nb-bill > .bill-desk { display: none; }
+@container (min-width: 520px) { .nb-bill > .bill-phone { display: none; } .nb-bill > .bill-desk { display: grid; } }
+.bill { display: grid; grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
+.bill-l { --bill-room: .36em; display: block; white-space: nowrap; font-family: var(--font-head); font-weight: 400; font-kerning: normal; letter-spacing: 0; word-spacing: normal;
+  text-transform: uppercase; line-height: .86; overflow: hidden; padding-block: var(--bill-room); margin-block: calc(var(--bill-room) * -1);
+  font-size: min(calc(99.9cqi / var(--w)), calc(var(--bill-max) * 1cqi)); margin-left: calc(var(--l) * -1em); }
+.bill-l + .bill-l { margin-top: calc(var(--bill-gap) * 1cqi - var(--bill-room)); }
+
+/* The one button and the one link. */
+.nb-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 17px 30px; border: 0; border-radius: 0; background: var(--btn-bg, var(--ink)); color: var(--btn-fg, var(--butter));
+  font: 800 21px/1 var(--font-text); letter-spacing: 0; text-align: center; text-decoration: none; cursor: pointer; }
+.nb-btn:hover, .nb-btn.is-pointed { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; }
+.nb-btn.is-ringed { outline: 3px solid var(--ring); outline-offset: 3px; }
+.nb-btn[aria-disabled=true] { cursor: progress; }
+.nb-link { color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; }
+.nb-link:hover, .nb-link.is-pointed { text-decoration-thickness: 3px; }
+.nb-link.is-ringed { outline: 3px solid var(--ring); outline-offset: 3px; }
+.nb-links { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.nb-links .nb-link { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* A box to type in, joined to its button. */
+.nb-label { display: block; margin-bottom: 8px; font-weight: 640; }
+.nb-join { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.nb-input { width: 100%; min-width: 0; min-height: 60px; padding: 10px 16px; border: 3px solid var(--edge); border-radius: 0; background: var(--field); color: var(--ink); font: 500 1.125rem/1.3 var(--font-text); }
+.nb-input::placeholder { color: var(--field-ph); opacity: 1; }
+.nb-input[aria-invalid=true] { border-color: var(--bad); }
+p.nb-hint { margin-top: 12px; font-size: 1.0625rem; line-height: 1.4; }
+p.nb-bad { margin-top: 10px; color: var(--bad); font: 640 1rem/1.42 var(--font-text); }
+
+/* The mark. It takes its colours from the sheet it stands on. */
+.nb-mark { display: block; height: auto; max-width: 100%; color: var(--mark, var(--ink)); fill: var(--mark-up, var(--ink)); }
+
+.nb-head { display: flex; align-items: center; flex-wrap: wrap; gap: 0 26px; min-height: 84px; font-size: 1.1875rem; line-height: 1.3; }
+.nb-head-home { display: inline-flex; align-items: center; min-height: 44px; flex: none; color: inherit; }
+.nb-head-when { flex: 1 1 6em; min-width: 6em; text-wrap: balance; }
+.nb-foot { padding-block: 40px 36px; }
+.nb-foot-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; }
+.nb-foot-top p { max-width: 24em; font-size: clamp(1.4375rem, 2.6vw, 2.125rem); line-height: 1.22; letter-spacing: -.018em; text-wrap: pretty; }
+.nb-foot-lines { margin-top: 36px; padding-top: 10px; border-top: 3px solid currentColor; font-size: 1rem; }
+.nb-foot .nb-mark { width: 100%; margin-top: 32px; }
+
+/* Rows: a small label on the left, the words on the right, a rule over each and under the last. */
+.nb-rows { margin: 0; padding: 0; list-style: none; border-bottom: 3px solid currentColor; }
+.nb-rows > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 4px 28px; padding: 14px 0 18px; border-top: 3px solid currentColor; }
+.nb-row-t { display: block; font-size: 1.5rem; line-height: 1.14; font-weight: 640; letter-spacing: -.02em; text-wrap: pretty; }
+a.nb-row-t { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+a.nb-row-t:hover { text-decoration-thickness: 3px; }
+.nb-row-d { display: block; margin-top: 4px; font-size: 1.0625rem; line-height: 1.4; }
+
+/* The way to subscribe. */
+.nb-sign { max-width: 34rem; }
+.nb-sign-l { font: 640 1.1875rem/1.3 var(--font-text); letter-spacing: -.01em; }
+.nb-sign .nb-btn { display: flex; min-height: 52px; margin-top: 10px; padding: 10px 24px; font: 800 18px/1.2 var(--font-text); }
+p.nb-sign-n { margin-top: 8px; font: 470 1rem/1.42 var(--font-text); }
+
+/* Proof: the real thing in a frame of ink, or its exact words on a block, and always where it comes from. */
+.nb-proof { margin: 0; }
+.nb-proof-pic { display: block; width: 100%; height: auto; border: 3px solid var(--ink); background: #fff; }
+.nb-proof blockquote { margin: 0; font: 620 2.125rem/1.42 var(--font-text); letter-spacing: -.024em; }
+.nb-proof mark { padding: .06em .16em; background: var(--ink); color: var(--butter); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.paper-page .nb-proof mark { background: var(--th-accent); color: var(--th-on-accent); }
+.nb-proof figcaption { margin-top: 12px; font-size: 1.0625rem; line-height: 1.4; }
+
+/* Counted things: one block is one real thing, sixty at most in a row. */
+.nb-units { margin: 0; }
+.nb-units-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: end; padding: 12px 0 16px; border-top: 3px solid currentColor; }
+.nb-units-row b { font: 400 2.125rem/1 var(--font-head); }
+.nb-units-l { font-weight: 640; line-height: 1.2; letter-spacing: -.014em; }
+.nb-units-b { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px 2px; max-width: calc(var(--n) * 30px); }
+.nb-units-b i { height: 26px; background: currentColor; }
+.nb-units figcaption { padding-top: 10px; border-top: 3px solid currentColor; font-size: 1.0625rem; line-height: 1.4; }
+
+@media (max-width: 760px) {
+  .nb-btn { padding: 15px 24px; font-size: 18px; }
+  .nb-sheet { padding-block: 32px 40px; }
+  .nb-h { font-size: 1.5rem; }
+  .nb-q, .nb-proof blockquote { font-size: 1.625rem; }
+  .nb-join .nb-btn { padding-inline: 20px; }
+  .nb-head { gap: 0 18px; min-height: 64px; padding-block: 8px; font-size: 1.0625rem; }
+  .nb-head .nb-links { width: 100%; }
+  .nb-head-home .nb-mark { width: 200px; }
+  .nb-rows > li { grid-template-columns: minmax(0, 1fr); }
+  .nb-units-b { gap: 2px 1px; }
+  .nb-units-b i { height: 20px; }
+}
+@media (max-width: 420px) { .nb-join { grid-template-columns: minmax(0, 1fr); } }

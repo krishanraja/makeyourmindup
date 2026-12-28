@@ -1,0 +1,11 @@
+<!-- @dsCard group="Proof" height=820 subtitle="The real thing, with where it comes from" -->
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>Evidence</title><style>html,body{margin:0;background:var(--th-bg);color:var(--th-fg)}.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 28px;align-items:start}.g>div>.nb-small{margin-top:12px}.pad{padding-block:32px}.mt{margin-top:28px}@media(max-width:760px){.g{grid-template-columns:minmax(0,1fr)}.pad{padding-block:24px}}.two{display:grid;grid-template-columns:3fr 2fr;gap:32px 60px;align-items:start}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}</style></head><body>
+<div id="root"></div>
+<script>
+const h = React.createElement, M = window.MakeyourmindupDesignSystem_c95a6b;
+const S = (colour, ...k) => h(M.Sheet, { colour, bare: true, className: "pad" }, ...k);
+const One = (words, piece) => h("div", null, piece, h("p", { className: "nb-small" }, words));
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", null, S("lilac", h("div", { className: "two" }, h(M.Evidence, { quote: "Three stories, each with a question to take into your day.", mark: "a question to take into your day", source: "makeyourmindup.ai, 28 December 2026", href: "https://www.makeyourmindup.ai/" }), h("div", { style: { maxWidth: 300 } }, h(M.Evidence, { src: "/_blob/{{blob:proof.png}}", alt: "Your AI bill: Claude $20, Adobe Firefly $9.99, Runway $12, ElevenLabs $6. $47.99 a month.", source: "makeyourmindup.ai, 28 December 2026" })))),
+  S("page", h("div", { style: { maxWidth: 640 } }, h(M.Evidence, { quote: "We check the facts against the original source.", mark: "the original source", source: "makeyourmindup.ai, 28 December 2026" })))));
+</script>
+</body></html>

@@ -1,0 +1,11 @@
+<!-- @dsCard group="Forms" height=773 subtitle="A box to type in, joined to its button" -->
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>Field</title><style>html,body{margin:0;background:var(--th-bg);color:var(--th-fg)}.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 28px;align-items:start}.g>div>.nb-small{margin-top:12px}.pad{padding-block:32px}.mt{margin-top:28px}@media(max-width:760px){.g{grid-template-columns:minmax(0,1fr)}.pad{padding-block:24px}}</style></head><body>
+<div id="root"></div>
+<script>
+const h = React.createElement, M = window.MakeyourmindupDesignSystem_c95a6b;
+const S = (colour, ...k) => h(M.Sheet, { colour, bare: true, className: "pad" }, ...k);
+const One = (words, piece) => h("div", null, piece, h("p", { className: "nb-small" }, words));
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", null, [['butter',{}],['lilac',{error:'Please enter a full email address.',defaultValue:'name@'}],['page',{}],['page',{error:'Please enter a full email address.',defaultValue:'name@'}]].map(([c,p],i) => h(M.Sheet, { key: i, colour: c, bare: true, className: "pad" }, h("div", { style: { maxWidth: 560 } },
+    h(M.Field, { label: "Your email", type: "email", name: "email" + i, placeholder: "you@example.com", action: "Send my link", hint: p.error ? undefined : "We send one link. It works for an hour.", ...p }))))));
+</script>
+</body></html>

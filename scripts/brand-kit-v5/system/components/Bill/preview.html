@@ -1,0 +1,15 @@
+<!-- @dsCard group="Headlines" height=2239 subtitle="Each line is as wide as the space" -->
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>Bill</title><style>html,body{margin:0;background:var(--th-bg);color:var(--th-fg)}.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 28px;align-items:start}.g>div>.nb-small{margin-top:12px}.pad{padding-block:32px}.mt{margin-top:28px}@media(max-width:760px){.g{grid-template-columns:minmax(0,1fr)}.pad{padding-block:24px}}.half{max-width:760px}</style></head><body>
+<div id="root"></div>
+<script>
+const h = React.createElement, M = window.MakeyourmindupDesignSystem_c95a6b;
+const S = (colour, ...k) => h(M.Sheet, { colour, bare: true, className: "pad" }, ...k);
+const One = (words, piece) => h("div", null, piece, h("p", { className: "nb-small" }, words));
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", null, S("butter", h(M.Bill, { as: "h1", place: "opening", text: "Who gets paid when AI makes the work?" })),
+  S("coral", h("div", { className: "half" }, h(M.Bill, { place: "story", text: "Publishers disagree on when AI use in books needs declaring" }), h("p", { className: "nb-small", style: { marginTop: 28 } }, "story: beside a photograph"))),
+  S("cream", h(M.Bill, { place: "section", text: "What your AI tools cost you" })),
+  S("lilac", h(M.Bill, { place: "story-wide", text: "A Reiki master wrote a UK number two, and it’s both AI and human" })),
+  S("mint", h(M.Bill, { place: "question", text: "Does the new AI model name matter?" })),
+  S("butter", h(M.Bill, { place: "closing", text: "Brain Food" }))));
+</script>
+</body></html>

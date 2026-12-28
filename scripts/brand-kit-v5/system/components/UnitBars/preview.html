@@ -1,0 +1,11 @@
+<!-- @dsCard group="Proof" height=726 subtitle="One block is one real thing" -->
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>UnitBars</title><style>html,body{margin:0;background:var(--th-bg);color:var(--th-fg)}.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 28px;align-items:start}.g>div>.nb-small{margin-top:12px}.pad{padding-block:32px}.mt{margin-top:28px}@media(max-width:760px){.g{grid-template-columns:minmax(0,1fr)}.pad{padding-block:24px}}</style></head><body>
+<div id="root"></div>
+<script>
+const h = React.createElement, M = window.MakeyourmindupDesignSystem_c95a6b;
+const S = (colour, ...k) => h(M.Sheet, { colour, bare: true, className: "pad" }, ...k);
+const One = (words, piece) => h("div", null, piece, h("p", { className: "nb-small" }, words));
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", null, S("cream", h(M.UnitBars, { unit: "one AI headline that named the company", source: "Counted by makeyourmindup.ai, 4 to 28 December 2026.", rows: [{label:"Netflix",count:23},{label:"Apple",count:21},{label:"Adobe",count:18}] })),
+  S("mint", h(M.UnitBars, { unit: "one AI headline that named the company", source: "Counted by makeyourmindup.ai, 4 to 28 December 2026.", rows: [{label:"Google",count:111},{label:"Take-Two",count:34}] }))));
+</script>
+</body></html>

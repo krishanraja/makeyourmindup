@@ -1,0 +1,11 @@
+<!-- @dsCard group="Actions" height=929 subtitle="One square button, ink on a colour" -->
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>Button</title><style>html,body{margin:0;background:var(--th-bg);color:var(--th-fg)}.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 28px;align-items:start}.g>div>.nb-small{margin-top:12px}.pad{padding-block:32px}.mt{margin-top:28px}@media(max-width:760px){.g{grid-template-columns:minmax(0,1fr)}.pad{padding-block:24px}}</style></head><body>
+<div id="root"></div>
+<script>
+const h = React.createElement, M = window.MakeyourmindupDesignSystem_c95a6b;
+const S = (colour, ...k) => h(M.Sheet, { colour, bare: true, className: "pad" }, ...k);
+const One = (words, piece) => h("div", null, piece, h("p", { className: "nb-small" }, words));
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", null, ['butter','coral','lilac','mint','cream','page'].map(c => h(M.Sheet, { key: c, colour: c, bare: true, className: "pad" }, h("div", { className: "g" },
+    One(c + ", at rest", h(M.Button, { label: "Subscribe", href: "#" })), One("pointed at", h(M.Button, { label: "Start reading", className: "is-pointed" })), One("by keyboard", h(M.Button, { label: "Send my link", className: "is-ringed" })))))));
+</script>
+</body></html>
