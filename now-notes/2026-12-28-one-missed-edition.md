@@ -1,0 +1,3 @@
+Status: The morning check of the site's links now turns red after one missed Edition. Before, it accepted one up to four days old. The Edition comes out every day, weekends and Christmas Day included, so from nine in the morning in London today's must be there. An answer that is empty, unreadable, undated or dated in the future now fails with a sentence that says which. Looking back, content-engine has no Edition for 4 December and none for 12 December, before this check existed. This moved no subscribers.
+Next: read the first morning run after this merges (Actions, Connections); if it is red because the Edition is missing, the repair is in content-engine's morning job.
+North Star check (2026-12-28): holds.

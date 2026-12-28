@@ -6,6 +6,8 @@
 //   npm run check-connections -- --site http://localhost:3177 --facts http://localhost:4556/facts
 //
 // .github/workflows/connections.yml runs it every morning. Exits 0 when every link holds and 1 when one does not.
+import { freshEdition, parsed } from './edition-fresh.mjs'
+
 const flag = (name, or) => { const i = process.argv.indexOf('--' + name); return i === -1 ? or : process.argv[i + 1] }
 const SITE = flag('site', 'https://www.makeyourmindup.ai').replace(/\/$/, '')
 const FACTS = flag('facts', 'https://ctrl.mindmake.co/.well-known/product.json')
@@ -25,17 +27,14 @@ async function get(url, options = {}) {
     await new Promise(r => setTimeout(r, 3000 * n))
   }
 }
-const json = async url => { const res = await get(url); if (!res.ok) throw new Error(`${res.status} from ${new URL(url).host}`); return res.json() }
+const json = async url => { const res = await get(url); if (!res.ok) throw new Error(`${res.status} from ${new URL(url).host}`); return parsed(await res.text(), new URL(url).host) }
 const link = async (what, run) => { try { const out = await run(); say(true, what, out?.say); return out } catch (e) { say(false, what, e.message); return null } }
 const need = (ok, why) => { if (!ok) throw new Error(why) }
 
-// 1. The day's edition is there and recent.
+// 1. Today's edition is there. One missed day is a break (edition-fresh.mjs).
 const feed = await link('The daily edition', async () => {
-  const body = await json(FEED), e = body.edition ?? body.snapshot ?? body
-  need(e?.edition_date && e.items?.length, 'it has no stories')
-  const age = (Date.now() - Date.parse(e.edition_date)) / 864e5
-  need(age < 4, `the newest is ${e.edition_date}`)
-  return { say: `${e.items.length} stories, ${e.edition_date}`, story: `story:${e.edition_date}/${e.items[0].id}` }
+  const { day, stories, first } = freshEdition(await json(FEED))
+  return { say: `${stories} stories, ${day}`, story: `story:${day}/${first}` }
 })
 
 // 2. Every kind of save still means something to the site, which is what the Save links in Brain Food and CTRL both read.
