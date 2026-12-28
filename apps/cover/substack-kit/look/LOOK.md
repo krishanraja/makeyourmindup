@@ -3,6 +3,13 @@ kill_list_scope: canon
 ---
 # The Substack look: what to press, in order
 
+**Done on 28 December 2026.** Krish's Cowork session made the changes, and the live pages were read the same day: all 51
+covers are the ones drawn here, each on its own post, and the masthead, fonts, welcome picture, email banner and section
+pictures match. Four things differ from the steps below. Both fonts are set under Home, Fonts, not on the Post page.
+Rounding is called Corners. A section's logo is called Section artwork. There is no box for a description of the welcome
+picture. Saving a cover also filled in the social title of 15 older posts with the post's own title, so check it if one of
+those posts is ever renamed. The steps stay here for the next change.
+
 Written on 27 December 2026. It makes home.makeyourmindup.ai match makeyourmindup.ai: a yellow masthead, Anton
 headlines, square covers in flat colour, and every cover drawn for the shape Substack really shows. Nothing here
 changes itself. Krish makes each change. It stands in for "The images" and "Colours" in `README.md` once it is done.
