@@ -1,0 +1,3 @@
+Status: Everything this repository owes to the way from the news to a reader's own Brain is live: pages for companies and pieces, the measured numbers, saves a reader can keep, the page of saves, Save links that Brain Food can carry, and Substack's own sign-up box. On 28 December 2026 every live address in that chain answered. The Brain itself is in CTRL, which still takes only people it has invited, so the site offers no Brain. No Brain Food email had been sent when Substack's archive was read that day. The quality manual now says all of this.
+Next: Krish signs up one fresh address from a phone and says whether Substack's welcome email arrives. If it does not, turn the box off (`box.on`) in `apps/cover/content/site.json`.
+North Star check (2026-12-28): holds.
