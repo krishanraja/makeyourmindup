@@ -156,7 +156,7 @@ To judge a piece, a script or a story, go to [content-engine's quality manual](h
 - **Bad.** On 25 September 2026 the live description still read "Build your edge in the AI era.", which our own kill list refuses (`apps/cover/substack-kit/README.md`).
 - **Check.** Blocks the merge: `npm test` in `apps/cover` runs `apps/cover/tests/promise.test.ts` and `apps/cover/tests/paid-promise.test.ts` on the words to paste. Nothing here can read what Substack shows: it has no API.
 - **Judge.** A test email opened in an inbox, and the live About page.
-- **Last result.** 21 December 2026, read live: the description and About page carry the approved words, and the publication's title still named Krish. No row of the [settings checklist](../apps/cover/substack-kit/SETTINGS.md) has a read-back.
+- **Last result.** 21 December 2026, read live: the description and About page carry the approved words, and the publication's title still named Krish. 28 December 2026, read live: the new look is on, with all 51 covers on the right posts and no post's title, date, address or word count changed. No row of the [settings checklist](../apps/cover/substack-kit/SETTINGS.md) has a read-back.
 - **Raise it.** Do rows 3 and 4 first: a paying reader needs the code. Write the date and what you saw in the row.
 - **Stop when.** Every row has a dated read-back.
 

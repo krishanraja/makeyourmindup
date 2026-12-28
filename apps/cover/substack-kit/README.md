@@ -12,7 +12,8 @@ each with a read-back column, plus the copy that waits on Krish's perks ruling. 
 marked canon because it quotes the old tagline in order to remove it.
 
 **The look was redrawn on 27 December 2026** to match makeyourmindup.ai. `look/LOOK.md` lists every setting, picture and
-post cover to press, in order. Once Krish has done it, it replaces "The images" and "Colours" below.
+post cover to press, in order. It has been live since 28 December 2026 and replaces "The images" and "Colours" below: do
+not upload those pictures or set those colours again.
 
 ## Why it exists
 

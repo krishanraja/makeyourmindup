@@ -40,4 +40,6 @@ makeyourmindup
 
 ## Image alt text
 
-The makeyourmindup logo on a dark green ground: a circle split into cream and mint halves, above the name in tall cream capitals with UP in mint. At the bottom, the lines "AI news for the creative industries, every morning." and "Creativity, AI and money, simplified."
+The name makeyourmindup in black capitals on yellow, above three article covers.
+
+Substack had no box for it on 28 December 2026. Paste it if one appears.
