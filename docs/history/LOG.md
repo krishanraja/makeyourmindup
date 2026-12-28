@@ -8,6 +8,7 @@ Older entries rolled out of `NOW.md`. Newest first.
 
 ## 2026-12-28 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
 
+- The site's own sign-up form is gone. Krish's address of 27 December 2026 never reached Substack's list, and the welcome redirect the form trusted also comes back for a request with no address. Since 13:17 UTC that day every Subscribe button opens Substack's own page, and the site counts no sign-ups: earlier `signup` counts are requests sent, never subscribers. (2026-12-27)
 - A link called The numbers now stands at the foot of every page of the site that has a foot, on phones and on computers, so a reader can reach the measured numbers from anywhere. It was approved on 27 December 2026. It touches three small places that belong to the redesign session: the shared link row, the members and legal footer, and the foot of the phone front page. (2026-12-27)
 
 
