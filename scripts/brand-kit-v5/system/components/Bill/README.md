@@ -1,6 +1,6 @@
 # Bill
 
-The headline. It breaks the words into a few lines and makes each line exactly as wide as the space, the way a poster at a news stand is set. Every headline is a `Bill`.
+The headline. It breaks the words into a few lines and makes each line exactly as wide as the space, the way a poster at a news stand is set. A line stops growing when it reaches the greatest height. Every headline is a `Bill`.
 
 ```jsx
 <Bill as="h1" place="opening" text="Who gets paid when AI makes the work?" />

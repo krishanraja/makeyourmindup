@@ -167,7 +167,7 @@ To judge a piece, a script or a story, go to [content-engine's quality manual](h
 - **Bad.** 26 November 2026: the kit drew its own profile pictures and broke three rulings Krish had made the day before, among them banners with text ([LOG.md](history/LOG.md)).
 - **Check.** Run by hand: `python scripts/brand-kit-v5/build.py --content-engine <checkout>`. It stops if a carried file differs from `scripts/brand-kit-v5/carried.json`, if a pair of colours cannot be read, or if words run off a page of the brand book. Nothing notices when Drive changes and the kit does not.
 - **Judge.** Krish, who said "put everything live" on 28 December 2026.
-- **Last result.** 28 December 2026: rebuilt in the News Bill look, with the live Substack pictures and 40 of its 51 covers. No reader who had not made it has checked it yet.
+- **Last result.** 28 December 2026: rebuilt in the News Bill look, with the live Substack pictures and 40 of its 51 covers. A reader who had not made it checked it the same day, gave it 88 out of 100, and would give 93 once the rights list was complete. That list, the headline rule and the size of the small links were then corrected. No page or cover has been built from it by a new maker yet.
 - **Raise it.** Have somebody who did not make it build one page and one cover from it, and fix what stops them.
 - **Stop when.** It matches Drive.
 

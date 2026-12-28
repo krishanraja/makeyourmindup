@@ -243,6 +243,21 @@ EDGES = {'money': 'a torn receipt', 'hood': 'a lifted lid', 'gap': 'a platform g
 SHOT = {'fortune', 'duet', 'hiring', 'chatgpt', 'agent', 'charts', 'editor', 'fellou', 'pages', 'sketch1', 'sketch2', 'sketch3', 'still'}
 LICENCES = {'damaro': ('Spc. Albert Juarez, US Army', 'Public domain'), 'pichai': ('Lukasz Kobus, European Commission', 'CC BY 4.0'),
             'amodei': ('TechCrunch', 'CC BY 2.0'), 'zuckerberg': ('Anthony Quintano', 'CC BY 2.0'), 'kyncl': ('BazzaJ', 'CC BY-SA 4.0'), 'lutke': ('Benjamin Forrest', 'CC BY-SA 4.0')}
+# Each photograph's own page on Wikimedia Commons, and the licence link that page gives. Both read on 28 December 2026.
+COMMONS = 'https://commons.wikimedia.org/wiki/File:'
+SOURCES = {'pichai': 'Sundar_Pichai_-_2023_(cropped).jpg', 'amodei': 'Dario_Amodei_at_TechCrunch_Disrupt_2023_01_(cropped).jpg',
+           'zuckerberg': 'Mark_Zuckerberg_F8_2019_Keynote_(32830578717)_(cropped).jpg', 'kyncl': 'RK_YT_BJH_1126M1.3.jpg', 'lutke': 'NYC-Commerce-Tobi-L%C3%BCtki-561.jpg'}
+LICENCE_LINKS = {'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/deed.en', 'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/deed.en', 'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/deed.en'}
+# The words a photograph's page asks for beside the name.
+WORDING = {'pichai': '© European Union, 2026'}
+
+
+def photograph(face: str) -> tuple[str, str]:
+    """Who took it and where it is kept, then its licence with its link."""
+    who, lic = LICENCES[face]
+    source = f' ({WORDING[face]})' if face in WORDING else ''
+    source += f', from {COMMONS}{SOURCES[face]}' if face in SOURCES else ''
+    return who + source, lic + (f', {LICENCE_LINKS[lic]}' if lic in LICENCE_LINKS else '')
 
 
 def covers() -> list[dict]:
@@ -286,15 +301,20 @@ def rights(kit: Path, all_covers: list[dict]):
         elif n.startswith('Substack/covers/'):
             c = by[f.name]
             if c['face']:
-                who, lic = LICENCES[c['face']]
-                more = ' If you change the photograph and pass it on, use the same licence.' if 'SA' in lic else ''
-                add(n, 'A cover, live on its post', f'{own}. The photograph is by {who}', f'The photograph: {lic}', 'Keep the credit on the picture.' + more)
+                who, lic = photograph(c['face'])
+                do = 'Keep the credit on the picture.' + (' The photograph was cropped for this cover.' if c['face'] in SOURCES else '')
+                do += ' If you change the photograph and pass it on, use the same licence.' if 'SA' in lic else ''
+                logos, none, only = (' The company logos belong to those companies.', 'None for the logos. ', ' Use it only to show or share that post.') if c['logos'] else ('', '', '')
+                add(n, 'A cover, live on its post', f'{own}.{logos} The photograph is by {who}', f'{none}The photograph: {lic}', do + only)
             elif c['logos']:
                 add(n, 'A cover, live on its post', f'{own}. The company logos belong to those companies', 'None for the logos', 'Use it only to show or share that post.')
             else:
                 add(n, 'A cover, live on its post', own, 'Not licensed to others', 'Use it to show or share that post.')
         elif n == 'Substack/site/welcome.png':
-            add(n, 'The welcome picture, live', f'{own}. Photographs by Anthony Quintano and Benjamin Forrest. Company logos belong to those companies', 'The photographs: CC BY 2.0 and CC BY-SA 4.0', 'Keep the credits on the picture.')
+            (who1, lic1), (who2, lic2) = photograph('zuckerberg'), photograph('lutke')
+            add(n, 'The welcome picture, live', f'{own}. The company logos belong to those companies. The photograph on the left is by {who1} and the one on the right is by {who2}',
+                f'None for the logos. The photograph on the left: {lic1} and the one on the right: {lic2}',
+                'Keep the credits on the picture. The photographs were cropped for it. If you change the photograph on the right and pass it on, use the same licence. Use it only to show or share the Substack.')
         elif n == 'brand-book.pdf':
             add(n, 'The brand book', f'{own}. It shows the covers, so the credits of Substack/covers apply', 'See the covers', 'Keep the pictures in it whole, with their credits.')
         elif f.suffix in ('.svg', '.png', '.jpg', '.ico'):

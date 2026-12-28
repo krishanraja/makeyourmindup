@@ -6,7 +6,7 @@ This is the News Bill look. It is live on makeyourmindup.ai, on the Substack at 
 
 1. **A page is a run of flat sheets** from one edge of the window to the other: `butter`, `coral`, `lilac`, `mint` and `cream`. They take turns. Butter opens and closes. No colour belongs to a section, a subject or a mood.
 2. **Everything on a sheet is ink.** Words, rules, buttons and the mark. Never a coloured word on a colour.
-3. **Every headline is a `Bill`:** Anton capitals, broken into a few lines, each line exactly as wide as the space. Never set its size by hand.
+3. **Every headline is a `Bill`:** Anton capitals, broken into a few lines, each line exactly as wide as the space, unless it reaches the greatest height. Never set its size by hand.
 4. **Everything else is Epunda Slab.** Reading is weight 470, bold is 640, a question is 620, a button is 800. There is no third typeface and nothing is slanted.
 5. **Rules are 3 pixels thick and corners are square.** Lists stand between rules. There are no cards.
 6. **One headline leads, one button leads.** Every other thing to press is underlined words.
@@ -35,7 +35,7 @@ const { Header, Sheet, Bill, SignUp, RuledRow, Footer } = window.MakeyourmindupD
 </>
 ```
 
-On a phone the same page has 18 pixels at each side and shorter headline lines. Everything to press is at least 44 pixels tall.
+On a phone the same page has 18 pixels at each side and shorter headline lines. Every button, and every link that stands by itself, has a press area at least 44 pixels tall. A link inside a sentence is as tall as its line. The live website does not do this everywhere yet: on 28 December 2026 its Privacy link and the links to its sources were 20 to 28 pixels tall.
 
 ## Pictures
 

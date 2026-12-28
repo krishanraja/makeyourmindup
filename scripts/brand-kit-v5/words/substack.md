@@ -40,13 +40,13 @@ If you save a new cover on a post, look at its social title too. Substack fills 
 1. Make it 1800 by 1200 pixels, as a PNG.
 2. Use seven words or fewer. Say what the piece is about, not its whole title.
 3. Keep every word, logo and face inside a box that starts 72 pixels from the left and 162 from the top, and is 1656 wide and 876 tall. Substack cuts the rest in some places.
-4. Use one or two sheets of colour. Never ink as a sheet, and never the same first colour as the cover before it.
+4. Use one or two sheets of colour. The platform gap may be a third colour, as rule 6 says. Never ink as a sheet, and never the same first colour as the cover before it.
 5. Set the words in Anton capitals, in ink. Each line fills its space.
 6. Where two sheets meet, draw the edge of the section:
    - follow.the.money: a torn receipt, a zigzag.
    - under.the.hood: a lifted lid, a slanted wedge of ink.
-   - mind.the.gap: a platform gap, a thick band of ink with a thin line above it.
+   - mind.the.gap: a platform gap, a thick band of ink with a thin cream line in it. When the second sheet is cream, the band is butter, or coral if the first sheet is butter, and the thin line is ink. Covers 04 and 51 show it.
    - no section: one plain rule.
 7. On a video post, leave the middle and the bottom clear. The play button sits there.
-8. A face is a real photograph with the person's name, the photographer and the licence written on the cover. A picture of a page has its source and date under it.
+8. A face is a real photograph with the person's name, the photographer and the licence written on the cover. Write "Public domain" where that is the licence. Cover 03, which is live, leaves those two words out. A picture of a page has its source and date under it.
 9. Put no mark on it. Substack shows the name beside every cover.

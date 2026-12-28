@@ -37,7 +37,7 @@ Yes. Flat colour sheets, headlines that fill their line and one slab typeface ar
 
 1. Sheets: butter #FFD84D, coral #FF6A4D, lilac #B7A6FF, mint #7EF0C0, cream #F4EFE4. They take turns, and butter opens and closes a page.
 2. On every sheet: ink #0C1512, for words, rules and buttons.
-3. Headlines: Anton, in capitals, each line made exactly as wide as the space.
+3. Headlines: Anton, in capitals, each line made exactly as wide as the space, unless it reaches the greatest height.
 4. Everything else: Epunda Slab. Reading is weight 470, bold is 640, a button is 800.
 5. Rules are 3 pixels thick, corners are square, and links are underlined words.
 
@@ -68,6 +68,8 @@ The {{inside}} covers and the seven pictures here are the same files, byte for b
 ## The Claude design system
 
 https://claude.ai/artifact/BHa7Mh4htPNgGAieCLhDDP
+
+That link opens only for the owner of Make Your Mind Up, signed in to Claude. Nobody else needs it: everything to work with is in this folder.
 
 Its headlines, buttons, colours and class names are the same as in `web/` and `colours/`.
 

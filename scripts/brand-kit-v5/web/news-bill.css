@@ -45,6 +45,11 @@
 .nb-link.is-ringed { outline: 3px solid var(--ring); outline-offset: 3px; }
 .nb-links { display: flex; flex-wrap: wrap; gap: 0 28px; }
 .nb-links .nb-link { display: inline-flex; align-items: center; min-height: 44px; }
+/* A small link that stands by itself: it looks the same, and a finger has 44 pixels to press. */
+.nb-sign-n .nb-link, .nb-proof figcaption .nb-link, a.nb-row-t { position: relative; }
+.nb-proof figcaption .nb-link { display: inline-block; }
+.nb-sign-n .nb-link::after, .nb-proof figcaption .nb-link::after, a.nb-row-t::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 100%; min-height: 44px; transform: translateY(-50%); }
+.nb-sign-n .nb-link::after { top: -7px; transform: none; }
 
 /* A box to type in, joined to its button. */
 .nb-label { display: block; margin-bottom: 8px; font-weight: 640; }
