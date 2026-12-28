@@ -6,6 +6,11 @@ kill_list_scope: canon
 Older entries rolled out of `NOW.md`. Newest first.
 
 
+## 2026-12-28 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
+
+- A link called The numbers now stands at the foot of every page of the site that has a foot, on phones and on computers, so a reader can reach the measured numbers from anywhere. It was approved on 27 December 2026. It touches three small places that belong to the redesign session: the shared link row, the members and legal footer, and the foot of the phone front page. (2026-12-27)
+
+
 ## 2026-12-27 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
 
 - The site now has a page called The numbers, at /numbers, and one page for each of eight measured numbers, such as how media job adverts have changed and how many US businesses use AI. Each says the answer in one sentence, names its source, says what it leaves out, and has a chart a reader can slide along. The figures come from the AI observatory through content-engine, which checks for newer ones every day. The industry pages show the numbers that belong to them, the OpenAI and Anthropic pages show how often their code is fetched, and the companies page links to them all. A link at the foot of every page waits for Krish, because that part of the site belongs to the redesign session. Krish asked for the numbers on 27 December 2026. (2026-12-27)
