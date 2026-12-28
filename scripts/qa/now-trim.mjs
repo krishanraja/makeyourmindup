@@ -63,6 +63,10 @@ for (const [a, b] of queue) {
   }
   moved.push(lines.slice(a, b).join('\n'))
 }
+if (!moved.length && size(text) <= MAX_BYTES) {
+  console.log(`NOW.md is ${size(text)} bytes, over the ${target} byte target but under the ${MAX_BYTES} byte cap, with no older entries left to move. Nothing to do.`)
+  process.exit(0)
+}
 if (!moved.length) {
   console.log(`NOW.md is ${size(text)} bytes and has no older entries left to move; trim it by hand.`)
   process.exit(1)
