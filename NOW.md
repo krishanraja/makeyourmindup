@@ -112,6 +112,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- The brand kit and its Claude design system now carry the look that is live. The kit holds the marks, the two typefaces, the colours, a web page to start from, a ten-page brand book, the seven live Substack pictures and 40 of the 51 live covers. The older look stays only where it is still live, and says so. A reader who did not make it checked it, and the rights list, two rules and the small links were corrected after that. (2026-12-28)
 - The Substack at home.makeyourmindup.ai has had its new look since 28 December 2026: 51 post covers, a yellow masthead, Anton headlines, the welcome picture, the email banner and three section pictures. The owner's Cowork session made the changes. The live pages were read the same day and match the plan, and the sign-up box on the main site still works. The cover of the next new post comes from content-engine, whose new look waits in its pull request 1228. (2026-12-28)
 - The morning check of the site's links now turns red after one missed Edition. Before, it accepted one up to four days old. The Edition comes out every day, weekends and Christmas Day included, so from nine in the morning in London today's must be there. An answer that is empty, unreadable, undated or dated in the future now fails with a sentence that says which. Looking back, content-engine has no Edition for 4 December and none for 12 December, before this check existed. This moved no subscribers. (2026-12-28)
 - Everything this repository owes to the way from the news to a reader's own Brain is live: pages for companies and pieces, the measured numbers, saves a reader can keep, the page of saves, Save links that Brain Food can carry, and Substack's own sign-up box. On 28 December 2026 every live address in that chain answered. The Brain itself is in CTRL, which still takes only people it has invited, so the site offers no Brain. No Brain Food email had been sent when Substack's archive was read that day. The quality manual now says all of this. (2026-12-28)
@@ -127,7 +128,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-28): Before the next post is published, check that its cover is in the new look.
+- Next (2026-12-28): Have a reader who did not make the kit build one page and one cover from it, and fix what stops them.
 - Then (step PS2, the page route has been on main since 26 December 2026): Growth's answer job brings Krish one drafted answer to a question he approved; once he approves its words, a session adds it to apps/cover/content/answers.json.
 - Then recount subscribers (the 20 December Next, still open): Krish, or a session in their signed-in browser, reads the total on the Substack dashboard. Proof: a new dated reading on the North Star line above.
 
