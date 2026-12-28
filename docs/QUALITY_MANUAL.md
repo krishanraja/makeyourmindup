@@ -5,7 +5,7 @@ kill_list_scope: canon
 
 This repository makes makeyourmindup.ai, the public front of the publication, and holds the rules its editorial must follow. content-engine makes the pieces and stories; [growth-makeyourmindup](https://github.com/krishanraja/growth-makeyourmindup) posts them.
 11 out of 10 means this: twenty people who work in the creative industries, shown the day's Edition and two rival newsletters with the names off, put ours first at least half the time, and ten real Editions in a row pass the layout audit on every phone size. Proposed on 24 December 2026; Krish has not ruled on it.
-On 24 December 2026 every check here passes on a frozen Edition. No reader has been asked, no Brain Food email had been sent when that was last read (21 December), and the North Star number is at U4, far behind ([NOW.md](../NOW.md)).
+On 24 December 2026 every check here passes on a frozen Edition. No reader has been asked, no Brain Food email had been sent when that was last read (28 December), and the North Star number is at U4, far behind ([NOW.md](../NOW.md)).
 
 ## How to use this
 
@@ -79,7 +79,7 @@ To judge a piece, a script or a story, go to [content-engine's quality manual](h
 - **Bad.** The first draft, on 27 December 2026, showed the same studio photograph beside every number and every piece a reader had kept, so the page of saves could not be scanned. The save button on a phone had lost its border and said its hidden words aloud and on screen. A second reader then found that with more than twelve saves the button marked one set as taken and sent another.
 - **Check.** Blocks the merge: `npm test` in `apps/cover` holds what may be saved, what a damaged store may do, what leaves with the reader and what a closed door does (`apps/cover/tests/saves.test.ts`). Run by hand: `node apps/cover/scripts/check-connections.mjs`, which walks the live addresses from the day's news to the reader's Brain and fails at the first gap. `.github/workflows/connections.yml` runs it every morning too. Neither signs anybody up.
 - **Judge.** A reader who comes back to something they kept. Krish approves every visible change.
-- **Last result.** 27 December 2026: saved, removed, undone, landed from an email link and handed over on phone and computer, in light and dark, on a local build with a stand-in for the Brain. No real reader has been through it.
+- **Last result.** 28 December 2026: live on the site since 27 December, and every live address from the day's news to the reader's Brain answered (`check-connections.mjs`). CTRL, where the Brain is, shows what somebody saved and answers questions about it, and still takes only people it has invited, so the site offers no Brain yet. That button appears by itself within 15 minutes of CTRL saying in public that it takes readers. Before the release the whole way was walked on phone and computer, in light and dark, with a stand-in for the Brain. No real reader has been through it.
 - **Raise it.** After four weeks, read how many saves were made and how many were taken to a Brain. If fewer than one in twenty were, change where the button stands before changing its words.
 - **Stop when.** One reader in ten who saves something takes it to a Brain. The bar is proposed.
 
@@ -112,7 +112,7 @@ To judge a piece, a script or a story, go to [content-engine's quality manual](h
 - **Bad.** Found 21 December 2026: every accepted sign-up was promised an email on Saturday, and none had ever been sent (12945d2).
 - **Check.** Blocks the merge: `npm test` in `apps/cover` runs `apps/cover/tests/send-gate.test.ts` and `apps/cover/tests/promise.test.ts`. The `brain-food-sent` job also holds a pull request that builds a new reader feature until one is sent. Substack's own welcome email and About page make the same promise and no test reads them live.
 - **Judge.** Substack's public archive.
-- **Last result.** 21 December 2026, read live: no Brain Food ever sent, so the site names no day ([NOW.md](../NOW.md)).
+- **Last result.** 28 December 2026, read live: no Brain Food in Substack's archive yet, so the site names no day (`/.well-known/publication.json` says `sending` false).
 - **Raise it.** Send the first one. Growth's readiness checks and Krish's approval come first. The gate then opens without a change here.
 - **Stop when.** Four Saturdays in a row have gone out.
 
@@ -183,7 +183,7 @@ To judge a piece, a script or a story, go to [content-engine's quality manual](h
 
 ## Focus on
 
-- Sending the first Brain Food. None had gone out by 21 December 2026, and until one does the reader features named in `apps/cover/lib/send-gate.ts` cannot merge ([NOW.md](../NOW.md)).
+- Sending the first Brain Food. None had gone out by 28 December 2026, and until one does the reader features named in `apps/cover/lib/send-gate.ts` cannot merge ([NOW.md](../NOW.md)).
 - Asking readers. This manual holds no reading from one.
 - The two paid perks that do not exist ([SETTINGS.md](../apps/cover/substack-kit/SETTINGS.md), section 11).
 - One real sign-up through each door, seen to arrive.
