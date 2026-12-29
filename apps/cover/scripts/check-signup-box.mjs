@@ -1,6 +1,6 @@
 // Does the sign-up box still show the email row of Substack's own form, and hide what stands above it? The site frames
 // Substack's page and shows one strip of it (components/substack-box.css), so a new tagline or a new layout at Substack
-// could move the row out of the strip. This opens the live form at nine widths with our own strip over it and measures.
+// could move the row out of the strip. This opens the live form at eleven widths with our own strip over it and measures.
 // It types nothing, presses nothing and refuses every request that is not a plain read, so it can sign nobody up.
 //
 //   npm run check-signup-box      .github/workflows/connections.yml runs it every morning
@@ -38,7 +38,7 @@ try {
       return { row: box(row.querySelector('button').parentElement), terms: box(terms), above: Math.max(0, ...above.map(e => box(e).bottom)) }
     })
     const from = strip.y - top.y + 6, to = from + strip.height - 12, say = `${w}px: the strip shows ${Math.round(from)} to ${Math.round(to)}, the row is ${Math.round(inside.row.top)} to ${Math.round(inside.row.bottom)}, the terms end at ${Math.round(inside.terms.bottom)}, the words above end at ${Math.round(inside.above)}`
-    const ok = inside.row.top >= from && inside.terms.bottom <= to + 3 && inside.above <= from + 3
+    const ok = inside.row.top >= from && inside.terms.bottom <= to && inside.above <= from + 3
     console.log((ok ? 'holds   ' : 'SLIPPED ') + say); if (!ok) faults.push(w)
     await page.close()
   }
