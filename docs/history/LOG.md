@@ -8,6 +8,7 @@ Older entries rolled out of `NOW.md`. Newest first.
 
 ## 2026-12-29 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
 
+- Substack's own email box is built into every place on makeyourmindup.ai that says Subscribe, and Krish said yes to switching it on (27 December 2026). A press opens Substack's form in the same place, the reader types their address once, and Substack signs them up and says so itself; the site never sees the address and counts nothing as a sign-up. Nothing of Substack's form loads before a press, because it weighs 1.6 megabytes and brings Google Analytics. Checked at phone and computer sizes with Substack's live form and invented answers, sending nothing. Not checked: a real iPhone, Safari or Instagram's own browser. If Substack's colours or its form change, `npm run check-signup-box` in `apps/cover` says whether the strip still fits. (2026-12-27)
 - The site now shows its news in pictures: who the AI headlines name, what AI tools cost with a bill that adds itself up, how the shares of 24 creative companies moved, and a photograph or a company's own logo on every story. Every picture updates itself. A reader can save a story, a piece, a company or a number, a Save link in Brain Food lands with the save already made, and the page of saves offers a Brain of the reader's own on the day the Brain starts taking readers. A check walks the live addresses every morning and turns red at the first gap. The folder for the new look of the Substack pages is in apps/cover/substack-kit/look. (2026-12-27)
 
 
