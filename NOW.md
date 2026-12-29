@@ -2,7 +2,7 @@
 kill_list_scope: canon
 repo: krishanraja/makeyourmindup
 product: makeyourmindup
-as_of: 2026-12-28
+as_of: 2026-12-29
 head: 45f76de
 lifecycle: building
 production_url: https://makeyourmindup.ai
@@ -49,7 +49,7 @@ optimises this channel for click-through. Its second job is public proof that
 the operator opens the machine rather than talking about it. Its third is its
 own revenue through paid subscriptions.
 
-## Where it is right now (as of 2026-12-28)
+## Where it is right now (as of 2026-12-29)
 
 <!-- north-star-state {"week_of": "2026-11-30", "week_target": null, "current": 497, "current_as_of": "2026-12-02", "current_source": "the Substack dashboard (its default date range), read in Krish's own signed-in browser by his Cowork session on 2 Dec 2026: 497 subscribers, 6 paid and about 491 free", "urgency": 4, "urgency_reason": "first reading taken on 2 Dec 2026 (497, the same as on 16 Nov); the weekly ladder is not drawn from it yet, so there is no target to judge it against"} --> **North Star number: U4, far behind.** Publication subscribers: 497 on 2 Dec 2026 (6 paid), read from the Substack dashboard, flat since 16 Nov through three silent weeks; this is week one, and the front-loaded weekly ladder to 50,000 by 27 December 2027 is drawn from it next. A bold swing every day; work that does not move the number waits.
 
@@ -112,6 +112,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- The sign-up box leaves room for the full terms at phone widths where the last line previously fell outside the frame. The measurement now requires the whole line to fit. (2026-12-29)
 - The brand kit and its Claude design system now carry the look that is live. The kit holds the marks, the two typefaces, the colours, a web page to start from, a ten-page brand book, the seven live Substack pictures and 40 of the 51 live covers. The older look stays only where it is still live, and says so. A reader who did not make it checked it, and the rights list, two rules and the small links were corrected after that. (2026-12-28)
 - The Substack at home.makeyourmindup.ai has had its new look since 28 December 2026: 51 post covers, a yellow masthead, Anton headlines, the welcome picture, the email banner and three section pictures. The owner's Cowork session made the changes. The live pages were read the same day and match the plan, and the sign-up box on the main site still works. The cover of the next new post comes from content-engine, whose new look waits in its pull request 1228. (2026-12-28)
 - The morning check of the site's links now turns red after one missed Edition. Before, it accepted one up to four days old. The Edition comes out every day, weekends and Christmas Day included, so from nine in the morning in London today's must be there. An answer that is empty, unreadable, undated or dated in the future now fails with a sentence that says which. Looking back, content-engine has no Edition for 4 December and none for 12 December, before this check existed. This moved no subscribers. (2026-12-28)
@@ -127,7 +128,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-28): Have a reader who did not make the kit build one page and one cover from it, and fix what stops them.
+- Next (2026-12-29): Check the daily Connections run and confirm a real signup in Substack when an independent reader joins.
 - Then (step PS2, the page route has been on main since 26 December 2026): Growth's answer job brings Krish one drafted answer to a question he approved; once he approves its words, a session adds it to apps/cover/content/answers.json.
 - Then recount subscribers (the 20 December Next, still open): Krish, or a session in their signed-in browser, reads the total on the Substack dashboard. Proof: a new dated reading on the North Star line above.
 
@@ -158,7 +159,7 @@ Waiting on Krish, none of which a tool should answer. Each says what closes it:
 - **The story shape collision.** One name is left, `The Artifact`: a retired
   publication format and a live story shape in content-engine's `_formats.ts`.
   Listed in `project-documentation/02_REPO_BRIEF.md`; closes with a ruling there.
-- North Star check (2026-12-28): holds.
+- North Star check (2026-12-29): holds.
 
 ## Read next
 
