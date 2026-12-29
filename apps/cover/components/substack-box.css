@@ -1,10 +1,9 @@
-/* Substack can wrap the terms down to 296px even at 335px wide. Reserve
-   the same 120px strip (177 to 297) at every width. It also leaves room
-   for the email row to move up when Substack refuses an address.
-   scripts/check-signup-box.mjs measures the live frame daily. */
+/* Substack serves both 40px and 60px rows at the same phone width.
+   The longer form's terms reach 306px. Keep the existing top crop and
+   show the rest of the 320px frame, plus two 6px borders. */
 .ss { width: 100%; }
 .ss-box { max-width: 34rem; background: #0c1512; }
-.ss-box > div { position: relative; height: 132px; overflow: clip; border-block: 6px solid #0c1512; box-sizing: border-box; }
+.ss-box > div { position: relative; height: calc(320px - 177px + 12px); overflow: clip; border-block: 6px solid #0c1512; box-sizing: border-box; }
 .ss-box iframe { position: absolute; inset: -177px 0 auto; display: block; width: 100%; height: 320px; border: 0; color-scheme: light; }
 .ss-box span { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font: 470 17px/1.42 var(--font-text); }
 .ss-box:focus-within { outline: 3px solid currentColor; outline-offset: 3px; }

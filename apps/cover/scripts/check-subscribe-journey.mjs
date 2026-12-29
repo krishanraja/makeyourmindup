@@ -48,6 +48,14 @@ const opens = async (page, link, went) => {
   assert.equal(await page.locator('.ss[data-open] a[target=_blank]').first().getAttribute('href'), AWAY + '?' + TAGS)
   const strip = await page.locator('.ss-box:visible').boundingBox()
   assert.ok(strip.width >= 272 && strip.height >= 116, `The box is too small for the form: ${strip.width} by ${strip.height}`)
+  // Measured at 300px on the live embed. Check the taller version even
+  // when Substack happens to serve the shorter version during the daily read.
+  const bounds = await frame.evaluate(el => {
+    const strip = el.parentElement
+    const offset = strip.getBoundingClientRect().top + strip.clientTop - el.getBoundingClientRect().top
+    return { from: offset, to: offset + strip.clientHeight }
+  })
+  assert.ok(bounds.from <= 181 && bounds.to >= 306, 'The taller email row or its terms are clipped: ' + JSON.stringify(bounds))
   assert.deepEqual(went.slice(before), ['GET ' + BOX + '?' + TAGS])
 }
 const honest = async page => {
