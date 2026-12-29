@@ -112,6 +112,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- The sign-up box shows the bottom of the entire embed, including the terms when Substack serves its taller email row. The reader check covers that layout on every build. (2026-12-29)
 - The sign-up box leaves room for the full terms at phone widths where the last line previously fell outside the frame. The measurement now requires the whole line to fit. (2026-12-29)
 - The brand kit and its Claude design system now carry the look that is live. The kit holds the marks, the two typefaces, the colours, a web page to start from, a ten-page brand book, the seven live Substack pictures and 40 of the 51 live covers. The older look stays only where it is still live, and says so. A reader who did not make it checked it, and the rights list, two rules and the small links were corrected after that. (2026-12-28)
 - The Substack at home.makeyourmindup.ai has had its new look since 28 December 2026: 51 post covers, a yellow masthead, Anton headlines, the welcome picture, the email banner and three section pictures. The owner's Cowork session made the changes. The live pages were read the same day and match the plan, and the sign-up box on the main site still works. The cover of the next new post comes from content-engine, whose new look waits in its pull request 1228. (2026-12-28)
@@ -127,7 +128,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-29): Check the daily Connections run and confirm a real signup in Substack when an independent reader joins.
+- Next (2026-12-29): Check the daily Connections read for any new variation in the top of Substack’s form.
 - Then (step PS2, the page route has been on main since 26 December 2026): Growth's answer job brings Krish one drafted answer to a question he approved; once he approves its words, a session adds it to apps/cover/content/answers.json.
 - Then recount subscribers (the 20 December Next, still open): Krish, or a session in their signed-in browser, reads the total on the Substack dashboard. Proof: a new dated reading on the North Star line above.
 
