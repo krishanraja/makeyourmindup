@@ -1,15 +1,12 @@
-/* Substack's page is 320px tall in its frame. The row with the email in it starts 182 to 191px down, whatever the width,
-   and the terms end by 279px, by 287px in a frame under 354px, or by 296px in one under 330px. When Substack refuses an
-   address its message pushes the row up by 14px, so the strip starts early to keep both whole. Everything above the row is
-   hidden, and `clip` keeps it hidden when a keyboard passes through it (measured 27 December 2026;
-   scripts/check-signup-box.mjs measures it again every day). */
+/* Substack can wrap the terms down to 296px even at 335px wide. Reserve
+   the same 120px strip (177 to 297) at every width. It also leaves room
+   for the email row to move up when Substack refuses an address.
+   scripts/check-signup-box.mjs measures the live frame daily. */
 .ss { width: 100%; }
-.ss-box { container-type: inline-size; max-width: 34rem; background: #0c1512; }
-.ss-box > div { position: relative; height: 129px; overflow: clip; border-block: 6px solid #0c1512; box-sizing: border-box; }
+.ss-box { max-width: 34rem; background: #0c1512; }
+.ss-box > div { position: relative; height: 132px; overflow: clip; border-block: 6px solid #0c1512; box-sizing: border-box; }
 .ss-box iframe { position: absolute; inset: -177px 0 auto; display: block; width: 100%; height: 320px; border: 0; color-scheme: light; }
 .ss-box span { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font: 470 17px/1.42 var(--font-text); }
-@container (min-width: 330px) { .ss-box > div { height: 124px; } }
-@container (min-width: 354px) { .ss-box > div { height: 116px; } }
 .ss-box:focus-within { outline: 3px solid currentColor; outline-offset: 3px; }
 .ss[data-open] > p { margin-top: 14px; }
 .co-join .ss-box { margin-top: 16px; }
