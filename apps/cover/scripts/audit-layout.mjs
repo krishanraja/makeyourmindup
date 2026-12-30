@@ -6,7 +6,9 @@ import { readFileSync } from 'node:fs'
 // The headline face's own widths (scripts/anton-widths.py), to find where a line's ink ends inside its text box.
 const ANTON = JSON.parse(readFileSync(new URL('../lib/anton-widths.json', import.meta.url), 'utf8'))
 
-const url = process.argv[2] || 'http://localhost:3100'
+// All stories retains the complete linear edition, every original card, form and
+// dialog. check-magazine.mjs exercises the paged mobile front on the same build.
+const url = new URL('/?view=list', process.argv[2] || 'http://localhost:3100').href
 const browser = process.env.CHROME_CDP_URL
   ? await chromium.connectOverCDP(process.env.CHROME_CDP_URL)
   : await chromium.launch({ executablePath: process.env.CHROME_PATH })
@@ -300,7 +302,7 @@ async function checkReadable(theme, width) {
   try {
     // The page for a missing address answers 404 and is read like any other.
     for (const path of ['/', '/editions', '/creative-24', '/music', '/why', '/members', '/terms', '/privacy', '/subscribe', '/no-such-page', '/edition/2020-01-01', ...answerPages]) {
-      await page.goto(new URL(path, url).href)
+      await page.goto(new URL(path === '/' ? '/?view=list' : path, url).href)
       await page.waitForTimeout(400)
       await readable(page, where(path))
     }
@@ -379,7 +381,7 @@ async function checkRings(theme, width) {
   const where = (what) => `${theme} ${width}px ${what}`
   try {
     for (const path of ['/editions', '/creative-24', '/music', '/why', '/members', '/terms', '/subscribe', '/no-such-page', '/edition/2020-01-01', '/', ...answerPages]) {
-      await page.goto(new URL(path, url).href)
+      await page.goto(new URL(path === '/' ? '/?view=list' : path, url).href)
       await page.waitForTimeout(300)
       await rings(page, where(path))
     }
@@ -498,7 +500,7 @@ async function checkReach(width) {
       assert.ok(h[0].r + 8 <= h[1].l && h[1].r <= h[2].l && h[2].r <= width, width + 'px: the header\'s mark and words run into one another')
     }
     for (const path of ['/', '/music', '/terms']) {
-      await page.goto(new URL(path, url).href)
+      await page.goto(new URL(path === '/' ? '/?view=list' : path, url).href)
       const small = await page.evaluate(() => [...document.querySelectorAll('footer nav a, .k-foot a')].filter((a) => a.getClientRects().length && a.getBoundingClientRect().height < 43.5).map((a) => a.textContent.trim()))
       assert.deepEqual(small, [], `${width}px ${path}: footer links under 44px: ` + small.join(', '))
     }
@@ -551,7 +553,7 @@ async function checkNames(width) {
   const page = await context.newPage()
   try {
     for (const path of ['/music', '/film-tv', '/gaming', '/sport', '/publishing-media', '/art-design', '/editions', '/creative-24', '/why', '/members', '/terms', '/privacy', '/no-such-page', ...answerPages]) {
-      await page.goto(new URL(path, url).href)
+      await page.goto(new URL(path === '/' ? '/?view=list' : path, url).href)
       await page.evaluate(() => document.fonts.ready)
       await checkBills(page, 'main', `${width}px ${path}`, false)
     }

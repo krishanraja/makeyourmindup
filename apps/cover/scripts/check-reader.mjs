@@ -1,8 +1,8 @@
-// The reader's screens, checked in a browser on the built site: the layout audit and the sign-up journey.
+// The reader's screens, checked in a browser on the built site: the magazine, layout audit and sign-up journey.
 //
-//   npm run check-reader                 build the site on a frozen edition, then run both checks
+//   npm run check-reader                 build the site on a frozen edition, then run all checks
 //   npm run check-reader -- --built      use the build already in .next (it must have been made by this script)
-//   npm run check-reader -- --only audit (or journey)
+//   npm run check-reader -- --only audit (or magazine or journey)
 //
 // It spends nothing and reaches nobody. The edition is content/edition-snapshot.json, served from this computer as
 // today's, with every optional block filled to the longest text the site accepts, so a short news day cannot hide a
@@ -19,8 +19,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const flag = name => process.argv.includes(name)
 const only = flag('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null
 const SUBSTACK = JSON.parse(readFileSync(join(root, 'content/config.json'), 'utf8')).substackUrl
-const CHECKS = { audit: 'audit-layout.mjs', journey: 'check-subscribe-journey.mjs' }
-if (only && !CHECKS[only]) throw new Error('--only takes audit or journey')
+const CHECKS = { magazine: 'check-magazine.mjs', audit: 'audit-layout.mjs', journey: 'check-subscribe-journey.mjs' }
+if (only && !CHECKS[only]) throw new Error('--only takes magazine, audit or journey')
 
 /** Invented filler, in words as long as real ones, cut to exactly the length the site accepts. */
 function filler(length, start = '', end = '') {
