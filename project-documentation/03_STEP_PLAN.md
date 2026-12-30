@@ -77,6 +77,11 @@ Director 8 or above.
 
 - [ ] **PS1.** An email box on the first screen, and the counted subscribe route
   live. Done when a real person subscribes through it and the engine counts them.
+  **State 2026-12-30:** the box on the first screen is Substack's own since 27
+  December 2026, because an address sent through the site's form never reached
+  Substack's list. The site counts no sign-ups now; Substack does, by source.
+  Still open: one sign-up from a real phone, seen on Substack's list.
+  Before that change, for the record:
   Both are live: the counting, and the box from the picture he approved, first seen on
   the public site at 20:34 UTC on 26 December 2026. Seen there on a phone and a desktop
   size in Chromium: no page errors, and a bad address is refused. Krish signed up through

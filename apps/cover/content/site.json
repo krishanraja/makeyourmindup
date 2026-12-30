@@ -90,7 +90,7 @@
     "privacy": {
       "title": "Privacy",
       "description": "What makeyourmindup.ai does and does not collect.",
-      "updated": "Last updated: 27 December 2026",
+      "updated": "Last updated: 30 December 2026",
       "responsible": "{llc} and {ltd} are responsible for the personal information described in this policy.",
       "sections": [
         {
@@ -99,7 +99,7 @@
             "This site has no reader accounts or advertising. Your browser remembers your choice of industry, appearance, the last day you saw the opening animation, any answer you write under a story’s question and anything you press Save on. Your answers stay in your browser and are never sent to us. Your saves are kept in your browser and we do not store them. You can remove both at makeyourmindup.ai/your-answers and makeyourmindup.ai/saved, and everything here by clearing site data.",
             "When you press Save in Brain Food, our email, the link that opens this site names that one story. If you choose to put your saves in an AI Brain, we take you to {brain}, a separate site by mind/make, and the link you press carries the list of what you saved. We do not store either, but our host's server logs can show the address of a link you press.",
             "This site sets one cookie, and only when a member enters the members code correctly. It holds a hash of the code and keeps the members page open for up to a year or until we change the code.",
-            "We count visits, answers kept, things saved, sign-up requests accepted by Substack and certain link clicks by day, channel and page. These counts contain no name, email address or reader identifier.",
+            "We count visits, answers kept, things saved and certain link clicks by day, channel and page. We do not count sign-ups: those happen on Substack. These counts contain no name, email address or reader identifier.",
             "Our host, Vercel, keeps standard server logs, such as your IP address and the address of the page you asked for, so it can run the site and keep it safe."
           ]
         },

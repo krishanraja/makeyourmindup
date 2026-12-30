@@ -455,3 +455,23 @@ run pitches, and Krish's recorded calibration from the commissioning bench.
 
 Nothing about the live deployment changed. See `NOW.md` for the two ordered
 steps that would change it.
+
+
+## 2026-12-30
+
+Moved out of `project-documentation/01_MEDIA_KIT.md`, where it contradicted the
+reader Krish set on 26 November 2026. The September 2026 text was:
+
+> One reader, written to directly: **a senior leader in a business doing roughly
+> five to fifty million pounds who will not admit, to anyone, that they are not
+> ready for what is happening.**
+>
+> Behind them, ranked: the curious professional keeping up without the jargon, the
+> investor deciding what to fund and what to fix, the founder at a fork. Two were
+> demoted on the record: content, media and publishing ranked fifth, and the
+> builder wanting permission ranked last, which formally ends the audience that
+> Built with AI served.
+
+The same pass took "a prediction without a date" off the kit's allowed list and
+the mind-change rate off its measures, because v5 ended predictions and calls on
+25 November 2026.

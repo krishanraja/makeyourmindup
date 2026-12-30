@@ -20,7 +20,8 @@ export { FROM, SRC, fromOf, srcOf, type From } from './attribution'
 export const EVENTS = ['visit', 'save', 'signup', 'q_open', 'beat', 'go:upgrade', 'go:subscribe', 'go:ctrl-start'] as const
 export type TallyEvent = (typeof EVENTS)[number]
 
-/** The events a page may post to /api/tally. A sign-up and a /go click are counted by the server only. */
+/** The events a page may post to /api/tally. A /go click is counted by the server only. Nothing has written
+ *  signup since 27 December 2026, when sign-ups moved to Substack's own page; the name stays so older counts still read. */
 export const CLIENT_EVENTS: readonly TallyEvent[] = ['visit', 'save']
 
 export const isEvent = (raw: unknown): raw is TallyEvent => (EVENTS as readonly string[]).includes(String(raw))

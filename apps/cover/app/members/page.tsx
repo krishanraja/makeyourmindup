@@ -1,4 +1,4 @@
-import { pageMeta, breadcrumbs } from '@/lib/discovery'
+import { pageMeta, breadcrumbs, publication } from '@/lib/discovery'
 import { StructuredData } from '@/components/StructuredData'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -12,7 +12,7 @@ import { configuredCode, COOKIE, isMember, MEMBERS, safePieces } from '@/lib/mem
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  ...pageMeta('/members', `${MEMBERS.meta.title} | ${SITE.footer.copyright}`, MEMBERS.meta.description),
+  ...pageMeta('/members', `${MEMBERS.meta.title} | ${publication}`, MEMBERS.meta.description),
   robots: { index: false, follow: false },
   alternates: { canonical: '/members' },
 }

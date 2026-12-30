@@ -12,8 +12,8 @@ type Target = { open: boolean; to: () => string; event: TallyEvent; carryRef?: b
 export const TARGETS: Record<string, Target> = {
   // Substack's own plans page, where a free reader upgrades.
   upgrade: { open: true, to: () => subscribeUrl(), event: 'go:upgrade' },
-  // The Edition opens its Brain Food sheet on ?subscribe. Instagram gets a native
-  // form at the exit itself, with the same landing tags and acceptance checks.
+  // The Edition opens its Brain Food sheet on ?subscribe. Instagram gets a plain
+  // page at the exit itself, with one link to Substack and the same landing tags.
   subscribe: { open: true, to: () => `${CONFIG.siteUrl}/?subscribe`, event: 'go:subscribe', carryRef: true },
   // A Brain of the reader's own, in CTRL. It is open exactly while CTRL says it takes readers (lib/brain-door.ts), and it
   // carries the ids of what they saved and nothing else.
@@ -38,7 +38,7 @@ export function goTarget(target: string, query: URLSearchParams, brain = false):
     if (saves.length) url.searchParams.set('saves', saves.join(','))
   }
   // Preserve the scheduler's post tag in the form's first_url and Substack fallback.
-  // Keep the original from/src pair for the anonymous click and accepted sign-up counts.
+  // Keep the original from/src pair for the anonymous click count.
   const content = campaignTag(query, 'utm_content')
   if (target === 'subscribe' && content) url.searchParams.set('utm_content', content)
   url.searchParams.set('utm_source', from)
