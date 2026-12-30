@@ -1,3 +1,0 @@
-Status: The documents, the site and the growth engine now describe the same publication. The reader is the creative industries everywhere, and the documents say that sign-ups happen on Substack and that this site counts none. The privacy page says so too. On a phone, an article's real cover now shows on the front page; the browser had refused it and a stock photo stood in. Krish ruled that the audio editions and the monthly live session stay promised to paying members and get made; neither exists yet. This moved no subscribers.
-Next: Krish picks the day and hour of the first monthly live session.
-North Star check (2026-12-30): holds.

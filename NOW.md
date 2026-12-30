@@ -113,6 +113,7 @@ format because none of them was ever composed. The content-engine key once
 reported rejected here works: its fact gate and judges metered hundreds of
 Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
+- The documents, the site and the growth engine now describe the same publication. The reader is the creative industries everywhere, and the documents say that sign-ups happen on Substack and that this site counts none. The privacy page says so too. On a phone, an article's real cover now shows on the front page; the browser had refused it and a stock photo stood in. Krish ruled that the audio editions and the monthly live session stay promised to paying members and get made; neither exists yet. This moved no subscribers. (2026-12-30)
 - The phone edition has illustrated pages, a thumb turn, further sets of stories, Brain Food and a final page for the reader’s saves. The full list remains available. Public account access remains closed. This cloud session added the now-notes folder for its closeout. On the North Star: Readers can reach the free weekly email from any page. The effect on subscriptions is still unknown. (2026-12-30)
 - The sign-up box shows the bottom of the entire embed, including the terms when Substack serves its taller email row. The reader check covers that layout on every build. (2026-12-29)
 - The sign-up box leaves room for the full terms at phone widths where the last line previously fell outside the frame. The measurement now requires the whole line to fit. (2026-12-29)
@@ -128,7 +129,7 @@ Anthropic calls with none failed from 9 to 12 November (`meter_daily`).
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-30): Compare the next seven days of phone visits and Brain Food form opens with the preceding week.
+- Next (2026-12-30): Krish picks the day and hour of the first monthly live session.
 - Then (step PS2, the page route has been on main since 26 December 2026): Growth's answer job brings Krish one drafted answer to a question he approved; once he approves its words, a session adds it to apps/cover/content/answers.json.
 - Then recount subscribers (the 20 December Next, still open): Krish, or a session in their signed-in browser, reads the total on the Substack dashboard. Proof: a new dated reading on the North Star line above.
 
