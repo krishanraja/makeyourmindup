@@ -293,7 +293,7 @@ try {
   assert.equal(await mine.evaluate(() => localStorage.getItem('mymu-answers')), null, 'nothing is left behind')
 
   // The phone's story card shows one story after another. Words belong to the story they were typed under.
-  await mine.goto(origin + '/')
+  await mine.goto(origin + '/?view=list')
   await mine.locator('.k-row[data-story]').first().tap()
   const card = mine.locator('.k-card.on')
   const first = await card.locator('.k-sit > p').textContent()
@@ -337,7 +337,7 @@ try {
     if (body.includes('Answer it')) { late++; await new Promise(done => setTimeout(done, 1500)) }
     await route.fulfill({ response: got, body })
   })
-  await Promise.all([['/', '.k-tcard'], ['/companies/deezer', '.co-stories article']].map(async ([path, stories]) => {
+  await Promise.all([['/?view=list', '.k-tcard'], ['/companies/deezer', '.co-stories article']].map(async ([path, stories]) => {
     const page = await early.newPage()
     await page.goto(origin + path)
     await page.evaluate(() => document.fonts.ready)
@@ -353,7 +353,7 @@ try {
   for (const width of [390, 1280]) {
     const at = await opened({ viewport: { width, height: 844 }, reducedMotion: 'reduce' })
     const front = await at.newPage()
-    await front.goto(origin + '/')
+    await front.goto(origin + (width <= 760 ? '/?view=list' : '/'))
     const open = front.locator('.oa button:visible').first()
     await open.waitFor()
     assert.ok(await open.evaluate(el => el.getBoundingClientRect().top + scrollY > innerHeight), 'the box is below the first screen at ' + width)

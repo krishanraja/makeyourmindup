@@ -14,6 +14,7 @@ import { MembersLine, SubscribeForm, SubscribeSheet, SubscriptionProvider, useSu
 import { editionEnds } from '@/lib/publication-data'
 import { useUntil } from '../useUntil'
 import { SITE } from '@/lib/content'
+import { Magazine } from './Magazine'
 import { CardsEdition } from './CardsEdition'
 import { Opener } from './Opener'
 import { roomImage } from '@/lib/room-images'
@@ -146,6 +147,7 @@ type EditionProps = {
   days?: string[]
   /** The publication's own piece for today's three, and its place (lib/edition.ts ownPick). */
   own?: { piece: OwnPiece; at: number } | null
+  readersOpen?: boolean
   /** The pictures between the stories. The archive has none: they show today, not the day of the edition. */
   pictures?: PictureData
 }
@@ -166,11 +168,23 @@ function EditionBody({
   dated = false,
   days = [],
   own = null,
+  readersOpen = false,
   pictures = NO_PICTURES,
 }: EditionProps) {
   const { sending, phone, ready, show } = useSubscription()
   const [desk, setDesk] = useState<Desk>('all'),
     [feed, setFeed] = useState(false)
+  const [magazine, setMagazine] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const fallback = useCallback(() => setFailed(true), [])
+  useEffect(() => {
+    if (dated || isFixture || new URLSearchParams(location.search).get('view') === 'list') return
+    const phoneScreen = matchMedia('(max-width: 760px), (pointer: coarse) and (max-height: 540px) and (max-width: 1024px)')
+    const adapt = () => setMagazine(phoneScreen.matches)
+    adapt()
+    phoneScreen.addEventListener('change', adapt)
+    return () => phoneScreen.removeEventListener('change', adapt)
+  }, [dated, isFixture])
   const origin = useRef({ y: 0 })
   useEffect(() => {
     if (dated && !phone && !feed) return watchReadingPosition()
@@ -231,6 +245,9 @@ function EditionBody({
   }, [phone, current, feed, closeFeed])
   const view = useMemo(() => editionView(snapshot, desk, own, isFixture), [snapshot, desk, own, isFixture])
   const { cut, three, remaining } = view
+  if (magazine && !failed && !dated && three.length) return (
+    <Magazine key={desk} snapshot={snapshot} three={three} remaining={remaining} chart={pictures.headlines} desk={desk} select={select} readersOpen={readersOpen} fallback={fallback} />
+  )
   const archive = dated || !current
   const stamp = current ? dayLabel(snapshot.edition_date) : fullDate(snapshot.edition_date)
   return (

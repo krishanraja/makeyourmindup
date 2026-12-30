@@ -54,7 +54,7 @@ export default async function Page() {
       <Splash />
       <Tally />
       <Landed />
-      <WithAnswers until={until} ids={snapshot.items.map(i => i.id)}><Edition snapshot={snapshot} isFixture={false} sendingUntil={until} pieces={pieces} own={ownPick(pieces, snapshot)}
+      <WithAnswers until={until} ids={snapshot.items.map(i => i.id)}><Edition readersOpen={brain} snapshot={snapshot} isFixture={false} sendingUntil={until} pieces={pieces} own={ownPick(pieces, snapshot)}
         pictures={{ headlines: headlines && headlinesFor(headlines, 14), tools, shares, numbers: forFront(numbers) }}
         current={snapshot.edition_date === today()} {...issueDays(dates, snapshot.edition_date)} /></WithAnswers>
     </>

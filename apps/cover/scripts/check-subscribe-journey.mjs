@@ -69,7 +69,7 @@ try {
     const ready = selector => page.waitForFunction(([s, href]) => [...document.querySelectorAll(s)].some(a => a.checkVisibility() && a.href === href), [selector, AWAY + '?' + TAGS])
     // The first screen, whole on arrival, then the closing block.
     for (const [name, selector] of [['first', '.bf-first .bf-go'], ['end', width > 760 ? '.c-done .bf-go' : '.k-done .bf-go']]) {
-      await page.goto(origin + '/?from=ig&src=qa&' + TAGS, { waitUntil: 'load', timeout: 90000 })
+      await page.goto(origin + '/?view=list&from=ig&src=qa&' + TAGS, { waitUntil: 'load', timeout: 90000 })
       await ready(selector)
       await honest(page)
       const link = page.locator(selector + ':visible')
@@ -83,7 +83,7 @@ try {
       if (boxed) await shot(page, name + '-open-' + width)
     }
     // The sheet a tagged link opens on its own.
-    await page.goto(origin + '/?subscribe&from=ig&src=qa&' + TAGS, { waitUntil: 'load' })
+    await page.goto(origin + '/?view=list&subscribe&from=ig&src=qa&' + TAGS, { waitUntil: 'load' })
     const sheet = width > 760 ? '.bf-sheet' : '.k-top.on'
     await ready(sheet + ' .bf-go')
     await honest(page)
@@ -98,6 +98,31 @@ try {
     assert.deepEqual(went, Array(3).fill('GET ' + (boxed ? BOX : AWAY) + '?' + TAGS))
     assert.deepEqual(errors, [])
     console.log(JSON.stringify({ width, height, [boxed ? 'openedTheBox' : 'wentToSubstack']: went.length }))
+    await page.close()
+  }
+
+  // Also verify the new default magazine with the same external form contract.
+  for (const [width, height] of [[320,568],[390,844]]) {
+    const { page, went, errors } = await open({ viewport: { width, height }, isMobile: true, hasTouch: true })
+    for (const direct of [true,false]) {
+      await page.goto(origin + '/?' + (direct?'subscribe&':'') + 'from=ig&src=qa&' + TAGS)
+      await page.waitForSelector('.mz-root[data-ready]')
+      if (!direct) {
+        await page.locator('[data-action=food]').click()
+        await page.locator('[data-action=subscribe]').click()
+      }
+      const link = page.locator('.mz-panel[open] .bf-go')
+      await page.waitForFunction(href => document.querySelector('.mz-panel[open] .bf-go')?.href===href, AWAY + '?' + TAGS)
+      await honest(page)
+      await opens(page,link,went)
+      if (boxed) {
+        await page.keyboard.press('Escape')
+        await page.locator('.mz-panel').waitFor({ state: 'hidden' })
+        assert.ok(!page.url().includes('subscribe'))
+      }
+    }
+    assert.equal(went.length,2)
+    assert.deepEqual(errors,[])
     await page.close()
   }
 
