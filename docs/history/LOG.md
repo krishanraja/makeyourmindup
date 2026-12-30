@@ -8,6 +8,7 @@ Older entries rolled out of `NOW.md`. Newest first.
 
 ## 2026-12-30 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
 
+- The morning check of the site's links now turns red after one missed Edition. Before, it accepted one up to four days old. The Edition comes out every day, weekends and Christmas Day included, so from nine in the morning in London today's must be there. An answer that is empty, unreadable, undated or dated in the future now fails with a sentence that says which. Looking back, content-engine has no Edition for 4 December and none for 12 December, before this check existed. This moved no subscribers. (2026-12-28)
 - Everything this repository owes to the way from the news to a reader's own Brain is live: pages for companies and pieces, the measured numbers, saves a reader can keep, the page of saves, Save links that Brain Food can carry, and Substack's own sign-up box. On 28 December 2026 every live address in that chain answered. The Brain itself is in CTRL, which still takes only people it has invited, so the site offers no Brain. No Brain Food email had been sent when Substack's archive was read that day. The quality manual now says all of this. (2026-12-28)
 
 
