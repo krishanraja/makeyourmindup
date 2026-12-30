@@ -6,6 +6,11 @@ kill_list_scope: canon
 Older entries rolled out of `NOW.md`. Newest first.
 
 
+## 2026-12-30 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
+
+- Everything this repository owes to the way from the news to a reader's own Brain is live: pages for companies and pieces, the measured numbers, saves a reader can keep, the page of saves, Save links that Brain Food can carry, and Substack's own sign-up box. On 28 December 2026 every live address in that chain answered. The Brain itself is in CTRL, which still takes only people it has invited, so the site offers no Brain. No Brain Food email had been sent when Substack's archive was read that day. The quality manual now says all of this. (2026-12-28)
+
+
 ## 2026-12-29 (moved from NOW.md by scripts/qa/now-trim.mjs, to keep it under its size cap)
 
 - Substack's own email box is built into every place on makeyourmindup.ai that says Subscribe, and Krish said yes to switching it on (27 December 2026). A press opens Substack's form in the same place, the reader types their address once, and Substack signs them up and says so itself; the site never sees the address and counts nothing as a sign-up. Nothing of Substack's form loads before a press, because it weighs 1.6 megabytes and brings Google Analytics. Checked at phone and computer sizes with Substack's live form and invented answers, sending nothing. Not checked: a real iPhone, Safari or Instagram's own browser. If Substack's colours or its form change, `npm run check-signup-box` in `apps/cover` says whether the strip still fits. (2026-12-27)
