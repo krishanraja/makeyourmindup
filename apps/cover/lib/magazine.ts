@@ -23,6 +23,12 @@ const alt = {
   sport: 'A stadium', film_tv: 'A film set', art_design: 'An art gallery',
 }
 
+/** A cover the phone's reader can draw. Substack keeps covers on a storage host that never says another site may draw
+ *  them, so the browser refused every one and the desk photograph always stood in. Substack's own picture service holds
+ *  the same file, says any site may, and sends fewer bytes. The whole cover comes, never cropped. */
+export const drawableCover = (url: string) => /^https:\/\/substack-post-media\.s3\.amazonaws\.com\//.test(url)
+  ? 'https://substackcdn.com/image/fetch/w_1456,c_limit,f_auto,q_auto:good/' + encodeURIComponent(url) : url
+
 /** Keep the original date window, omissions and ranking, or omit the whole graphic. */
 export function comparison(input: Headlines | null, day: string) {
   if (!input || input.read < 1 || input.days.length < 2) return null
@@ -54,7 +60,7 @@ export function magazineIssue(day: string, three: Story[], headlines: Headlines 
     // whole, uncropped own-piece cover can replace the desk photo on a feature.
     const cover = own?.cover && own.image && /^https:\/\//.test(own.image) ? own.image : null
     const visual = cover ? 'cover' + index : photo
-    if (cover) pictures[visual] = cover
+    if (cover) pictures[visual] = drawableCover(cover)
     const long = title.length > printRules.headline || title.split(' ').length > 18 || /\S{25}/u.test(title)
     const summary = words(item.dek) || words(story.why) || words(item.question)
     const body = [long ? title : '', summary && summary !== title ? summary : ''].filter(Boolean).join(' ')

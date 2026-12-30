@@ -42,6 +42,14 @@ test('A feature may be first. Its cover is never the cropped cover strip or a ma
   assert.equal(item.kind,'feature')
   assert.equal(item.save,null)
 })
+test('A cover on Substack\'s storage comes through the picture service that lets another site draw it.', () => {
+  const stored='https://substack-post-media.s3.amazonaws.com/public/images/a_1800x1200.png'
+  const own = { link: 'https://example.org/article', date:day,label:'In depth',cover:true,image:stored }
+  const issue = magazineIssue(day, [{...card,own}],null,q,true)
+  const url=issue.pictures[issue.stories[0].visual]
+  assert.ok(url.startsWith('https://substackcdn.com/image/fetch/'))
+  assert.ok(url.endsWith(encodeURIComponent(stored)))
+})
 test('The chart keeps its date exclusions and real logos. Stale, future and inconsistent comparisons are omitted.', () => {
   const c=comparison(counts,day)!
   assert.equal(c.rows.length,4)

@@ -7,7 +7,7 @@ import { SITE } from './content'
 import { dayOf, tallySecret, tallyToken } from './tally'
 
 // One small document for a browser handed off by another app. No Edition data,
-// external CSS, storage access or JavaScript is required to display or submit it.
+// external CSS, storage access or JavaScript is required to show it.
 const escape = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
   .replaceAll('"', '&quot;').replaceAll("'", '&#39;')
 

@@ -39,8 +39,9 @@ content-engine's `plan-week`, the one ideation path.
 
 The reader is the people who make the calls or make the work in the creative,
 arts, music, entertainment, media and sports industries (Krish, 26 Nov 2026).
-content-engine now writes for "business leaders broadly" (Krish, 4 Dec 2026, in
-its `config/beat.json`). The two differ, and only Krish settles which one holds.
+That is the public promise. content-engine may still choose a piece that any
+leader would read (Ruling, Krish, 2026-12-27, growth's `CHANGES.md`), which is
+why its own `config/beat.json` speaks of business leaders broadly.
 
 The channel's first job is top of funnel for mind/make, and the funnel is
 indirect. Purpose ranked funnel first while success ranked direct conversion
@@ -51,7 +52,7 @@ own revenue through paid subscriptions.
 
 ## Where it is right now (as of 2026-12-30)
 
-<!-- north-star-state {"week_of": "2026-11-30", "week_target": null, "current": 497, "current_as_of": "2026-12-02", "current_source": "the Substack dashboard (its default date range), read in Krish's own signed-in browser by his Cowork session on 2 Dec 2026: 497 subscribers, 6 paid and about 491 free", "urgency": 4, "urgency_reason": "first reading taken on 2 Dec 2026 (497, the same as on 16 Nov); the weekly ladder is not drawn from it yet, so there is no target to judge it against"} --> **North Star number: U4, far behind.** Publication subscribers: 497 on 2 Dec 2026 (6 paid), read from the Substack dashboard, flat since 16 Nov through three silent weeks; this is week one, and the front-loaded weekly ladder to 50,000 by 27 December 2027 is drawn from it next. A bold swing every day; work that does not move the number waits.
+<!-- north-star-state {"week_of": "2026-11-30", "week_target": null, "current": 497, "current_as_of": "2026-12-02", "current_source": "the Substack dashboard (its default date range), read in Krish's own signed-in browser by his Cowork session on 2 Dec 2026: 497 subscribers, 6 paid and about 491 free", "urgency": 4, "urgency_reason": "first reading taken on 2 Dec 2026 (497, the same as on 16 Nov); the weekly ladder is not drawn from it yet, so there is no target to judge it against"} --> **North Star number: U4, a long way to go.** Publication subscribers: 497 on 2 Dec 2026 (6 paid), read from the Substack dashboard, flat since 16 Nov through three silent weeks; this is week one, and the front-loaded weekly ladder to 50,000 by 27 December 2027 is drawn from it next. A bold swing every day; work that does not move the number waits.
 
 Lifecycle is `building`. The machine will not be built here: on 2026-10-28
 Krish made content-engine the one place ideas are found, judged and made

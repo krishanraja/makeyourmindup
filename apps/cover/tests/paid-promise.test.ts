@@ -166,9 +166,11 @@ describe('SETTINGS.md, the Substack checklist', () => {
     for (const need of [/Add new subscribers by default/, /stray ">"/, /welcome email for paid subscribers/, /\[MEMBERS CODE\]/, /Subscription benefits/, /25% off for 3 months/, /gift programme message/, /One cadence/, /Pending/])
       assert.match(all, need)
   })
-  test('the perks change is pending, waits on a Ruling line and keeps the seven-day test', () => {
+  test('the perks stay by his ruling, each has a proof that it is made, and the way back needs a new Ruling line', () => {
     const pending = section(settings, '## 11. Pending: the perks that are not delivered yet')
-    assert.match(pending, /\*\*Status: pending\. Waits on Krish\.\*\*/)
+    assert.match(pending, /\*\*Status: both stay, and both get made\.\*\*/)
+    assert.match(pending, /"Keep both and make them"/)
+    assert.equal((pending.match(/Done when/g) ?? []).length, 2)
     assert.match(pending, /Ruling \(Krish, 2026-12-DD\): /)
     assert.match(pending, /labelled `keep`/)
     assert.match(pending, /seven-day test/)

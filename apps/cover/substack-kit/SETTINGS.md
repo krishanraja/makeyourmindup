@@ -80,12 +80,20 @@ A gift of makeyourmindup: the AI stories that change how work is made, sold and 
 
 ## 11. Pending: the perks that are not delivered yet
 
-**Status: pending. Waits on Krish.** The audio editions and the monthly live session are promised on every paid
-plan (Ruling, Krish, 2026-11-19) and neither exists yet: no audio pipeline, no calendar slot. Taking them off the
-plans reverses that ruling, so only Krish can do it. Until he does, every surface keeps them, and the media kit
-("Free and paid") and `PAID.md` keep agreeing (`tests/paid-promise.test.ts` checks it).
+**Status: both stay, and both get made.** The audio editions and the monthly live session are promised on every paid
+plan (Ruling, Krish, 2026-11-19) and neither exists yet: no audio pipeline, no calendar slot. Ruling (Krish,
+2026-12-30): "Keep both and make them", answering whether to take the two promises off. So every surface keeps them,
+and the media kit ("Free and paid") and `PAID.md` keep agreeing (`tests/paid-promise.test.ts` checks it).
 
-To make the change, Krish records this line in the commit that acts on it, in his own words and with the date:
+What makes each one real:
+
+- **The monthly live session.** Krish picks a day and an hour each month. Done when the first one has a date that
+  annual and founding members can see.
+- **The audio editions.** content-engine makes them. The first step is his ear on the draft recording of the Meta staff
+  article, already on his list in Control Center. Done when the first one is on a paid post.
+
+**If he changes his mind**, everything below is ready. He records this line in the commit that acts on it, in his own
+words and with the date:
 
 ```
 Ruling (Krish, 2026-12-DD): the audio editions and the monthly live session come off every paid plan until each exists.

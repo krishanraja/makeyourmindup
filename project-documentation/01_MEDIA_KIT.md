@@ -30,15 +30,12 @@ chosen to inspect and through the mechanics of the format, and nowhere else.
 
 ## The reader
 
-One reader, written to directly: **a senior leader in a business doing roughly
-five to fifty million pounds who will not admit, to anyone, that they are not
-ready for what is happening.**
+**People who make the calls or make the work in the creative, arts, music,
+entertainment, media and sports industries** (Ruling, Krish, 2026-11-26).
 
-Behind them, ranked: the curious professional keeping up without the jargon, the
-investor deciding what to fund and what to fix, the founder at a fork. Two were
-demoted on the record: content, media and publishing ranked fifth, and the
-builder wanting permission ranked last, which formally ends the audience that
-Built with AI served.
+The public promise is to them. A piece is not ruled out because leaders in other
+fields would read it too (Ruling, Krish, 2026-12-27). The reader this kit first
+described, in September 2026, is kept in `docs/history/LOG.md`.
 
 ## What it is for, in priority order
 
@@ -144,6 +141,10 @@ failed, whatever else it did well.
 **`venture_formats.mandate` in Mindmaker OS is the only truth for what each
 format is.** Read it from there. What follows is the shape, not the mandate.
 
+**Inside the engine only.** The three names below route work between systems.
+Since 26 November 2026 none of them, and no Monday, Wednesday and Friday promise,
+appears on a new public surface, and every piece is a 5 Whys ladder.
+
 **Three standing subchannels.** Ruling (Krish, 2026-09-19), reversing the
 2026-09-18 retirement of under.the.hood. One table, because two tables in one
 section is how a reader ends up choosing which one to believe.
@@ -183,8 +184,8 @@ it is `follow_the_money`. If they would change what they build or buy, it is
 means by each channel, after the questions in this table were found to say
 something else. follow.the.money is now the whole money system from any side of
 the invoice, including the seller's; under.the.hood leads on build guidance with
-"sharper or dependent" kept as its second question; mind.the.gap is pattern and
-prediction, and its "ONE topic per piece" rule is replaced by several threads
+"sharper or dependent" kept as its second question; mind.the.gap was pattern and
+prediction (predictions ended with v5, 25 November 2026), and its "ONE topic per piece" rule is replaced by several threads
 resolving into one spine. The ban on media and advertising monetisation is
 lifted. The previous text is in `venture_formats_mandate_backup_20260924`.
 
@@ -199,6 +200,10 @@ Six themes tracked across all of them over time: distribution, buyer versus
 user, the labour shape, data rights, trust, pricing.
 
 ## The device: your.call
+
+**Set aside since v5 (25 November 2026).** Pieces carry no calls, odds or scores.
+What stays is the idea underneath: the reader makes up their own mind. This
+section records how the September device worked.
 
 **Every signature piece opens with a small interactive artifact.** Not a takeout
 at the end. It carries the subject, the claim being tested, and two to four
@@ -229,6 +234,11 @@ Collect from day one, show nothing until roughly a hundred responses a piece.
 means it is decoration, and the device reverts to a written verdict.
 
 ## The week, and what a piece actually is
+
+**What a week holds now:** the Edition every morning on the site, the week's
+signature pieces with their covers and videos, and Brain Food, one email on
+Saturday to every subscriber. content-engine's weekly plan is the live list. The
+table is the September plan, kept for its hours rule, which still holds.
 
 | | |
 |---|---|
@@ -269,6 +279,10 @@ template before then.
   longer paid perks. The verdict archive went with scored calls (Ruling, Krish,
   2026-11-17: no dated-and-scored calls anywhere).
 
+**Two of these do not exist yet: the audio editions and the monthly live session.**
+They stay promised, and both get made (Ruling, Krish, 2026-12-30: "Keep both and
+make them"; `apps/cover/substack-kit/SETTINGS.md`, section 11).
+
 **Prices are the live Substack plans**, confirmed by Krish on 2026-09-25: 8 US
 dollars a month, 80 a year, a founding plan at 150, and a seven-day free trial.
 Stripe read on 2026-11-19 shows the annual price at 81 US dollars, so the 80 here is stale.
@@ -288,7 +302,8 @@ Executable at `scripts/qa/kill-list.mjs` against
 
 - Today's headlines roundups with no verdict
 - Anything that reads like a vendor pitch
-- AI safety, ethics or regulation commentary
+- AI safety, ethics or regulation commentary, unless Krish raises its slider in
+  content-engine (`config/curation-mix.json`; Ruling, Krish, 2026-12-04). It is at 0
 - A joke at a named person
 - Jargon a twelve-year-old could not follow
 - Mindmake or CTRL inside the editorial. A reader's own saves may go to an AI
@@ -302,7 +317,7 @@ Executable at `scripts/qa/kill-list.mjs` against
 - A closing moral, a lesson for leaders, or any sentence telling the reader what
   to believe
 
-Allowed: a prediction without a date; tutorials and how-tos; a load-bearing
+Allowed: tutorials and how-tos; a load-bearing
 number without a primary source, **provided the number still names whoever
 produced it**.
 
@@ -321,8 +336,8 @@ produced it**.
 4. Subscriber growth without pushing it on LinkedIn.
 
 Direct conversion to mind/make ranked fifth and is not a headline metric.
-**Control Center tracks invitations and quotes, not impressions**, plus the
-mind-change rate, subscriber growth, paid conversion, and running cost against
+**Control Center tracks invitations and quotes, not impressions**, plus
+subscriber growth, paid conversion, and running cost against
 paid revenue.
 
 ## Still open
@@ -340,6 +355,7 @@ Nobody should invent an answer to these.
 
 ## The bad week rule
 
-The engine ships Resources automatically no matter what. A digest-only week is
-acceptable. **One signature piece plus Resources is the floor. Skipping silently
-is not.**
+**One signature piece plus the daily Edition is the floor. Skipping silently is
+not acceptable.** Resources, the September digest this rule first named, no longer
+exists. Brain Food is held in a week with no signature piece
+(content-engine `config/weekly-edition.json`).
